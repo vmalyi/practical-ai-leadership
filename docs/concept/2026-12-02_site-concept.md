@@ -175,6 +175,12 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 - One template for every challenge page (Viktor: the winning structure). Only the content changes from challenge to
   challenge, never the structure.
 - The saferspaces testimonials stay on the home page until references from recruiting clients replace them.
+- Demo videos (D.13): not part of release 1; a later step.
+- Home headline (A.1): the LinkedIn banner line "Fill more roles with AI that fits how your recruitment team works."
+- Stack name (D.12): "Your recruiting stack, in your AI assistant". The block on each challenge page is called
+  "Where this sits in your recruiting stack".
+- Follow-up tasks now unblocked: update the brand package to this headline and stack name (D.11); align the LinkedIn
+  About and banner with the site (D.14).
 - New order for the rest: German form of address (A.3); then one at a time: proof (A.2) with the demo videos (D.13),
   home headline (A.1), stack name (D.12), the "Also open" items. Brand package (D.11) and LinkedIn (D.14) become
   follow-up tasks after A.1 and D.12.
