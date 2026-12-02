@@ -52,9 +52,10 @@ roles with AI that fits how your recruitment team works".
 7. **Copy rules.** Fifth-grade reading level at most; New York Times writing principles; written with
    `/meta-clear-copy-writing`; outcome first; concrete; real client pains only; no hype (recruiters are tired of AI
    pitches); honest limits in one line; no "X, not Y" sentence form.
-8. **Hard rules.** No prices, fees, percentages or discounts. No client names. Never say that Sengi's engine runs
-   inside the consulting work. The method for checking a candidate's AI proficiency stays private (rule of
-   2026-11-22). "AI-native" is banned in copy, with one exception: the subpage "AI-native ATS selection".
+8. **Hard rules.** No prices, fees, percentages or discounts. No client names (exception: the existing saferspaces
+   testimonials on the home page). Never say that Sengi's engine runs inside the consulting work. The method for
+   checking a candidate's AI fluency is explained on its page at a normal depth, like every other method (decided
+   2 Dec, replaces the private rule of 2026-11-22). "AI-native" is banned in copy, with one exception: the subpage "AI-native ATS selection".
 9. **Form taken from hyreflow, not its text.** "Sound familiar?" buyer quotes; a chat mock-up with the real prompt,
    the steps and the result; "your team gives, we build, your team runs"; before and after; "what you hold when it
    finishes"; "when you see X, it usually means Y"; honest limits; FAQ from real objections. Avoid: product names as
@@ -74,7 +75,7 @@ practical-ai-leadership.com                              (English; German under 
 │   ├── /inbound-application-screening                1   Inbound application screening (in-house first)
 │   │   └── /fake-candidate-detection                     Fake candidates and deepfakes: spot them before the interview
 │   │     (more subpages later)
-│   ├── /candidate-ai-proficiency-assessment          2   Candidate AI proficiency assessment (subpages later)
+│   ├── /candidate-ai-fluency-assessment              2   Candidate AI fluency assessment (subpages later)
 │   ├── /ats-and-ai                                   3   ATS and AI (agency first: more placements from your own database)
 │   │   ├── /candidate-sourcing-in-your-ats               Find people you already know by asking in plain words
 │   │   ├── /ai-reports-back-to-ats                       Save AI candidate reports and notes back to your ATS
@@ -97,7 +98,6 @@ practical-ai-leadership.com                              (English; German under 
 │   │   ├── /position-intake-and-calibration              One standard brief with the hiring manager; feedback in one format
 │   │   ├── /recruiting-process-as-ai-skills              Your recruiting process as AI skills (ChatGPT, Claude, Copilot)
 │   │   ├── /ai-candidate-reports                         Example: candidate report from the interview in 5 minutes
-│   │   ├── /client-updates                               Client updates that show what your fee buys (agencies)
 │   │   ├── /team-rollout-of-ai-skills                    Every recruiter works with the same skills
 │   │   ├── /ai-skill-maintenance                         Skills that keep improving: tested, versioned, fixed
 │   │   └── /company-brain-for-recruiting                 Every call, client and candidate note, searchable
@@ -127,7 +127,7 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 |---|---|
 | 1 Screening | In-house: Only real, qualified candidates reach your hiring managers, with the same team. |
 | 1 ↳ Fake candidates | No fake candidate reaches a hiring manager or a client. |
-| 2 AI proficiency | In-house: Hire people who really work with AI, tested the same way in every interview. Agency: Show your client proof of AI skill that a CV cannot show. |
+| 2 AI fluency | In-house: Hire people who really work with AI, tested the same way in every interview. Agency: Show your client proof of AI skill that a CV cannot show. |
 | 3 ATS and AI | Agency: More placements from your own database, with no new sourcing spend. |
 | 4 Outreach | Agency: More candidate conversations per consultant each week. |
 | 5 Sourcing | Agency: Candidates your client has not seen, with proof for every must-have. Accept only searches you can fill. |
@@ -140,7 +140,7 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 
 - In DACH, no firm was found that builds, connects and maintains shared ChatGPT, Claude or Copilot skills for
   recruiting teams (likely, not proven). In the UK and US, at least 7 firms sell "map, build, train, maintain".
-- Clearest ground: in-house TA teams; inbound screening and fake candidates; candidate AI proficiency; measured results
+- Clearest ground: in-house TA teams; inbound screening and fake candidates; candidate AI fluency; measured results
   from usage data against the ATS; compliance and the works council; tested, versioned skills; DACH delivery.
 - hyreflow sells a layer every agency rents (connector, 105 plays, credits, an 8-week academy). Viktor builds the
   team's own building blocks, fitted to its process, which the team keeps.
@@ -212,10 +212,10 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 13. Demo videos: blur real candidate names or record again with made-up people.
 14. LinkedIn About and banner point to the new site, with the same words on both.
 
-**Also open:** the AI sourcing tool comparison subpage (drop or hide from search); the name of challenge 2 ("AI
-proficiency", "AI skills" or "AI fluency"); the crowded terms "AI-native" and "company brain"; the AI-proficiency
-method rule against "give out everything I know"; the subpage "Client updates" under challenge 6 was proposed by
-Claude and is not yet confirmed by Viktor.
+**Also open, decided on 2 Dec 2026:** the AI sourcing tool comparison subpage stays, visible in search (later
+wave). Challenge 2 is named "Candidate AI fluency" (`/candidate-ai-fluency-assessment`). The terms "AI-native" and
+"company brain" stay in the page names. The AI-fluency method is explained without going extra deep, so teams can
+build it themselves. The subpage "Client updates" is dropped.
 
 ## 9. Next steps
 
