@@ -154,25 +154,39 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 - Design: the brand package (`projects/ai-consultancy/docs/brand-package`, "Ink & Signal", Archivo); its Built-In AI
   slogan must be updated first.
 
-## 8. Open points (to go through next)
+## 8. Open points (agreed order for the next session: A, then B, C, D)
 
-**A. Before the outlines:** the home page headline (banner line or the 3x promises, which have no proof yet); proof
-without client names (demos with made-up data, Sengi, Viktor's own skills, background; old testimonials stay or go);
-German form of address ("Sie" or "ihr"); release size (all pages at once, or home, challenges, how-we-work and about
-first, then subpages and level 3 in waves).
+**A. Decisions that shape the outlines (needed before the outlines)**
+1. Home page headline: the LinkedIn banner line "Fill more roles with AI that fits how your recruitment team works",
+   or the 3x promises (no client proof yet).
+2. Proof without client names: demos with made-up data, Sengi as a product Viktor built, his own 100+ skills, his
+   background. The two saferspaces testimonials from the old positioning: stay or go.
+3. German form of address: "Sie" (most B2B sites) or "ihr" (used in the FRED deck).
+4. Release size: about 80 pages in two languages. Option: release 1 = home, the 9 challenge pages, how-we-work and
+   about, EN and DE; subpages and level-3 pieces follow in waves.
 
-**B. Conversion:** booking page with qualifying questions (team size, ATS, role types); work-email forms for lead
-magnets, into Attio; one PostHog event per call to action and per lead magnet.
+**B. Conversion: how a visitor becomes a call**
+5. Booking step with qualifying questions (team size, ATS, role types) that filters out solo recruiters.
+6. Lead-magnet forms with a work email need a backend (the site is static on GitHub Pages; sengi.ai has a form relay).
+   Leads go into Attio. Consulting forms and calendar stay separate from Sengi's.
+7. Analytics: PostHog is on the site; one event per call to action and per lead magnet; cookie consent must match.
 
-**C. Technical and SEO:** redirects from the old Built-In AI URLs; SEO plumbing (see section 7); privacy page for the
-forms and analytics.
+**C. Technical and SEO (patterns from sengi.ai)**
+8. Redirects from the old Built-In AI URLs to the new pages, to keep the search rank.
+9. SEO plumbing: hreflang EN/DE, structured data, sitemap.xml, llms.txt, IndexNow.
+10. Privacy page that covers the forms, the analytics and any form provider.
 
-**D. Brand and consistency:** update the brand package; a fixed name for the stack idea; blur real names in demo
-videos or record again with made-up people; LinkedIn About and banner point to the new site with the same words.
+**D. Brand and consistency**
+11. The brand package still says "Built-In AI" (`BRAND.md`, slogan "AI built-in. Same team, more output."); update it
+    before the design step.
+12. A fixed name for the stack idea (drafts: "assistant-first recruiting stack", "building blocks, not platforms").
+13. Demo videos: blur real candidate names or record again with made-up people.
+14. LinkedIn About and banner point to the new site, with the same words on both.
 
 **Also open:** the AI sourcing tool comparison subpage (drop or hide from search); the name of challenge 2 ("AI
 proficiency", "AI skills" or "AI fluency"); the crowded terms "AI-native" and "company brain"; the AI-proficiency
-method rule against "give out everything I know".
+method rule against "give out everything I know"; the subpage "Client updates" under challenge 6 was proposed by
+Claude and is not yet confirmed by Viktor.
 
 ## 9. Next steps
 
