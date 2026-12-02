@@ -1,0 +1,184 @@
+# practical-ai-leadership.com: concept for the new site (2026-12-02)
+
+**Status:** agreed with Viktor on 2026-12-02, step by step, in one working session. Nothing is built yet.
+This file replaces the Built-In AI concept behind the current site.
+
+**Background files** (in the singularity monorepo, `projects/ai-consultancy/ai-consultancy-gtm/docs/`):
+- `website/2026-12-02_sitemap.md`: the sitemap with every decision and Viktor's words
+- `website/2026-12-02_research-brief.md`: one row per page (buyer pain, market gap, line, search term)
+- `website/research/`: competitors, voice of the customer, SEO keywords, client demo inventory, buyer fit check,
+  hyreflow comparison
+- `concept/icp.md`, `concept/offer-and-pricing.md`, `concept/linkedin-about.md`: who it is for, the offer,
+  the LinkedIn positioning of 2026-12-01
+
+---
+
+## 1. What the site is for
+
+The site of Viktor's consulting practice: AI for recruitment teams with 3 or more recruiters, in-house teams and
+agencies, built into the AI assistant they already use (ChatGPT, Claude, Copilot). One job: a Head of Talent
+Acquisition or an agency owner sees their own challenge, understands how it is solved, and books a call with Viktor.
+
+The positioning is the LinkedIn profile of 2026-12-01: headline "AI for recruitment teams", banner line "Fill more
+roles with AI that fits how your recruitment team works".
+
+## 2. Who reads it
+
+| Buyer | What they are judged on | What they want from the site |
+|---|---|---|
+| Head or Director of Talent Acquisition (in-house, 3+ recruiters) | Quality of hire, hiring-manager satisfaction, time to fill, more roles with the same team, numbers the CFO accepts | Proof that the team handles more roles at the same quality, safely |
+| Owner, managing director or partner of an agency or search firm (3+ recruiters) | Fees per consultant, growth without new hires, new mandates, fill rate | Proof that each consultant bills more and the method stays with the firm |
+
+## 3. Principles
+
+1. **Challenges, not use cases.** The site is organised by the buyer's challenges. The menu word is "Challenges".
+2. **Challenge first, deeper on each level.** Each level explains more of how to overcome the challenge:
+   ```
+   LEVEL 1  Challenge page     "Is this our problem?"    pain in buyer words, the outcome, the path in short
+   LEVEL 2  Subpage            "How is it solved?"       the method step by step, shown openly; a real demo
+   LEVEL 3  Blog or resource   "Can we do it ourselves?" full how-to, template or lead magnet
+   Every level ends with: "Want help with this in your team? Book a call with Viktor."
+   ```
+   Viktor gives away what he knows and sells the implementation inside the team.
+3. **Buyer outcome first, recruiter pain as proof.** Each page opens with the buyer's result, then shows the
+   recruiter pain that proves it, and names which buyer it serves first.
+4. **The assistant-first recruiting stack.** One idea on every page: the team's AI assistant is its workspace; the
+   ATS and data providers become data sources; the team owns building blocks (skills) instead of renting platforms.
+   Every challenge page has the same block, "Where this sits in your stack", that shows which building blocks this
+   challenge adds. Name of the idea: open.
+5. **Custom, personal, engineered.** A consulting engagement where Viktor works with one team, with deep AI
+   engineering. No academy, no course, no platform.
+6. **Buyer language, concrete names.** Page names and URLs say what the page does, in the words buyers use.
+7. **Copy rules.** Fifth-grade reading level at most; New York Times writing principles; written with
+   `/meta-clear-copy-writing`; outcome first; concrete; real client pains only; no hype (recruiters are tired of AI
+   pitches); honest limits in one line; no "X, not Y" sentence form.
+8. **Hard rules.** No prices, fees, percentages or discounts. No client names. Never say that Sengi's engine runs
+   inside the consulting work. The method for checking a candidate's AI proficiency stays private (rule of
+   2026-11-22). "AI-native" is banned in copy, with one exception: the subpage "AI-native ATS selection".
+9. **Form taken from hyreflow, not its text.** "Sound familiar?" buyer quotes; a chat mock-up with the real prompt,
+   the steps and the result; "your team gives, we build, your team runs"; before and after; "what you hold when it
+   finishes"; "when you see X, it usually means Y"; honest limits; FAQ from real objections. Avoid: product names as
+   navigation, many entry points, prices.
+10. **Work order.** ASCII or plain text first, then artifacts with copy and rough layout, then the design system and
+    the build. SEO is part of the copy work. English first, then German. Viktor approves the exact text of each page.
+
+## 4. Pages
+
+```
+practical-ai-leadership.com                              (English; German under /de/, same English slugs)
+│
+├── /                                                     HOME: pain → the stack idea → 9 challenge cards →
+│                                                         how we work → proof → Sengi invitation → book a call
+│
+├── /challenges                                           list of the 9 challenges
+│   ├── /inbound-application-screening                1   Inbound application screening (in-house first)
+│   │   └── /fake-candidate-detection                     Fake candidates and deepfakes: spot them before the interview
+│   │     (more subpages later)
+│   ├── /candidate-ai-proficiency-assessment          2   Candidate AI proficiency assessment (subpages later)
+│   ├── /ats-and-ai                                   3   ATS and AI (agency first: more placements from your own database)
+│   │   ├── /candidate-sourcing-in-your-ats               Find people you already know by asking in plain words
+│   │   ├── /ai-reports-back-to-ats                       Save AI candidate reports and notes back to your ATS
+│   │   ├── /ats-data-cleanup                             Update old candidate profiles without manual checks
+│   │   ├── /ats-migration                                ATS migration without losing candidate notes (GDPR)
+│   │   └── /ai-native-ats-selection                      AI-native ATS selection: 6 requirements, tested live
+│   ├── /candidate-outreach                           4   Candidate outreach (agency page; in-house: example under 6)
+│   │   ├── /personalized-candidate-outreach              Personalized candidate outreach without templates
+│   │   └── /team-candidate-outreach-skill                One candidate outreach skill for the whole team
+│   ├── /candidate-sourcing                           5   Candidate sourcing → Sengi
+│   │   ├── /talent-market-size-check                     Talent market size check before you accept a search
+│   │   ├── /evidence-based-long-list                     Long list with proof for every must-have
+│   │   ├── /ats-and-external-sourcing                    One long list from your ATS and external sources
+│   │   ├── /job-brief-check                              Short; links to Sengi's brief tools (full topic under 6)
+│   │   └── /ai-sourcing-tool-comparison                  Open: drop or hide from search (overlaps sengi.ai)
+│   ├── /team-ai-workflows                            6   How your team works with AI
+│   │   ├── /recruiting-process-mapping                   Find the repeated work worth turning into AI skills
+│   │   ├── /team-knowledge-extraction                    The team's know-how from chats, calls and documents,
+│   │   │                                                 into skills and the company brain (evidence-search method)
+│   │   ├── /position-intake-and-calibration              One standard brief with the hiring manager; feedback in one format
+│   │   ├── /recruiting-process-as-ai-skills              Your recruiting process as AI skills (ChatGPT, Claude, Copilot)
+│   │   ├── /ai-candidate-reports                         Example: candidate report from the interview in 5 minutes
+│   │   ├── /client-updates                               Client updates that show what your fee buys (agencies)
+│   │   ├── /team-rollout-of-ai-skills                    Every recruiter works with the same skills
+│   │   ├── /ai-skill-maintenance                         Skills that keep improving: tested, versioned, fixed
+│   │   └── /company-brain-for-recruiting                 Every call, client and candidate note, searchable
+│   │     path: map → extract know-how → pilot one skill → team rollout → maintain → company brain
+│   ├── /winning-clients-for-agencies                 7   Winning new clients for recruitment agencies (subpages later)
+│   ├── /ai-upskilling-for-recruiters                 8   AI upskilling (English: rollout step of 6; German: AI Act Art. 4 duty)
+│   └── /measured-ai-results                          9   Measured AI results: skill usage from the assistant's usage logs
+│                                                         (e.g. Claude OpenTelemetry), checked against ATS numbers
+│                                                         such as time to fill
+│
+├── /how-we-work                                          Audit → Augment → Hand over → Maintain; firm-wide AI rules
+│                                                         (data protection, AI Act, works council) in every engagement
+├── /resources                                            lead magnets; at least one level-3 piece per challenge
+├── /blog                                                 articles; level 3 of the challenges
+├── /about                                                Viktor: background, why recruitment, why Sengi
+├── /case-studies                                         later, after the first client consent
+└── /imprint   /privacy
+```
+
+URLs are drafts. The SEO research proposes final slugs (for example `/challenges/ai-application-screening`,
+`/challenges/candidate-ai-skills-assessment`, `/challenges/win-clients-recruitment-agency`,
+`/challenges/ai-training-for-recruiters`); they are set in the copy step.
+
+## 5. Buyer outcome lines (drafts)
+
+| Challenge | Line |
+|---|---|
+| 1 Screening | In-house: Only real, qualified candidates reach your hiring managers, with the same team. |
+| 1 ↳ Fake candidates | No fake candidate reaches a hiring manager or a client. |
+| 2 AI proficiency | In-house: Hire people who really work with AI, tested the same way in every interview. Agency: Show your client proof of AI skill that a CV cannot show. |
+| 3 ATS and AI | Agency: More placements from your own database, with no new sourcing spend. |
+| 4 Outreach | Agency: More candidate conversations per consultant each week. |
+| 5 Sourcing | Agency: Candidates your client has not seen, with proof for every must-have. Accept only searches you can fill. |
+| 6 Team and AI | In-house: Your team handles more roles at the same quality, with numbers your CFO accepts. Agency: Each consultant bills more, and the method stays with the firm when people leave. |
+| 7 Winning clients | New mandates from the companies and people you already placed. |
+| 8 Upskilling | Every recruiter uses the team's AI skills on Monday, and you can prove AI literacy under the AI Act. |
+| 9 Measured results | Open. |
+
+## 6. What sets the offer apart (from the research)
+
+- In DACH, no firm was found that builds, connects and maintains shared ChatGPT, Claude or Copilot skills for
+  recruiting teams (likely, not proven). In the UK and US, at least 7 firms sell "map, build, train, maintain".
+- Clearest ground: in-house TA teams; inbound screening and fake candidates; candidate AI proficiency; measured results
+  from usage data against the ATS; compliance and the works council; tested, versioned skills; DACH delivery.
+- hyreflow sells a layer every agency rents (connector, 105 plays, credits, an 8-week academy). Viktor builds the
+  team's own building blocks, fitted to its process, which the team keeps.
+
+## 7. Technical direction
+
+- The same kind of backend as sengi.ai: Cloudflare (Workers) behind the static site.
+- Separate consulting intake forms, lead-magnet forms and calendar booking, so they are told apart from Sengi's.
+  Today only Sengi ones exist.
+- From sengi.ai: structured data, sitemap.xml, hreflang EN/DE, llms.txt, IndexNow, PostHog events with consent.
+- Design: the brand package (`projects/ai-consultancy/docs/brand-package`, "Ink & Signal", Archivo); its Built-In AI
+  slogan must be updated first.
+
+## 8. Open points (to go through next)
+
+**A. Before the outlines:** the home page headline (banner line or the 3x promises, which have no proof yet); proof
+without client names (demos with made-up data, Sengi, Viktor's own skills, background; old testimonials stay or go);
+German form of address ("Sie" or "ihr"); release size (all pages at once, or home, challenges, how-we-work and about
+first, then subpages and level 3 in waves).
+
+**B. Conversion:** booking page with qualifying questions (team size, ATS, role types); work-email forms for lead
+magnets, into Attio; one PostHog event per call to action and per lead magnet.
+
+**C. Technical and SEO:** redirects from the old Built-In AI URLs; SEO plumbing (see section 7); privacy page for the
+forms and analytics.
+
+**D. Brand and consistency:** update the brand package; a fixed name for the stack idea; blur real names in demo
+videos or record again with made-up people; LinkedIn About and banner point to the new site with the same words.
+
+**Also open:** the AI sourcing tool comparison subpage (drop or hide from search); the name of challenge 2 ("AI
+proficiency", "AI skills" or "AI fluency"); the crowded terms "AI-native" and "company brain"; the AI-proficiency
+method rule against "give out everything I know".
+
+## 9. Next steps
+
+1. Decide points A.
+2. Page outlines as ASCII for each page type (home, challenge, subpage, how we work, about, resources), with the
+   level-3 piece for each challenge.
+3. English copy (home first, then one challenge as the model), as artifacts with copy and rough layout; then German.
+4. Design and build in a worktree; local preview.
+5. Go live after Viktor's go, in the slot the coordinator gives (a push to `main` deploys to GitHub Pages).
