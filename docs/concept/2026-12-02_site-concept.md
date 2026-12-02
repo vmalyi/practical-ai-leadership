@@ -156,6 +156,23 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 
 ## 8. Open points (agreed order for the next session: A, then B, C, D)
 
+**Decided on 2 Dec 2026 (round 1, technical and scope)**
+- Release size (A.4): release 1 = home, the 9 challenge pages, how-we-work, about, imprint and privacy, in English
+  and German. Subpages and level-3 pieces follow in waves.
+- Hosting (C.8 and B.6): the site moves from GitHub Pages to Cloudflare, in its own project apart from Sengi. Real
+  redirects (`_redirects`) and a form Worker, as on sengi.ai. A push to main still deploys. The old URLs are only
+  `/en`, `/de`, `/en/imprint`, `/de/imprint`.
+- Form leads (B.6): the same mechanism as Sengi, into the same Attio workspace. Heads-up from Viktor: PAL will need
+  CRM skills like the Sengi family, maybe one skill for both modes (Sengi or consulting). Not now.
+- Booking (B.5): Google booking page plus 3 required questions (team size, ATS, main role types). An automated step
+  acts on the answers: qualified teams go on to book, others go to content. The routing logic is still to design.
+- Defaults, no objection: PostHog stays cookie-free (memory only), so no cookie banner; one event per call-to-action
+  button and per lead magnet (B.7). SEO plumbing as on sengi.ai (C.9). The privacy page covers what we ship, in the
+  sengi.ai legal-minimum style (C.10).
+- New order for the rest: German form of address (A.3); then one at a time: proof (A.2) with the demo videos (D.13),
+  home headline (A.1), stack name (D.12), the "Also open" items. Brand package (D.11) and LinkedIn (D.14) become
+  follow-up tasks after A.1 and D.12.
+
 **A. Decisions that shape the outlines (needed before the outlines)**
 1. Home page headline: the LinkedIn banner line "Fill more roles with AI that fits how your recruitment team works",
    or the 3x promises (no client proof yet).
