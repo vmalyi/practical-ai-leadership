@@ -137,3 +137,22 @@ someone they do not know.
 7. Result: candidates your client has not seen, with proof, and a first shortlist in days.
 8. Limits: some must-haves cannot be proven online (they stay for the interview; the brief marks them early).
 Pricing wording: one line "special terms for our clients", no numbers. Second button: "Try it yourself on sengi.ai".
+
+## Answers: 2 Candidate AI fluency (2026-12-04, two pages: in-house and agency)
+Seed: Viktor 2026-11-22 (candidates share real AI chats, he judges how well they use AI); 2026-12-02 ("I just
+explained the methodology", not too deep). Public voices: a Head of TA: "Asking 'do you use AI?' tells you nothing,
+everyone says yes."
+
+1. Problem (all three combined): everyone says they are proficient with AI; roles now require AI fluency; there is no
+   standard to judge it. "But here we have developed it."
+2. Why current ways fail: CV keywords; talk, not proof; generic tests; no common bar.
+3. Solution (Viktor): the candidate gets an AI assistant seat we provide, agrees that the session logs are visible,
+   and solves a real task built from company information inside the assistant. We assess with our own method how
+   proficient the person is.
+4. Proof: demos with made-up data; Viktor's own AI work. Still experimental; never say "not proven" on the page.
+5. Steps: set the bar (AI level per role), give the task, the candidate works in the AI assistant, report.
+6. Parts: AI level per role; real task from your work; provided AI workspace with consent; assessment report.
+7. Result: see how a candidate really works with AI. (In-house: hire people who really work with AI. Agency: show the
+   client proof a CV cannot show.)
+8. Limit turned into the advantage (Viktor): only a few percent show really proficient use; the method exists to spot
+   exactly them.
