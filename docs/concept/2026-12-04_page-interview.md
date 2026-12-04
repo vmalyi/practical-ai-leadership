@@ -183,3 +183,6 @@ they build skills along the way. The before/after table on both page 2 versions 
 Setting the bar (Viktor, same day): we do not set the AI level together with the client; we give the client tools to
 define the AI literacy a specific role needs. Requirements differ: a usual role needs less than an AI engineer, who
 must be AI native.
+Building the task (Viktor, same day): we do not build the task ourselves; we provide tools that help the client build
+an individual task that needs today's AI patterns and best practices. The gold standard is Viktor's own skills library
+(100+ skills: context management, references, scripts, connectors/MCPs, skills, reviews).
