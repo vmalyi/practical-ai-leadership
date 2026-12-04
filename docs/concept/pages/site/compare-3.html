@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare: ATS and AI</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.pane{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:13px/1.3 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.bar{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:light-dark(#111,#eee);color:light-dark(#eee,#111)}
+.bar a{color:inherit;text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}
+.bar a[aria-current=page]{border-color:currentColor;font-weight:700}
+.bar .sp{flex:1}.bar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.pane{overflow:auto;height:100%;background:var(--bg)}
+.ph2{position:sticky;top:0;z-index:4;padding:6px 12px;font-weight:700;background:var(--page);border-bottom:1px solid var(--line)}
+.ph2 a{font-weight:400;margin-left:8px;color:inherit}
+.pane .frame{margin:8px}
+</style></head><body>
+<div class="bar"><a href="index.html">All pages</a><span style="opacity:.6;font-weight:700;padding:0 4px 0 12px">Compare:</span><a href="compare-2.html">2 · AI skills of candidates</a><a href="compare-3.html" aria-current="page">3 · ATS and AI</a><a href="compare-5.html">5 · Candidate sourcing</a><span class="sp"></span><label><input type="checkbox" id="sync" checked> Scroll together</label></div>
+<div class="cols">
+<div class="pane" id="pa"><div class="ph2">In-house TA teams<a href="03-ats-and-ai-in-house.html">open page</a></div>
+
+<div class="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Use your talent pool</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › ATS and AI</div>
+<h2>Your ATS becomes the memory of your team's AI assistant, for every candidate who ever applied to you.</h2>
+<p class="mute">We connect your ATS to the AI assistant your team uses. Recruiters ask in plain words and find people who applied before. Call notes go back into the ATS with no copy and paste. Your talent pool gets used the way the best agencies use their own candidate lists.</p>
+<p><b>For in-house recruiting teams with 3 or more recruiters, whose ATS is outdated and needs a lot of manual work.</b></p>
+<span class="btn solid">Find people for your next role in your own talent pool</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with any AI assistant your team uses. We first check if your ATS can connect.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>connected to your ATS</span></div>
+<div class="msg">New role from our hiring manager in Finance: Senior Controller in Hamburg. Find people in our ATS who applied before and fit. After my call with the best one, save my call notes to her profile.</div>
+<div class="step"><span>Searched in your ATS: applications, CVs, interview notes</span><span>4,812 people</span></div>
+<div class="step"><span>People who fit the role</span><span>6</span></div>
+<div class="step"><span>Old profiles refreshed</span><span>2</span></div>
+<div class="step"><span>Call notes saved to the ATS</span><span>1</span></div>
+<div class="row"><b>Jana Petersen · Controller · applied in 2023</b>Reached the final interview for a similar role in 2023. The hiring manager's notes say she was a strong second choice. Profile refreshed: now Head of Controlling at a shipping firm.</div>
+<div class="row"><b>Call notes saved · Jana Petersen</b>Today's notes are on her profile and linked to the Senior Controller role. Next step: interview with the hiring manager on Friday.</div>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Strong candidates applied to you before, and now they sit in an ATS nobody searches</h2><div class="carnav"><button type="button" aria-label="Previous posts">←</button><button type="button" aria-label="Next posts">→</button></div></div>
+<div class="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">MT</span><div><b>Mariana T.</b><span class="small mute">🎯 Senior Talent Acquisition Partner</span></div></div>
+<p class="ptext">…Most companies say they have a Talent Pool, but very few actually use it. <mark>Too often, talented finalists disappear into an ATS, never to hear from the company again, while recruiters start sourcing the same profiles from scratch months later.</mark> That&#x27;s not a talent strategy. That&#x27;s a missed…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/feliumariana_most-companies-say-they-have-a-talent-pool-activity-7478588422664941568-HVZi" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">HS</span><div><b>Harshit S.</b><span class="small mute">Ex TA Leader</span></div></div>
+<p class="ptext">…change sourcing strategy, do aggressive outreach, push referrals. We discussed agency support and referral campaigns. We were planning to spend more money. <mark>Those candidates were already in our ATS, marked rejected.</mark> A manual audit of the rejection report exposed it. Hundreds of auto-rejections.…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/harshitsri88_ats-rejected-him-in-four-minutes-twice-activity-7523934626286088192-Q4RV" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LV</span><div><b>Luc V.</b><span class="small mute">Talent Acquisition</span></div></div>
+<p class="ptext">…One of the biggest misses I see in recruiting today? Ignoring the goldmine sitting right in your own Applicant Tracking System (ATS). <mark>As Talent professionals, we spend so much time chasing new applicants that we forget about the incredible people who already raised their hands.</mark> Your ATS isn’t a graveyard; it’s a curated pipeline of vetted, interested, and often highly qualified candidates who simply didn’t land that…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/vangrootel_one-of-the-biggest-misses-i-see-in-recruiting-activity-7434644817315364864-SpeQ" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">UA</span><div><b>Uri A.</b><span class="small mute">Head of Talent Acquisition</span></div></div>
+<p class="ptext">…The biggest problem with the ATS isn’t that it doesn’t have enough AI. <mark>It’s that the ATS was never designed to help recruiters think. It was designed to track activity.</mark> Move the candidate. Update the status. Add the interview feedback. Schedule the interview. Change the stage. Run the report. Update the report.…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">OM</span><div><b>Omar M.</b><span class="small mute">Talent Acquisition Manager (Volume / Professional / Executive)</span></div></div>
+<p class="ptext">…ensure your ATS is actually working on your behalf: how would we do that? 1- Make sure the recruitment workflow reflects reality! <mark>if they don&#x27;t really match, the team will work around the system ant the ATS becomes a graveyard to candidates.</mark> 2- Are Recruiters moving candidates across pipelines correctly? If two recruiters use the system in diffrent ways, your metrics are lying to…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/iciomar_if-your-ats-isnt-helping-you-hire-faster-activity-7404854655375224832-XYSC" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">EP</span><div><b>Erica P.</b><span class="small mute">Talent Acquisition Partner @ Capstone Logistics</span></div></div>
+<p class="ptext">…People think recruiters review resumes, conduct interviews, and send offers. Meanwhile, <mark>recruiters are sourcing candidates, coordinating schedules, negotiating compensation, coaching candidates, chasing hiring-manager feedback, updating the ATS, managing expectations, and putting out fires, all before the next meeting.</mark> 😂 Recruiting is more than filling positions. It’s relationship management, problem-solving, strategy, and a whole lot of patience. If you know, you…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/ericaprescottrecruiter_thehiringculture-recruiterlife-talentacquisition-activity-7508153903096573953-mAfq" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">SV</span><div><b>Sonny V.</b><span class="small mute">Director Talent Acquisition (EMEA/APAC) at EdgeConneX</span></div></div>
+<p class="ptext">…the wrong place. They start with sourcing and outreach, the most visible part of the funnel. <mark>But the biggest time losses usually happen in admin work that nobody sees.</mark> Before you buy another tool, map where your recruiters&#x27; hours actually go. Here&#x27;s a…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/sonnyverbeet_talentacquisition-aiinrecruiting-recruitment-activity-7513878102419226624-GrbG" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>Your recruiters lose time on an ATS that needs exact words and copy and paste</h2><p class="mute">The ATS needs a lot of manual work, so recruiters do not like to update it. It gets outdated and misses the call notes your AI assistant needs.</p></div>
+<div class="cards2">
+<div><h3>The ATS search needs the exact words</h3><p class="mute">If a CV says the same thing in other words, the search misses the person.</p></div>
+<div><h3>The AI in your ATS does not help much</h3><p class="mute">The AI button in the ATS is weak. Recruiters still search and sort by hand.</p></div>
+<div><h3>Recruiters copy and paste between tabs</h3><p class="mute">They copy a profile into an AI chat in another tab, then copy the answer back by hand.</p></div>
+<div><h3>Older ATS were not built for AI</h3><p class="mute">They have weak or no ways to connect to an AI assistant. And switching to a new ATS feels scary.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From an outdated ATS your team avoids to a talent pool it checks first for each new role</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Recruiters update the ATS by hand, or not at all.</td><td>Your AI assistant saves call notes and updates into the ATS.</td></tr>
+<tr><td>The ATS search needs the exact words.</td><td>Recruiters ask in plain words. The AI assistant searches CVs, notes and past applications.</td></tr>
+<tr><td>Old profiles are out of date.</td><td>When a person fits a role you work on, their profile is refreshed.</td></tr>
+<tr><td>When a recruiter leaves, what they knew about candidates leaves too.</td><td>Their call notes stay in the ATS. The next recruiter sees them.</td></tr>
+<tr><td>Your ATS cannot connect to AI.</td><td>Your ATS connects to your AI assistant, or you move to one that can.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint"><span class="n">5</span><span class="lab">How it works</span>
+<h2>A talent pool your AI assistant can search, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Select</h3><p class="mute">We check if your ATS can connect to an AI assistant. If it cannot, we help you choose one that connects to your AI assistant, from a few systems we know well.</p></div>
+<div><h3>Migrate</h3><p class="mute">If you choose a new ATS, we move your candidates, applications and notes to it and set it up for your needs.</p></div>
+<div><h3>Connect</h3><p class="mute">We connect your ATS to the AI assistant your team uses. We add AI skills: saved instructions for your team's ATS work, like a search in plain words.</p></div>
+<div><h3>Enrich</h3><p class="mute">Call notes go back into the ATS. When a person fits a role you work on, their old profile is refreshed.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the way it already keeps its records</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: ATS + notes</div><div class="eyebrow">Your team provides</div><p>Access to your ATS, your open roles, and how your recruiters search and take notes today.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>The connection and AI skills made for your team. We tune them to your roles, your markets and your rules for notes and records. We test them on past searches in your ATS and compare them with what your recruiters chose.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters search, save notes and refresh profiles from the AI assistant. What they keep or change helps us tune the skills further. We keep them up to date. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your recruiters find and update candidates from the AI assistant they already use</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">ATS<br><span class="small mute">candidates, applications, notes</span></div><span>→</span>
+<div class="node mid"><b>Your AI assistant</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">ATS<br><span class="small mute">call notes and fresh profiles</span></div>
+</div>
+<div class="chips"><span class="chip">+ ATS connection to your AI assistant</span><span class="chip">+ AI skills for your ATS work</span><span class="chip">+ Profile refresh when you need it</span><span class="chip">+ ATS selection and move</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each skill is set up for your ATS and your roles.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Every candidate's full story sits in one place, ready for your next role</h2><p class="mute">What changes for your recruiters, you as Head of TA, new recruiters on your team and your hiring managers.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">Your recruiters</div><h3>Ask in plain words and find people who applied before</h3></div>
+<div><div class="eyebrow">You, as Head of TA</div><h3>Fill roles sooner with people who applied before</h3></div>
+<div><div class="eyebrow">A recruiter who joins your team</div><h3>Sees the earlier calls and notes on every candidate</h3></div>
+<div><div class="eyebrow">Your hiring managers</div><h3>Work with recruiters who know each candidate's history</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> Your team's other <a href="06-team-ai-workflows.html">AI skills</a> can read your candidates, roles and past calls from the ATS.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Some ATS cannot connect to an AI assistant. Then we say so and help you choose one that can.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: a plain-words ATS search and saved call notes in an AI assistant, with made-up people and data</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant, and I tested it together with an ATS. I use <span class="blank"></span> AI skills I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What recruiting leaders ask before they fill roles from their own talent pool</h2></div>
+<div>
+<details open><summary>Our ATS is old. Can it connect to an AI assistant at all?</summary><p class="mute">Some can, some cannot. We check yours first. If it cannot, we say so, help you choose one that can, and move your records to it.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your tools around the place where the work happens. No new login, no new screen to learn, and your ATS stays the place where everything is saved.</p></details>
+<details><summary>Do we have to clean up the whole database first?</summary><p class="mute">No. We refresh a profile only when the person fits a role you work on. The update goes right into your ATS.</p></details>
+<details><summary>What happens to what a recruiter knows when they leave?</summary><p class="mute">Call notes and updates go into the ATS from the AI assistant. The next recruiter finds them there.</p></details>
+<details><summary>Do you sell an ATS?</summary><p class="mute">No. We help you choose from a few systems we know well. We do not work for any ATS company.</p></details>
+<details><summary>Can our candidate data go into our AI assistant?</summary><p class="mute">It depends on your AI assistant's plan and its data terms. We check them with you before we start.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Start your next role with the people who already applied to you</h2>
+<p class="mute">A short discovery call with Viktor. You tell him which ATS you use and how your team uses it today. He tells you whether it can connect to your AI assistant, and what your team would get from it. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<span class="btn solid">Find people for your next role in your own talent pool</span>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a></h3><p class="mute small">Search the whole market for hard roles, without the agency fee.</p></div>
+<div class="box"><h3><a href="01-inbound-application-screening.html">Keep fake applications out</a></h3><p class="mute small">Only real applicants who fit the role get to your TA team.</p></div>
+<div class="box"><h3><a href="06-team-ai-workflows.html">How your team works with AI</a></h3><p class="mute small">Your best recruiter's steps, saved as AI skills the whole team uses.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+</div>
+<div class="pane" id="pb"><div class="ph2">Recruitment agencies<a href="03-ats-and-ai.html">open page</a></div>
+
+<div class="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Fill roles from your ATS</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › ATS and AI</div>
+<h2>Your ATS becomes the memory of your team's AI assistant, for every candidate and every client.</h2>
+<p class="mute">We connect your ATS or CRM to the AI assistant your team uses. Recruiters ask in plain words and find people they already know. Call notes go back into the ATS with no copy and paste.</p>
+<p><b>For recruitment agencies and in-house recruiting teams with 3 or more recruiters, whose ATS is outdated and needs a lot of manual work.</b></p>
+<span class="btn solid">Fill roles from the people already in your ATS</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with any AI assistant your team uses. We first check if your ATS can connect.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>connected to your ATS</span></div>
+<div class="msg">New role for our client Nordhafen Logistik: Senior Controller in Hamburg. Find people already in our ATS who fit. After my call with the best one, save my call notes back to her profile.</div>
+<div class="step"><span>Searched in your ATS: CVs, notes, past applications</span><span>4,812 people</span></div>
+<div class="step"><span>People who fit the role</span><span>6</span></div>
+<div class="step"><span>Old profiles refreshed</span><span>2</span></div>
+<div class="step"><span>Call notes saved to the ATS</span><span>1</span></div>
+<div class="row"><b>Jana Petersen · Controller · in your ATS since 2023</b>On your shortlist for a similar role in 2023. Your notes say she wants a job in Hamburg. Profile refreshed: now Head of Controlling at a shipping firm.</div>
+<div class="row"><b>Call notes saved · Jana Petersen</b>Today's notes are on her profile and linked to the Nordhafen role. Next step: send her CV to the client on Friday.</div>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>The ATS becomes a graveyard that recruiters fill by hand and nobody searches</h2><div class="carnav"><button type="button" aria-label="Previous posts">←</button><button type="button" aria-label="Next posts">→</button></div></div>
+<div class="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">CF</span><div><b>Carlos F.</b><span class="small mute">Sr Recruiter</span></div></div>
+<p class="ptext">…Did you realize most ATS become graveyards? <mark>You interview great candidates… and then they just sit there. Months later, a new role opens and we go back to LinkedIn like we have nothing.</mark> Feels like we keep paying twice for the same talent.…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/carlosforerolozano_talent-recruiting-sourcing-activity-7477709079285485568-i9zW" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">MF</span><div><b>Matt F.</b><span class="small mute">⭐️ I help Recruitment Business Owners Sell &amp; Exit, Grow, Scale or Impr</span></div></div>
+<p class="ptext">…Some things are just plain wrong. <mark>Like having THOUSANDS of candidates in a CRM system, but a team who take new jobs and go straight to Job Boards, LinkedIn and paid ads on Indeed without even searching the database first.</mark> Sounds obvious right…? Your team won’t be doing that……</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/matt-fox-50b10311_profitleaks-recruitment-activity-7422907691863293954-WaZj" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">AL</span><div><b>Adam L.</b><span class="small mute">CEO</span></div></div>
+<p class="ptext">…Here is the brutal truth: Our industry will explode in revenue, but shrink in headcount. <mark>Automation is aggressively taking over the parts we hate anyway - the endless ATS data entry, scheduling nightmares, and basic keyword matching.</mark> If your only value is pushing paper, yes, you&#x27;re in trouble.…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/adamlyko_adam-arent-you-afraid-your-recruiter-activity-7477309284851126272-Zbm_" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">JA</span><div><b>James A.</b><span class="small mute">Recruiter &amp; Talent Engineer</span></div></div>
+<p class="ptext">…Candidates got passed around, information got lost, and the person who came in second place often disappeared into a black hole. <mark>Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.</mark> I have spent 20 years in this business, from agency recruiting to Cruise, Meta, and LinkedIn. I do not miss that model.…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LT</span><div><b>Lyall T.</b><span class="small mute">Search @ NVIDIA</span></div></div>
+<p class="ptext">…I wanted to see what happened when a large language model had eyes on the same data. <mark>The ATS search is essentially lexical. Boolean logic, keyword proximity, field matching. Fast and deterministic, but brittle. If a candidate wrote “brand lift measurement” and your search string says “ad effectiveness,” you’re probably missing them.</mark> …</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/lyalltimmons_last-week-i-connected-claude-to-the-gmail-activity-7434956813189607424-Agxp" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">OM</span><div><b>Omar M.</b><span class="small mute">Talent Acquisition Manager (Volume / Professional / Executive)</span></div></div>
+<p class="ptext">…1- Make sure the recruitment workflow reflects reality! <mark>if they don&#x27;t really match, the team will work around the system ant the ATS becomes a graveyard to candidates.</mark> 2- Are Recruiters moving candidates across pipelines correctly?…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/iciomar_if-your-ats-isnt-helping-you-hire-faster-activity-7404854655375224832-XYSC" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>The people your team already knows sit in the ATS, and nobody finds them</h2><p class="mute">The ATS needs a lot of manual work, so recruiters do not like to update it. It gets outdated and misses the call notes your AI assistant needs.</p></div>
+<div class="cards2">
+<div><h3>The ATS search needs the exact words</h3><p class="mute">If a CV says the same thing in other words, the search misses the person.</p></div>
+<div><h3>The AI in your ATS does not help much</h3><p class="mute">The AI button in the ATS is weak. Recruiters still search and sort by hand.</p></div>
+<div><h3>Recruiters copy and paste between tabs</h3><p class="mute">They copy a profile into an AI chat in another tab, then copy the answer back by hand.</p></div>
+<div><h3>Traditional ATS were not built for AI</h3><p class="mute">They have weak or no ways to connect to an AI assistant. And switching to a new ATS feels scary.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From an outdated ATS that nobody updates to an ATS that remembers your candidates and clients</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Recruiters update the ATS by hand, or not at all.</td><td>Your AI assistant saves call notes and updates into the ATS.</td></tr>
+<tr><td>The ATS search needs the exact words.</td><td>Recruiters ask in plain words. The AI assistant searches CVs, notes and past applications.</td></tr>
+<tr><td>Recruiters copy profiles between the ATS and an AI chat.</td><td>The AI assistant reads and writes the ATS itself.</td></tr>
+<tr><td>Old profiles are out of date.</td><td>When a person fits a role you work on, their profile is refreshed.</td></tr>
+<tr><td>Your ATS cannot connect to AI.</td><td>Your ATS connects to your AI assistant, or you move to one that can.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint"><span class="n">5</span><span class="lab">How it works</span>
+<h2>An ATS your AI assistant can work from, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Select</h3><p class="mute">We check if your ATS can connect to an AI assistant. If it cannot, we help you choose one that connects to your AI assistant, from a few systems we know well.</p></div>
+<div><h3>Migrate</h3><p class="mute">If you choose a new ATS, we move your candidates, clients and notes to it and set it up for your needs.</p></div>
+<div><h3>Connect</h3><p class="mute">We connect your ATS or CRM to the AI assistant your team uses. We add AI skills: saved instructions for your team's ATS work, like a search in plain words.</p></div>
+<div><h3>Enrich</h3><p class="mute">Call notes and client notes go back into the ATS. When a person fits a role you work on, their old profile is refreshed.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the way it already keeps its records</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: ATS + notes</div><div class="eyebrow">Your team provides</div><p>Access to your ATS or CRM, your open roles, and how your recruiters search and take notes today.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>The connection and AI skills made for your team. We tune them to your roles, your markets and your rules for notes and records. We test them on past searches in your ATS and compare them with what your recruiters chose.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters search, save notes and refresh profiles from the AI assistant. What they keep or change helps us tune the skills further. We keep them up to date. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your recruiters find and update people from the AI assistant they already use</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">ATS or CRM<br><span class="small mute">candidates, clients, notes</span></div><span>→</span>
+<div class="node mid"><b>Your AI assistant</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">ATS or CRM<br><span class="small mute">call notes and fresh profiles</span></div>
+</div>
+<div class="chips"><span class="chip">+ ATS connection to your AI assistant</span><span class="chip">+ AI skills for your ATS work</span><span class="chip">+ Profile refresh when you need it</span><span class="chip">+ ATS selection and move</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each skill is set up for your ATS and your roles.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Your ATS becomes a digital brain for your client and candidate relationships</h2><p class="mute">What changes for your recruiters, you as agency owner, a recruiter who takes over a client, and your clients.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">Your recruiters</div><h3>Ask in plain words and find people they already know</h3></div>
+<div><div class="eyebrow">You, as agency owner</div><h3>Fill roles with people your team already knows</h3></div>
+<div><div class="eyebrow">A recruiter who takes over a client</div><h3>Sees the earlier calls and notes about the client and its candidates</h3></div>
+<div><div class="eyebrow">Your clients</div><h3>Talk to recruiters who remember their earlier calls</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> Your team's other <a href="06-team-ai-workflows.html">AI skills</a> can read your candidates, clients and past calls from the ATS.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Some ATS systems cannot connect to an AI assistant. Then we say so and help you choose one that can.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: a plain-words ATS search and saved call notes in an AI assistant, with made-up people and data</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant, and I tested it together with an ATS. I use <span class="blank"></span> AI skills I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What agency owners ask before they turn their ATS into their AI assistant's memory</h2></div>
+<div>
+<details open><summary>Our ATS is old. Can it connect to an AI assistant at all?</summary><p class="mute">Some can, some cannot. We check yours first. If it cannot, we say so and help you choose one that can.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your tools around the place where the work happens. No new login, no new screen to learn, and your ATS stays the place where everything is saved.</p></details>
+<details><summary>Do we have to clean up the whole database first?</summary><p class="mute">No. We refresh profiles on purpose: when a person fits a role you work on, their profile is updated right in your ATS.</p></details>
+<details><summary>Moving to a new ATS scares us. Do we have to switch?</summary><p class="mute">Not always. We check your ATS first. If it cannot connect, we say so, help you choose one that can, and move your records to it.</p></details>
+<details><summary>Do you sell an ATS?</summary><p class="mute">No. We help you choose from a few systems we know well. We are not affiliated with any ATS company.</p></details>
+<details><summary>Can our candidate data go into our AI assistant?</summary><p class="mute">It depends on your AI assistant's plan and its data terms. We check them with you before we start.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Start your next search with the people your team already knows</h2>
+<p class="mute">A short discovery call with Viktor. You tell him which ATS or CRM you use and how your team uses it today. He tells you whether it can connect to your AI assistant, and what your team would get from it. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<span class="btn solid">Fill roles from the people already in your ATS</span>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="05-candidate-sourcing.html">Candidates your client has not seen</a></h3><p class="mute small">People other tools miss, with proof, and a first shortlist in days.</p></div>
+<div class="box"><h3><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a></h3><p class="mute small">New mandates from the companies and people you already placed.</p></div>
+<div class="box"><h3><a href="06-team-ai-workflows.html">How your team works with AI</a></h3><p class="mute small">Your best recruiter's steps, saved as AI skills the whole team uses.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+
+</div>
+</div>
+<script>
+const A=document.getElementById('pa'),B=document.getElementById('pb'),S=document.getElementById('sync');let lock=null;
+function link(x,y){x.addEventListener('scroll',()=>{if(!S.checked||lock===y)return;lock=x;
+y.scrollTop=x.scrollTop/Math.max(1,x.scrollHeight-x.clientHeight)*Math.max(1,y.scrollHeight-y.clientHeight);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(lock===x)lock=null}))},{passive:true})}
+link(A,B);link(B,A);
+</script></body></html>

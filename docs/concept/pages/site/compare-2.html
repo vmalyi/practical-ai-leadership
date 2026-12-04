@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare: AI skills of candidates</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.pane{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:13px/1.3 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.bar{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:light-dark(#111,#eee);color:light-dark(#eee,#111)}
+.bar a{color:inherit;text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}
+.bar a[aria-current=page]{border-color:currentColor;font-weight:700}
+.bar .sp{flex:1}.bar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.pane{overflow:auto;height:100%;background:var(--bg)}
+.ph2{position:sticky;top:0;z-index:4;padding:6px 12px;font-weight:700;background:var(--page);border-bottom:1px solid var(--line)}
+.ph2 a{font-weight:400;margin-left:8px;color:inherit}
+.pane .frame{margin:8px}
+</style></head><body>
+<div class="bar"><a href="index.html">All pages</a><span style="opacity:.6;font-weight:700;padding:0 4px 0 12px">Compare:</span><a href="compare-2.html" aria-current="page">2 · AI skills of candidates</a><a href="compare-3.html">3 · ATS and AI</a><a href="compare-5.html">5 · Candidate sourcing</a><span class="sp"></span><label><input type="checkbox" id="sync" checked> Scroll together</label></div>
+<div class="cols">
+<div class="pane" id="pa"><div class="ph2">In-house TA teams<a href="02-candidate-ai-fluency-in-house.html">open page</a></div>
+
+<div class="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Hire people who use AI well</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › Candidate AI fluency</div>
+<h2>Your hiring managers see how each candidate really works with AI, before the offer.</h2>
+<p class="mute">AI fluency is how well a person works with AI on real work. The candidate solves a real task from your work in an AI assistant we provide. We assess how they worked and send you a report. Every candidate for a role is judged against the same bar.</p>
+<p><b>For in-house recruiting teams with 3 or more recruiters that hire for roles where AI is now part of the job.</b></p>
+<span class="btn solid">Find the candidates who really work with AI</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">The candidate works in an AI assistant we provide. Before the task starts, the candidate agrees that we can see the session.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>AI fluency report</span></div>
+<div class="msg">Show me the AI fluency report for Sara Weber. She did the task for the Senior Marketing Analyst role yesterday.</div>
+<div class="step"><span>AI level for this role</span><span>Uses AI every day</span></div>
+<div class="step"><span>Task from your work</span><span>Monthly sales review</span></div>
+<div class="step"><span>Time in the AI assistant</span><span>1 h 40 min</span></div>
+<div class="step"><span>Verdict</span><span>Meets the bar</span></div>
+<div class="row"><b>What she did well</b>She split the task into 4 parts before she asked the AI. She checked the AI's numbers against the sales file and caught a wrong total.</div>
+<div class="row"><b>One weak point</b>She took the AI's first draft of the summary with few changes.</div>
+<div class="row"><b>Verdict</b>Meets the bar for this role. In the interview, ask her how she checks text the AI writes.</div>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Every CV now says AI, and the interview cannot show who really uses it well</h2><div class="carnav"><button type="button" aria-label="Previous posts">←</button><button type="button" aria-label="Next posts">→</button></div></div>
+<div class="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">VD</span><div><b>Varun D.</b><span class="small mute">Head of Talent Acquisition</span></div></div>
+<p class="ptext">… <mark>“Do you use AI?” The most useless signal. Everyone says yes.</mark> So what have we been asking instead? And what happens when AI slop is everywhere, and part of everyone’s role becomes defending what AI wrote?…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/varundadlani_do-you-use-ai-is-the-most-useless-interview-activity-7521122368245895168-Hx39" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">MP</span><div><b>Melissa P.</b><span class="small mute">Director of AI &amp; Data Solutions at ESG (Customer Success as a Service®</span></div></div>
+<p class="ptext">…As a hiring manager, I&#x27;m looking for technical resources. <mark>One of my goals is to tell the difference between a candidate who can use AI and one who can only talk about AI?</mark> My first question in the interview is something like &quot;How did you use AI to prepare for this interview?&quot; People who actually use AI light…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/melissa-langworthy_customersuccess-artificialintelligence-hiring-activity-7526321077044629504--hjr" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">KN</span><div><b>Kamini N.</b><span class="small mute">Talent Acquisition Leader</span></div></div>
+<p class="ptext">…Everyone says AI is making work easier and improving productivity. But honestly, from a Talent Acquisition lens, it’s becoming a lot more complex. <mark>Hiring managers now expect candidates to have “AI exposure” — which is fair. The challenge? Almost every resume today mentions AI in some form.</mark> The real question is: ➡️ What does that exposure actually mean? ➡️ Is it hands-on experience, surface-level familiarity, or just keyword optimization? Screening has become…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/kamini-verma-nagpal-she-her-84020817_talentacquisition-hiring-aiinrecruitment-activity-7455858995019505664-AoUs" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">MP</span><div><b>Martin P.</b><span class="small mute">Recruiter, Partner at Four Nines</span></div></div>
+<p class="ptext">… <mark>Everyone&#x27;s CV says AI now, so I&#x27;ve stopped taking it as evidence of much.</mark> Open the applications for almost any data or AI role and you&#x27;ll find the same terms: LLMs, agents, RAG, fine-tuning. Two years ago they suggested…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/martin-petoe_what-ai-skills-to-look-for-activity-7533439801270665216-Hd_X" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">RB</span><div><b>Roberto B.</b><span class="small mute">Head of Talent Acquisition, Americas</span></div></div>
+<p class="ptext">…some pretty junior ones. Somebody upstairs decided every new hire needs to be good with AI, which, fair enough, I don&#x27;t disagree with the instinct. <mark>The problem is almost nobody I talk to can tell me what it means for that specific job. Or how the interview checks for it. So in practice it turns into a keyword.</mark> …</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/robertobonito_talentacquisition-ai-futureofwork-activity-7534625523986210816-c2-Q" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">JR</span><div><b>Jeff R.</b><span class="small mute">CEO of Qbiz, Data and AI Thought Leader</span></div></div>
+<p class="ptext">…maybe the opportunity isn&#x27;t figuring out how to test candidates despite AI. It&#x27;s figuring out how to test them with AI. That&#x27;s a harder question: <mark>How do you distinguish someone who deeply understands the technology and uses AI well from someone who uses AI to look like they understand it? Our offline technical test increasingly can&#x27;t answer that.</mark> We could simply move more of the evaluation into live interviews, but that&#x27;s expensive, especially as we&#x27;re actively hiring and want our best people focused…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/jeffprosen_the-last-five-candidates-who-took-our-technical-activity-7510422725644009472-mHdw" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's ways do not solve it</span>
+<div class="g2a">
+<div><h2>Hiring managers guess, and strong AI users get lost in the crowd</h2><p class="mute">Everyone says they are good with AI. More and more roles need it. There is no common way to judge it.</p></div>
+<div class="cards2">
+<div><h3>CV keywords say nothing</h3><p class="mute">Almost every CV now lists AI. The word is there whether the person uses AI every day or tried it once.</p></div>
+<div><h3>The interview only hears talk</h3><p class="mute">A candidate can talk well about AI without using it well. An interview cannot show their work.</p></div>
+<div><h3>Standard tests miss your work</h3><p class="mute">A standard test checks general knowledge. It does not show how the person handles a task from your team.</p></div>
+<div><h3>There is no common bar</h3><p class="mute">Each hiring manager judges AI in their own way. Two interviews with the same person can end in two different answers.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From "everyone says yes" to proof of how each candidate works with AI</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Every candidate says they are good with AI.</td><td>You see how each candidate works with AI on a real task.</td></tr>
+<tr><td>Each hiring manager has their own idea of "good with AI".</td><td>Each role has a set AI level. Every candidate is judged against it.</td></tr>
+<tr><td>The interview asks "Do you use AI?"</td><td>The candidate solves a task from your work in an AI assistant we provide. They agree that we can see the session.</td></tr>
+<tr><td>A standard test checks general knowledge.</td><td>The task is built from your company's own material.</td></tr>
+<tr><td>Hiring managers decide on a gut feeling.</td><td>Hiring managers read a report: what the person did well, where they were weak, and a plain verdict.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint"><span class="n">5</span><span class="lab">How it works</span>
+<h2>A clear verdict on each candidate's AI skill, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Set the bar</h3><p class="mute">Together with you, we set the AI level each role needs.</p></div>
+<div><h3>Give the task</h3><p class="mute">We build a real task from your company's material. The candidate gets it with access to an AI assistant we provide.</p></div>
+<div><h3>The candidate works in the AI assistant</h3><p class="mute">The candidate solves the task there, the way they would on the job. Before they start, they agree that we can see the session.</p></div>
+<div><h3>Report</h3><p class="mute">We assess the session with our own method. We look at how the person breaks the task down, checks what the AI gives back and catches its mistakes. You get a report with a verdict against the bar.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the roles you hire for</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: roles + company material</div><div class="eyebrow">Your team provides</div><p>Your open roles, the AI level each one needs, and real material from your work to build the task from.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: task + AI assistant</div><div class="eyebrow">We build</div><p>The task, the AI assistant for the candidate and the assessment. We tune the bar and the task to your roles, your markets and your rules. We test the task before the first candidate gets it.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters invite the candidates and share the reports with hiring managers. Their hiring decisions help us tune the bar further. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your hiring managers get proof of AI skill before they decide</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">Your role<br><span class="small mute">AI level and a real task</span></div><span>→</span>
+<div class="node mid"><b>AI assistant we provide</b><br><span class="small mute">the candidate works here, with consent</span></div><span>→</span>
+<div class="node">Report<br><span class="small mute">for your recruiters and hiring managers</span></div>
+</div>
+<div class="chips"><span class="chip">+ AI level per role</span><span class="chip">+ Real task from your work</span><span class="chip">+ AI workspace we provide, with consent</span><span class="chip">+ Assessment report</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each part is set up for your roles.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Find the few candidates who really work well with AI, with one bar for every hire</h2><p class="mute">What changes for your hiring managers, your recruiters, you as Head of TA, and your strongest candidates.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">Your hiring managers</div><h3>Stop guessing who is good with AI</h3></div>
+<div><div class="eyebrow">Your recruiters</div><h3>Get the same clear report for every candidate for a role</h3></div>
+<div><div class="eyebrow">You, as Head of TA</div><h3>Hire people who really work with AI, with the same bar for every hire</h3></div>
+<div><div class="eyebrow">Strong candidates</div><h3>Can prove what their CV only says</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> The AI level you set for a role stays with you. The next person you hire for that role is judged against the same bar.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Only a few percent of candidates show really proficient use of AI. The method exists to spot exactly them. The hiring decision stays with your team. Candidates agree before they start that we can see the session, and we handle their data with care.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: an AI fluency report for a made-up candidate and a made-up task</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant. I use <span class="blank"></span> AI tools I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What recruiting leaders ask before they judge candidates' AI skill</h2></div>
+<div>
+<details open><summary>Do candidates have to agree to this?</summary><p class="mute">Before the task starts, the candidate agrees that we can see the session in the AI assistant. We handle their data with care.</p></details>
+<details><summary>Why does the task run in an AI assistant and not in a test tool?</summary><p class="mute">Because more and more work happens there today. The candidate does a real task the way they would on the job, so you see real work. We provide the AI assistant, so every candidate gets the same setup.</p></details>
+<details><summary>Can a candidate just let the AI do the whole task?</summary><p class="mute">They can try. We look at how the person worked with the AI, step by step. The end result is only one part.</p></details>
+<details><summary>How do you judge the session?</summary><p class="mute">With our own method. We look at how the person breaks the task down, works with the AI, checks what it gives back and catches its mistakes. The bar for each role is set with you.</p></details>
+<details><summary>What if only a few candidates are really strong with AI?</summary><p class="mute">That is expected. Only a few percent of candidates use AI really well. The method exists to spot exactly them.</p></details>
+<details><summary>What does the task look like?</summary><p class="mute">A real task built from your company's material, for the role you hire for. The candidate solves it inside the AI assistant we provide.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Know which of your next candidates really work with AI</h2>
+<p class="mute">A short discovery call with Viktor. You tell him the roles you hire for and the AI level each one needs. He tells you whether an AI skill check fits your team, and how it would work in your hiring process. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<span class="btn solid">Find the candidates who really work with AI</span>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="01-inbound-application-screening.html">Keep fake applications out</a></h3><p class="mute small">Only real applicants who fit the role get to your TA team.</p></div>
+<div class="box"><h3><a href="06-team-ai-workflows.html">How your team works with AI</a></h3><p class="mute small">Your best recruiter's steps, saved as AI skills the whole team uses.</p></div>
+<div class="box"><h3><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></h3><p class="mute small">Each recruiter learns to use AI on their own tasks, and a few build skills for the team.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+
+</div>
+<div class="pane" id="pb"><div class="ph2">Recruitment agencies<a href="02-candidate-ai-fluency-assessment.html">open page</a></div>
+
+<div class="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Prove AI skill to clients</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › Candidate AI fluency assessment</div>
+<h2>Your clients get proof of each candidate's AI skill that a CV cannot show.</h2>
+<p class="mute">AI fluency is how well a person works with AI on real work. Your candidate solves a real task for the role in an AI assistant we provide. We assess how they worked. You send your client a report with the CV.</p>
+<p><b>For recruitment agencies with 3 or more recruiters whose clients now ask for candidates who work well with AI.</b></p>
+<span class="btn solid">Send clients candidates with proven AI skill</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">The candidate works in an AI assistant we provide. Before the task starts, the candidate agrees that we can see the session.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>AI fluency report</span></div>
+<div class="msg">Show me the AI fluency report for Tom Becker, for the Head of Finance Operations role at Nordwerk. I want to send it to the client with his CV.</div>
+<div class="step"><span>AI level for this role</span><span>Uses AI every day</span></div>
+<div class="step"><span>Task built for the role</span><span>Quarter-end review</span></div>
+<div class="step"><span>Time in the AI assistant</span><span>2 h 05 min</span></div>
+<div class="step"><span>Verdict</span><span>Meets the bar</span></div>
+<div class="row"><b>What he did well</b>He split the review into 5 checks before he asked the AI. He asked the AI to explain one number and caught that it mixed up two months.</div>
+<div class="row"><b>One weak point</b>He did not check the AI's summary against the source files.</div>
+<div class="row"><b>Verdict</b>Meets the client's bar for this role.</div>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Clients now ask for AI fluency, and a CV cannot prove it</h2><div class="carnav"><button type="button" aria-label="Previous posts">←</button><button type="button" aria-label="Next posts">→</button></div></div>
+<div class="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">JL</span><div><b>Juliette L.</b><span class="small mute">Helping startups hire @ Omna Search</span></div></div>
+<p class="ptext">…If you&#x27;re trying to interview for startups/tech these days, it&#x27;s becoming table stakes to be AI fluent. <mark>Many of our clients have started getting us to inquire about a candidate&#x27;s level of AI proficiency when we first screen them.</mark> &quot;Show, not tell&quot; is a helpful rule of thumb if you want to stand out: The best candidates are going…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/juliettelim_if-youre-trying-to-interview-for-startups-activity-7445477359522230274-ixIS" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">TB</span><div><b>Tomek B.</b><span class="small mute">Executive Search That Delivers: 350+ Placements</span></div></div>
+<p class="ptext">… <mark>I&#x27;ve never seen a shift like this in hiring. AI fluency is now required in both sales and marketing. And brilliant people are declined because of it.</mark> I place candidates across Tech, Sales and Marketing and the shift happening right now is unlike anything I&#x27;ve seen in the last decade of recruitment.…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/headhunter-executive-search_ive-never-seen-a-shift-like-this-in-hiring-activity-7507720314563215360-opsX" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">GH</span><div><b>Greg H.</b><span class="small mute">Executive Search</span></div></div>
+<p class="ptext">… <mark>More and more clients are asking for AI fluency in finance hires. It usually comes up on the call. Sometimes it&#x27;s in the job description.</mark> The job posts back it up. About 1 in 3 finance postings now mention AI, up from 1 in 4 a year ago. FP&amp;A is…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/ghoulihan_one-of-our-clients-dropped-power-bi-to-run-activity-7534647757958115328-PB06" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">BP</span><div><b>Barry P.</b><span class="small mute">Co Founder &amp; Chair @ Rent a Recruiter and Propel Consult</span></div></div>
+<p class="ptext">… <mark>Almost every company I met is hiring for &quot;AI skills&quot; but are struggling to define what that actually means for the role.</mark> …</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/barryprost_middle-east-visit-activity-7480225064949465091-azNi" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LJ</span><div><b>Louis J.</b><span class="small mute">Building tech teams that last</span></div></div>
+<p class="ptext">… <mark>The bar isn&#x27;t &quot;uses AI&quot;. It&#x27;s &quot;uses it every day, and can tell me where not to use it&quot;.</mark> The same week, a candidate told me hand-coding felt rusty in a technical test. Not because he&#x27;d got worse. Because…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/techhiringexpert_engineeringleadership-techhiring-ai-activity-7533824871286464512-_Pc6" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">KE</span><div><b>Kaylee E.</b><span class="small mute">Founder, Estes Group</span></div></div>
+<p class="ptext">…guessing whether or not a candidate is using AI to pass their interview. In reality, I am seeing the opposite. <mark>The companies that are indexing highly on AI proficiency, particularly for technical roles in engineering and product, are the ones rejecting candidates because they use AI but do not use it well.</mark> AI is not making it easier for candidates to get a job. It is making it harder for the candidate who probably would have been…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/kaylee-estes_in-addition-to-running-estes-group-the-business-activity-7462864772095479809-vFLV" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">ES</span><div><b>Elena S.</b><span class="small mute">Head of Recruitment at Agile Fuel</span></div></div>
+<p class="ptext">…saw it differently. His use of AI became one of the reasons for rejection. This is not an isolated case. <mark>Most companies I worked with still don’t allow candidates to use AI during technical interviews. At the same time, more job descriptions explicitly list AI proficiency as a required skill.</mark> When I discussed this with a CTO of a successful gaming company, his reaction was immediate:…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/elena-agile_ai-proficiency-required-using-ai-during-activity-7490442957440045057-uGGD" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">MP</span><div><b>Martin P.</b><span class="small mute">Recruiter, Partner at Four Nines</span></div></div>
+<p class="ptext">… <mark>Everyone&#x27;s CV says AI now, so I&#x27;ve stopped taking it as evidence of much.</mark> Open the applications for almost any data or AI role and you&#x27;ll find the same terms: LLMs, agents, RAG, fine-tuning. Two years ago they suggested…</p>
+<div class="pfoot small mute"><a href="https://www.linkedin.com/posts/martin-petoe_what-ai-skills-to-look-for-activity-7533439801270665216-Hd_X" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's ways do not solve it</span>
+<div class="g2a">
+<div><h2>When every CV says AI, your best candidates look like everyone else's</h2><p class="mute">Clients now ask for people who work well with AI. Everyone says they are good with it. There is no common way to judge it.</p></div>
+<div class="cards2">
+<div><h3>CV keywords say nothing</h3><p class="mute">Almost every CV now lists AI. Your client cannot tell daily use from one try.</p></div>
+<div><h3>The screening call only hears talk</h3><p class="mute">A candidate can talk well about AI without using it well. A screening call cannot show their work.</p></div>
+<div><h3>Standard tests miss the role</h3><p class="mute">A standard test checks general knowledge. It does not show how the person handles the work of the role.</p></div>
+<div><h3>There is no common bar</h3><p class="mute">Each client means something else by "good with AI". Your recruiters judge it in their own way.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From "trust me, they are good with AI" to proof your client can read</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>You tell the client the candidate is good with AI.</td><td>You send the client a report on how the candidate worked with AI.</td></tr>
+<tr><td>Each client means something else by "good with AI".</td><td>Each role has a set AI level. Every candidate is judged against it.</td></tr>
+<tr><td>Your screening call asks "Do you use AI?"</td><td>The candidate solves a real task in an AI assistant we provide. They agree that we can see the session.</td></tr>
+<tr><td>A CV line is all the proof you have.</td><td>The report shows what the person did well, where they were weak, and a plain verdict.</td></tr>
+<tr><td>Your shortlist looks like any other shortlist.</td><td>Your shortlist comes with proof a CV cannot show.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint"><span class="n">5</span><span class="lab">How it works</span>
+<h2>Proof of AI skill for your client, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Set the bar</h3><p class="mute">Together with you, we set the AI level the client's role needs.</p></div>
+<div><h3>Give the task</h3><p class="mute">We build a real task for the role. The candidate gets it with access to an AI assistant we provide.</p></div>
+<div><h3>The candidate works in the AI assistant</h3><p class="mute">The candidate solves the task there, the way they would on the job. Before they start, they agree that we can see the session.</p></div>
+<div><h3>Report</h3><p class="mute">We assess the session with our own method. We look at how the person breaks the task down, checks what the AI gives back and catches its mistakes. You get a report to send to your client.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the roles your clients give you</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: roles + client brief</div><div class="eyebrow">Your team provides</div><p>The roles you fill, what your clients expect about AI, and material for a real task.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: task + AI assistant</div><div class="eyebrow">We build</div><p>The task, the AI assistant for the candidate and the assessment. We tune the bar and the task to your clients' roles, your markets and your rules. We test the task before the first candidate gets it.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters invite the candidates and pass the reports to clients. Client feedback and your placements help us tune the bar further. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Proof of AI skill goes with every shortlist you send</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">The client's role<br><span class="small mute">AI level and a real task</span></div><span>→</span>
+<div class="node mid"><b>AI assistant we provide</b><br><span class="small mute">the candidate works here, with consent</span></div><span>→</span>
+<div class="node">Report<br><span class="small mute">for you and your client</span></div>
+</div>
+<div class="chips"><span class="chip">+ AI level per role</span><span class="chip">+ Real task for the role</span><span class="chip">+ AI workspace we provide, with consent</span><span class="chip">+ Assessment report</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each part is set up for your clients' roles.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Proof of AI skill gives clients a reason to pick your agency</h2><p class="mute">What changes for you as agency owner, your recruiters, your clients' hiring managers and the candidates you send.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">You, as agency owner</div><h3>Offer clients proof a CV cannot show</h3></div>
+<div><div class="eyebrow">Your recruiters</div><h3>Send each candidate with a report the client can read</h3></div>
+<div><div class="eyebrow">Your clients' hiring managers</div><h3>Stop guessing who is good with AI</h3></div>
+<div><div class="eyebrow">Strong candidates</div><h3>Can prove what their CV only says</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> The AI level you set for a role stays with you. When the client hires for that role again, the bar is ready.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Only a few percent of candidates show really proficient use of AI. The method exists to spot exactly them. Your recruiters decide which candidates and reports go to the client. Candidates agree before they start that we can see the session, and we handle their data with care.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: an AI fluency report for a made-up candidate and a made-up task</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant. I use <span class="blank"></span> AI tools I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What agency owners ask before they prove candidates' AI skill to clients</h2></div>
+<div>
+<details open><summary>Do candidates have to agree to this?</summary><p class="mute">Before the task starts, the candidate agrees that we can see the session in the AI assistant. We handle their data with care.</p></details>
+<details><summary>Why does the task run in an AI assistant and not in a test tool?</summary><p class="mute">Because more and more work happens there today. The candidate does a real task the way they would on the job, so your client sees real work. We provide the AI assistant, so every candidate gets the same setup.</p></details>
+<details><summary>Can a candidate just let the AI do the whole task?</summary><p class="mute">They can try. We look at how the person worked with the AI, step by step. The end result is only one part.</p></details>
+<details><summary>How do you judge the session?</summary><p class="mute">With our own method. We look at how the person breaks the task down, works with the AI, checks what it gives back and catches its mistakes. The bar for each role is set with you.</p></details>
+<details><summary>What if only a few candidates are really strong with AI?</summary><p class="mute">That is expected. Only a few percent of candidates use AI really well. The method exists to spot exactly them, so the ones you send stand out.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Send your next shortlist with proof of AI skill</h2>
+<p class="mute">A short discovery call with Viktor. You tell him the roles you fill and what your clients ask about AI. He tells you whether an AI skill check fits your agency, and how it would work in your process. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<span class="btn solid">Send clients candidates with proven AI skill</span>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruitment agencies solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="05-candidate-sourcing.html">Candidates your client has not seen</a></h3><p class="mute small">People other tools miss, with proof, and a first shortlist in days.</p></div>
+<div class="box"><h3><a href="03-ats-and-ai.html">Placements from your own database</a></h3><p class="mute small">Fill roles from the people already in your ATS.</p></div>
+<div class="box"><h3><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a></h3><p class="mute small">New mandates from the companies and people you already placed.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+
+</div>
+</div>
+<script>
+const A=document.getElementById('pa'),B=document.getElementById('pb'),S=document.getElementById('sync');let lock=null;
+function link(x,y){x.addEventListener('scroll',()=>{if(!S.checked||lock===y)return;lock=x;
+y.scrollTop=x.scrollTop/Math.max(1,x.scrollHeight-x.clientHeight)*Math.max(1,y.scrollHeight-y.clientHeight);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(lock===x)lock=null}))},{passive:true})}
+link(A,B);link(B,A);
+</script></body></html>
