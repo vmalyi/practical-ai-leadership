@@ -175,3 +175,8 @@ and continuous support for teams who transition to AI-augmented operations in re
    learn to build skills for the team).
 AI Act: one careful question in the FAQ about the AI literacy duty (training on own work plus a record of who learned
 what); no promise of compliance.
+
+### Page 2 addition (Viktor, 2026-12-04 artifact comment)
+What the assessment observes, beyond "we provide an AI assistant": the patterns the candidate uses along the way:
+techniques, how they manage context, which tools they use, whether they use MCPs, whether they use skills, whether
+they build skills along the way. The before/after table on both page 2 versions describes these patterns.
