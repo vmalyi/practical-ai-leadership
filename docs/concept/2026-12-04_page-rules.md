@@ -37,7 +37,7 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
 14. Fifth-grade reading level, NYT principles, `/meta-clear-copy-writing`, no "X, not Y" form. (C)
 
 ## Facts
-15. Quotes are real and public, with a role label and no name. No lines from client calls. (C)
+15. Quotes are real and public. No lines from client calls. (C; for the pain block see rule 21)
 16. A number appears only with its public source. No invented results, timelines or call lengths; an unknown
     number stays a visible blank until Viktor gives it. (C)
 17. Honest limits in one or two lines on every page. (C)
@@ -49,6 +49,11 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
 
 20. Name no assistant brand list on the pages ("ChatGPT, Claude or Copilot"). Say "any AI assistant your team
     uses". Copilot is never named. (V, 2026-12-04)
+
+21. The pain block ("Sound familiar?") shows 6 to 9 real LinkedIn posts in a carousel, found with treg post
+    search. Each card looks like a post (author, headline, date) and shows only the pain passage, highlighted in
+    yellow, with a little text around it. Each card links to the real post. (V, 2026-12-04; replaces rule 15 for
+    this block)
 
 ## Open (not yet tested by Viktor)
 - Sub-headlines and body text: Viktor says they are "not great" yet. Rules for them come from the next round.
