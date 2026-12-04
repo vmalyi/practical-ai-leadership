@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source like the best agencies (in-house)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html" aria-current="page">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI skills to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
+<style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style>
+<div class="top">
+<div><h1>Challenge page layout, no design system</h1><p>Page 5, in-house version: candidate sourcing for Heads of Talent Acquisition. Written from Viktor's interview answers of 4 Dec, his in-house brief and the in-house rules (37-38). Grey boxes are places for images. The numbers match the 15 blocks of the outline.</p></div>
+<div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Fill hard roles yourself</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › Candidate sourcing</div>
+<h2>Your TA team sources hard roles like the best agencies do, without the agency fee.</h2>
+<p class="mute">We set up Sengi, the sourcing tool Viktor built, in your team's AI assistant. It checks the market first, then searches your ATS and the open market. Each person comes with proof. Your first shortlist is ready in days.</p>
+<p><b>For in-house recruiting teams with 3 or more recruiters that fill hard roles.</b></p>
+<span class="btn solid">Fill hard roles with your own team</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with your ATS and with any AI assistant your team uses.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant with Sengi</span><span>linked to your ATS</span></div>
+<div class="msg">New role from our hiring manager: Head of Battery Cell Testing, Germany. Must-haves: 5+ years in cell testing, has led a test team, worked with car makers, fluent German. Check the market first, then build a long list.</div>
+<div class="step"><span>People in Germany with 5+ years in cell testing</span><span>1,240</span></div>
+<div class="step"><span>People in Germany who have led a test team</span><span>5,600</span></div>
+<div class="step"><span>People in Germany who worked with car makers</span><span>18,300</span></div>
+<div class="step"><span>All three must-haves together</span><span>140</span></div>
+<div class="step"><span>Fluent German: cannot be proven online. Ask in the interview.</span><span>–</span></div>
+<div class="step"><span>Long list: from your ATS / from the open market</span><span>4 / 21</span></div>
+<div class="row"><b>Katrin Vogel · applied to you in 2022</b>Proof: leads an 8-person cell test lab at a battery maker (company website, 2025). Test projects for two car makers (conference talk, 2024).</div>
+<div class="row"><b>Marek Nowak · open market, never applied to you</b>Proof: 7 years in cell testing (professional network profile). Head of the test team on a car maker's battery program (trade magazine, 2025).</div>
+<p class="small mute" style="margin:0 12px 10px">Example with made-up people and numbers.</p>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Hard roles stay open for months, and in-house teams still hear that only agencies can fill them</h2><div class="carnav"><button type="button" id="cprev" aria-label="Previous posts">←</button><button type="button" id="cnext" aria-label="Next posts">→</button></div></div>
+<div class="car" id="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">RB</span><div><b>Roberto Bonito</b><span class="small mute">Head of Talent Acquisition, Americas</span><span class="small mute">2026-11-23</span></div></div>
+<p class="ptext">… <mark>Everyone&#x27;s AI sourcing tool is finding the same 200 people.</mark> I keep seeing this and I don&#x27;t think enough TA leaders are talking about it. We all bought tools trained on the…</p>
+<div class="pfoot small mute"><span>17 reactions · 2 comments</span><a href="https://www.linkedin.com/posts/robertobonito_talentacquisition-recruiting-aiinhr-activity-7530641570690412545-qnEb" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">AH</span><div><b>Alicia Hamilton, CSMR, CSSR, PRC</b><span class="small mute">Senior Technical Recruiter</span><span class="small mute">2026-08-16</span></div></div>
+<p class="ptext">…I’ve always believed recruiters should use data to tell the story of what’s really happening with a search. <mark>It’s not enough for me to tell a hiring manager that a role is hard to fill. I want to be able to show them why.</mark> I look at the size of the talent pool, where the talent is located, compensation, what companies we’re competing against and whether…</p>
+<div class="pfoot small mute"><span>6 reactions · 0 comments</span><a href="https://www.linkedin.com/posts/aliciahamilton_recruiting-technicalrecruiting-talentacquisition-activity-7494803463567028224-f6Za" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">MW</span><div><b>Mostafa Wahdan</b><span class="small mute">Talent Acquisition at Castrol</span><span class="small mute">2026-05-07</span></div></div>
+<p class="ptext">…&quot;Here&#x27;s the role. Start sourcing.&quot; And I&#x27;m always tempted to. Take the JD at face value. Build a search. Start reaching out. <mark>4 weeks later the hiring manager says, &quot;these candidates aren&#x27;t quite right.&quot;</mark> Of course they aren&#x27;t. The JD described a wishlist. Not a hiring plan. I stopped treating JDs as the final brief. Instead,…</p>
+<div class="pfoot small mute"><span>10 reactions · 2 comments</span><a href="https://www.linkedin.com/posts/mostafawahdan_every-time-my-dad-asked-me-to-get-something-activity-7458097551532044288-plJO" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">SN</span><div><b>Stuart Normington MCMI</b><span class="small mute">Associate Director EMEA Talent Acquisition</span><span class="small mute">2026-01-28</span></div></div>
+<p class="ptext">…correct hire, because it will reflect on them and benefit the company long term. <mark>I&#x27;ve seen many posts saying &quot;it&#x27;s all well and good having an internal team, and by all means, let them fill your low hanging fruit roles, but only agencies can fill your niche roles&quot;.</mark> Firstly, not only is that fairly insulting to the many talented in-house TA professionals, but it also spins…</p>
+<div class="pfoot small mute"><span>21 reactions · 9 comments</span><a href="https://www.linkedin.com/posts/stuartnormington_internalta-verizon-talentacquisition-activity-7422292543561830401-pDvE" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">AK</span><div><b>Anneta Karavia</b><span class="small mute">Head of Talent Acquisition I Audi Revolut F1 Team</span><span class="small mute">2026-10-18</span></div></div>
+<p class="ptext">…🏁In Formula 1, competitive advantage isn’t just engineered in a wind tunnel—it’s built by the people behind it. <mark>Under the FIA Cost Cap, cutting external agency fees is a clear win.</mark> But the true driver for building an in-house Talent Acquisition team goes far beyond cost: it is strategic independence. Here…</p>
+<div class="pfoot small mute"><span>60 reactions · 1 comments</span><a href="https://www.linkedin.com/posts/karavia_f1-motorsport-leadership-activity-7517622286552649728-NbnI" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">SM</span><div><b>Sanja Martinović</b><span class="small mute">People &amp; Talent Partner</span><span class="small mute">2026-09-23</span></div></div>
+<p class="ptext">…balancing business needs with the reality of the talent market. Of course, then, there are the roles that aren&#x27;t easy to fill. <mark>The changing requirements. The impossible salary range. The lack of feedback. The candidate who disappears after three interviews. The role that&#x27;s been open for months.</mark> Recruiters don&#x27;t control all of those variables, yet we&#x27;re often expected to…</p>
+<div class="pfoot small mute"><span>22 reactions · 8 comments</span><a href="https://www.linkedin.com/posts/sanja-martinovi%C4%87_i-recently-heard-someone-say-recruitment-activity-7508596661707980800-XSt3" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+<p class="small mute" style="margin-top:8px">Real public posts. Only the yellow part is the quote; each card links to the full post.</p>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>Weeks go into searches that bring back the names your hiring managers already know</h2><p class="mute">For hard roles, everyone finds the same few profiles. The first shortlist takes weeks. Often the team promises a list before it knows if the people exist.</p></div>
+<div class="cards2">
+<div><h3>Everyone finds the same profiles</h3><p class="mute">Every team searches the same profiles on LinkedIn, so the same names come back.</p></div>
+<div><h3>No proof</h3><p class="mute">A profile shows a job title. It does not show if the person meets each must-have.</p></div>
+<div><h3>No market check first</h3><p class="mute">The search starts before anyone knows how many people fit.</p></div>
+<div><h3>The ATS and the open market are searched apart</h3><p class="mute">People who applied before and new people end up in two lists.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From the same few names to people your hiring managers have not seen</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>The brief is written before the position is agreed with the hiring manager.</td><td>You agree the position with the hiring manager first. Then the brief is written.</td></tr>
+<tr><td>When a hiring manager asks for a person who may not exist, you have only your view against theirs.</td><td>You push back with market numbers: how many people match each must-have that can be checked online.</td></tr>
+<tr><td>Your hiring manager has seen most names on the list before.</td><td>The list has people from your ATS and from the open market, also people who never applied to you.</td></tr>
+<tr><td>The list does not show why a person fits.</td><td>Each person on the list comes with proof.</td></tr>
+<tr><td>The first shortlist takes weeks.</td><td>The first shortlist is ready in days.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint" id="how"><span class="n">5</span><span class="lab">How it works</span>
+<h2>A first shortlist in days, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Agree the position</h3><p class="mute">You agree the position with your hiring manager before the brief is written. The brief marks the must-haves that cannot be proven online.</p></div>
+<div><h3>Map the market</h3><p class="mute">See how many people match each must-have that can be checked online. You and your hiring manager can add, drop or soften a must-have before the search.</p></div>
+<div><h3>Build the long list</h3><p class="mute">Sengi searches your ATS and the open market, so the list also has people who never applied to you. Each person comes with proof.</p></div>
+<div><h3>Calibrate</h3><p class="mute">Your team says yes or no to the first people. We tune the search with those answers.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>A search that fits your team's roles and gets better with each long list</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: roles + ATS</div><div class="eyebrow">Your team provides</div><p>Your open roles, access to your ATS, and the must-haves your hiring managers ask for.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>We connect Sengi to your ATS and tune the search on your team's roles. We add AI skills (saved instructions the whole team shares) to agree the position with your hiring manager and to map the market.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>We train your recruiters to run searches themselves. Their feedback on each long list tunes the search further. <u>How we work</u></p></div>
+</div>
+<p class="small mute" style="margin-top:16px">Our consulting clients get Sengi on special terms.</p>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your recruiters get one long list from your ATS and the open market, in the AI assistant they already use</h2>
+<div class="stack" style="margin-top:20px">
+<div style="display:flex;flex-direction:column;gap:8px"><div class="node">ATS<br><span class="small mute">people who applied before</span></div><div class="node">Open market<br><span class="small mute">professional networks, open web</span></div></div><span>→</span>
+<div class="node mid"><b>Your AI assistant with Sengi</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">Long list<br><span class="small mute">people with proof why they fit</span></div>
+</div>
+<div class="chips"><span class="chip">+ Skill to agree the position</span><span class="chip">+ Market map skill</span><span class="chip">+ Sengi long list with proof</span><span class="chip">+ Team setup and training</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each part is set up for your team's roles.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Your hiring managers meet people they have not seen, with proof</h2><p class="mute">What gets better for each person on your side.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">You</div><h3>Fill hard roles in-house, without an agency fee</h3></div>
+<div><div class="eyebrow">Your recruiters</div><h3>Start each hard search knowing how many people fit</h3></div>
+<div><div class="eyebrow">Your hiring managers</div><h3>Get a first shortlist in days, with proof</h3></div>
+<div><div class="eyebrow">A hiring manager with a long wish list</div><h3>Sees the market numbers before the search starts</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> People who applied to you before get a second look, because each long list also searches <a href="03-ats-and-ai-in-house.html">your ATS</a>.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Some must-haves cannot be proven online. The brief marks them early, and they stay for the interview.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: a Sengi long list for a made-up role, with proof</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I built sengi.ai, the sourcing tool on this page. Every client I worked with asked me for a way to source people with AI, so I made it a product of its own. I use <span class="blank"></span> AI tools I built in my own daily work.</p>
+<p><u>About Viktor</u> · <u>See sengi.ai</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What recruiting leaders ask before their team sources hard roles itself</h2></div>
+<div>
+<details open><summary>Is this one more tool that finds the same LinkedIn profiles?</summary><p class="mute">Sengi searches your ATS and the open market: professional networks and the open web. Each person comes with proof, so you can see why they fit.</p></details>
+<details><summary>Can our in-house team really source like the best agencies?</summary><p class="mute">Your team searches the whole market and headhunts people who are not looking for a job, with <a href="04-candidate-outreach.html">personal outreach</a> in each recruiter's voice. It gets a market map before it starts, and a long list from your ATS and the open market, with proof. The calls, the interviews and the hiring decision stay with your team.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your hiring tools around the place where the work happens. Sengi runs inside your AI assistant, so your recruiters search where they already work. Your ATS stays your record of candidates.</p></details>
+<details><summary>What if our hiring manager's must-haves are not realistic?</summary><p class="mute">The market map shows how many people match each must-have that can be checked online, before the search starts. You and your hiring manager decide together to add, drop or soften a must-have.</p></details>
+<details><summary>What is the difference between Sengi and your consulting?</summary><p class="mute">Sengi is the sourcing tool. Anyone can try it on sengi.ai. With us, your team gets it set up: linked to your ATS, calibrated on your roles, with skills to agree the position and map the market, and training for your recruiters.</p></details>
+<details><summary>Can our candidate data go into our AI assistant?</summary><p class="mute">It depends on your AI assistant's plan and its data terms. We check them with you before we start.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Know who is out there before you promise your hiring manager a list</h2>
+<p class="mute">Talk with Viktor about a hard role your team works on now. On the call, we look at how your team searches today. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<span class="btn solid">Fill hard roles with your own team</span><span class="btn">Try it yourself on sengi.ai</span>
+<p class="small mute">Button rule: every button on a page names the outcome of that page, as an action, in other words than the headline. Header: short form. Top and end: full form. It leads to the booking page. The second button leads to sengi.ai.</p>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a></h3><p class="mute small">Fill your next role from people who already applied to you.</p></div>
+<div class="box"><h3><a href="04-candidate-outreach.html">Personal candidate outreach</a></h3><p class="mute small">More candidate conversations per recruiter each week.</p></div>
+<div class="box"><h3><a href="06-team-ai-workflows.html">How your team works with AI</a></h3><p class="mute small">Your best recruiter's way of working, for the whole team.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+<p class="note">In-house version of page 5. Same facts, steps, Sengi line, special-terms line and limits as the agency version; headlines, buttons, demo, results per person and questions speak to the Head of Talent Acquisition, with an open pitch against agency fees (rule 38). "Client" from the interview becomes "hiring manager" here. Block 2 uses posts by in-house recruiters and TA leaders only. Block 6 (the demo) sits in the top of the page, on the right. Block 8 sits right after "How it works". Block 10 (honest limits) is a strip under block 9. In block 7 the ATS and the open market are the two sources on the left; the right side is the long list. The one pricing line sits under block 8. The second button in block 14 leads to sengi.ai. The blank in block 11 is on purpose: Viktor fills in his skill count.</p>
+<script>{
+const f=document.getElementById('frame'),bd=document.getElementById('bd'),bp=document.getElementById('bp');
+function set(p){f.classList.toggle('phone',p);bd.setAttribute('aria-pressed',String(!p));bp.setAttribute('aria-pressed',String(p))}
+const car=document.getElementById('car');
+const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});
+bd.addEventListener('click',()=>set(false));bp.addEventListener('click',()=>set(true));
+}</script>
+</body>
+</html>

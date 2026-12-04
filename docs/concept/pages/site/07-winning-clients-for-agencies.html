@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Page Layout</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI skills to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html" aria-current="page">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
+<style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style>
+<div class="top">
+<div><h1>Challenge page layout, no design system</h1><p>Example: Winning new clients for recruitment agencies, written from Viktor's interview answers of 4 Dec. Agency owners only. Grey boxes are places for images. The numbers match the 15 blocks of the outline. Headline rule: each headline states the outcome in the reader's words, high level, with no sales tone. If a block promises something, the headline names it.</p></div>
+<div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Win new mandates</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › Winning new clients for recruitment agencies</div>
+<h2>More clients who need your agency and pay full fees.</h2>
+<p class="mute">We set up your CRM to show which companies have a reason to hire now, starting with the people you already placed. Your team contacts the person who owns the hire, with a reason to call, in your voice.</p>
+<p><b>For owners of recruitment agencies with 3 or more recruiters who want more new clients.</b></p>
+<span class="btn solid">Win mandates from companies that need you</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with your CRM and with any AI assistant your team uses.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>linked to your CRM</span></div>
+<div class="msg">We place finance people in Hamburg. Which companies in our niche have a reason to hire this week?</div>
+<div class="step"><span>Past placements and client contacts checked</span><span>1,240</span></div>
+<div class="step"><span>Companies in your niche watched</span><span>860</span></div>
+<div class="step"><span>Companies with news this week</span><span>14</span></div>
+<div class="step"><span>Companies with a reason to hire</span><span>5</span></div>
+<div class="step"><span>Saved to your CRM, with a first line</span><span>5</span></div>
+<div class="row"><b>Brandt Lohse Logistik · new funding</b>The company announced that its finance team will grow. Owns the hire: Katrin Vogel, CFO. First line: "Katrin, congratulations on the new funding. We placed two controllers in Hamburg logistics firms this year."</div>
+<div class="row"><b>Elbwerk Medizintechnik · Controller job open for 11 weeks</b>Owns the hire: Tobias Rahn, Head of Finance. First line: "Tobias, your Controller job has been open since September. We know people in Hamburg who fit it."</div>
+<div class="row"><b>Mira Albrecht · past client contact, moved</b>Hired three people through you at Nordwerk Energie. Now Head of Finance at Kessler Feinkost. First line: "Mira, congratulations on the new role. How is the finance team set up there?"</div>
+<p class="small mute" style="margin:0 12px 10px">Example with made-up companies, people and numbers.</p>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Hiring managers ignore the outreach, every agency chases the same roles, and fees go down</h2><div class="carnav"><button type="button" id="cprev" aria-label="Previous posts">←</button><button type="button" id="cnext" aria-label="Next posts">→</button></div></div>
+<div class="car" id="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">FM</span><div><b>Feroze Malik</b><span class="small mute">Building Medtech teams</span><span class="small mute">Dec 2026</span></div></div>
+<p class="ptext">…manager I knew well. We&#x27;d spoken on the phone several times, and whenever they had a vacancy, I&#x27;d email to see if I could help. <mark>No reply. Not once.</mark> Recently, they found themselves on the other side of the market, looking for their next role. They are now interviewing for a role we have…</p>
+<div class="pfoot small mute"><span>20 reactions · 1 comments</span><a href="https://www.linkedin.com/posts/feroze-malik-a5b367b6_for-years-id-been-in-touch-with-a-hiring-activity-7533492435629326336-6AGd" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">JM</span><div><b>James McDonagh</b><span class="small mute">President of Hire with Jarvis / ERP, SaaS &amp; eCommerce specialists &amp; th</span><span class="small mute">Oct 2026</span></div></div>
+<p class="ptext">…Are you a brave recruiter?
+
+Some recruiters spend weeks nurturing a clients who won’t sign terms. <mark>They’ll accept a job with no exclusivity, no commitment and lots of other agencies working the same role.</mark> They’ll send CVs into the abyss and call it business development.
+
+Then, when nothing gets filled, they’ll blame the market.
+
+Come on.
+
+Theres a massive…</p>
+<div class="pfoot small mute"><span>8 reactions · 2 comments</span><a href="https://www.linkedin.com/posts/james-mcdonagh_recruitment-staffing-executivesearch-activity-7518316001327820800-RKE8" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">DG</span><div><b>Danica Grobbelaar</b><span class="small mute">Director of Operations &amp; Acting Regional Director at Salt North Americ</span><span class="small mute">Oct 2026</span></div></div>
+<p class="ptext">…Stop cold calling new clients in October. <mark>Around this time every year, agency owners panic. Twelve weeks left, so everyone picks up the phone and chases strangers.</mark> Last week I was working with the team chasing late payments and kept finding the same thing. Clients who hadn&#x27;t heard from us in months.…</p>
+<div class="pfoot small mute"><span>19 reactions · 2 comments</span><a href="https://www.linkedin.com/posts/danicagrobbelaar_stop-cold-calling-new-clients-in-october-activity-7512906025071493120-8Rn_" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">FG</span><div><b>Ford Garrard</b><span class="small mute">Chief Executive Officer</span><span class="small mute">Jun 2026</span></div></div>
+<p class="ptext">…Fee compression is usually blamed on market conditions. <mark>There’s more competition, pressure, and more narrative around “clients pushing the rates down.”</mark> That can all be true, but that’s only half the story.
+
+Fees only compress when value is not clearly defined. If a client can’t distinguish…</p>
+<div class="pfoot small mute"><span>7 reactions · 1 comments</span><a href="https://www.linkedin.com/posts/fordgarrard_fee-compression-is-usually-blamed-on-market-activity-7470067238637846528-6oMN" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">SK</span><div><b>Shan Kaul</b><span class="small mute">Founder and Business Head - Ally eXecutive &amp; RoleSense</span><span class="small mute">May 2026</span></div></div>
+<p class="ptext">…Experienced consultants and niche firms are moving away from low-margin mandates. <mark>Lower pricing is becoming the industry norm, impacting overall delivery quality.</mark> Recruitment cannot be treated as a pure procurement function where every vendor is placed in the same bucket.…</p>
+<div class="pfoot small mute"><span>58 reactions · 6 comments</span><a href="https://www.linkedin.com/posts/shan-kaul-0352121b5_do-you-agree-or-disagree-the-silent-margin-activity-7465255342600314881-gggB" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">SD</span><div><b>Sarah Dixon</b><span class="small mute">Search-led Rec2Rec for recruitment &amp; executive search firms across the</span><span class="small mute">Mar 2026</span></div></div>
+<p class="ptext">… <mark>&quot;UAE is becoming like a fish market… we are all killing each other. The enemy is not outside… the enemy is in the room.&quot;</mark> That was said during one of the Middle East Recruitment Outlook interviews.
+
+Fee pressure came up repeatedly across the 30 conversations, with aggressive undercutting at…</p>
+<div class="pfoot small mute"><span>44 reactions · 10 comments</span><a href="https://www.linkedin.com/posts/sarahtdixon_uae-is-becoming-like-a-fish-market-we-are-activity-7435172287999418368-MdDz" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">TM</span><div><b>Tim Macmillan</b><span class="small mute">Founder / Director at enable recruitment 🇬🇧 🇺🇸</span><span class="small mute">Apr 2026</span></div></div>
+<p class="ptext">…Stop hiding behind a “bad market” and get your teams back to being sales focused.
+
+Recruitment has always been a sales role. That hasn’t changed. <mark>The amount of recruiters I speak to every day who couldn’t describe a cold call… let alone actually do one… is wild.</mark> And this isn’t on the consultants.
+It’s on the owners and managers.
+
+The pandemic taught us to diversify. To be smarter. To use more channels.…</p>
+<div class="pfoot small mute"><span>129 reactions · 22 comments</span><a href="https://www.linkedin.com/posts/tim-macmillan-03641377_recruitment-agency-owners-put-the-sales-activity-7454803815133765632-hChE" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+<p class="small mute" style="margin-top:8px">Real public posts. Only the yellow part is the quote; each card links to the full post.</p>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>Companies that need you hire someone else, because nobody called them in time</h2><p class="mute">Business development comes after delivery. When there is time for it, it goes to the same few companies every other agency calls.</p></div>
+<div class="cards2">
+<div><h3>No time next to delivery</h3><p class="mute">Open roles come first. Outreach waits for a quiet week, and quiet weeks rarely come.</p></div>
+<div><h3>Your own history sits unused</h3><p class="mute">Candidates you placed who now hire, and client contacts who changed jobs, stay in old records.</p></div>
+<div><h3>News feeds are the same for every agency</h3><p class="mute">General news feeds send many agencies the same news at the same time.</p></div>
+<div><h3>Outreach with no reason to call</h3><p class="mute">A message that only says "we can help" goes to the same small part of the market as everyone else's.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From chasing the same companies as everyone else to talking with clients who need you</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Outreach waits until delivery is quiet.</td><td>Each day, your CRM shows who to contact and why.</td></tr>
+<tr><td>Placed candidates and old client contacts are forgotten.</td><td>Placed candidates who now hire and contacts who moved come first.</td></tr>
+<tr><td>Your team sees only the companies every agency sees.</td><td>Your team sees the whole market in your niche.</td></tr>
+<tr><td>Messages say "we can help" and give no reason.</td><td>Each message opens with a reason: new funding, a new leader, a contract win or a role open for a long time.</td></tr>
+<tr><td>Messages go to whoever is easy to find.</td><td>They go to the person who owns the hire, in your voice.</td></tr>
+<tr><td>Notes and replies stay in personal inboxes.</td><td>Everything is saved in your CRM.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint" id="how"><span class="n">5</span><span class="lab">How it works</span>
+<h2>More calls with companies that need you, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Start from your own book</h3><p class="mute">First, the people you already know: candidates you placed who now hire, client contacts who moved to a new company, and past clients you have not talked to in a long time.</p></div>
+<div><h3>Map the market and catch signals</h3><p class="mute">We map the companies in your niche, beyond the few every agency calls. A signal is a sign that a company may need you: new funding, a new leader, a contract win, a role open for a long time, or someone who reacts to your posts.</p></div>
+<div><h3>Reach the person who owns the hire</h3><p class="mute">Your team contacts the person who decides on the hire, with a reason to call, written in your voice.</p></div>
+<div><h3>Run it every day</h3><p class="mute">Everything lands in your CRM. Team skills run the work every day. <a href="06-team-ai-workflows.html">Team skills</a> are saved instructions for your AI assistant that the whole team shares.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around your niche and your voice</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: CRM + past placements</div><div class="eyebrow">Your team provides</div><p>Access to your CRM, your past placements and client contacts, the niche you work in, and examples of how you write to clients.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>A CRM set up for business development, a signal watch for your niche, and team skills for outreach. We tune them to your niche, your markets and your way of writing, and test them on your past client data.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Your team chooses who to contact and makes the call. Its decisions help us tune the signals and messages further. We keep the skills up to date. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your team finds its next clients inside the tools it already uses</h2>
+<div class="stack" style="margin-top:20px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="node">Your CRM<br><span class="small mute">past placements and client contacts</span></div>
+<div class="node">Market signals<br><span class="small mute">funding, new leaders, contract wins, open roles</span></div>
+<div class="node">Your team's LinkedIn<br><span class="small mute">people who react to your posts</span></div>
+</div><span>→</span>
+<div class="node mid"><b>Your AI assistant</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">Your CRM<br><span class="small mute">who to contact, why, and a first line</span></div>
+</div>
+<div class="chips"><span class="chip">+ CRM set up for business development</span><span class="chip">+ Signal watch for your niche</span><span class="chip">+ Outreach with a reason to call, in your voice</span><span class="chip">+ Team skills that run it every day</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each part is set up for your niche.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Business development keeps going, even in busy delivery weeks</h2><p class="mute">What gets better for each person on your side.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">You</div><h3>See each day which companies have a reason to hire</h3></div>
+<div><div class="eyebrow">Your recruiters</div><h3>Start each client talk with a reason to call</h3></div>
+<div><div class="eyebrow">Candidates you placed and past clients</div><h3>Hear from you when they move or start to hire</h3></div>
+<div><div class="eyebrow">New clients</div><h3>Hear from an agency that knows their news and their market</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> Each signal, contact and reply is saved in your CRM. Your next outreach starts from what your team already knows.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Relationships stay human. AI finds the companies and prepares the first message. You and your team win the mandate.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: companies with a reason to hire and draft first lines in an AI assistant, with made-up companies and people</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant. I find its clients with the same kind of setup. I use <span class="blank"></span> AI skills I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What agency owners ask before they use AI to win new clients</h2></div>
+<div>
+<details open><summary>Will AI talk to our clients for us?</summary><p class="mute">No. Relationships stay human. AI finds the companies and prepares the first message. You and your team decide who to contact, and you win the mandate.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your tools around the place where the work happens. No new login, no new screen to learn, and your CRM stays the place where everything is saved.</p></details>
+<details><summary>We already get news alerts about companies. What is different?</summary><p class="mute">General feeds send the same news to every agency. We start from your own placements and client contacts, then watch your niche. Each signal comes with the person who owns the hire and a reason to call.</p></details>
+<details><summary>Will the messages sound like us?</summary><p class="mute">They are written in your voice, from examples of how you write. You and your team decide what goes out.</p></details>
+<details><summary>Can we send these messages by email in Germany?</summary><p class="mute">Sales email in Germany needs care. We choose the channel with you for each contact, for example a phone call or a message where the rules allow it. Check the rules for your case with your lawyer.</p></details>
+<details><summary>Do we need a new CRM?</summary><p class="mute">We look at <a href="03-ats-and-ai.html">the CRM you have</a> first, then set it up for business development.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Spend your business development time on companies that need you</h2>
+<p class="mute">Talk with Viktor about your niche and how your agency wins clients today. On the call, we look at the placements and client contacts you already have. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<span class="btn solid">Win mandates from companies that need you</span>
+<p class="small mute">Button rule: every button on a page names the outcome of that page, as an action, in other words than the headline. Header: short form. Top and end: full form. It leads to the booking page.</p>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="05-candidate-sourcing.html">Candidates your client has not seen</a></h3><p class="mute small">People other tools miss, with proof, and a first shortlist in days.</p></div>
+<div class="box"><h3><a href="03-ats-and-ai.html">Placements from your own database</a></h3><p class="mute small">Fill roles from the people already in your ATS.</p></div>
+<div class="box"><h3><a href="04-candidate-outreach.html">Personal candidate outreach</a></h3><p class="mute small">A personal message to each candidate, in your recruiter's own voice.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+<p class="note">Changes against the outline: block 6 (the demo) moved into the top of the page, on the right. Block 8 moved up, right after "How it works". Block 10 (honest limits) is a strip under block 9. Block 9 shows outcomes per person; the things the team keeps move to the how-we-work page. On this page the CRM sits on both sides of the stack picture, because the AI assistant reads from it and writes back. Block 7 shows three sources on the left: your CRM, market signals and your team's LinkedIn.</p>
+
+<script>{
+const f=document.getElementById('frame'),bd=document.getElementById('bd'),bp=document.getElementById('bp');
+function set(p){f.classList.toggle('phone',p);bd.setAttribute('aria-pressed',String(!p));bp.setAttribute('aria-pressed',String(p))}
+const car=document.getElementById('car');
+const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});
+bd.addEventListener('click',()=>set(false));bp.addEventListener('click',()=>set(true));
+}</script>
+</body>
+</html>

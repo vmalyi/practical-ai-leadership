@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Page Layout</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html" aria-current="page">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI skills to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html" aria-current="page">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
+<style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style>
+<div class="top">
+<div><h1>Challenge page layout, no design system</h1><p>Example: Candidate outreach, written from Viktor's interview answers of 4 Dec. Grey boxes are places for images. The numbers match the 15 blocks of the outline. Headline rule: each headline states the outcome in the reader's words, high level, with no sales tone. If a block promises something, the headline names it.</p></div>
+<div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Write personal messages faster</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › Candidate outreach</div>
+<h2>Your recruiters send each candidate a personal message in their own voice, without spending a lot of time on it.</h2>
+<p class="mute">We build a custom outreach solution calibrated to your recruiters' voices. It looks into each person, checks their current job and writes a draft. Your recruiter edits the draft, and each edit makes the next draft better.</p>
+<p><b>For in-house recruiting teams and recruitment agencies with 3 or more recruiters that reach out to candidates every week.</b></p>
+<span class="btn solid">Send each candidate a personal message, in less time</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with your ATS and with any AI assistant your team uses.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>with your shortlist</span></div>
+<div class="msg">Write first messages to the 3 people on my shortlist for the Senior Backend Engineer job in Hamburg.</div>
+<div class="step"><span>People on the shortlist</span><span>3</span></div>
+<div class="step"><span>Public posts and talks read</span><span>9</span></div>
+<div class="step"><span>Current job checked</span><span>3 of 3</span></div>
+<div class="step"><span>Drafts in your voice, with sources</span><span>3</span></div>
+<div class="row"><b>Anna Becker · draft</b>Source: her talk at a Hamburg meetup in October about moving a payment system to Kotlin.<br>"Hi Anna, your Kotlin talk in October stayed with me, mainly the part about running old and new code side by side. The team I hire for is about to do the same move. Do you have 15 minutes next week?"</div>
+<div class="row"><b>Tim Vogel · current job check</b>Your ATS still lists him at Hafenlog. His public profile shows he moved to Elbe Freight in September. The draft uses his new job.</div>
+<div class="row"><b>Murat Yilmaz · little public information</b>No posts or talks found. Short draft, based only on his profile: "Hi Murat, you have built payment systems for 6 years. I have a backend role in Hamburg that may fit. Open to a short call?"</div>
+<p class="small mute" style="margin:0 12px 10px">Example with made-up people and numbers.</p>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Candidates now ignore recruiter messages that sound like AI or get their facts wrong</h2><div class="carnav"><button type="button" id="cprev" aria-label="Previous posts">←</button><button type="button" id="cnext" aria-label="Next posts">→</button></div></div>
+<div class="car" id="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">EK</span><div><b>Emily Keyes</b><span class="small mute">Founder &amp; CEO, The Talent Boom™</span><span class="small mute">2026-08-01</span></div></div>
+<p class="ptext">…back. &quot;Glad to know there&#x27;s actually a human behind this.&quot; We started talking. A few weeks later, I placed him. That&#x27;s where recruiting is heading. <mark>Candidates aren&#x27;t ignoring recruiters. They&#x27;re ignoring what looks and sounds like AI.</mark> Every inbox is flooded with automated sequences, fake personalisation and messages that were &quot;written in 3 seconds.&quot; People have become so conditioned to it that…</p>
+<div class="pfoot small mute"><span>155 reactions · 42 comments</span><a href="https://www.linkedin.com/posts/emilykeyes_this-candidate-told-me-to-get-lost-instant-activity-7489311568329859072-qZcL" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">RF</span><div><b>Rebecca Ferguson</b><span class="small mute">TA Leadership &amp; RPO</span><span class="small mute">2026-10-04</span></div></div>
+<p class="ptext">…have to. The Problem: Too many recruiters are using AI to generate massive, generic email blasts. This &quot;spray and pray&quot; approach is burning talent pools. <mark>Cold sourcing response rates continue to plummet because top-tier candidates can immediately spot a robotic, copy-and-pasted message.</mark> The Solution: The self-taught recruiters who are actually winning with AI are using it for deep personalization, not mass volume. By prompting AI to analyze…</p>
+<div class="pfoot small mute"><span>1 reactions · 2 comments</span><a href="https://www.linkedin.com/posts/rebecca-ferguson-mba_sourcing-talentacquisition-recruitingtech-activity-7512548985505738752-bym7" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">ME</span><div><b>Michael Elespuru Zeibak</b><span class="small mute">Team Architect · 🇺🇸 🇪🇸 🇦🇪</span><span class="small mute">2026-02-18</span></div></div>
+<p class="ptext">…Anyone else tired of the same copy/pasted messages from recruiters? Here’s what I don’t understand: <mark>Recruiters will spend days or weeks mapping a market… Identifying the exact right people… And then send the same generic message they’ve used for every other role.</mark> “Hi John, I came across your profile and was impressed. I’m working on an exciting opportunity with a growing company. Would you be open to…</p>
+<div class="pfoot small mute"><span>6 reactions · 3 comments</span><a href="https://www.linkedin.com/posts/michael-elespuru-zeibak-3071b7234_anyone-else-tired-of-the-same-copypasted-activity-7429900583936880640-eTFT" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LC</span><div><b>Luiza C.</b><span class="small mute">Automation &amp; Integration Engineer</span><span class="small mute">2026-03-14</span></div></div>
+<p class="ptext">…talk. (Sorry folks, it sounds like AI but I promise it&#x27;s me) We need to talk about automating your messages to people here on LinkedIn. <mark>I&#x27;ve been getting recruiter messages for roles like &quot;backend developer, strong knowledge of Java.&quot; I am an automation engineer, low code developer. I have never touched Java IN MY LIFE. Not once.</mark> Then there are the DMs: &quot;I&#x27;m amazed by your work in this field.&quot; What field? I never mentioned that industry. Not in my profile, not…</p>
+<div class="pfoot small mute"><span>16 reactions · 0 comments</span><a href="https://www.linkedin.com/posts/luizapcampos_we-need-to-talk-sorry-folks-it-sounds-activity-7438559155893993472-Fd5q" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">AD</span><div><b>Abuzar D.</b><span class="small mute">Strategic Talent Acquisition</span><span class="small mute">2026-06-09</span></div></div>
+<p class="ptext">…And the industry&#x27;s response has been to send more messages. <mark>AI made volume cheap, so teams scaled volume. Candidates learned to filter all of it. Not just the bad messages. All of it.</mark> The problem isn&#x27;t the tools. It&#x27;s using AI to replace human judgment instead of sharpen it. Candidates can smell the bot. And what they smell…</p>
+<div class="pfoot small mute"><span>7 reactions · 2 comments</span><a href="https://www.linkedin.com/posts/abuzard_talentacquisition-candidateexperience-recruiteroutreach-activity-7470122845801631745-qh7j" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LG</span><div><b>Luis Garma</b><span class="small mute">Board Chair &amp; Independent Director</span><span class="small mute">2026-09-30</span></div></div>
+<p class="ptext">…arguing about whether AI is good enough. I&#x27;m not sure that&#x27;s the right question. Last week, an executive recruiter emailed me about a board seat. <mark>At the bottom of the message, still there, were the instructions he&#x27;d given his AI: &quot;Above is his response — acknowledge it and let him know that I am an independent recruiter.&quot; He forgot to delete the prompt.</mark> I didn&#x27;t feel superior reading it. I felt recognition. His mistake wasn&#x27;t using AI. It was sending what the AI gave him without reading it.…</p>
+<div class="pfoot small mute"><span>13 reactions · 1 comments</span><a href="https://www.linkedin.com/posts/luisgarma_ai-leadership-technology-activity-7511020973870170112-GFIy" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">IS</span><div><b>Irina S.</b><span class="small mute">Attorney Headhunter @ Douglas Scott Global Recruitment</span><span class="small mute">2026-08-13</span></div></div>
+<p class="ptext">… <mark>If your recruitment message could be sent to 100 people, don&#x27;t be surprised when nobody replies.</mark> I spoke with a candidate this week who had been inundated with LinkedIn messages about the same opportunity. Most followed a familiar formula: ✅ Generic…</p>
+<div class="pfoot small mute"><span>20 reactions · 0 comments</span><a href="https://www.linkedin.com/posts/irinastelmaka_recruitment-recruitmentlife-candidateexperience-activity-7493675975675777024-8UGO" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LB</span><div><b>Lorenz Blaskowitz</b><span class="small mute">AlBab Group</span><span class="small mute">2026-10-29</span></div></div>
+<p class="ptext">…📩 Recruitment is about matching people with the right opportunities. So why are so many recruiters getting it wrong? <mark>My LinkedIn inbox keeps filling up with recruitment messages for positions that have absolutely nothing to do with my professional profile. The irony? My profile clearly states my current employment, professional background, experience, languages and areas of expertise.</mark> Yet the messages keep coming. 🤦‍♂️ I&#x27;m not talking about one isolated message. I&#x27;m talking about repeated, generic approaches that clearly show nobody has taken…</p>
+<div class="pfoot small mute"><span>2 reactions · 1 comments</span><a href="https://www.linkedin.com/posts/lorenzreuae_recruitment-hr-professionalism-activity-7521518335742689282-sTAC" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+<p class="small mute" style="margin-top:8px">Real public posts. Only the yellow part is the quote; each card links to the full post.</p>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>The same message for everyone costs you replies from people who fit</h2><p class="mute">Writing each message by hand takes too long. So most candidates get the same message, and many of the right people do not answer.</p></div>
+<div class="cards2">
+<div><h3>AI messages sound like AI</h3><p class="mute">Candidates see the AI voice at once and stop reading.</p></div>
+<div><h3>Nobody has time to look into each person</h3><p class="mute">So the message says nothing about the person who reads it.</p></div>
+<div><h3>Old or wrong facts ruin the message</h3><p class="mute">A message about a job the person already left ends the talk before it starts.</p></div>
+<div><h3>Writing each message by hand takes too long</h3><p class="mute">With many people to reach, recruiters fall back on one template.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From the same message for everyone to a personal message for each candidate</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Every candidate gets the same message.</td><td>Candidates get a message about their own work.</td></tr>
+<tr><td>AI drafts sound like AI.</td><td>Each draft sounds like the recruiter who sends it.</td></tr>
+<tr><td>Nobody has time to read each person's posts.</td><td>Each draft uses what the person shares in public, and shows its sources.</td></tr>
+<tr><td>A message names a job the person already left.</td><td>The current job is checked before the draft is written.</td></tr>
+<tr><td>Recruiters fix the same things in every draft.</td><td>Each edit a recruiter makes improves the next drafts.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint" id="how"><span class="n">5</span><span class="lab">How it works</span>
+<h2>A personal message for each candidate, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Learn the voice</h3><p class="mute">We learn how each recruiter writes, from the messages they sent before.</p></div>
+<div><h3>Research the person</h3><p class="mute">Each candidate's public posts and profile are read. Their current job is checked.</p></div>
+<div><h3>Draft</h3><p class="mute">Your recruiter gets a draft in their own voice, with the sources it is based on.</p></div>
+<div><h3>Learn from edits</h3><p class="mute">Your recruiter edits the draft. Each edit makes the next drafts closer to how they write.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the way each recruiter writes</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: past messages</div><div class="eyebrow">Your team provides</div><p>Messages your recruiters sent before, your open jobs, and access to your ATS or CRM.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: voice</div><div class="eyebrow">We build</div><p>A custom outreach solution calibrated to each recruiter's voice. We tune it to your jobs, markets and rules, and test it on your past messages until the drafts sound like your recruiters.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters edit the drafts. Each edit makes the next drafts better. We keep the solution up to date. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your recruiters get personal drafts inside the tools they already use</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">Candidate's public posts<br><span class="small mute">and profile</span></div><span>+</span>
+<div class="node">ATS or CRM<br><span class="small mute">your shortlist</span></div><span>+</span>
+<div class="node">Recruiter's past messages<br><span class="small mute">their voice</span></div><span>→</span>
+<div class="node mid"><b>Your AI assistant</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">Your recruiter<br><span class="small mute">a draft with sources, to edit</span></div>
+</div>
+<div class="chips"><span class="chip">+ Each recruiter's own voice</span><span class="chip">+ Research on the person, with a current job check</span><span class="chip">+ Drafts with sources</span><span class="chip">+ Learns from edits</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each voice is tuned for one recruiter.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Personal candidate messages with a personal touch, without spending a ton of time on them</h2><p class="mute">What gets better for each person involved.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">Your recruiters</div><h3>Send personal messages without writing each one from zero</h3></div>
+<div><div class="eyebrow">Your candidates</div><h3>Get a message about their own work, in the voice of a real recruiter</h3></div>
+<div><div class="eyebrow">You, as Head of TA or agency owner</div><h3>Get a personal touch on your team's messages, without a ton of extra time</h3></div>
+<div><div class="eyebrow">Each recruiter on your team</div><h3>Keeps their own voice in every message</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> Your recruiter can get two versions of a draft, each with its sources, and pick the one that fits.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Not every person has much public information. Then the draft is short and says only what the profile shows. Your recruiter reads and edits every draft.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: drafts for made-up candidates, with their sources</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant. I use <span class="blank"></span> AI tools I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What recruiting leaders ask before they send personal messages to candidates</h2><p class="mute small">On an agency-first page: "What agency owners ask before …", with that page's outcome.</p></div>
+<div>
+<details open><summary>Will the messages still sound like AI?</summary><p class="mute">The drafts are tuned to each recruiter's voice, from the messages they sent before. Each edit brings the next drafts closer to how that recruiter writes.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your outreach solution around the place where the work happens. No new login, no new screen to learn, and <a href="03-ats-and-ai-in-house.html">your ATS</a> stays the place where your candidates are kept.</p></details>
+<details><summary>What if a candidate has changed jobs?</summary><p class="mute">The current job is checked for each person before the draft is written.</p></details>
+<details><summary>What if a candidate has almost nothing online?</summary><p class="mute">Then the draft is short and says only what the profile shows. Your recruiter adds the rest.</p></details>
+<details><summary>Does each recruiter keep their own voice?</summary><p class="mute">Yes. The voice is tuned for each recruiter on their own.</p></details>
+<details><summary>May we use candidates' public posts and our recruiters' past messages for this?</summary><p class="mute">It depends on your data terms, your AI assistant's plan and the rules in your country. We check them with you before we start.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Let each recruiter reach candidates in their own voice</h2>
+<p class="mute">Talk with Viktor about how your team reaches out to candidates today. You leave the call with the first steps for your team. Before the call, you answer 3 short questions: team size, ATS and the jobs you hire for.</p>
+<span class="btn solid">Send each candidate a personal message, in less time</span>
+<p class="small mute">Button rule: every button on a page names the outcome of that page, as an action, in other words than the headline. Header: short form. Top and end: full form. It leads to the booking page.</p>
+<p class="small mute" style="margin-top:8px">Optional second action here. On candidate sourcing: "Try it yourself on sengi.ai".</p>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a></h3><p class="mute small">Find the people who fit, with proof.</p></div>
+<div class="box"><h3><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a></h3><p class="mute small">Your AI assistant reads and updates your ATS.</p></div>
+<div class="box"><h3><a href="06-team-ai-workflows.html">How your team works with AI</a></h3><p class="mute small">Your best recruiter's way of working, for the whole team.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+<p class="note">Changes against the outline: block 6 (the demo) moved into the top of the page, on the right. Block 8 moved up, right after "How it works". Block 10 (honest limits) is a strip under block 9. Block 9 now shows outcomes per person; the things the team keeps move to the how-we-work page. Block 7 on this page starts from the three sources of a message and ends at the recruiter, because the drafts go to the recruiter to edit. The demo shows 3 example rows, so the honest limit (little public information) is visible. Patterns taken from hyreflow: demo beside the headline, give / build / run in 3 columns, title left with 4 cards right. From ColdIQ: Viktor's photo and a personal "with me" call to action.</p>
+
+<script>{
+const f=document.getElementById('frame'),bd=document.getElementById('bd'),bp=document.getElementById('bp');
+function set(p){f.classList.toggle('phone',p);bd.setAttribute('aria-pressed',String(!p));bp.setAttribute('aria-pressed',String(p))}
+const car=document.getElementById('car');
+const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});
+bd.addEventListener('click',()=>set(false));bp.addEventListener('click',()=>set(true));
+}</script>
+</body>
+</html>

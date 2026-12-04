@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Page Layout</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html" aria-current="page">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html" aria-current="page">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI skills to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
+<style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style>
+<div class="top">
+<div><h1>Challenge page layout, no design system</h1><p>Example: Inbound application screening, rewritten from Viktor's interview answers of 4 Dec. Grey boxes are places for images. The numbers match the 15 blocks of the outline. Headline rule: each headline states the outcome in the reader's words, high level, with no sales tone. If a block promises something, the headline names it.</p></div>
+<div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Keep fake applicants out</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › Inbound application screening</div>
+<h2>Only real applicants who fit the role get to your TA team.</h2>
+<p class="mute">Fake CVs, bots and people who apply many times are taken out before your team looks. When a case is not clear, a recruiter gets it, with the reason.</p>
+<p><b>For in-house recruiting teams and recruitment agencies with 3 or more recruiters that get many applications to their job ads.</b></p>
+<span class="btn solid">Keep fake applicants away from your team</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with your ATS and with any AI assistant your team uses.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>linked to your ATS</span></div>
+<div class="msg">Check today's new applications for the Senior Payroll Specialist job in Munich.</div>
+<div class="step"><span>New applications from the ATS</span><span>312</span></div>
+<div class="step"><span>Fake, bot or applied many times</span><span>244</span></div>
+<div class="step"><span>Lives abroad, job is on-site</span><span>21</span></div>
+<div class="step"><span>Real and a fit: ready for your team</span><span>38</span></div>
+<div class="step"><span>Not clear: sent to a recruiter</span><span>9</span></div>
+<div class="row"><b>Lena Hoffmann</b>Applied 3 weeks ago as "M. Schulz" with a different CV. Same phone number, same jobs.</div>
+<div class="row"><b>Jonas Krüger · not clear</b>His CV says 6 years at a payroll firm. His public profile says 1 year. A recruiter will check.</div>
+<p class="small mute" style="margin:0 12px 10px">Example with made-up people and numbers.</p>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>AI-written CVs and mass applications now flood every recruiting team</h2><div class="carnav"><button type="button" id="cprev" aria-label="Previous posts">←</button><button type="button" id="cnext" aria-label="Next posts">→</button></div></div>
+<div class="car" id="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">AP</span><div><b>Abbey Phillips</b><span class="small mute">Currently on Maternity Leave Through Jan 2027</span><span class="small mute">2026-02-10</span></div></div>
+<p class="ptext">…dishonest about your skills and experience. One candidate even claimed to work for our parent company…checked our system only to find they’ve never worked here. <mark>In this age of AI, identity spoofing, and resume inflation, the real candidate pool is being drowned out by people who aren’t who they say they are.</mark> And this is a major reason why hiring teams take so long to respond. We are spending so much time separating real candidates from fake…</p>
+<div class="pfoot small mute"><span>349 reactions · 151 comments</span><a href="https://www.linkedin.com/posts/abbey-rose-phillips_i-really-hate-to-keep-beating-this-drumbut-activity-7427054975203069955-gLQ9" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">KP</span><div><b>Kate Picciano</b><span class="small mute">VP Human Resources</span><span class="small mute">2026-05-21</span></div></div>
+<p class="ptext">…help review and score candidates. Recently, we added their identity checker. Out of those 2,000 applications? Over 750 had a high likelihood of being fake. <mark>This is unbelievably frustrating. I&#x27;m spending hours trying to figure out who&#x27;s even real. It&#x27;s dystopian—my grandmother would never believe that robots are applying to my jobs.</mark> Here&#x27;s what real candidates need to know: Use AI to help you edit your resume and strengthen bullet points, but don&#x27;t use AI software to…</p>
+<div class="pfoot small mute"><span>36 reactions · 4 comments</span><a href="https://www.linkedin.com/posts/kpicciano_we-recently-recruited-for-a-data-analyst-activity-7463227166646824960-bb5s" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">TT</span><div><b>Tiffany (Tran) Chen</b><span class="small mute">Talent @ Anrok</span><span class="small mute">2026-12-02</span></div></div>
+<p class="ptext">…and out comes a resume that checks every box. Do that a few hundred times per role and every applicant looks like a perfect fit. <mark>I don&#x27;t blame anyone. The tools are just really good. But now I&#x27;m stuck trying to figure out who&#x27;s actually qualified.</mark> Interview all 300? Have another AI rank the AI-written resumes? From where I sit, things are already shifting: → Agents like Jack &amp; Jill are…</p>
+<div class="pfoot small mute"><span>101 reactions · 42 comments</span><a href="https://www.linkedin.com/posts/tiffanytranchen_i-dont-think-job-postings-will-be-around-activity-7533938192438169605-Ojkf" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">PR</span><div><b>Paul Ruggero</b><span class="small mute">Principal Global Technical/GTM Recruiter and Sourcer</span><span class="small mute">2026-12-03</span></div></div>
+<p class="ptext">…Morning thought of the day: Please folks, for the love of all that is holy, put up a picture of yourself on Linkedin. <mark>I get so many fake applications nowadays I have to play detective to figure out if the person i am talking to is an actual person, it&#x27;s really kinda crazy.</mark> People are looking for profiles without pics to impersonate. Don&#x27;t let someone else steal your background! On the flipside fake recruiters too need to just…</p>
+<div class="pfoot small mute"><span>19 reactions · 9 comments</span><a href="https://www.linkedin.com/posts/paul-ruggero_morning-thought-of-the-day-please-folks-activity-7534281434807746560-7uJL" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">CM</span><div><b>Clara Moretti-Parker</b><span class="small mute">Global Head of Talent @ Vitesse</span><span class="small mute">2026-12-03</span></div></div>
+<p class="ptext">…notebook 🤓😂 Here&#x27;s what I come back with: 📈 Applications are up nearly 4x. 38 applications for a role two years ago to 140 today. <mark>I personally have found I am x10 busier and hiring less - AI is writing CVs and perfecting applications so everyone looks perfect for the role.</mark> This means more interviews with leaner talent teams, and harder to find the perfect match. AI isn&#x27;t the resolution to volume because then it&#x27;s AI…</p>
+<div class="pfoot small mute"><span>46 reactions · 12 comments</span><a href="https://www.linkedin.com/posts/clara-moretti-parker-926104a9_yesterday-i-spent-the-day-with-45-talent-activity-7534195652302667778-MlxI" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">AR</span><div><b>Anton Roe</b><span class="small mute">I solve problems by creating Talent Solutions</span><span class="small mute">2026-03-09</span></div></div>
+<p class="ptext">…Real life footage of Recruiters in 2026 trying to manage their ad response… <mark>AI hasn’t eased the workload. In many cases, it has multiplied it.</mark> It’s now common to see 500+ applications for a single role. Why? Because AI had made it increasingly easy for job seekers to apply for…</p>
+<div class="pfoot small mute"><span>129 reactions · 80 comments</span><a href="https://www.linkedin.com/posts/talentsolutions_real-life-footage-of-recruiters-in-2026-trying-activity-7436878493508009984-QJIB" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">KT</span><div><b>Kristjana Thorarinsdottir</b><span class="small mute">Talent Director at Tribe.xyz</span><span class="small mute">2026-06-11</span></div></div>
+<p class="ptext">…Can we stop treating application volume like a win? More applicants ≠ better pipeline. In 2026, it usually means the exact opposite. <mark>The flood of AI assisted, one click applications has completely broken the top of the funnel.</mark> Resumes no longer differentiate. Sifting has replaced sourcing. Recruiters are drowning in &#x27;maybe&#x27;. And here is the kicker: While talent teams are buried under thousands…</p>
+<div class="pfoot small mute"><span>17 reactions · 1 comments</span><a href="https://www.linkedin.com/posts/kristjana-thorarinsdottir-290112113_can-we-stop-treating-application-volume-like-activity-7470740925242138624-1xuy" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">NL</span><div><b>Nicole Leonard</b><span class="small mute">Technology Recruiting</span><span class="small mute">2026-10-20</span></div></div>
+<p class="ptext">…Recruiters, there&#x27;s an application trend worth paying attention to. <mark>I&#x27;ve recently noticed an increasing number of applicants whose email addresses in the ATS don&#x27;t match the email addresses listed on their resumes.</mark> The common denominator? The application email addresses all end in @my-privatemail.com. After looking into it, this appears to be connected to third-party job application automation…</p>
+<div class="pfoot small mute"><span>13 reactions · 5 comments</span><a href="https://www.linkedin.com/posts/lnicoleleonard_talentacquisition-recruiting-airecruiting-activity-7518324293169176576-KMX9" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">GK</span><div><b>Geri Kalinsky</b><span class="small mute">SVP, Global Talent Acquisition and Internal Mobility at Warner Music G</span><span class="small mute">2026-11-17</span></div></div>
+<p class="ptext">…years, the goal was simple: make applying for jobs as fast as possible. One click, autofill, done. Then AI tools and automated apply-bots showed up. <mark>Now, one person can apply to hundreds of jobs before lunchtime. Recruiters are drowning in resumes, and job seekers feel like their applications vanish into a black hole.</mark> The issue isn’t getting people to apply anymore—it’s knowing who genuinely cares and understanding the candidate’s actual intent. When anyone can submit a flawless, AI-polished…</p>
+<div class="pfoot small mute"><span>11 reactions · 4 comments</span><a href="https://www.linkedin.com/posts/gerikalinsky_talentacquisition-recruiting-candidateexperience-activity-7528468845284581376-t8Jq" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+<p class="small mute" style="margin-top:8px">Real public posts. Only the yellow part is the quote; each card links to the full post.</p>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>The flood leaves your team no time for the good candidates</h2><p class="mute">Hours go into reading fakes. Little time is left to talk to the right people and give them a personal touch.</p></div>
+<div class="cards2">
+<div><h3>The ATS filter lets fakes through</h3><p class="mute">Bots and made-up CVs still land in the list. Someone has to read them.</p></div>
+<div><h3>People who fit get thrown out</h3><p class="mute">A filter that looks for words skips people whose CV looks different.</p></div>
+<div><h3>ChatGPT gives a different answer each time you ask</h3><p class="mute">Paste the same CVs twice and you get two different lists.</p></div>
+<div><h3>Your ATS does not check if the CV is true</h3><p class="mute">A made-up job history looks fine on paper. So do new CVs from the same person.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From digging through AI-generated application noise to talking with the right people</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Recruiters read hundreds of applications by hand.</td><td>Recruiters see real people who fit, plus a few cases to check.</td></tr>
+<tr><td>A made-up CV looks as good as a real one.</td><td>Each CV is checked against what the web shows about the person.</td></tr>
+<tr><td>The same person applies again and again with new CVs.</td><td>People who apply again and again under new names are caught.</td></tr>
+<tr><td>The filter throws out people who fit but have odd CVs.</td><td>People who fit stay in, even with odd CVs. Only fakes and clear misfits are left out.</td></tr>
+<tr><td>Nobody knows why someone was left out.</td><td>Each result and its reason are saved in your ATS or CRM.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint" id="how"><span class="n">5</span><span class="lab">How it works</span>
+<h2>Real people who fit the role reach your team, in four steps</h2>
+<div class="g4 steps" style="margin-top:18px">
+<div><h3>Collect</h3><p class="mute">New applications come in from your ATS, with the job each person applied for.</p></div>
+<div><h3>Check</h3><p class="mute">Each application is checked against the web, earlier applications and look-alike ones. Then it is checked against the job.</p></div>
+<div><h3>Sort</h3><p class="mute">People who fit go to your team. Fakes and clear misfits are set aside. Unclear cases go to a recruiter.</p></div>
+<div><h3>Save</h3><p class="mute">Each result and its reason goes back into your ATS or CRM.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the way it already hires</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: jobs + ATS</div><div class="eyebrow">Your team provides</div><p>Your open jobs, access to your ATS, your own rules for who fits, and fake applications you have seen.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>Checks made for your team. We tune them to your jobs, markets and rules, and test them on your past applications until they match how your recruiters decide.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters look at the cases that are not clear. Their decisions help us tune the checks further. We keep them up to date as new kinds of fakes appear. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your recruiters get the real applicants inside the tools they already use</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">ATS<br><span class="small mute">new applications</span></div><span>→</span>
+<div class="node mid"><b>Your AI assistant</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">ATS or CRM<br><span class="small mute">results and reasons</span></div>
+</div>
+<div class="chips"><span class="chip">+ Fake CV check</span><span class="chip">+ Repeat applicant check</span><span class="chip">+ Look-alike application check</span><span class="chip">+ Clear misfit filter</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each check is set up for your jobs.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Your team stops wasting time on people with made-up CVs and experience</h2><p class="mute">What gets better for each person on your side.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">Your recruiters</div><h3>Spend their day with real candidates</h3></div>
+<div><div class="eyebrow">Your hiring managers</div><h3>Meet far fewer fake candidates</h3></div>
+<div><div class="eyebrow">You</div><h3>Handle the flood of fake and AI-written applications with the team you have</h3></div>
+<div><div class="eyebrow">Your works council and lawyers</div><h3>Can trace every decision back to its reason</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> What the checks learn about each real applicant goes back into <a href="03-ats-and-ai-in-house.html">your ATS</a> or CRM. Your recruiters know more about the person before the first call.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> When a case is not clear, a recruiter gets it, with the reason. A fake with a clean public record can still get through, so the interview stays.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: the check on a made-up job, with made-up applicants</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant. I use <span class="blank"></span> AI tools I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What recruiting leaders ask before they filter out fake applications</h2><p class="mute small">On an agency-first page: "What agency owners ask before …", with that page's outcome.</p></div>
+<div>
+<details open><summary>Will it throw out people who fit but have odd CVs?</summary><p class="mute">No. People who fit stay in, even with odd CVs. Only fakes and clear misfits, like someone who lives too far away, are left out. Anything not clear goes to a recruiter.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your hiring tools around the place where the work happens. No new login, no new screen to learn, and your ATS stays the place where results are saved.</p></details>
+<details><summary>Our ATS already has an AI filter. Why add this?</summary><p class="mute">These checks add two things most ATS filters miss: a CV that does not match the person, and the same person under a new name.</p></details>
+<details><summary>Is this allowed under the EU AI Act?</summary><p class="mute">The AI Act sees AI that picks job candidates as high risk. A person can always check a result and sees every unclear case. We set it up so records are kept and candidates are told.</p></details>
+<details><summary>Can our candidate data go into ChatGPT?</summary><p class="mute">Yes, with the right business account. We check your plan and its data terms before we start.</p></details>
+<details><summary>What does our works council need?</summary><p class="mute">A clear description of what is checked and what a person decides. We write it with you.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Spend your team's time on real candidates</h2>
+<p class="mute">Talk with Viktor about your jobs and your ATS. You leave the call with the first steps for your team. Before the call, you answer 3 short questions: team size, ATS and the jobs you hire for.</p>
+<span class="btn solid">Keep fake applicants away from your team</span>
+<p class="small mute">Button rule: every button on a page names the outcome of that page, as an action, in other words than the headline. Header: short form. Top and end: full form. It leads to the booking page.</p>
+<p class="small mute" style="margin-top:8px">Optional second action here. On candidate sourcing: "Try it yourself on sengi.ai".</p>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a></h3><p class="mute small">Hire people who know how to work with AI.</p></div>
+<div class="box"><h3><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a></h3><p class="mute small">Your AI assistant reads and updates your ATS.</p></div>
+<div class="box"><h3><a href="06-team-ai-workflows.html">How your team works with AI</a></h3><p class="mute small">Your best recruiter's way of working, for the whole team.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+<p class="note">Changes against the outline: block 6 (the demo) moved into the top of the page, on the right. Block 8 moved up, right after "How it works". Block 10 (honest limits) is a strip under block 9. Block 9 now shows outcomes per person; the things the team keeps move to the how-we-work page. Patterns taken from hyreflow: demo beside the headline, give / build / run in 3 columns, title left with 4 cards right. From ColdIQ: Viktor's photo and a personal "with me" call to action.</p>
+
+<script>{
+const f=document.getElementById('frame'),bd=document.getElementById('bd'),bp=document.getElementById('bp');
+function set(p){f.classList.toggle('phone',p);bd.setAttribute('aria-pressed',String(!p));bp.setAttribute('aria-pressed',String(p))}
+const car=document.getElementById('car');
+const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});
+bd.addEventListener('click',()=>set(false));bp.addEventListener('click',()=>set(true));
+}</script>
+</body>
+</html>

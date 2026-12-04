@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Page Layout</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html" aria-current="page">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI skills to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html" aria-current="page">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
+<style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style><style>.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.phone .g5{grid-template-columns:minmax(0,1fr)}@media(max-width:760px){.g5{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="top">
+<div><h1>Challenge page layout, no design system</h1><p>Example: How your team works with AI, written from Viktor's interview answers of 4 Dec. Grey boxes are places for images. The numbers match the 15 blocks of the outline. Headline rule: each headline states the outcome in the reader's words, high level, with no sales tone. If a block promises something, the headline names it.</p></div>
+<div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="nav"><b>Practical AI Leadership</b><span class="links"><span>Challenges ▾</span><span>How we work</span><span>Resources</span><span>About</span><span>DE</span></span><span class="btn solid" style="margin:0">Share your team's way of working</span></div>
+
+<!-- 1 + 6 -->
+<section class="sec hero"><span class="n">1 + 6</span><span class="lab">Top of the page · demo on the right</span>
+<div class="g2">
+<div>
+<div class="crumb">Challenges › How your team works with AI</div>
+<h2>Your whole team works with AI the same way, and some repeated work goes to AI agents.</h2>
+<p class="mute">We turn how your team works into AI skills: saved instructions that everyone on the team shares. When someone is on vacation, a colleague takes over with the same skills, so vacation handovers stop being a problem.</p>
+<p><b>For in-house recruiting teams and recruitment agencies with 3 or more recruiters, where each person uses AI in their own way.</b></p>
+<span class="btn solid">Give every recruiter your team's best way of working</span><span class="btn">See how it works</span>
+<p class="small mute" style="margin-top:10px">Works with your ATS and with any AI assistant your team uses.</p>
+</div>
+<div class="chat">
+<div class="bar"><span>Your AI assistant</span><span>with your team's skills</span></div>
+<div class="msg">I cover Tom's jobs this week while he is on vacation. Use our candidate report skill on his interview with Sara Weber for the Key Account Manager job in Munich.</div>
+<div class="step"><span>Team skill used</span><span>Candidate report</span></div>
+<div class="step"><span>Interview notes read</span><span>1 call</span></div>
+<div class="step"><span>Open points for you to judge</span><span>1</span></div>
+<div class="step"><span>Report in your team's format</span><span>1 page</span></div>
+<div class="row"><b>Sara Weber · Key Account Manager</b>Won 4 new clients last year and gave numbers for each. Knows the retail market well.</div>
+<div class="row"><b>Open point for you to judge</b>The interview did not show her German level. You decide if she goes to the hiring manager.</div>
+<p class="small mute" style="margin:0 12px 10px">Example with made-up people and numbers.</p>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="sec tint"><span class="n">2</span><span class="lab">Sound familiar? · real posts</span>
+<div class="carhead"><h2>Leaders push for AI, and each recruiter is left to figure it out alone</h2><div class="carnav"><button type="button" id="cprev" aria-label="Previous posts">←</button><button type="button" id="cnext" aria-label="Next posts">→</button></div></div>
+<div class="car" id="car" tabindex="0">
+<article class="post"><div class="ph-head"><span class="av">LK</span><div><b>Lina Kuklyte</b><span class="small mute">Organisational Architect</span><span class="small mute">2026-11-24</span></div></div>
+<p class="ptext">…ask people to use AI. And then we don&#x27;t give them the tools. 🤔 In my conversations with companies, I sometimes see the same picture: <mark>they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.</mark> So who is responsible? Should we wait for people to ask for the tools they need? Or should management provide them, together with training? My…</p>
+<div class="pfoot small mute"><span>50 reactions · 0 comments</span><a href="https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">LG</span><div><b>Luci Gomes</b><span class="small mute">Global Talent Executive</span><span class="small mute">2026-04-01</span></div></div>
+<p class="ptext">…A few years ago <mark>I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.</mark> My best recruiters took the output the tool generated and immediately started asking better questions. Why is this candidate ranked here? What’s the tool not…</p>
+<div class="pfoot small mute"><span>44 reactions · 9 comments</span><a href="https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">JV</span><div><b>Jeroen Van Ermen</b><span class="small mute">Founder @ Talent Business Partners</span><span class="small mute">2026-05-29</span></div></div>
+<p class="ptext">…the same answer: building trust and deepening relationships with clients and candidates. The recruiter isn’t going away. The recruiter is moving up the value chain. <mark>But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.</mark> Behaviour change is the hardest line item in any AI rollout.…</p>
+<div class="pfoot small mute"><span>57 reactions · 4 comments</span><a href="https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">BF</span><div><b>Brian Fink</b><span class="small mute">Global Technology Recruiter</span><span class="small mute">2026-07-17</span></div></div>
+<p class="ptext">…Who&#x27;s actually winning the AI adoption race inside companies? The C-suite? Thriving. Junior staff? Dramatic productivity gains. The managers in between? Drowning. <mark>Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.</mark> Harvard Business Review studied consultants. They could have been describing your recruiting org. Because recruiting is the only function taking AI fire from BOTH sides…</p>
+<div class="pfoot small mute"><span>20 reactions · 9 comments</span><a href="https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">DM</span><div><b>Dhiraj Mishra</b><span class="small mute">Global TA Manager</span><span class="small mute">2026-09-22</span></div></div>
+<p class="ptext">… <mark>A recruiter on a team I once worked with quietly stopped using the AI screening tool the company had rolled out. Not because it didn&#x27;t work.</mark> Because she was scared to ask how it worked, in case it made her look like she didn&#x27;t already know. So she went back to…</p>
+<div class="pfoot small mute"><span>2 reactions · 0 comments</span><a href="https://www.linkedin.com/posts/dhiraj-mishra-_talentacquisition-recruitment-aiadoption-activity-7508044711765504000-XlvM" target="_blank" rel="noopener">View the post</a></div></article>
+<article class="post"><div class="ph-head"><span class="av">CF</span><div><b>Chris Friend (Assoc CIPD)</b><span class="small mute">Global Talent Acquisition Architect</span><span class="small mute">2026-10-07</span></div></div>
+<p class="ptext">…Most AI adoption plans measure tool usage. The ones that work measure capability. 🎯 Licences issued and prompts run tell you a team is busy. <mark>They say nothing about whether a new Talent Partner can produce a strong brief, shortlist or candidate summary in their first month without help from the one colleague who knows the trick.</mark> …</p>
+<div class="pfoot small mute"><span>1 reactions · 0 comments</span><a href="https://www.linkedin.com/posts/cfriendta_most-ai-adoption-plans-measure-tool-usage-activity-7513504720829968384-YQcz" target="_blank" rel="noopener">View the post</a></div></article>
+</div>
+<p class="small mute" style="margin-top:8px">Real public posts. Only the yellow part is the quote; each card links to the full post.</p>
+</section>
+
+<!-- 3 -->
+<section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
+<div class="g2a">
+<div><h2>Your team loses hours on work that one person already solved</h2><p class="mute">When that person is away, the team has to work it out again.</p></div>
+<div class="cards2">
+<div><h3>General AI tools do not know how your team works</h3><p class="mute">ChatGPT does not know your process or your report format. Each recruiter explains it again, every time.</p></div>
+<div><h3>Good prompts belong to nobody</h3><p class="mute">The best prompt sits in one person's chat. Nobody keeps it up to date or shares it with the team.</p></div>
+<div><h3>Nobody can show what AI changed</h3><p class="mute">No one tracks who uses AI or what it changes in the team's work.</p></div>
+<div><h3>Recruiters are not shown how</h3><p class="mute">Tools are bought, but recruiters do not learn to use them on their own tasks.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
+<h2>From everyone using AI their own way to one way the whole team shares</h2>
+<table style="margin-top:12px">
+<tr><th>Before</th><th>After</th></tr>
+<tr><td>Each recruiter writes their own prompts.</td><td>The whole team uses the same shared AI skills.</td></tr>
+<tr><td>Good ways of working stay in one person's head.</td><td>How your team works is written into skills that everyone can use.</td></tr>
+<tr><td>A vacation means a long handover.</td><td>A colleague takes over the work with the same skills.</td></tr>
+<tr><td>Repeated tasks are done by hand, every time.</td><td>Some repeated tasks are handed to AI agents. People judge the results.</td></tr>
+<tr><td>Tools are bought, but recruiters do not learn them on their own tasks.</td><td>Recruiters learn the skills on their own tasks.</td></tr>
+</table>
+</section>
+
+<!-- 5 -->
+<section class="sec tint" id="how"><span class="n">5</span><span class="lab">How it works</span>
+<h2>One standard way of working for your whole team, in five steps</h2>
+<div class="g4 g5 steps" style="margin-top:18px">
+<div><h3>Map</h3><p class="mute">We find the repeated work in your team. We start with one area.</p></div>
+<div><h3>Extract</h3><p class="mute">We write down how your team does this work today, in its own words and steps.</p></div>
+<div><h3>Build</h3><p class="mute">We turn it into shared AI skills and test them on your team's real tasks.</p></div>
+<div><h3>Roll out</h3><p class="mute">We train your team on its own tasks, so every recruiter works the same way.</p></div>
+<div><h3>Improve</h3><p class="mute">We keep making the skills better as your team uses them. When one area works, we add the next.</p></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
+<h2>Built with your team, around the way it already works</h2>
+<div class="cols3" style="margin-top:18px">
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team + tasks</div><div class="eyebrow">Your team provides</div><p>Time with your recruiters, examples of their work, and the tasks they repeat every week.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: skill</div><div class="eyebrow">We build</div><p>AI skills made for your team. We tune them to your jobs, markets and rules, and test them on your past work against your recruiters' decisions.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>Recruiters use the skills in their daily work and judge every result. Their decisions help us tune the skills further. We keep the skills up to date. <u>How we work</u></p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec tint"><span class="n">7</span><span class="lab">Same picture on every challenge page</span>
+<p class="eyebrow" style="text-align:center">Where this sits in your recruiting stack</p><h2 style="text-align:center">Your team's way of working lives in the AI assistant it already uses</h2>
+<div class="stack" style="margin-top:20px">
+<div class="node">Your team's know-how<br><span class="small mute">chats, calls and documents</span></div><span>→</span>
+<div class="node mid"><b>Your AI assistant</b><br><span class="small mute">any one your team uses</span></div><span>→</span>
+<div class="node">Shared skills<br><span class="small mute">every recruiter uses them, plus a company brain if needed</span></div>
+</div>
+<div class="chips"><span class="chip">+ Process map</span><span class="chip">+ Shared, tested AI skills</span><span class="chip">+ Team training on your own tasks</span><span class="chip">+ Company brain (if needed)</span></div>
+<p class="mute" style="text-align:center;margin-top:12px">Each skill is built for how your team works.</p>
+</section>
+
+<!-- 9 + 10 -->
+<section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
+<div class="g2a">
+<div><h2>Work goes on in your team's standard way, even when someone is on vacation</h2><p class="mute">What gets better for each person on your side.</p></div>
+<div class="cards2">
+<div><div class="eyebrow">Your recruiters</div><h3>Hand some repeated tasks to AI agents</h3></div>
+<div><div class="eyebrow">A recruiter who covers for a colleague</div><h3>Takes over the work with the same skills</h3></div>
+<div><div class="eyebrow">You</div><h3>See your whole team work the same, standard way</h3></div>
+<div><div class="eyebrow">Your hiring managers or clients</div><h3>Get the same standard of work from every recruiter</h3></div>
+</div>
+</div>
+<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> If your team needs it, we also build a company brain: every call, client note and candidate note in one place, so your AI assistant can search them.</div>
+<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> People judge every result. We start small, with one area of your work, and add more only when it works.</div>
+</section>
+
+<!-- 11 -->
+<section class="sec tint"><span class="n">11</span><span class="lab">Proof</span>
+<div class="g2">
+<div class="ph" style="height:260px">Screenshot: a shared team skill at work, with made-up people and data</div>
+<div><div class="avatar">photo</div>
+<h2>Built by an AI engineer with 18 years in tech</h2>
+<p class="mute">I also built sengi.ai, a search tool recruiters use in their AI assistant. I use <span class="blank"></span> AI skills I built in my own daily work.</p>
+<p><u>About Viktor</u></p></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
+<div class="g2a">
+<div><h2>What recruiting leaders ask before they give their whole team one way of working with AI</h2><p class="mute small">On an agency-first page: "What agency owners ask before …", with that page's outcome.</p></div>
+<div>
+<details open><summary>Our recruiters already use ChatGPT. Why do we need this?</summary><p class="mute">Today each person uses it in their own way, and the best prompts stay with one person. Shared skills give the whole team the same way of working.</p></details>
+<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your team's AI skills around the place where the work happens. No new login, no new screen to learn, and your ATS stays the place where results are saved.</p></details>
+<details><summary>Do we have to change everything at once?</summary><p class="mute">No. We start small, with one area of your work. We add more only when it works.</p></details>
+<details><summary>Our team is not good with AI yet. Will this work for us?</summary><p class="mute">We <a href="08-ai-upskilling-for-recruiters.html">train your team</a> on its own tasks. People learn the skills on the work they do every week.</p></details>
+<details><summary>Will AI decide about our candidates?</summary><p class="mute">No. AI agents take over some repeated tasks. People judge every result.</p></details>
+<details><summary>Can our candidate data go into our AI assistant?</summary><p class="mute">It depends on your AI assistant's plan and its data terms. We check them with you before we start.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
+<div class="cta"><div class="avatar">photo</div>
+<h2>Hand some repeated work to AI agents, with your whole team on one standard</h2>
+<p class="mute">Talk with Viktor about the work your team repeats most. On the call, we find the first area to start with. Before the call, you answer 3 short questions: team size, ATS and the jobs you hire for.</p>
+<span class="btn solid">Give every recruiter your team's best way of working</span>
+<p class="small mute">Button rule: every button on a page names the outcome of that page, as an action, in other words than the headline. Header: short form. Top and end: full form. It leads to the booking page.</p>
+<p class="small mute" style="margin-top:8px">Optional second action here. On candidate sourcing: "Try it yourself on sengi.ai".</p>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="sec"><span class="n">15</span><span class="lab">Other challenges</span>
+<h2>Other challenges recruiting teams solve with AI</h2>
+<div class="g3" style="margin-top:12px">
+<div class="box"><h3><a href="01-inbound-application-screening.html">Keep fake applications out</a></h3><p class="mute small">Only real applicants who fit the role get to your TA team.</p></div>
+<div class="box"><h3><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a></h3><p class="mute small">Your AI assistant reads and updates your ATS.</p></div>
+<div class="box"><h3><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></h3><p class="mute small">Your recruiters learn to work with AI in their daily work.</p></div>
+</div>
+</section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Challenges · How we work · Resources · About · Imprint · Privacy · LinkedIn</span></div>
+</div>
+
+<p class="note">Changes against the outline: block 6 (the demo) moved into the top of the page, on the right. Block 8 moved up, right after "How it works". Block 10 (honest limits) is a strip under block 9. Block 9 now shows outcomes per person; the things the team keeps move to the how-we-work page. Block 5 has five steps on this page, because Viktor named five. Patterns taken from hyreflow: demo beside the headline, give / build / run in 3 columns, title left with 4 cards right. From ColdIQ: Viktor's photo and a personal "with me" call to action.</p>
+
+<script>{
+const f=document.getElementById('frame'),bd=document.getElementById('bd'),bp=document.getElementById('bp');
+function set(p){f.classList.toggle('phone',p);bd.setAttribute('aria-pressed',String(!p));bp.setAttribute('aria-pressed',String(p))}
+const car=document.getElementById('car');
+const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});
+bd.addEventListener('click',()=>set(false));bp.addEventListener('click',()=>set(true));
+}</script>
+</body>
+</html>
