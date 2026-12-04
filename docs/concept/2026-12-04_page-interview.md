@@ -116,3 +116,24 @@ that starts with a reason to call"; signals (funding, new leaders, contract wins
    team skills.
 7. Result: more clients who need you and pay full fees.
 8. Limits: relationships stay human (AI finds and prepares; the owner and team win the mandate).
+
+## Answers: 5 Candidate sourcing (2026-12-04, hands over to sengi.ai)
+Seed (Viktor): "Literally every client I worked with asked me to build an AI-powered people sourcing solution for them
+so I dedicated it to a separate product"; market check before the search ("give them a possibility at this stage
+before any search is done to make an informed decision"); flag must-haves that cannot be proven on public data.
+Client calls: "if yours brings me candidates i dont have, we can discuss further"; on "page 147" there is still
+someone they do not know.
+
+1. Problem (all three): for hard roles everyone finds the same few profiles; the first shortlist takes weeks; teams
+   promise a list before they know if the people exist.
+2. Why current ways fail: the same profiles anyone finds on LinkedIn; no proof per must-have; no market check first;
+   the ATS and the open market are searched apart.
+3. Solution: Sengi does the sourcing; we set it up for the team. Plus skills to agree the position with the client
+   before the brief is written, market-map skills, and Sengi on special terms for consulting clients.
+4. Proof: sengi.ai itself (live product), demos.
+5. Steps: agree the position with the client, map the market, long list from ATS and open market with proof,
+   calibrate on the team's feedback.
+6. Parts: position intake skill; market map skill; Sengi long list in the AI assistant; team setup and training.
+7. Result: candidates your client has not seen, with proof, and a first shortlist in days.
+8. Limits: some must-haves cannot be proven online (they stay for the interview; the brief marks them early).
+Pricing wording: one line "special terms for our clients", no numbers. Second button: "Try it yourself on sengi.ai".
