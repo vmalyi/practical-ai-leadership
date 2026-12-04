@@ -48,6 +48,8 @@ y.scrollTop=x.scrollTop/Math.max(1,x.scrollHeight-x.clientHeight)*Math.max(1,y.s
 requestAnimationFrame(()=>requestAnimationFrame(()=>{if(lock===x)lock=null}))},{passive:true})}
 link(A,B);link(B,A);
 </script></body></html>'''%(title,css,bar,a,ba,b,bb)
+    keep=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'keep.js')).read() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'keep.js')) else ''
+    html=html.replace('</head>',keep+'</head>',1)
     open('compare-%s.html'%k,'w').write(html)
 # nav links
 for f in glob.glob('*.html'):

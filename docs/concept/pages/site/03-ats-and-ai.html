@@ -76,6 +76,24 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 mark{background:#ffe95c;color:#111;padding:0 2px}
 .pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
 </style>
+<script>/*keep-place*/(function(){
+var K='pal-place';function get(){try{return localStorage.getItem(K)}catch(e){}try{return sessionStorage.getItem(K)}catch(e){}return (window.name||'').indexOf(K+'=')==0?window.name.slice(K.length+1):null}
+function set(v){try{localStorage.setItem(K,v);return}catch(e){}try{sessionStorage.setItem(K,v);return}catch(e){}window.name=K+'='+v}
+var page=location.pathname.split('/').pop()||'index.html';
+function panes(){return Array.prototype.slice.call(document.querySelectorAll('.pane'))}
+function save(){var y=panes().length?panes().map(function(p){return p.scrollTop}).join(','):String(window.scrollY);set(JSON.stringify({p:page,y:y,t:Date.now()}))}
+var st=null;try{st=JSON.parse(get()||'null')}catch(e){}
+if(page==='index.html'){
+  var home=false;try{home=sessionStorage.getItem('pal-home')==='1';sessionStorage.removeItem('pal-home')}catch(e){}
+  if(!home&&st&&st.p&&st.p!=='index.html'&&st.p!=='compare.html'){location.replace(st.p);return}
+}else if(st&&st.p===page){
+  addEventListener('load',function(){var y=String(st.y).split(',');var ps=panes();
+    if(ps.length)ps.forEach(function(p,i){p.scrollTop=+y[i]||0});else scrollTo(0,+y[0]||0)});
+}
+addEventListener('load',function(){save();var tm;function q(){clearTimeout(tm);tm=setTimeout(save,200)}
+  addEventListener('scroll',q,{passive:true});panes().forEach(function(p){p.addEventListener('scroll',q,{passive:true})})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="index.html"]');if(a){try{sessionStorage.setItem('pal-home','1')}catch(x){}set(JSON.stringify({p:'index.html',y:'0'}))}},true);
+})();</script>
 </head>
 <body>
 <nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><a href="compare-3.html">Compare side by side</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who really work with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI skills to clients</a><a href="03-ats-and-ai.html" aria-current="page">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
@@ -93,7 +111,7 @@ mark{background:#ffe95c;color:#111;padding:0 2px}
 <div class="g2">
 <div>
 <div class="crumb">Challenges › ATS and AI</div>
-<h2>Your ATS becomes the memory of your team's AI assistant, for every candidate and every client.</h2>
+<h2>Turn your ATS into the memory of your AI assistant, for every candidate and every client.</h2>
 <p class="mute">We connect your ATS or CRM to the AI assistant your team uses. Recruiters ask in plain words and find people they already know. Call notes go back into the ATS with no copy and paste.</p>
 <p><b>For recruitment agencies and in-house recruiting teams with 3 or more recruiters, whose ATS is outdated and needs a lot of manual work.</b></p>
 <span class="btn solid">Fill roles from the people already in your ATS</span><span class="btn">See how it works</span>
