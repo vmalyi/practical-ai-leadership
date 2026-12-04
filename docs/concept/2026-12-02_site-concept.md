@@ -107,9 +107,6 @@ practical-ai-leadership.com                              (English; German under 
 │   │     path: map → extract know-how → pilot one skill → team rollout → maintain → company brain
 │   ├── /winning-clients-for-agencies                 7   Winning new clients for recruitment agencies (subpages later)
 │   ├── /ai-upskilling-for-recruiters                 8   AI upskilling (English: rollout step of 6; German: AI Act Art. 4 duty)
-│   └── /measured-ai-results                          9   Measured AI results: skill usage from the assistant's usage logs
-│                                                         (e.g. Claude OpenTelemetry), checked against ATS numbers
-│                                                         such as time to fill
 │
 ├── /how-we-work                                          Audit → Augment → Hand over → Maintain; firm-wide AI rules
 │                                                         (data protection, AI Act, works council) in every engagement
@@ -136,7 +133,6 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 | 6 Team and AI | In-house: Your team handles more roles at the same quality, with numbers your CFO accepts. Agency: Each consultant bills more, and the method stays with the firm when people leave. |
 | 7 Winning clients | New mandates from the companies and people you already placed. |
 | 8 Upskilling | Every recruiter uses the team's AI skills on Monday, and you can prove AI literacy under the AI Act. |
-| 9 Measured results | Open. |
 
 ## 6. What sets the offer apart (from the research)
 
@@ -214,7 +210,7 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 13. Demo videos: blur real candidate names or record again with made-up people.
 14. LinkedIn About and banner point to the new site, with the same words on both.
 
-**Decided on 4 Dec 2026:** the subpage "Fake candidate detection" is merged into challenge 1, which the interview turned into the check against fake and repeat applications.
+**Decided on 4 Dec 2026:** challenge 9 "Measured AI results" is dropped. The subpage "Fake candidate detection" is merged into challenge 1, which the interview turned into the check against fake and repeat applications.
 
 **Also open, decided on 2 Dec 2026:** the AI sourcing tool comparison subpage stays, visible in search (later
 wave). Challenge 2 is named "Candidate AI fluency" (`/candidate-ai-fluency-assessment`). The terms "AI-native" and
