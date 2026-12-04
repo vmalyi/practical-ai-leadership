@@ -210,6 +210,12 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 13. Demo videos: blur real candidate names or record again with made-up people.
 14. LinkedIn About and banner point to the new site, with the same words on both.
 
+**Decided on 4 Dec 2026 (pages per reader):** where a challenge serves both readers, it may get two pages, each named
+the way that reader names it. Two pages: 2 candidate AI fluency, 3 ATS and AI, 5 candidate sourcing (in-house: "source
+like the best agencies, without the agency fee"). One shared page: 1 fake applications, 4 outreach, 6 team AI
+workflows, 8 upskilling. Agency only: 7 winning clients. One challenge list shows all pages. In-house pages may pitch
+openly against agencies, direct but without insults.
+
 **Decided on 4 Dec 2026:** challenge 9 "Measured AI results" is dropped. The subpage "Fake candidate detection" is merged into challenge 1, which the interview turned into the check against fake and repeat applications.
 
 **Also open, decided on 2 Dec 2026:** the AI sourcing tool comparison subpage stays, visible in search (later
