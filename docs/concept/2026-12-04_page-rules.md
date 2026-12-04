@@ -47,5 +47,8 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
 19. Page content comes only from the page interview with Viktor (`2026-12-04_page-interview.md`). Never invent
     what a feature does. (V)
 
+20. Name no assistant brand list on the pages ("ChatGPT, Claude or Copilot"). Say "any AI assistant your team
+    uses". Copilot is never named. (V, 2026-12-04)
+
 ## Open (not yet tested by Viktor)
 - Sub-headlines and body text: Viktor says they are "not great" yet. Rules for them come from the next round.
