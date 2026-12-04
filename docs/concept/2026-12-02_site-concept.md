@@ -77,7 +77,6 @@ practical-ai-leadership.com                              (English; German under 
 │
 ├── /challenges                                           list of the 9 challenges
 │   ├── /inbound-application-screening                1   Inbound application screening (in-house first)
-│   │   └── /fake-candidate-detection                     Fake candidates and deepfakes: spot them before the interview
 │   │     (more subpages later)
 │   ├── /candidate-ai-fluency-assessment              2   Candidate AI fluency assessment (subpages later)
 │   ├── /ats-and-ai                                   3   ATS and AI (agency first: more placements from your own database)
@@ -130,7 +129,6 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 | Challenge | Line |
 |---|---|
 | 1 Screening | Only real applicants who fit the role get to your TA team. (approved 4 Dec) |
-| 1 ↳ Fake candidates | No fake candidate reaches a hiring manager or a client. |
 | 2 AI fluency | In-house: Hire people who really work with AI, tested the same way in every interview. Agency: Show your client proof of AI skill that a CV cannot show. |
 | 3 ATS and AI | Agency: More placements from your own database, with no new sourcing spend. |
 | 4 Outreach | Agency: More candidate conversations per consultant each week. |
@@ -215,6 +213,8 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 12. A fixed name for the stack idea (drafts: "assistant-first recruiting stack", "building blocks, not platforms").
 13. Demo videos: blur real candidate names or record again with made-up people.
 14. LinkedIn About and banner point to the new site, with the same words on both.
+
+**Decided on 4 Dec 2026:** the subpage "Fake candidate detection" is merged into challenge 1, which the interview turned into the check against fake and repeat applications.
 
 **Also open, decided on 2 Dec 2026:** the AI sourcing tool comparison subpage stays, visible in search (later
 wave). Challenge 2 is named "Candidate AI fluency" (`/candidate-ai-fluency-assessment`). The terms "AI-native" and
