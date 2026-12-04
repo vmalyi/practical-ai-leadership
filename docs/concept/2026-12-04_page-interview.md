@@ -180,3 +180,6 @@ what); no promise of compliance.
 What the assessment observes, beyond "we provide an AI assistant": the patterns the candidate uses along the way:
 techniques, how they manage context, which tools they use, whether they use MCPs, whether they use skills, whether
 they build skills along the way. The before/after table on both page 2 versions describes these patterns.
+Setting the bar (Viktor, same day): we do not set the AI level together with the client; we give the client tools to
+define the AI literacy a specific role needs. Requirements differ: a usual role needs less than an AI engineer, who
+must be AI native.
