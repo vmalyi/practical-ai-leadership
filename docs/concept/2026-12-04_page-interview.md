@@ -56,3 +56,24 @@ the agency proposal path (map, extract know-how, pilot one skill, roll out, main
    delegating them to AI agents, vacation handovers don't exist anymore (people just share skills), everything
    worked using standard ways."
 8. Limits: people judge; start small with one area; expand only if it works.
+
+## Answers: 3 ATS and AI (2026-12-04, agency first)
+Seed: research ("ChatGPT in another tab", "the recruiter is the glue", "graveyard"); demos with Zoho, Loxo, Attio and
+a stand-in CRM; Viktor's notes: refresh profiles on purpose rather than clean the whole database; ATS selection as a
+fixed first step.
+
+1. Problem (Viktor): "your ATS is outdated and requires ton of manual action". Recruiters do not like to update it, so
+   it lacks the context the team's AI needs. It does not serve as context storage. In the new era the ATS and CRM
+   must be the context storage for every candidate and every client. (Highlight this.)
+2. Why current ways fail: ATS search needs exact tags; the ATS's own AI is weak; copy-paste between tabs; switching
+   ATS is scary; traditional ATS systems are not built as a candidate store for AI: weak or no interfaces to AI
+   assistants.
+3. Solution: select, migrate, connect, integrate; skills for working with the ATS; ATS selection from a few systems
+   Viktor knows well (not affiliated), set up for the client's needs.
+4. Proof: Viktor's own skills; Sengi working with an ATS; demos with made-up data.
+5. Steps: select, migrate, connect, enrich.
+6. Parts: ATS connection to the AI assistant; skills to work with the ATS; profile refresh on demand; ATS selection
+   and move.
+7. Result (Viktor): the ATS/CRM becomes the context storage for the team's AI assistant and a digital brain for the
+   company, for client relationships and candidate relationships.
+8. Limits: some ATS systems cannot connect (then we say so and help choose one that can).
