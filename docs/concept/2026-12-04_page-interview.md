@@ -96,3 +96,23 @@ need to ensure that their current position is actual one"; the personal-outreach
    from edits.
 7. Result (Viktor): personal candidate messages with a personal touch, without spending a ton of time on them.
 8. Limits: not every person has much public footprint.
+
+## Answers: 7 Winning new clients for recruitment agencies (2026-12-04, agency only)
+Seed: agency owner, 7 recruiters, call of 2026-11-30: "What's more difficult is finding good companies and good
+clients, that really need help and are willing to pay fees"; trade shows show "10 to 15%, maybe 20% on a good day" of
+the market; competitors are all in the same inbox and feed; "when they come to us ... they don't dispute the fees,
+they're willing to pay full fee, and there's no competition". Competitor framing (hyreflow): "business development
+that starts with a reason to call"; signals (funding, new leaders, contract wins, long-open roles); work your own book
+(placed candidates who now hire, client contacts who moved, accounts nobody called). Viktor asked to use this framing.
+
+1. Problem: agencies reach out without a reason to call, to the same small part of the market every other agency
+   targets.
+2. Why current ways fail: no time next to delivery; the agency's own history is not used; generic signal feeds.
+3. Solution: a GTM setup including the CRM, signal-based outreach, and team skills that run it.
+4. Proof: Sengi as a product Viktor sells with this setup; Viktor's own GTM skills; demos with made-up data.
+5. Steps (all three ideas): start from the agency's own book; map the whole market and catch signals; reach the
+   person who owns the hire with a reason to call; everything lands in the CRM, team skills run it daily.
+6. Parts: CRM set up for business development; signal watch; outreach with a reason to call in the owner's voice;
+   team skills.
+7. Result: more clients who need you and pay full fees.
+8. Limits: relationships stay human (AI finds and prepares; the owner and team win the mandate).
