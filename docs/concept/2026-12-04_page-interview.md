@@ -186,3 +186,6 @@ must be AI native.
 Building the task (Viktor, same day): we do not build the task ourselves; we provide tools that help the client build
 an individual task that needs today's AI patterns and best practices. The gold standard is Viktor's own skills library
 (100+ skills: context management, references, scripts, connectors/MCPs, skills, reviews).
+What we look at (Viktor, same day): not how they break the task down; how they manage context, organize the work and
+translate it to AI, how many best practices they use, which tools they use, and how proficient their prompts and
+requests are.
