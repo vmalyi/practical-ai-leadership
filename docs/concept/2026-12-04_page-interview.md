@@ -156,3 +156,22 @@ everyone says yes."
    client proof a CV cannot show.)
 8. Limit turned into the advantage (Viktor): only a few percent show really proficient use; the method exists to spot
    exactly them.
+
+## Answers: 8 AI upskilling for recruiters (2026-12-04, one shared page)
+Seed (Viktor, 2026-11-22): train teams "how to build their own skills, and how to maintain them, how to improve
+them"; "educate them how to create similar systems"; 2026-10-25: "individually tailored workshops, practical sessions
+and continuous support for teams who transition to AI-augmented operations in recruiting".
+
+1. Problem: low AI literacy and general upskilling needs (push on this).
+2. Why current ways fail: generic courses; one day, then nothing; users only, never builders.
+3. Solution: training on the team's own work plus skill-building (build, test, improve their own AI skills),
+   workshops and ongoing support over weeks.
+4. Proof: Viktor's own AI work and skills (as on the other pages).
+5. Steps: check each recruiter's AI level, learn on own work, build own skills, support.
+6. Parts: AI level check per recruiter; workshops on own work; skill-building training; ongoing support.
+7. Result (Viktor): not only that every recruiter uses AI daily, but that each one gets real value from it.
+   Outcome-based.
+8. Limits: value needs daily practice; not everyone becomes a builder (every recruiter learns to get value, a few
+   learn to build skills for the team).
+AI Act: one careful question in the FAQ about the AI literacy duty (training on own work plus a record of who learned
+what); no promise of compliance.
