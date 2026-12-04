@@ -1,5 +1,9 @@
 # practical-ai-leadership.com: concept for the new site (2026-12-02)
 
+> **Page-writing rules (4 Dec) win over this file.** They live in the skill `consulting-pal-website-development`
+> (`references/page-rules.md`): outcomes not deliverables, "your team provides / we build / your team runs it",
+> no "go deeper" block, no assistant brand names. Principles 2 and 9 below are older drafts where they differ.
+
 **Status:** agreed with Viktor on 2026-12-02, step by step, in one working session. Nothing is built yet.
 This file replaces the Built-In AI concept behind the current site.
 
@@ -16,7 +20,7 @@ This file replaces the Built-In AI concept behind the current site.
 ## 1. What the site is for
 
 The site of Viktor's consulting practice: AI for recruitment teams with 3 or more recruiters, in-house teams and
-agencies, built into the AI assistant they already use (ChatGPT, Claude, Copilot). One job: a Head of Talent
+agencies, built into the AI assistant they already use (any AI assistant the team uses). One job: a Head of Talent
 Acquisition or an agency owner sees their own challenge, understands how it is solved, and books a call with Viktor.
 
 The positioning is the LinkedIn profile of 2026-12-01: headline "AI for recruitment teams", banner line "Fill more
@@ -45,7 +49,7 @@ roles with AI that fits how your recruitment team works".
 4. **The assistant-first recruiting stack.** One idea on every page: the team's AI assistant is its workspace; the
    ATS and data providers become data sources; the team owns building blocks (skills) instead of renting platforms.
    Every challenge page has the same block, "Where this sits in your stack", that shows which building blocks this
-   challenge adds. Name of the idea: open.
+   challenge adds. Name: "Your recruiting stack, in your AI assistant" (decided 2 Dec).
 5. **Custom, personal, engineered.** A consulting engagement where Viktor works with one team, with deep AI
    engineering. No academy, no course, no platform.
 6. **Buyer language, concrete names.** Page names and URLs say what the page does, in the words buyers use.
@@ -90,13 +94,13 @@ practical-ai-leadership.com                              (English; German under 
 │   │   ├── /evidence-based-long-list                     Long list with proof for every must-have
 │   │   ├── /ats-and-external-sourcing                    One long list from your ATS and external sources
 │   │   ├── /job-brief-check                              Short; links to Sengi's brief tools (full topic under 6)
-│   │   └── /ai-sourcing-tool-comparison                  Open: drop or hide from search (overlaps sengi.ai)
+│   │   └── /ai-sourcing-tool-comparison                  Kept, visible in search (decided 2 Dec)
 │   ├── /team-ai-workflows                            6   How your team works with AI
 │   │   ├── /recruiting-process-mapping                   Find the repeated work worth turning into AI skills
 │   │   ├── /team-knowledge-extraction                    The team's know-how from chats, calls and documents,
 │   │   │                                                 into skills and the company brain (evidence-search method)
 │   │   ├── /position-intake-and-calibration              One standard brief with the hiring manager; feedback in one format
-│   │   ├── /recruiting-process-as-ai-skills              Your recruiting process as AI skills (ChatGPT, Claude, Copilot)
+│   │   ├── /recruiting-process-as-ai-skills              Your recruiting process as AI skills
 │   │   ├── /ai-candidate-reports                         Example: candidate report from the interview in 5 minutes
 │   │   ├── /team-rollout-of-ai-skills                    Every recruiter works with the same skills
 │   │   ├── /ai-skill-maintenance                         Skills that keep improving: tested, versioned, fixed
@@ -125,7 +129,7 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 
 | Challenge | Line |
 |---|---|
-| 1 Screening | In-house: Only real, qualified candidates reach your hiring managers, with the same team. |
+| 1 Screening | Only real applicants who fit the role get to your TA team. (approved 4 Dec) |
 | 1 ↳ Fake candidates | No fake candidate reaches a hiring manager or a client. |
 | 2 AI fluency | In-house: Hire people who really work with AI, tested the same way in every interview. Agency: Show your client proof of AI skill that a CV cannot show. |
 | 3 ATS and AI | Agency: More placements from your own database, with no new sourcing spend. |
@@ -138,7 +142,7 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 
 ## 6. What sets the offer apart (from the research)
 
-- In DACH, no firm was found that builds, connects and maintains shared ChatGPT, Claude or Copilot skills for
+- In DACH, no firm was found that builds, connects and maintains shared AI-assistant skills for
   recruiting teams (likely, not proven). In the UK and US, at least 7 firms sell "map, build, train, maintain".
 - Clearest ground: in-house TA teams; inbound screening and fake candidates; candidate AI fluency; measured results
   from usage data against the ATS; compliance and the works council; tested, versioned skills; DACH delivery.
