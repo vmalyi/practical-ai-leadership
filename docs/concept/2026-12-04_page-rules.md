@@ -59,5 +59,10 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
     tuned to its jobs, markets and rules, and tested on its own past data. This is what makes the work a consulting
     engagement, legally, and sets it apart from a product. (V, 2026-12-04)
 
+23. Every challenge page's questions block includes "Why does this run in our AI assistant and not in a new tool?"
+    Answer: the hiring stack is built around the place where the team already works. (V, 2026-12-04)
+24. Name the thing, never a vague word: "the flood of fake and AI-written applications", "before they filter out
+    fake applications". (V, 2026-12-04)
+
 ## Open (not yet tested by Viktor)
 - Sub-headlines and body text: Viktor says they are "not great" yet. Rules for them come from the next round.
