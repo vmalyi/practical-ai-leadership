@@ -77,3 +77,22 @@ fixed first step.
 7. Result (Viktor): the ATS/CRM becomes the context storage for the team's AI assistant and a digital brain for the
    company, for client relationships and candidate relationships.
 8. Limits: some ATS systems cannot connect (then we say so and help choose one that can).
+
+## Answers: 4 Candidate outreach (2026-12-04, in-house and agencies equal)
+Seed (Viktor): "Most messages to candidates are the same for everyone. Writing each one by hand takes too long";
+"really individualized outreach based on YouTube, TikTok, Instagram, LinkedIn post of that person"; "we absolutely
+need to ensure that their current position is actual one"; the personal-outreach build prepared for a design partner
+(voice from her own messages, research on the person's own posts, A/B drafts with sources, learns from edits).
+
+1. Problem: AI outreach sounds like AI, and outdated information kills the message; as a result everyone gets the
+   same message.
+2. Why current ways fail: generic AI voice; no real research per person; old or wrong facts.
+3. Solution: a custom outreach solution for the team, calibrated to each recruiter's voice (a skill for one person,
+   a hosted custom solution for teams). Never call it "MCP"; call it a custom solution.
+4. Proof: the prepared personal-outreach build (not rolled out yet; never say so on the page); demos with made-up
+   data.
+5. Steps: learn the voice, research the person, draft, learn from edits.
+6. Parts: voice calibration per recruiter; research on the person (current job checked); drafts with sources; learns
+   from edits.
+7. Result (Viktor): personal candidate messages with a personal touch, without spending a ton of time on them.
+8. Limits: not every person has much public footprint.
