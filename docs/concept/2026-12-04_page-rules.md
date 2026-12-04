@@ -55,5 +55,9 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
     yellow, with a little text around it. Each card links to the real post. (V, 2026-12-04; replaces rule 15 for
     this block)
 
+22. The "How we do it with your team" block always shows the calibration and personalization for each team:
+    tuned to its jobs, markets and rules, and tested on its own past data. This is what makes the work a consulting
+    engagement, legally, and sets it apart from a product. (V, 2026-12-04)
+
 ## Open (not yet tested by Viktor)
 - Sub-headlines and body text: Viktor says they are "not great" yet. Rules for them come from the next round.
