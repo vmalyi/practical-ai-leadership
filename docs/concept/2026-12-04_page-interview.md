@@ -38,3 +38,21 @@ results"; platform AI "skip candidates with just unusual resumes, so they alread
    the role, but not harsh: only clear mismatches such as location.
 7. Result: "Only real, relevant people need human attention in the later stages."
 8. Limits: "Unclear cases go to a recruiter."
+
+## Answers: 6 How your team works with AI (2026-12-04)
+Seed: client calls ("von 8 Leuten, ja, 6,5 haben es", "es ist in der Schublade", "I'd love to know these prompts");
+the agency proposal path (map, extract know-how, pilot one skill, roll out, maintain, company brain).
+
+1. Problem: no coordinated AI use in the team (say it in buyer language).
+2. Why current ways fail: generic tools that do not know the team's process; prompts with no owner; no numbers;
+   people are not enabled to use AI, AI literacy is low.
+3. Solution: extract how the team works into AI skills, augment the team's work with AI, and a company brain if
+   required.
+4. Proof: Viktor's own 100+ skills; demos with made-up data.
+5. Steps: map the repeated work, extract the team's know-how, build shared AI skills, roll out with training on the
+   team's own tasks, keep improving.
+6. Parts: process map; shared, tested AI skills; team training on own tasks; company brain (if needed).
+7. Result (Viktor's words): "you translate how team works into AI so that some processes can be automated by
+   delegating them to AI agents, vacation handovers don't exist anymore (people just share skills), everything
+   worked using standard ways."
+8. Limits: people judge; start small with one area; expand only if it works.
