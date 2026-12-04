@@ -28,7 +28,8 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
 
 ## Buttons
 12. Every button names the outcome of its page as an action, also in the header. No generic "Book a call" and
-    no site-wide slogan. The button leads to the booking page. (V)
+    no site-wide slogan. The button leads to the booking page. The button uses other words than the headline;
+    never a word-by-word copy. (V)
 
 ## Words
 13. The reader's words only. No internal words such as "buyer", "deliverable" or "block". (V: "Questions buyers
@@ -40,6 +41,11 @@ Each rule says where it comes from: **V** = Viktor's own comment, **C** = the co
 16. A number appears only with its public source. No invented results, timelines or call lengths; an unknown
     number stays a visible blank until Viktor gives it. (C)
 17. Honest limits in one or two lines on every page. (C)
+
+## Copy level
+18. All copy at a 5th-grade reading level at most, outcome-based, in the reader's words. (V)
+19. Page content comes only from the page interview with Viktor (`2026-12-04_page-interview.md`). Never invent
+    what a feature does. (V)
 
 ## Open (not yet tested by Viktor)
 - Sub-headlines and body text: Viktor says they are "not great" yet. Rules for them come from the next round.
