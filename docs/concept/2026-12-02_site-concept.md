@@ -210,6 +210,11 @@ URLs are drafts. The SEO research proposes final slugs (for example `/challenges
 13. Demo videos: blur real candidate names or record again with made-up people.
 14. LinkedIn About and banner point to the new site, with the same words on both.
 
+**Decided on 5 Dec 2026:** no separate How we work page; a general version of how we work goes on the home page, and
+each challenge page keeps its own "How we do it with your team" block. No German pages for now. The site nav is
+Challenges · Resources · About. The About page uses the approved LinkedIn About with the site rules plus Viktor's
+history in his own words. The challenges list is a plain grouped list. Order: About and challenges list, then home.
+
 **Decided on 4 Dec 2026 (pages per reader):** where a challenge serves both readers, it may get two pages, each named
 the way that reader names it. Two pages: 2 candidate AI fluency, 3 ATS and AI, 5 candidate sourcing (in-house: "source
 like the best agencies, without the agency fee"). One shared page: 1 fake applications, 4 outreach, 6 team AI
