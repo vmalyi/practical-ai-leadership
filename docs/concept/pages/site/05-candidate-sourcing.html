@@ -99,7 +99,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><a href="compare-5.html">Compare side by side</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who are proficient with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the memory of your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI fluency to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html" aria-current="page">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
 <style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style>
 <div class="top">
-<div><h1>Challenge page layout, no design system</h1><p>Page 5: Candidate sourcing, written from Viktor's interview answers of 4 Dec. Agency owners first, one line for in-house Heads of TA. Grey boxes are places for images. The numbers match the 15 blocks of the outline.</p></div>
+<div><h1>Challenge page layout, no design system</h1><p>Page 5: Candidate sourcing, written from Viktor's interview answers of 4 Dec. For agency owners only. Grey boxes are places for images. The numbers match the 15 blocks of the outline.</p></div>
 <div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
 </div>
 
@@ -112,15 +112,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div>
 <div class="crumb">Challenges › Candidate sourcing</div>
 <h2>Bring your client people they have not seen, with proof, and a first shortlist in days.</h2>
-<p class="mute">We set up Sengi, the sourcing tool Viktor built, in your team's AI assistant. It checks the market first, then searches your ATS and the open market. Each person comes with proof.</p>
+<p class="mute">We set up Sengi, the sourcing tool we built, in your team's AI assistant. It sizes the market before the search starts, then searches your ATS and the open market and backs every person on the long list with proof.</p>
 <p><b>For recruitment agencies that fill hard roles for their clients.</b></p>
-<p class="small mute">In-house TA teams with hard roles to fill use it the same way.</p>
 <span class="btn solid">Show your clients new people for hard roles</span>
-<p class="small mute" style="margin-top:10px">Works with your ATS and with any AI assistant your team uses.</p>
+<p class="small mute" style="margin-top:10px">It works with your ATS and with any AI assistant your team uses.</p>
 </div>
 <div class="chat">
-<div class="bar"><span>Your AI assistant with Sengi</span><span>linked to your ATS</span></div>
-<div class="msg">New search for our client: Head of Battery Cell Testing, Germany. Must-haves: 5+ years in cell testing, has led a test team, worked with car makers, fluent German. Check the market first, then build a long list.</div>
+<div class="bar"><span>● ● ●&nbsp;&nbsp;Your AI assistant with Sengi</span><span>linked to your ATS</span></div>
+<div class="small mute" style="margin:12px 12px 0;text-align:right">You</div><div class="msg" style="margin:4px 12px 12px 48px">New search for our client: Head of Battery Cell Testing, Germany. Must-haves: 5+ years in cell testing, has led a test team, worked with car makers, fluent German. Check the market first, then build a long list.</div><div class="small mute" style="margin:0 12px 6px">AI assistant</div>
 <div class="step"><span>People in Germany with 5+ years in cell testing</span><span>1,240</span></div>
 <div class="step"><span>People in Germany who have led a test team</span><span>5,600</span></div>
 <div class="step"><span>People in Germany who worked with car makers</span><span>18,300</span></div>
@@ -129,6 +128,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="step"><span>Long list: from your ATS / from the open market</span><span>4 / 21</span></div>
 <div class="row"><b>Katrin Vogel · in your ATS since 2022</b>Proof: leads an 8-person cell test lab at a battery maker (company website, 2025). Test projects for two car makers (conference talk, 2024).</div>
 <div class="row"><b>Marek Nowak · open market</b>Proof: 7 years in cell testing (professional network profile). Head of the test team on a car maker's battery program (trade magazine, 2025).</div>
+<div style="margin:12px;padding:9px 12px;border:1px solid var(--line);border-radius:18px;color:var(--mute);display:flex;justify-content:space-between"><span>Reply to your AI assistant…</span><span>↑</span></div>
 </div>
 </div>
 </section>
@@ -170,25 +170,25 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- 3 -->
 <section class="sec"><span class="n">3</span><span class="lab">Why today's tools do not solve it</span>
 <div class="g2a">
-<div><h2>Weeks go into searches that bring back the names your client already knows</h2><p class="mute">The first shortlist takes weeks. Often the team promises a list before it knows if the people exist.</p></div>
+<div><h2>Weeks go into searches that bring back the names your client already knows</h2><p class="mute">On a hard role, every search turns up a handful of familiar profiles, and the team often promises the client a list before it knows whether such people exist.</p></div>
 <div class="cards2">
-<div><h3>Everyone finds the same profiles</h3><p class="mute">Searches bring back the same profiles anyone finds on LinkedIn.</p></div>
-<div><h3>No proof</h3><p class="mute">A profile shows a job title. It does not show if the person meets each must-have.</p></div>
-<div><h3>No market check first</h3><p class="mute">The search starts before anyone knows how many people fit.</p></div>
-<div><h3>The ATS and the open market are searched apart</h3><p class="mute">People you already know and new people end up in two lists.</p></div>
+<div><h3>Everyone finds the same profiles</h3><p class="mute">Every recruiter draws from the same LinkedIn pool, so one search looks much like the next.</p></div>
+<div><h3>No proof</h3><p class="mute">A profile shows a job title, yet it cannot show whether the person meets each must-have.</p></div>
+<div><h3>No market check first</h3><p class="mute">The search starts before anyone knows how many people in the market fit the role.</p></div>
+<div><h3>The ATS and the open market are searched apart</h3><p class="mute">People you already know and new names end up in two separate lists.</p></div>
 </div>
 </div>
 </section>
 
 <!-- 4 -->
 <section class="sec"><span class="n">4</span><span class="lab">Before and after</span>
-<h2>From the same few names to people your client has not seen</h2>
+<h2>From the same few names to new people for your client</h2>
 <table style="margin-top:12px">
 <tr><th>Before</th><th>After</th></tr>
-<tr><td>The brief is written before the position is agreed with the client.</td><td>You agree the position with the client first. Then the brief is written.</td></tr>
-<tr><td>You promise a list before you know if the people exist.</td><td>You see how many people match each must-have that can be checked online, before the search starts.</td></tr>
-<tr><td>Your client has seen most names on the list before.</td><td>The list has people your client has not seen, from your ATS and the open market.</td></tr>
-<tr><td>Nobody can show why a person fits.</td><td>Each person on the list comes with proof.</td></tr>
+<tr><td>The brief is written before the position is agreed with the client.</td><td>You agree the position with the client first, and the brief follows from it.</td></tr>
+<tr><td>You promise a list before you know whether the people exist.</td><td>Before the search starts, you know how many people match each must-have that can be checked online.</td></tr>
+<tr><td>Your client has seen most names on the list before.</td><td>The list brings your client fresh names from your ATS and the open market.</td></tr>
+<tr><td>Nobody can show why a person fits.</td><td>Every name on the list comes with proof of why the person fits.</td></tr>
 <tr><td>The first shortlist takes weeks.</td><td>The first shortlist is ready in days.</td></tr>
 </table>
 </section>
@@ -197,20 +197,20 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="sec tint" id="how"><span class="n">5</span><span class="lab">How it works</span>
 <h2>A first shortlist in days, in four steps</h2>
 <div class="g4 steps" style="margin-top:18px">
-<div><h3>Agree the position</h3><p class="mute">You agree the position with your client before the brief is written. Must-haves that cannot be proven online are marked now.</p></div>
-<div><h3>Map the market</h3><p class="mute">See how many people match each must-have that can be checked online. You and your client can add, drop or soften a must-have before the search.</p></div>
-<div><h3>Build the long list</h3><p class="mute">Sengi searches <a href="03-ats-and-ai.html">your ATS</a> and the open market. Each person comes with proof.</p></div>
-<div><h3>Calibrate</h3><p class="mute">Your team says yes or no to the first people. We tune the search with those answers.</p></div>
+<div><h3>Agree the position</h3><p class="mute">Before anyone writes the brief, you and your client agree on the position, and the brief marks every must-have that cannot be proven online.</p></div>
+<div><h3>Map the market</h3><p class="mute">The market map shows how many people match each must-have that can be checked online, so you and your client can add, drop or soften one before the search starts.</p></div>
+<div><h3>Build the long list</h3><p class="mute">Sengi searches <a href="03-ats-and-ai.html">your ATS</a> and the open market together, so the long list also holds people your client has never met, each one with proof.</p></div>
+<div><h3>Calibrate</h3><p class="mute">Your recruiters mark the first people yes or no, and we calibrate the search on those answers.</p></div>
 </div>
 </section>
 
 <!-- 8 -->
 <section class="sec"><span class="n">8</span><span class="lab">How we do it with your team</span>
-<h2>A search that fits your team's roles and learns from your team's yes and no on each long list</h2>
+<h2>A search calibrated to your roles that learns from every yes and no your recruiters give</h2>
 <div class="cols3" style="margin-top:18px">
 <div><div class="ph" style="height:90px;margin-bottom:12px">icon: roles + ATS</div><div class="eyebrow">Your team provides</div><p>Your open roles, access to your ATS, and the must-haves your clients ask for.</p></div>
-<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>We connect Sengi to your ATS and calibrate the search on your team's roles. We add <a href="06-team-ai-workflows.html">AI skills</a> (saved instructions the whole team shares) to agree the position with your client and to map the market.</p></div>
-<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>We train your recruiters to run searches themselves. Their feedback on each long list tunes the search further. <u>How we work</u></p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: link</div><div class="eyebrow">We build</div><p>We connect Sengi to your ATS and calibrate the search on your roles. We also add <a href="06-team-ai-workflows.html">AI skills</a>, saved instructions the whole team shares, that help you agree the position with a client and map the market.</p></div>
+<div><div class="ph" style="height:90px;margin-bottom:12px">icon: team at work</div><div class="eyebrow">Your team runs it</div><p>We train your recruiters to run searches on their own, and their feedback on each long list keeps sharpening the search. <u>How we work</u></p></div>
 </div>
 <p class="small mute" style="margin-top:16px">Our consulting clients get Sengi on special terms.</p>
 </section>
@@ -224,22 +224,20 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="node">Long list<br><span class="small mute">people with proof why they fit</span></div>
 </div>
 <div class="chips"><span class="chip">+ Skill to agree the position</span><span class="chip">+ Market map skill</span><span class="chip">+ Sengi long list with proof</span><span class="chip">+ Team setup and training</span></div>
-<p class="mute" style="text-align:center;margin-top:12px">Each part is set up for your team's roles.</p>
+<p class="mute" style="text-align:center;margin-top:12px">We set up each part for your team's roles.</p>
 </section>
 
 <!-- 9 + 10 -->
 <section class="sec"><span class="n">9 + 10</span><span class="lab">What changes, per person · honest limits</span>
 <div class="g2a">
-<div><h2>Your client meets people they have not seen, with proof why they fit</h2><p class="mute">What changes for you as agency owner, your recruiters, your clients and their hiring managers.</p></div>
+<div><h2>Your clients meet new candidates and see why each one fits</h2><p class="mute">When a client's wish list finds almost nobody, the market numbers show your client why. Here is what changes for you as agency owner, for your recruiters, for your clients and for their hiring managers.</p></div>
 <div class="cards2">
-<div><div class="eyebrow">You, as agency owner</div><h3>Know if the people exist before you promise a list</h3></div>
-<div><div class="eyebrow">Your recruiters</div><h3>Start each hard search with the market count in hand</h3></div>
-<div><div class="eyebrow">Your clients</div><h3>See people they have not seen, with proof why they fit</h3></div>
-<div><div class="eyebrow">Your clients' hiring managers</div><h3>Get a first shortlist in days</h3></div>
+<div><div class="eyebrow">You, as agency owner</div><h3>Know whether the people exist before you promise a list</h3></div>
+<div><div class="eyebrow">Your recruiters</div><h3>Start each hard search with the market numbers in hand</h3></div>
+<div><div class="eyebrow">Your clients</div><h3>Discover people they have not met before, backed by proof</h3></div>
+<div><div class="eyebrow">Your clients' hiring managers</div><h3>Review the first candidates within days</h3></div>
 </div>
 </div>
-<div class="strip" style="margin-top:24px"><b>Extra for your team.</b> When nobody fits, the market count is your proof. You can show your client how many people match each must-have that can be checked online.</div>
-<div class="strip" style="margin-top:12px"><b>What still needs a person.</b> Some must-haves cannot be proven online. The brief marks them early, and they stay for the interview.</div>
 </section>
 
 <!-- 11 -->
@@ -247,8 +245,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div style="display:flex;gap:20px;align-items:flex-start">
 <div class="avatar" style="width:96px;height:96px;margin:0;flex:none">photo</div>
 <div>
-<h2>Built by an AI engineer with 18 years in tech</h2>
-<p class="mute">I built sengi.ai, the sourcing tool on this page. Every client I worked with asked me for a way to source people with AI, so I made it a product of its own. I use <span class="blank"></span> AI tools I built in my own daily work.</p>
+<div class="eyebrow">Why I built this</div>
+<h2>While helping recruiting teams adopt AI, I saw the same problem again and again.</h2>
+<p class="mute">On every hard role, recruiters kept finding the same few profiles that every other agency had already sent, and agencies promised their clients a list before they knew whether those people existed. The first shortlist took weeks, and every agency I advised asked me for a better way to source with AI.</p>
+<p class="mute">That is why I built Sengi, the sourcing tool on sengi.ai, as a product of its own. We set it up in your team's AI assistant, where it shows the size of the market before the search starts, searches your ATS and the open market together and backs every person with proof, so your clients meet people they have not seen within days.</p>
 <p><u>About Viktor</u> · <u>See sengi.ai</u></p></div>
 </div>
 </section>
@@ -256,14 +256,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- 13 -->
 <section class="sec"><span class="n">13</span><span class="lab">Questions in the reader's words</span>
 <div class="g2a">
-<div><h2>What agency owners ask before they bring their clients people they have not seen</h2></div>
+<div><h2>What agency owners ask before they change how their team sources hard roles</h2></div>
 <div>
-<details open><summary>Is this one more tool that finds the same LinkedIn profiles?</summary><p class="mute">Sengi searches your ATS and the open market: professional networks and the open web. Each person comes with proof, so you can see why they fit.</p></details>
-<details><summary>Why does this run in our AI assistant and not in a new tool?</summary><p class="mute">Because your team already works there. We build your hiring tools around the place where the work happens. No new screen to learn, and your ATS stays your record of candidates.</p></details>
-<details><summary>What if our client's must-haves are not realistic?</summary><p class="mute">The market map shows how many people match each must-have that can be checked online, before the search starts. You and your client decide together to add, drop or soften a must-have.</p></details>
-<details><summary>Some must-haves cannot be checked online. What then?</summary><p class="mute">The brief marks them early. They stay for the interview.</p></details>
-<details><summary>What is the difference between Sengi and your consulting?</summary><p class="mute">Sengi is the sourcing tool. Anyone can try it on sengi.ai. With us, your team gets it set up: linked to your ATS, calibrated on your roles, with skills to agree the position and map the market, and training for your recruiters.</p></details>
-<details><summary>Can our candidate data go into our AI assistant?</summary><p class="mute">It depends on your AI assistant's plan and its data terms. We check them with you before we start.</p></details>
+<details open><summary>Is this one more tool that finds the same LinkedIn profiles?</summary><p class="mute">Sengi searches your ATS together with professional networks and the open web, and it shows the proof behind every person, so you can see why each one fits.</p></details>
+<details><summary>Why does this run in the AI assistant your team already uses?</summary><p class="mute">Because that is where your recruiters already work, and we build hiring tools around the place where the work happens. Sengi runs inside the assistant, so your recruiters search without leaving it, and your ATS stays your record of candidates.</p></details>
+<details><summary>What if our client's must-haves are not realistic?</summary><p class="mute">Before the search starts, the market map gives you a count for each must-have that can be checked online. With those numbers in hand, you and your client decide together whether to add, drop or soften any of them.</p></details>
+<details><summary>Some must-haves cannot be checked online. What then?</summary><p class="mute">The brief marks them at the start, and they stay as questions for the interview.</p></details>
+<details><summary>What is the difference between Sengi and your consulting?</summary><p class="mute">Sengi is the sourcing tool, and anyone can try it on sengi.ai. When we work with your team, we link it to your ATS, calibrate it on your roles, add the skills to agree the position and map the market, and train your recruiters.</p></details>
+<details><summary>Can our candidate data go into our AI assistant?</summary><p class="mute">That depends on your AI assistant's plan and its data terms, which we check with you before we start.</p></details>
 </div>
 </div>
 </section>
@@ -272,7 +272,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="sec tint"><span class="n">14</span><span class="lab">Same on every page</span>
 <div class="cta">
 <h2>Know who is out there before you promise your client a list</h2>
-<p class="mute">A short discovery call with Viktor. You tell him about a hard role you work on now and how your team searches today. He tells you whether this way of sourcing fits your agency, and how it would work for that role. Before the call, you answer 3 short questions: team size, ATS and the roles you hire for.</p>
+<p class="mute">In a short discovery call, we look at a hard role you are working on and how your team searches for it now. Together we decide whether this way of sourcing fits your agency and how it would work for that role.</p>
 <span class="btn solid">Show your clients new people for hard roles</span>
 </div>
 </section>
