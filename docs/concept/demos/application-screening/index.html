@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Application screening</title>
+<style>
+/* VOICE  calm product film, silent, for a recruiting leader
+   IDEA   a recruiter's real morning in Claude: screen the new applications, see why, save to the ATS
+   PICTURE one 1920x1080 stage; every beat morphs into the next
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, red only for the CV that does not match
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF;--red:#D92D3A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0))}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:132px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+#p1,#p2{left:0;top:0;width:1600px;height:920px}
+#bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD;z-index:2}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line);z-index:2}
+#side .nt{left:28px;top:30px;font-size:22px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;font-size:21px}
+.ublk{left:385px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk>*{position:static!important}
+.wbar{left:0;top:0;right:0;height:46px;border-bottom:1px solid var(--line);background:#FBFBFD;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wbar i{top:15px;width:14px;height:14px;border-radius:50%}
+.wbar b{left:0;right:0;top:12px;text-align:center;font-size:19px;font-weight:600;color:var(--mut)}
+.wb>:not(.wbar){margin-top:46px}
+.bub{max-width:1100px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35;white-space:nowrap}
+.bub span,#pt{position:static}
+.pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin,.ck.done .spin{border-color:var(--pb);background:var(--pb)}
+.txt{left:385px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:385px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+/* a tool inside Claude: an app frame with its own title strip, so it does not look like Claude's own answer */
+.card .frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;font-weight:700;color:var(--mut);background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0;white-space:nowrap}
+.ck{left:0;width:1100px;height:56px;border-top:1px solid var(--line)}
+.ck .nm{left:28px;top:14px;font-size:25px;font-weight:600}
+.ck .cmp{left:430px;top:17px;font-size:21px;color:var(--mut);white-space:nowrap}
+.ck .spin{right:200px;top:17px}
+.ck .v{right:28px;top:14px;font-size:24px;font-weight:700;color:var(--pp);white-space:nowrap}
+.tag{padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
+.tag.ready{background:var(--ink);color:#fff}
+.tag.unc{background:var(--tint);color:var(--pp);border:2px solid var(--soft)}
+.tag.aside{background:#fff;color:var(--mut);border:2px solid #C9CFDB}
+#prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06);z-index:3}
+#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
+#plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb)}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
+.sh{font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+/* sort: one node splits into three groups along lines of one style */
+#rib{left:0;top:0;width:1920px;height:1080px}
+.node{left:0;top:100px;padding:18px 34px;border-radius:999px;background:var(--pb);color:#fff;font-size:32px;font-weight:700;box-shadow:0 12px 30px rgba(47,91,255,.2);white-space:nowrap}
+.grp{top:400px;width:500px;height:480px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
+.gh{left:0;top:0;width:500px;height:150px;border-bottom:1px solid var(--line)}
+.gh .n{left:32px;top:20px;font-size:64px;font-weight:800;letter-spacing:-.02em}
+.gh .l{left:32px;top:100px;font-size:26px;font-weight:700}
+.g0 .gh{background:var(--pb);color:#fff}
+.g1 .gh{background:var(--tint);color:var(--pp)}
+.g2 .gh{background:#fff;color:var(--ink)}
+.gr{left:12px;width:476px;height:100px;border-radius:14px}
+.gr .nm{left:20px;top:14px;font-size:27px;font-weight:700;white-space:nowrap}
+.gr .rs{left:20px;top:52px;width:450px;white-space:nowrap;font-size:21px;line-height:1.3;color:var(--mut)}
+/* one case, the same rows on both sides so the eye reads across */
+.win2{border-radius:20px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.16),0 0 0 1px var(--line)}
+#case{left:210px;top:140px;width:1500px;height:790px}
+#case .crumb{left:44px;top:26px;font-size:22px;color:var(--mut)}
+#case .who{left:44px;top:62px;font-size:52px;font-weight:800}
+#case .stt{right:44px;top:76px}
+.cr{left:44px;width:1412px;height:104px;border-top:1px solid var(--line)}
+.cr .lb{left:0;top:14px;font-size:20px;font-weight:600;color:var(--mut);white-space:nowrap}
+.cr .a,.cr .b{top:46px;font-size:27px;white-space:nowrap}
+.cr .a{left:0}.cr .b{left:716px}
+.cr .b{color:var(--pp);font-weight:700}
+.cr .a.bad{color:#B4232E;text-decoration:line-through}
+.bdg{top:12px;padding:3px 12px;border-radius:999px;font-size:18px;font-weight:700;white-space:nowrap}
+.bdg.no{background:#FDECEC;color:var(--red)}
+.bdg.ok{background:var(--tint);color:var(--pp)}
+.why{left:44px;width:1412px;border-radius:14px;background:var(--tint);padding:22px 26px;font-size:27px;line-height:1.35}
+.why b,.why span{position:static}
+/* the unclear case in the chat */
+#unc{top:72px;height:330px}
+#unc .who{left:28px;top:20px;font-size:32px;font-weight:800}
+#unc .stt{right:28px;top:22px}
+.ur{left:28px;width:1044px;height:74px;border-top:1px solid var(--line)}
+.ur .lb{left:0;top:10px;font-size:18px;font-weight:600;color:var(--mut)}
+.ur .a,.ur .b{top:36px;font-size:24px;white-space:nowrap}
+.ur .a{left:0}.ur .b{left:520px}
+#saved{top:593px;height:216px}
+#saved .l1{left:28px;top:20px;font-size:28px;font-weight:700}
+#saved .l2{left:28px;top:62px;font-size:23px;color:var(--mut);white-space:nowrap}
+#link{left:28px;top:108px;padding:8px 18px;border-radius:10px;border:2px solid var(--pb);color:var(--pp);font-size:22px;font-weight:700;white-space:nowrap}
+/* the team's ATS, no brand */
+#ats{left:160px;top:90px;width:1600px;height:900px;overflow:hidden}
+#ats .nav{left:0;top:0;width:250px;height:854px;background:#F1F2F5;border-right:1px solid var(--line);border-bottom-left-radius:20px}
+#ats .nav span{left:30px;font-size:24px;color:var(--mut)}
+#ats .crumb{left:300px;top:28px;font-size:22px;color:var(--mut)}
+#ats .ttl{left:300px;top:62px;font-size:46px;font-weight:800}
+.box{top:138px;width:390px;height:124px;border-radius:16px}
+.box .n{left:24px;top:12px;font-size:56px;font-weight:800;letter-spacing:-.02em}
+.box .l{left:24px;top:82px;font-size:22px;font-weight:700;white-space:nowrap}
+.box.b0{background:var(--pb);color:#fff}
+.box.b1{background:var(--tint);color:var(--pp)}
+.box.b2{background:#fff;border:2px solid var(--line)}
+.th{top:292px;font-size:16px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.ar{left:280px;width:1290px;height:62px;border-top:1px solid var(--line)}
+.ar .nm{left:20px;top:16px;font-size:24px;font-weight:600;white-space:nowrap}
+.ar .tag{left:320px;top:11px}
+.ar .rs{left:620px;top:18px;font-size:21px;color:var(--mut);white-space:nowrap}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div id="win" class="L">
+      <div id="p1" class="L">
+        <div class="ublk L" id="m1" style="top:72px"><div class="bub"><span id="m1t"></span></div></div>
+        <div class="pill L" id="pl1" style="top:175px"><span class="spin"></span><span>Your ATS: reading 248 new applications and the job</span></div>
+        <div class="txt L" id="i1" style="top:245px">248 new applications for Senior Data Analyst, Hamburg, on-site.</div>
+        <div class="pill L" id="pl2" style="top:300px"><span class="spin"></span><span>Application screening: checking 248 applications</span></div>
+        <div class="card L" id="chk" style="top:366px;height:270px"><div class="frame">Application screening · Senior Data Analyst, Hamburg</div></div>
+      </div>
+
+      <div id="p2" class="L">
+        <div class="card L" id="unc"><div class="frame">Application screening · Unclear, for a recruiter · 9</div>
+          <div class="who" style="top:66px">Omar Haddad</div><div class="tag unc stt" style="top:68px">Unclear, for a recruiter</div>
+        </div>
+        <div class="ublk L" id="m2" style="top:430px"><div class="bub"><span id="m2t"></span></div></div>
+        <div class="pill L" id="pl3" style="top:533px"><span class="spin"></span><span>Your ATS: saving 248 results with reasons</span></div>
+        <div class="card L" id="saved"><div class="frame">Your ATS · Senior Data Analyst, Hamburg</div>
+          <div class="l1" style="top:66px">248 results saved, each with its reason.</div>
+          <div class="l2" style="top:108px">144 ready for your team · 8 unclear · 96 set aside</div>
+          <div id="link" style="top:150px">Open in your ATS ↗</div>
+        </div>
+      </div>
+
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Senior Data Analyst</div></div>
+      <div id="prompt"><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1">Senior Data Analyst</h1><p id="h2">Hamburg · 248 new applications this week</p></div>
+
+  <div id="flow" class="L" style="left:0;top:0;width:1920px;height:1080px">
+    <svg id="rib" viewBox="0 0 1920 1080"></svg>
+    <div class="node L" id="node">248 applications · Senior Data Analyst</div>
+  </div>
+
+  <div id="case" class="L win2 wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
+    <div class="crumb">Application screening › Daniel Brooks</div>
+    <div class="who">Daniel Brooks</div>
+    <div class="tag aside stt">Set aside · Made-up CV</div>
+    <div class="sh" style="left:44px;top:160px">On his CV</div>
+    <div class="sh" style="left:760px;top:160px">On his public profiles</div>
+  </div>
+
+  <div id="ats" class="L win2 wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Your ATS</b></div>
+    <div class="nav"><span style="top:40px;color:var(--ink);font-weight:600">Jobs</span><span style="top:90px">Candidates</span><span style="top:140px">Reports</span></div>
+    <div class="crumb">Jobs / Senior Data Analyst, Hamburg</div>
+    <div class="ttl">Senior Data Analyst</div>
+    <div class="th" style="left:300px">Applicant</div><div class="th" style="left:600px">Screening result</div><div class="th" style="left:900px">Reason</div>
+  </div>
+
+  <div id="end" class="L"><h2>Keep fake applicants away from your team</h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="58" step="0.01" value="0" aria-label="Time">
+  <span id="tm">0.0 s</span>
+</div>
+
+<script>
+{
+/* one clock: every beat is written in real seconds with its pause built in (build kit: HOLDS = [] for a new video),
+   so no motion can slow down inside a pause */
+const D = 57.5;
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+const M1 = "Screen this week's applications for Senior Data Analyst in our ATS.";
+const M2 = "Keep Omar, BI work counts. Save all results in our ATS.";
+$("m1t").textContent = M1; $("m2t").textContent = M2;
+/* the four checks, named as in the page's stack section */
+const CHECKS = [
+  ["Fake CV check", "CV against public profiles", 41],
+  ["Repeat applicant check", "Against earlier applications", 17],
+  ["Look-alike application check", "Against other applications", 22],
+  ["Clear misfit filter", "Against the job's must-haves", 16]
+];
+const GROUPS = [
+  [143, "Ready for your team", [["Jana Hoffmann", "CV matches her public profiles."], ["Priya Nair", "Unusual CV (a portfolio). Must-haves shown."]]],
+  [9, "Unclear, for a recruiter", [["Omar Haddad", "CV and public profile name different job titles."], ["Lena Vogt", "No public profile found."]]],
+  [96, "Set aside, with the reason", [["Daniel Brooks", "Made-up CV"], ["Anna Kowalska", "Applied again with another CV"], ["Marco Silva", "Lives in Lisbon. The job is on-site in Hamburg."]]]
+];
+const CASE = [
+  ["Current job", "Senior Data Analyst, a logistics group", "Junior Analyst, a retail chain", 0],
+  ["2019 to 2024", "Data Analyst, a logistics group", "Student, a university in Hamburg", 0],
+  ["Experience as analyst", "6 years", "1 year", 0],
+  ["Location", "Hamburg", "Hamburg", 1]
+];
+const UNC = [
+  ["Current job", "CV: Data Analyst, an energy supplier", "Public profile: BI Developer, an energy supplier"],
+  ["Dates", "CV: 2021 to today", "Public profile: 2021 to today"]
+];
+const ATS = [
+  ["Jana Hoffmann", "ready", "Ready for your team", "Must-haves shown. CV matches her public profiles."],
+  ["Omar Haddad", "ready", "Ready for your team", "Kept by a recruiter: BI work counts."],
+  ["Priya Nair", "ready", "Ready for your team", "Unusual CV (a portfolio). Must-haves shown in her projects."],
+  ["Lena Vogt", "unc", "Unclear", "No public profile found. A recruiter decides."],
+  ["Daniel Brooks", "aside", "Set aside", "Made-up CV: work history does not match his public profiles."],
+  ["Anna Kowalska", "aside", "Set aside", "Applied 3 days ago with another CV."],
+  ["Leon Fischer", "aside", "Set aside", "Same text as 11 other applications."],
+  ["Marco Silva", "aside", "Set aside", "Lives in Lisbon. The job is on-site in Hamburg."]
+];
+
+/* build repeated parts */
+const chips = CHECKS.map(c => mk(stage, "chip L", esc(c[0])));
+stage.insertBefore($("title"), chips[0]);
+const chk = $("chk");
+const cks = CHECKS.map((c, i) => mk(chk, "ck L", `<div class="nm">${esc(c[0])}</div><div class="cmp">${esc(c[1])}</div><div class="spin"></div><div class="v"><span style="position:static">0</span> set aside</div>`, `top:${46 + i * 56}px`));
+const flow = $("flow");
+const GX = [160, 710, 1260];
+const grps = GROUPS.map((g, i) => {
+  const el = mk(flow, `grp g${i} L`, `<div class="gh"><div class="n">0</div><div class="l">${esc(g[1])}</div></div>`, `left:${GX[i]}px`);
+  el._rows = g[2].map((r, j) => mk(el, "gr L", `<div class="nm">${esc(r[0])}</div><div class="rs">${esc(r[1])}</div>`, `top:${162 + j * 104}px`));
+  return el;
+});
+const cas = $("case");
+const crows = CASE.map((r, i) => mk(cas, "cr L", `<div class="lb">${esc(r[0])}</div><div class="bdg ${r[3] ? "ok" : "no"}"></div><div class="a">${esc(r[1])}</div><div class="b">${esc(r[2])}</div>`, `top:${196 + i * 104}px`));
+crows.forEach(r => { r.querySelector(".bdg").textContent = r === crows[3] ? "Matches" : "Does not match"; });
+const why = mk(cas, "why L", "<b>Reason:</b> <span>the work history on his CV does not match his public profiles.</span>", "top:630px");
+const unc = $("unc");
+const urows = UNC.map((r, i) => mk(unc, "ur L", `<div class="lb">${esc(r[0])}</div><div class="a">${esc(r[1])}</div><div class="b">${esc(r[2])}</div>`, `top:${120 + i * 74}px`));
+const ureason = mk(unc, "txt L", "<b style=\"position:static\">Reason:</b> <span style=\"position:static\">same employer and dates, other job title. A recruiter decides.</span>", "left:28px;width:1044px;top:276px;font-size:24px;color:var(--mut)");
+const ats = $("ats");
+const BOXES = [[144, "Ready for your team"], [8, "Unclear, for a recruiter"], [96, "Set aside, with the reason"]];
+const boxes = BOXES.map((b, i) => mk(ats, `box b${i} L`, `<div class="n">0</div><div class="l">${esc(b[1])}</div>`, `left:${300 + i * 410}px`));
+const arows = ATS.map((r, i) => mk(ats, "ar L", `<div class="nm">${esc(r[0])}</div><div class="tag ${r[1]}">${esc(r[2])}</div><div class="rs">${esc(r[3])}</div>`, `top:${330 + i * 62}px`));
+
+/* lines: one style, from the node's bottom edge to the top edge of each group */
+const rib = $("rib");
+let paths = [];
+function layoutFlow() {
+  const n = $("node");
+  n.style.left = (960 - n.offsetWidth / 2) + "px";
+  const nb = 100 + n.offsetHeight, ends = GX.map(x => x + 250), starts = [910, 960, 1010];
+  rib.innerHTML = `<defs><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="0" y1="${nb}" x2="0" y2="400"><stop offset="0" stop-color="#2F5BFF" stop-opacity=".85"/><stop offset="1" stop-color="#2F5BFF" stop-opacity=".3"/></linearGradient></defs>` +
+    ends.map((x, i) => `<path d="M${starts[i]} ${nb} C ${starts[i]} ${nb + 110}, ${x} ${400 - 110}, ${x} 400" fill="none" stroke="url(#ga)" stroke-width="14" stroke-linecap="butt" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join("");
+  paths = [...rib.querySelectorAll("path")];
+}
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+const CHIPPOS = [[250,196,-3],[1160,186,3],[240,640,2],[1110,652,-3]];
+const TY1 = 6.9, TY2 = 39.0, CPS = 34;
+const SENDS = [9.3, 41.1];
+/* cursor: arrival points in real seconds; one speed, like a hand */
+const CUR = [[6.6,1255,720],[9.3,1609,944],[25.6,1150,800],[26.4,1330,592],[36.6,1180,640],[41.1,1609,944],[44.6,0,0]];
+const CLICKS = [9.3, 26.5, 41.1, 44.7];
+const CVIS = [[6.6, 9.8], [25.6, 27.0], [36.6, 44.95]];
+function curAt(T) {
+  if (T <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
+  let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= T) i++;
+  if (i === CUR.length - 1) return [CUR[i][1], CUR[i][2]];
+  const a = CUR[i], b = CUR[i + 1], dist = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(T, b[0] - dur, b[0]));
+  return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+
+function render(t) {
+  const spin = el => { el.style.transform = `rotate(${t * 400}deg)`; };
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 1: kinetic open */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.4, 6.0));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.6 + i * 0.25, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 5.5 + i * 0.05, 6.3 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 565, f), y: lerp(hy, 824, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 6.1 + i * 0.05, 6.3 + i * 0.05)), b: (1 - k) * 16});
+  });
+
+  /* desk: in for the ask, out to the sort, back for the decision, out to the ATS */
+  let dk;
+  if (t < 28) { const a = eo(seg(t, 5.9, 6.6)), o = eio(seg(t, 19.5, 20.4)); dk = {s: lerp(1.05, 1, a) - o * 0.12, y: -o * 40, o: a * (1 - o), b: (1 - a) * 8}; }
+  else { const a = eo(seg(t, 35.85, 36.45)), o = eio(seg(t, 44.85, 45.25)); dk = {s: lerp(0.9, 1, a) + o * 0.1, o: a * (1 - o), b: (1 - a) * 8 + o * 8}; }
+  st($("desk"), dk);
+
+  /* prompt */
+  let ptxt = "", typing = false;
+  if (t > 6.6 && t < SENDS[0]) { ptxt = typed(M1, t, TY1, CPS); typing = true; }
+  else if (t > 36.5 && t < SENDS[1]) { ptxt = typed(M2, t, TY2, CPS); typing = true; }
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  const press = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(press * Math.PI) * 0.15, o: (ptxt || press > 0) ? 1 : 0.4});
+
+  /* 2: collect and check */
+  st($("p1"), {o: t < 28 ? 1 : 0});
+  const m1 = eo(seg(t, SENDS[0], SENDS[0] + 0.45));
+  st($("m1"), {y: (1 - m1) * 60, o: m1});
+  const pl1 = eo(seg(t, 9.9, 10.2));
+  st($("pl1"), {o: pl1 * (1 - seg(t, 11.3, 11.6) * 0.4), x: (1 - pl1) * -20});
+  spin($("pl1").firstChild); $("pl1").classList.toggle("done", t > 11.3);
+  const i1 = eo(seg(t, 11.3, 11.6));
+  st($("i1"), {o: i1, y: (1 - i1) * 16});
+  const pl2 = eo(seg(t, 11.8, 12.1));
+  st($("pl2"), {o: pl2 * (1 - seg(t, 16.4, 16.7) * 0.4), x: (1 - pl2) * -20});
+  spin($("pl2").firstChild); $("pl2").classList.toggle("done", t > 16.4);
+  const ck = eo(seg(t, 12.0, 12.4));
+  st(chk, {o: ck, y: (1 - ck) * 30});
+  cks.forEach((r, i) => {
+    const k = eo(seg(t, 12.2 + i * 0.15, 12.6 + i * 0.15)), a = 12.8 + i * 0.9, n = seg(t, a, a + 0.6);
+    st(r, {x: (1 - k) * -30, o: k});
+    spin(r.querySelector(".spin")); r.classList.toggle("done", t > a + 0.6);
+    r.querySelector(".spin").style.opacity = t > a + 0.6 ? 0 : 1;
+    const v = r.querySelector(".v"); v.firstChild.textContent = Math.round(CHECKS[i][2] * n); v.style.opacity = n > 0 ? 1 : 0;
+  });
+
+  /* 3: sort into three groups */
+  const fin = eo(seg(t, 20.3, 20.8)), push = eio(seg(t, 26.7, 27.5)), whip = eio(seg(t, 27.6, 28.1));
+  $("flow").style.transformOrigin = "1510px 610px";
+  st(flow, {s: 1 + push * 0.5, x: -whip * 2400, o: fin * (t < 28.2 ? 1 : 0), b: whip * 18});
+  st($("node"), {y: (1 - eo(seg(t, 20.3, 20.8))) * -60, o: eo(seg(t, 20.3, 20.8)) * (1 - push)});
+  paths.forEach((p, i) => { const k = seg(t, 20.9 + i * 0.12, 22.1 + i * 0.12); p.setAttribute("stroke-dashoffset", 1 - k); p.style.opacity = 1 - push; });
+  grps.forEach((g, i) => {
+    const k = eo(seg(t, 20.5 + i * 0.1, 21.1 + i * 0.1));
+    st(g, {y: (1 - k) * 80, o: k * (i === 2 ? 1 : 1 - push)});
+    g.querySelector(".n").textContent = Math.round(GROUPS[i][0] * eo(seg(t, 21.9, 23.1)));
+  });
+  let ri = 0;
+  grps.forEach((g, i) => g._rows.forEach((r, j) => {
+    const a = 22.9 + (ri++) * 0.25, k = ex(seg(t, a, a + 0.5));
+    st(r, {y: (1 - k) * -30, o: k * (i === 2 && j === 0 ? 1 : 1 - push), b: (1 - k) * 8});
+    r.style.background = i === 2 && j === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, 26.5, 26.8))})` : "transparent";
+  }));
+
+  /* 4: why one case was set aside */
+  const cin = eio(seg(t, 27.6, 28.2)), cout = eio(seg(t, 35.2, 35.8));
+  $("case").style.transformOrigin = "960px 540px";
+  st(cas, {x: (1 - cin) * 2200, s: 1 - cout * 0.4, o: (t < 27.6 ? 0 : 1) * (1 - cout), b: (1 - cin) * 18 + cout * 6});
+  const mark = t > 29.2;
+  crows.forEach((r, i) => {
+    const k = eo(seg(t, 28.0 + i * 0.15, 28.4 + i * 0.15));
+    st(r, {x: (1 - k) * 30, o: k});
+    r.querySelector(".a").classList.toggle("bad", mark && !CASE[i][3]);
+    st(r.querySelector(".bdg"), {o: eo(seg(t, 29.2 + i * 0.1, 29.5 + i * 0.1)), s: 0.8 + 0.2 * back(seg(t, 29.2 + i * 0.1, 29.5 + i * 0.1))});
+    const lb = r.querySelector(".lb"); r.querySelector(".bdg").style.left = (lb.offsetWidth + 14) + "px";
+  });
+  const wk = eo(seg(t, 29.9, 30.3));
+  st(why, {o: wk, y: (1 - wk) * 20});
+
+  /* 5: the unclear case, then the recruiter's decision */
+  const scroll = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
+  st($("p2"), {y: -scroll * 340, o: t < 28 ? 0 : 1});
+  const uk = eo(seg(t, 36.1, 36.6));
+  st(unc, {o: uk * (1 - scroll), y: (1 - uk) * 30});
+  urows.forEach((r, i) => { const k = eo(seg(t, 36.3 + i * 0.15, 36.7 + i * 0.15)); st(r, {x: (1 - k) * -30, o: k}); });
+  urows.forEach(r => { r.querySelector(".b").style.color = t > 37.0 && r === urows[0] ? "var(--pp)" : ""; r.querySelector(".b").style.fontWeight = t > 37.0 && r === urows[0] ? 700 : 400; });
+  const urk = eo(seg(t, 37.0, 37.4));
+  st(ureason, {o: urk, y: (1 - urk) * 16});
+  const m2 = eo(seg(t, SENDS[1] + 0.1, SENDS[1] + 0.55));
+  st($("m2"), {y: (1 - m2) * 60, o: m2});
+
+  /* 6: save, then open the ATS */
+  const pl3 = eo(seg(t, 41.8, 42.1));
+  st($("pl3"), {o: pl3 * (1 - seg(t, 43.2, 43.5) * 0.4), x: (1 - pl3) * -20});
+  spin($("pl3").firstChild); $("pl3").classList.toggle("done", t > 43.2);
+  const sv = eo(seg(t, 43.2, 43.6));
+  st($("saved"), {o: sv, y: (1 - sv) * 30});
+  const lp = seg(t, 44.65, 44.95);
+  $("link").style.background = `rgba(47,91,255,${0.12 * Math.sin(lp * Math.PI)})`;
+
+  const ain = eo(seg(t, 45.15, 45.75)), aout = eio(seg(t, 53.6, 54.2));
+  st(ats, {s: lerp(0.92, 1, ain), y: (1 - ain) * 40, o: ain * (1 - aout), b: (1 - ain) * 10});
+  boxes.forEach((b, i) => {
+    const k = eo(seg(t, 45.6 + i * 0.12, 46.0 + i * 0.12));
+    st(b, {o: k, y: (1 - k) * 20});
+    b.querySelector(".n").textContent = Math.round(BOXES[i][0] * eo(seg(t, 45.8, 46.8)));
+  });
+  arows.forEach((r, i) => {
+    const k = eo(seg(t, 46.0 + i * 0.12, 46.4 + i * 0.12));
+    st(r, {o: k, x: (1 - k) * -24});
+    r.style.background = i === 1 ? `rgba(47,91,255,${0.08 * eio(seg(t, 47.2, 47.6))})` : "transparent";
+  });
+
+  /* end card */
+  const ek = eio(seg(t, 53.6, 54.3));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 53.6 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 54.0, 54.7))) * 40, o: eo(seg(t, 54.0, 54.7))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 54.4, 55.0))});
+
+  /* cursor */
+  const [cx, cy] = curAt(t);
+  const cvis = CVIS.some(w => t > w[0] && t < w[1]);
+  st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
+  const rk = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + rk, o: cvis && rk > 0 ? (1 - rk) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
+function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+/* the link sits in a scrolled chat: take the cursor's last target from the page itself */
+function placeLink() {
+  const s = stage.getBoundingClientRect(), k = s.width / 1920;
+  render(44.6);
+  const r = $("link").getBoundingClientRect();
+  CUR[CUR.length - 1][1] = Math.round((r.left - s.left) / k + 70);
+  CUR[CUR.length - 1][2] = Math.round((r.top - s.top) / k + r.height / k / 2 - 4);
+}
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { fit(); layoutFlow(); placeLink(); window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>
