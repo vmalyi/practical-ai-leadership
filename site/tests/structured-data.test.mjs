@@ -87,18 +87,36 @@ test("every page's breadcrumb equals Home plus its labels, with absolute URLs", 
 
 test("pageGraph for the home page: website, organization with founder, FAQ", () => {
   const graph = pageGraph("home", data());
-  assert.deepEqual(types(graph), ["WebSite", "Organization", "FAQPage"]);
+  assert.deepEqual(types(graph), [
+    "WebSite",
+    ["Organization", "ProfessionalService"],
+    "FAQPage",
+  ]);
   assert.equal(graph[1]["@id"], `${ORIGIN}/#organization`);
   assert.equal(graph[1].founder["@id"], `${ORIGIN}/about/#viktor-malyi`);
   assert.equal(graph[0].publisher["@id"], graph[1]["@id"]);
+  assert.deepEqual(graph[1]["@type"], ["Organization", "ProfessionalService"]);
+  assert.match(graph[1].description, /independent AI consultancy/);
+  assert.equal(graph[1].email, "viktor@practical-ai-leadership.com");
+  assert.equal(graph[1].logo, `${ORIGIN}/apple-icon.png`);
+  for (const key of ["sameAs", "areaServed", "address"])
+    assert.ok(!(key in graph[1]), `no ${key} until the pages show it`);
 });
 
 test("pageGraph for about: person linked to the organization, breadcrumb", () => {
   const graph = pageGraph("about", data());
-  assert.deepEqual(types(graph), ["Person", "Organization", "BreadcrumbList"]);
+  assert.deepEqual(types(graph), [
+    "Person",
+    ["Organization", "ProfessionalService"],
+    "BreadcrumbList",
+  ]);
   assert.equal(graph[0]["@id"], `${ORIGIN}/about/#viktor-malyi`);
   assert.equal(graph[0].name, "Viktor Malyi");
   assert.equal(graph[0].worksFor["@id"], graph[1]["@id"]);
+  assert.equal(graph[0].image, `${ORIGIN}/images/viktor-malyi.webp`);
+  assert.match(graph[0].description, /18 years in tech/);
+  assert.ok(!("sameAs" in graph[0]), "no sameAs until the pages show it");
+  assert.deepEqual(graph[1]["@type"], ["Organization", "ProfessionalService"]);
 });
 
 test("pageGraph for imprint, privacy and the list page: breadcrumb only", () => {

@@ -29,6 +29,12 @@ export const PERSON_JOB_TITLE =
   "Independent AI consultant for recruitment teams";
 export const SERVICE_TYPE = "AI consulting for recruitment teams";
 export const AUDIENCE_TYPE = "In-house TA teams and recruitment agencies";
+export const ORGANIZATION_DESCRIPTION =
+  "An independent AI consultancy for recruitment teams, run by Viktor Malyi. It helps in-house talent acquisition teams and recruitment agencies get their recruiting work done in the AI assistant they already use.";
+// The email address shown on the imprint page.
+export const ORGANIZATION_EMAIL = "viktor@practical-ai-leadership.com";
+export const PERSON_DESCRIPTION =
+  "AI engineer and independent AI consultant for recruitment teams, with 18 years in tech, 8 of them building AI systems.";
 // Profile addresses for sameAs. Empty until the founder confirms them.
 export const SAME_AS: string[] = [];
 
@@ -132,6 +138,25 @@ const offer = (): JsonLd => ({
   },
 });
 
+// The same business entity on the home and About pages. No sameAs, areaServed
+// or address: the visible pages do not show them (founder decision, 2026-12-06).
+function organization(origin: string): JsonLd {
+  return {
+    "@context": CONTEXT,
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": idOrganization(origin),
+    name: SITE_NAME,
+    url: `${origin}/`,
+    description: ORGANIZATION_DESCRIPTION,
+    email: ORGANIZATION_EMAIL,
+    logo: `${origin}/apple-icon.png`,
+    // serviceType and audience belong to a Service, not to the business
+    // itself (schema.org; the validator warns otherwise).
+    makesOffer: offer(),
+    founder: { "@id": idPerson(origin) },
+  };
+}
+
 export function homeGraph(data: SiteData): JsonLd[] {
   const { origin } = data;
   return [
@@ -144,17 +169,7 @@ export function homeGraph(data: SiteData): JsonLd[] {
       inLanguage: "en",
       publisher: { "@id": idOrganization(origin) },
     },
-    {
-      "@context": CONTEXT,
-      "@type": "Organization",
-      "@id": idOrganization(origin),
-      name: SITE_NAME,
-      url: `${origin}/`,
-      // serviceType and audience belong to a Service, not to the business
-      // itself (schema.org; the validator warns otherwise).
-      makesOffer: offer(),
-      founder: { "@id": idPerson(origin) },
-    },
+    organization(origin),
   ];
 }
 
@@ -167,21 +182,13 @@ export function aboutGraph(data: SiteData): JsonLd[] {
       "@id": idPerson(origin),
       name: PERSON_NAME,
       jobTitle: PERSON_JOB_TITLE,
+      description: PERSON_DESCRIPTION,
+      image: `${origin}/images/viktor-malyi.webp`,
       url: `${origin}/about/`,
       worksFor: { "@id": idOrganization(origin) },
       ...(SAME_AS.length > 0 ? { sameAs: SAME_AS } : {}),
     },
-    {
-      "@context": CONTEXT,
-      "@type": "Organization",
-      "@id": idOrganization(origin),
-      name: SITE_NAME,
-      url: `${origin}/`,
-      // serviceType and audience belong to a Service, not to the business
-      // itself (schema.org; the validator warns otherwise).
-      makesOffer: offer(),
-      founder: { "@id": idPerson(origin) },
-    },
+    organization(origin),
   ];
 }
 

@@ -72,12 +72,12 @@
     },
     "imprint": {
       "title": "Imprint",
-      "description": "Legal notice for Practical AI Leadership: Viktor Malyi, contact details and responsible person.",
+      "description": "Legal notice for Practical AI Leadership under § 5 DDG: who runs this website, how to contact Viktor Malyi, and who is responsible for the content.",
       "source": "coordinator-default"
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "How Practical AI Leadership handles personal data on this website: analytics, consent, booking links and your rights.",
+      "description": "How Practical AI Leadership handles personal data on this website: analytics, consent, booking links, service providers and your rights.",
       "source": "coordinator-default"
     }
   }

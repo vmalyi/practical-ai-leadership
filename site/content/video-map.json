@@ -26,14 +26,14 @@
     "film": "ats-and-ai",
     "cut": "inhouse",
     "src": "/videos/ats-and-ai/?embed=1&v=inhouse",
-    "title": "Demo video: ATS Integration with Claude or ChatGPT for In-House Teams"
+    "title": "Demo video: a recruiter finds candidates in the ATS by asking Claude"
   },
   "recruitment-crm-and-ai": {
     "pageId": "recruitment-crm-agencies",
     "film": "ats-and-ai",
     "cut": "agency",
     "src": "/videos/ats-and-ai/?embed=1",
-    "title": "Demo video: Recruitment CRM and AI"
+    "title": "Demo video: a recruiter finds candidates in the CRM by asking Claude"
   },
   "candidate-outreach": {
     "pageId": "candidate-outreach",
@@ -47,14 +47,14 @@
     "film": "hard-to-fill-roles",
     "cut": "inhouse",
     "src": "/videos/hard-to-fill-roles/?embed=1&v=inhouse",
-    "title": "Demo video: candidate sourcing"
+    "title": "Demo video: a recruiter builds a long list for a hard-to-fill role without an agency"
   },
   "hard-to-fill-roles-for-agencies": {
     "pageId": "hard-to-fill-roles-agencies",
     "film": "hard-to-fill-roles",
     "cut": "agency",
     "src": "/videos/hard-to-fill-roles/?embed=1",
-    "title": "Demo video: candidate sourcing"
+    "title": "Demo video: a recruiter builds a long list of new candidates for a client's hard-to-fill role"
   },
   "team-ai-workflows": {
     "pageId": "team-ai-workflows",
@@ -89,7 +89,7 @@
       "film": "hard-to-fill-roles",
       "cut": "agency",
       "src": "/videos/hard-to-fill-roles/?embed=1",
-      "title": "Demo video: sourcing"
+      "title": "Demo video: sourcing hard-to-fill roles"
     },
     {
       "film": "candidate-outreach",

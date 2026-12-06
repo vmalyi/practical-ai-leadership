@@ -10,7 +10,6 @@ import { AnalyticsConsentLoader } from "@/components/analytics-consent-loader";
 export const metadata: Metadata = {
   metadataBase: new URL("https://practical-ai-leadership.com"),
   title: "Practical AI Leadership",
-  // Placeholder until P1-WP-09 sets one description per page.
   description:
     "Practical AI leadership for in-house recruiting teams and recruitment agencies.",
 };
