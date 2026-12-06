@@ -36,12 +36,33 @@ function isPostHog(url: string): boolean {
   return host === CONFIGURED_HOST || host.endsWith(".posthog.com");
 }
 
+// WebKit (Playwright) lists a sendBeacon request but exposes no body for it (postDataBuffer() is null, also in a route
+// handler). The site sends the click events of links that leave the page by sendBeacon, so watch() also records the
+// beacon bodies inside the page. eventsOf() reads them next to the request bodies.
+const beaconBodies = new WeakMap<Request[], string[]>();
+
 async function watch(page: Page): Promise<Request[]> {
   const seen: Request[] = [];
+  const beacons: string[] = [];
+  beaconBodies.set(seen, beacons);
+  await page.exposeFunction("__palBeaconBody", (text: string) => {
+    beacons.push(text);
+  });
   await page.addInitScript(() => {
     Object.defineProperty(Object.getPrototypeOf(navigator), "webdriver", {
       get: () => false,
     });
+    const send = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = (url, data) => {
+      const sent = send(url, data);
+      const report = (window as unknown as Record<string, unknown>)
+        .__palBeaconBody as ((text: string) => void) | undefined;
+      if (sent && report && data != null)
+        void (
+          data instanceof Blob ? data.text() : Promise.resolve(String(data))
+        ).then(report);
+      return sent;
+    };
   });
   if (!liveRemote)
     await page.route(
@@ -135,8 +156,7 @@ type CapturedEvent = {
   properties: Record<string, unknown>;
 };
 
-function decodeBody(request: Request): unknown {
-  const buffer = request.postDataBuffer();
+function decodeBody(buffer: Buffer | null): unknown {
   if (!buffer || buffer.length === 0) return null;
   let bytes: Buffer = buffer;
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = gunzipSync(bytes);
@@ -156,9 +176,14 @@ function decodeBody(request: Request): unknown {
 
 function eventsOf(requests: Request[]): CapturedEvent[] {
   const out: CapturedEvent[] = [];
-  for (const request of requests) {
-    if (new URL(request.url()).pathname.startsWith("/s/")) continue;
-    const body = decodeBody(request);
+  const buffers = [
+    ...requests
+      .filter((request) => !new URL(request.url()).pathname.startsWith("/s/"))
+      .map((request) => request.postDataBuffer()),
+    ...(beaconBodies.get(requests) ?? []).map((text) => Buffer.from(text)),
+  ];
+  for (const buffer of buffers) {
+    const body = decodeBody(buffer);
     const list = Array.isArray(body)
       ? body
       : body && typeof body === "object" && "batch" in body
