@@ -1,0 +1,12 @@
+set shell := ["/bin/sh", "-eu", "-c"]
+
+# Release-tooling tests: real git (bare origin, clone, linked worktree), fake cf binaries, no network.
+test:
+    count=$(ls tests/*.test.mjs 2>/dev/null | wc -l); test "$count" -gt 0 || { echo "no test files found: refusing an empty run" >&2; exit 1; }
+    node --test tests/*.test.mjs
+
+lint:
+    sh -n scripts/deploy_environment.sh scripts/build_environment.sh cf-cli/cf.sh cf-cli/cf_env.sh
+    shellcheck -s sh -e SC1091 scripts/deploy_environment.sh scripts/build_environment.sh cf-cli/cf.sh cf-cli/cf_env.sh
+
+check: lint test

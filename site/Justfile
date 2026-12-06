@@ -55,3 +55,14 @@ serve:
 # No paths pings every sitemap page.
 indexnow *paths:
     node scripts/indexnow.mjs {{paths}}
+
+# Guarded deploys. Both run ops/scripts/deploy_environment.sh, which needs PAL_BUILD_COMMIT and
+# PAL_CLOUDFLARE_PREFLIGHT (production also PAL_STAGE_PASS_MANIFEST and PAL_STAGE_PASS_SHA256). See ops/README.md.
+deploy-staging:
+    sh ../ops/scripts/deploy_environment.sh staging
+
+deploy-production:
+    sh ../ops/scripts/deploy_environment.sh production
+
+config-check:
+    node cloudflare-deploy/check-config.mjs

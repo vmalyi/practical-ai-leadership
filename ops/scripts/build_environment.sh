@@ -1,0 +1,33 @@
+#!/bin/sh
+# Build the static site for one environment into site/out (run by deploy_environment.sh, never by hand for a release).
+#   build_environment.sh staging|production
+# Skeleton: unset stray NEXT_PUBLIC_* variables, set the per-environment values, build, add the environment headers,
+# and refuse an empty build. P1-WP-07 adds the per-environment PostHog values here (project ID, public token, host).
+set -eu
+
+environment=${1:-}
+case "$environment" in
+  staging) origin="https://staging.practical-ai-leadership.com" ;;
+  production) origin="https://practical-ai-leadership.com" ;;
+  *) echo "usage: build_environment.sh staging|production" >&2; exit 2 ;;
+esac
+root=$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd)
+cd "$root"
+# The static build the Worker serves; site/cloudflare-deploy/wrangler.config.ts points at the same folder.
+site_out=site/out
+
+# A value left in the caller's shell must not reach the build.
+for name in $(env | sed -n 's/^\(NEXT_PUBLIC_[A-Za-z0-9_]*\)=.*/\1/p'); do
+  unset "$name"
+done
+
+NEXT_PUBLIC_PAL_DEPLOYMENT="$environment" NEXT_PUBLIC_PAL_SITE_ORIGIN="$origin" \
+  just --justfile site/Justfile --working-directory site build
+
+# The headers step belongs to the site (noindex header on Stage). A missing script stops the release.
+headers=site/scripts/prepare_environment_headers.mjs
+test -f "$headers" || { echo "missing $headers: the environment headers step cannot run" >&2; exit 1; }
+(cd site && node scripts/prepare_environment_headers.mjs "$environment")
+
+test -f "$site_out/index.html" || { echo "$site_out/index.html is missing: the build is empty" >&2; exit 1; }
+echo "build for $environment: pass"
