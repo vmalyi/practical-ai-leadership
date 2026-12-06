@@ -83,7 +83,9 @@ body.rec #view{inset:0}
 /* the must-have that limits the result most: red, so the viewer sees the problem (Viktor, 6 Dec) */
 .mrow.lim .fill{background:#E5484D}
 .mrow.lim .lb,.mrow.lim .v{color:#D92D3A;font-weight:700}
-.sh{left:28px;font-size:23px;font-weight:700}
+.sh{left:28px;font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+/* sengi.ai inside Claude: an app frame with its own title strip, so it does not look like Claude's own answer card */
+#map .frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
 #chg{left:16px;width:1068px;height:58px;border-radius:12px;background:var(--tint)}
 #chg .lb{left:14px;top:13px;font-size:25px;font-weight:600}
 #chg .v{right:18px;top:13px;font-size:25px;font-weight:700;color:var(--pp);white-space:nowrap}
@@ -172,11 +174,11 @@ body.rec #ctl{display:none}
       <div id="p2" class="L">
         <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>Use sengi.ai. Map the market for this role.</span></div></div>
         <div class="pill L" id="pl2" style="top:182px"><span class="spin"></span><span>sengi.ai: mapping the market</span></div>
-        <div class="card L" id="map" style="top:240px;height:416px">
+        <div class="card L" id="map" style="top:240px;height:428px">
           <div class="frame">sengi.ai · Market map · Head of Fraud Risk, Berlin</div>
-          <div class="sh" style="top:56px">Which must-haves limit the result</div>
-          <div class="sh" style="top:310px">How each change affects the result</div>
-          <div id="chg" class="L" style="top:346px"><div class="lb">Has led a risk team as a plus</div><div class="v">If yes: <span id="n1" style="position:static">34</span> → <span id="n2" style="position:static">120</span> profiles</div></div>
+          <div class="sh" style="top:68px">Which must-haves limit the result</div>
+          <div class="sh" style="top:322px">How each change affects the result</div>
+          <div id="chg" class="L" style="top:356px"><div class="lb">Has led a risk team as a plus</div><div class="v">If yes: <span id="n1" style="position:static">34</span> → <span id="n2" style="position:static">120</span> profiles</div></div>
         </div>
       </div>
 
@@ -309,7 +311,7 @@ stage.insertBefore($("title"), chips[0]);
 const c1 = $("c1");
 const rows1 = MH.map((m, i) => { const r = mk(c1, "row L", `<div class="lb">${esc(m)}</div>`, `top:${62 + i * 50}px`); const t = mk(r, i < 4 ? "tag on" : "tag ask", i < 4 ? "Checked online" : "Ask in the interview"); t.style.right = "24px"; return r; });
 const map = $("map");
-const mrows = SHARE.map((s, i) => mk(map, "mrow L", `<div class="lb">${esc(MH[i])}</div><div class="track"><div class="fill"></div></div><div class="v">${s}% of checked profiles</div>`, `top:${100 + i * 50}px`));
+const mrows = SHARE.map((s, i) => mk(map, "mrow L", `<div class="lb">${esc(MH[i])}</div><div class="track"><div class="fill"></div></div><div class="v">${s}% of checked profiles</div>`, `top:${104 + i * 50}px`));
 const list = $("list");
 const lrows = PEOPLE.map((p, i) => mk(list, "lr L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="tag ${p[2] ? "on" : ""}" style="${p[2] ? "background:var(--pb);color:#fff" : "background:var(--tint);color:var(--pp)"}" data-k="${p[2]}"></div><div class="st ${p[3] === "Fit" ? "fit" : ""}">${p[3]}</div><div class="mh">${p[4]} must-haves</div>`, `top:${120 + i * 104}px`));
 const proof = $("proof");
@@ -444,7 +446,7 @@ function render(t, T) {
   });
   const cg = back(seg(t, 14.3, 14.7));
   st($("chg"), {o: cl(cg), s: 0.96 + 0.04 * cg});
-  $("chg").style.boxShadow = `0 0 0 ${2 + 2 * Math.sin(seg(t, 14.6, 15.6) * Math.PI)}px rgba(47,91,255,${0.25 + 0.5 * seg(t, 14.6, 15.0)})`;
+  $("chg").style.boxShadow = `0 0 0 ${2 + 2 * Math.sin(seg(t, 14.6, 15.6) * Math.PI)}px rgba(47,91,255,${0.6 * Math.sin(seg(t, 14.6, 15.6) * Math.PI)})`;
   $("n2").textContent = Math.round(lerp(34, 120, eio(seg(t, 14.7, 15.5))));
 
   /* page 3 message (seen briefly as the desk recedes) */
