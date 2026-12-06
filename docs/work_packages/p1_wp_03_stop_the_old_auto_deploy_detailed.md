@@ -15,7 +15,7 @@ None currently.
 [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) builds and publishes every push to `main` to GitHub
 Pages, which serves practical-ai-leadership.com (`public/CNAME`). The phase review saw a run on 2026-12-06 12:26 from a
 design commit. When P1-WP-06 replaces `src/`, its first push would go live before Stage, tests and Viktor's go. The
-workflow also carries the old PostHog key and project `104927`.
+workflow also carries the key of the old PostHog project.
 
 **Objective:** Pushes to `main` no longer publish anything; the last GitHub Pages build stays live until the cutover in
 P1-WP-11.
@@ -51,7 +51,7 @@ Not applicable: a configuration change with no design choice (remove the push tr
 
 ## Evidence (2026-12-06)
 
-- Commit 9aacb7c removes `.github/workflows/deploy.yml` (the only workflow; it held the old PostHog key and project 104927).
+- Commit 9aacb7c removes `.github/workflows/deploy.yml` (the only workflow; it held the key of the old PostHog project).
 - Pushed `2152d71..a617b98` to main on Viktor's word ("Push now", 2026-12-06).
 - `gh run list` after the push: newest run is still 47649243171 (2026-12-06 12:26, before the change); no run for a617b98.
 - `curl https://practical-ai-leadership.com/en/` → 200 (old site still live).

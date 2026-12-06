@@ -121,7 +121,7 @@ Growth skills: search visibility and blog only; directories and testimonials wer
 | `ops/infra/cf-cli/cf.sh`, Stage token in `~/.config/sengi/operator.env` | `<cf-cli>`, `<cf-token-stage>` |
 | Production token from the approval Worker (key touch or night window, `SENGI_APPROVAL_WINDOW`) | `<cf-token-prod>`, no approval Worker; production gate = Viktor's written go |
 | `SENGI_*` release variables, `~/.config/sengi/site-releases/` | `<release-scripts>` variables, `<release-dir>` |
-| PostHog `248442` / `248436`, proxy `hedgehog.*`, dashboard `1075331` | `<posthog-project>` (new EU project; old `104927` never used) |
+| The Sengi PostHog projects (Stage and production), the Sengi analytics proxy and the Sengi dashboard | `<posthog-project>` (new EU projects; the old PostHog project is never used) |
 | Sengi link tagging (`just link`) | `<link-tagging>` |
 | IndexNow key `fa3946…`, `just indexnow` | `<seo-files>` |
 | Search Console property `https://sengi.ai/` | `<search-console>` |
