@@ -460,7 +460,7 @@ function render(t, T) {
   $("flow").style.transformOrigin = "960px 494px";
   st($("s1"), {y: (1 - eo(seg(t, 18.5, 18.9))) * -60, o: eo(seg(t, 18.5, 18.9)) * (1 - push)});
   st($("s2"), {y: (1 - eo(seg(t, 18.65, 19.05))) * -60, o: eo(seg(t, 18.65, 19.05)) * (1 - push)});
-  paths.forEach((p, i) => { const k = eio(seg(t, 19.15 + (i % 3) * 0.12, 20.0 + (i % 3) * 0.12)); p.setAttribute("stroke-dashoffset", 1 - k); p.style.opacity = 1 - push; });
+  paths.forEach((p, i) => { const r0 = inv(19.15) + (i % 3) * 0.15, k = seg(T, r0, r0 + 1.6); /* real time, one speed: holds never slow the lines (Viktor, 6 Dec) */ p.setAttribute("stroke-dashoffset", 1 - k); p.style.opacity = 1 - push; });
   const lk = eo(seg(t, 18.6, 19.1));
   st(list, {y: (1 - lk) * 80, o: lk});
   lrows.forEach((r, i) => {
