@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: AI upskilling for recruiters</title>
+<style>
+/* VOICE  calm product film, silent, for a recruiting leader
+   IDEA   one recruiter over a few weeks in Claude: check, a skill from her own chat, a fix she keeps
+   PICTURE one 1920x1080 stage; every beat follows from a click or a typed prompt
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, red only for the one wrong count
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0));}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:132px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+.pg{left:0;top:0;width:1600px;height:920px}
+#bar{left:0;top:0;width:1600px;height:52px;z-index:5;border-bottom:1px solid var(--line);background:#FBFBFD}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line)}
+#side .newc{left:16px;top:22px;width:238px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;padding:10px 16px;white-space:nowrap}
+#side .newc *{position:static}
+#side .nt{left:28px;font-size:18px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;font-size:21px;color:var(--mut);white-space:nowrap}
+#side .act{left:12px;width:246px;height:40px;border-radius:10px;background:#E4E8F1}
+/* user turn: file tiles above the bubble, both right-aligned, as Claude shows them */
+.ublk{left:385px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk>*{position:static!important}
+.ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
+.ftile>*{position:static!important}
+.ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.frow{display:flex;gap:10px}
+.frow>*{position:static!important}
+.bub{max-width:900px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
+.bub.wide{max-width:1000px}
+.bub span,#pt{position:static}
+.pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin{border-color:var(--pb);background:var(--pb)}
+.txt{left:385px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:385px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
+.tag{top:9px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
+.tag.on{background:var(--tint);color:var(--pp)}
+.tag.no{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:3px 14px}
+/* the check runs in Claude: its result gets an app frame with a title strip, so it does not look like Claude's own answer */
+.frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;font-weight:700;color:var(--mut);background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+#chk .big{left:28px;top:66px;font-size:38px;font-weight:800;letter-spacing:-.01em}
+#chk .sub{left:28px;top:116px;font-size:22px;color:var(--mut)}
+.crow{left:0;width:1100px;height:56px;border-top:1px solid var(--line)}
+.crow .lb{left:28px;top:13px;font-size:25px}
+.crow .tag{top:11px;right:24px}
+.crow.gap .lb{color:var(--pp);font-weight:700}
+#cfoot{left:28px;top:396px;font-size:24px;font-weight:700;color:var(--pp)}
+/* Claude's update: one document card, the same style both weeks */
+.dr{left:0;width:1100px;height:66px;border-top:1px solid var(--line)}
+.dr .nm{left:28px;top:7px;font-size:26px;font-weight:700}
+.dr .sb{left:28px;top:38px;font-size:21px;color:var(--mut);white-space:nowrap}
+.dr .sb b{position:static;font-weight:400}
+.dr .ask{right:28px;top:20px;font-size:21px;font-weight:600;white-space:nowrap}
+.dr .sb b.gone{color:#D92D3A;font-weight:800;font-size:27px;text-decoration:line-through}
+.dr .sb b.nw{color:var(--pp);font-weight:800;font-size:27px;padding:0 6px;border-radius:6px;background:rgba(47,91,255,.1)}
+/* the AI skill: numbered steps */
+.skc{border:2px solid var(--soft)}
+.sr{left:0;width:1096px;height:58px;border-top:1px solid var(--line)}
+.sr .no{left:28px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--pb);color:#fff;font-size:17px;font-weight:800;display:grid;place-items:center}
+.sr .lb{left:76px;top:13px;font-size:25px}
+.sr .nt{right:24px;top:17px;font-size:20px;color:var(--mut)}
+#shr{right:24px;top:16px}
+/* a proposed change to the skill */
+#chg{left:385px;width:1100px;height:120px;border-radius:18px;background:var(--tint)}
+#chg .pl{left:24px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--pb);color:#fff;font-size:24px;font-weight:700;display:grid;place-items:center}
+#chg .lb{left:72px;top:17px;font-size:25px;font-weight:700;color:var(--pp)}
+#chg .tag{right:24px;top:14px;background:#fff;color:var(--pp)}
+#chg .q{left:72px;top:72px;font-size:24px}
+#prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
+#pfile{left:16px;top:14px;display:flex;gap:10px}
+#pfile>*{position:static!important}
+#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
+#plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; model picker to its left */
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb);transition:none}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
+#res{left:360px;top:200px;width:1200px;height:640px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
+.wbar{left:0;top:0;right:0;height:46px;border-bottom:1px solid var(--line);background:#FBFBFD;border-radius:22px 22px 0 0}
+.wbar i{top:15px;width:14px;height:14px;border-radius:50%}
+.wbar b{left:0;right:0;top:12px;text-align:center;font-size:19px;font-weight:600;color:var(--mut)}
+#res .rf{left:36px;top:76px;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pb)}
+#res .big{left:36px;top:116px;font-size:60px;font-weight:800;letter-spacing:-.02em}
+#res .l2{left:36px;top:196px;font-size:30px;font-weight:600;color:var(--pp)}
+#res .l3{left:36px;top:240px;font-size:26px;color:var(--mut)}
+#res .dr{left:36px;width:1128px;height:96px}
+#res .dr .nm{top:14px;font-size:30px}
+#res .dr .sb{top:56px;font-size:23px}
+#res .dr .ask{top:30px;font-size:23px}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div id="win" class="L">
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+      <div id="side">
+        <div class="newc"><span>+&nbsp; New chat</span></div>
+        <div class="nt" style="top:100px">Projects</div>
+        <div class="ni" style="top:138px;color:var(--ink);font-weight:600">Open roles</div>
+        <div class="nt" style="top:206px">Recents</div>
+        <div class="act L" id="act"></div>
+        <div class="ni L" id="cA">AI fluency check</div>
+        <div class="ni L" id="cB">Friday update, week 48</div>
+        <div class="ni L" id="cC">Friday update, week 49</div>
+      </div>
+
+      <!-- chat 1: the AI fluency check, run in Claude -->
+      <div id="p0" class="pg L">
+        <div class="ublk" style="top:72px"><div class="bub"><span>Run my AI fluency check.</span></div></div>
+        <div class="pill L" id="pl0" style="top:176px"><span class="spin"></span><span>AI fluency check</span></div>
+        <div class="card L" id="chk" style="top:240px;height:446px">
+          <div class="frame">AI fluency check · Maya</div>
+          <div class="big">2 of 4 practices in daily use</div>
+          <div class="sub">Where Maya stands against what her work needs</div>
+          <div id="cfoot" class="L">Her training starts here, on her own weekly work.</div>
+        </div>
+      </div>
+
+      <!-- chat 2, last week: the update she wrote with Claude by hand -->
+      <div id="p1" class="pg L">
+        <div class="ublk" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Call_notes_wk48.txt</span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div class="bub"><span>Friday update for my three roles. Stages first, then one ask each.</span></div></div>
+        <div class="txt" style="top:284px">Here is your update for week 48:</div>
+        <div class="card" id="d48" style="top:334px;height:272px"><div class="hd">Friday update · week 48</div></div>
+      </div>
+
+      <!-- chat 2 continued: the chat becomes an AI skill -->
+      <div id="p2" class="pg L">
+        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>From the workshop: make this chat an AI skill the team can share.</span></div></div>
+        <div class="pill L" id="pl2" style="top:218px"><span class="spin"></span><span>Creating the AI skill</span></div>
+        <div class="txt L" id="t2" style="top:276px">Your steps from this chat, saved as an AI skill:</div>
+        <div class="card skc L" id="sk" style="top:326px;height:256px"><div class="hd">AI skill · Friday role update</div><div class="tag on L" id="shr">Shared with your team</div></div>
+      </div>
+
+      <!-- chat 3, next Friday: the skill runs, one wrong count -->
+      <div id="p3" class="pg L">
+        <div class="ublk L" id="m3" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Call_notes_wk49.txt</span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div class="bub"><span>Friday again. Update for my three roles, please.</span></div></div>
+        <div class="pill L" id="pl3" style="top:236px"><span class="spin"></span><span>AI skill: Friday role update</span></div>
+        <div class="card L" id="d49" style="top:298px;height:272px"><div class="hd">Friday update · week 49</div></div>
+        <div class="ublk L" id="m4" style="top:582px"><div class="bub wide"><span>Wrong: Tom withdrew Thursday, see my notes. Update the skill.</span></div></div>
+        <div class="txt L" id="t4" style="top:682px">Fixed: Payroll Specialist has 3 in interviews. I can add this to the skill:</div>
+        <div id="chg" class="L" style="top:732px"><div class="pl">+</div><div class="lb">Check the call notes for withdrawals before counting</div><div class="tag">New step</div><div class="q">Keep this change for the team?</div></div>
+        <div class="ublk L" id="m5" style="top:872px"><div class="bub"><span>Yes, keep it.</span></div></div>
+        <div class="pill L" id="pl5" style="top:972px"><span class="spin"></span><span>Saving the AI skill</span></div>
+        <div class="txt L" id="t5" style="top:1032px">AI skill updated for your team.</div>
+      </div>
+
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">TXT</span><span>Call_notes_wk49.txt</span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1">Maya's week</h1><p id="h2">Recruiter · 3 open roles</p></div>
+
+  <div id="res" class="L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
+    <div class="rf">Friday update · week 49</div>
+    <div class="big">3 role updates, ready to check</div>
+    <div class="l2">From Maya's own AI skill, now shared with her team</div>
+    <div class="l3">It now checks the call notes before counting.</div>
+  </div>
+
+  <div id="end" class="L"><h2>Help each recruiter use AI on their own work every day</h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="54" step="0.01" value="0" aria-label="Time">
+  <span id="tm">0.0 s</span>
+</div>
+
+<script>
+{
+/* one clock: every beat is written in real seconds with the reading pauses built in, so no motion runs across a pause */
+const D = 53.5;
+const TASKS = ["Call notes", "Friday role updates", "Outreach messages", "Search strings", "Interview feedback"];
+const PRACT = [["Gives AI her own notes and files", 1], ["Asks for a clear result and format", 1], ["Keeps each role's context in an AI project", 0], ["Saves repeated work as AI skills", 0]];
+const W48 = [["Senior Data Engineer", "10 screened · 2 in interviews", "Ask: 2 interview slots"], ["Payroll Specialist", "6 screened · 3 in interviews", "Ask: feedback on 2 CVs"], ["Store Manager", "11 screened · 1 in interview", "Ask: confirm the salary range"]];
+const W49 = [["Senior Data Engineer", "12 screened · 3 in interviews · 1 offer", "Ask: approve the offer"], ["Payroll Specialist", "8 screened · <b class=\"old\">4</b> <b class=\"nw\">3</b> in interviews", "Ask: 2 interview slots"], ["Store Manager", "15 screened · 2 in interviews", "Ask: feedback on 3 CVs"]];
+const STEPS = ["Read the call notes and the candidates by stage", "Count the people in each stage, per role", "Add one ask for each hiring team"];
+const M2 = "From the workshop: make this chat an AI skill the team can share.";
+const M3 = "Friday again. Update for my three roles, please.";
+const M4 = "Wrong: Tom withdrew Thursday, see my notes. Update the skill.";
+const M5 = "Yes, keep it.";
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* build repeated parts */
+const chips = TASKS.map(m => mk(stage, "chip L", esc(m)));
+stage.insertBefore($("title"), chips[0]);
+const chk = $("chk");
+const crows = PRACT.map((p, i) => mk(chk, "crow L", `<div class="lb">${esc(p[0])}</div><div class="tag ${p[1] ? "on" : "no"}">${p[1] ? "Followed" : "Not yet"}</div>`, `top:${158 + i * 56}px`));
+chk.appendChild($("cfoot"));
+const docRows = (card, rows, top) => rows.map((r, i) => mk(card, "dr L", `<div class="nm">${esc(r[0])}</div><div class="sb">${r[1]}</div><div class="ask">${esc(r[2])}</div>`, `top:${top + i * 66}px`));
+docRows($("d48"), W48, 66);
+const r49 = docRows($("d49"), W49, 66);
+const sk = $("sk");
+const srows = STEPS.map((s, i) => mk(sk, "sr L", `<div class="no">${i + 1}</div><div class="lb">${esc(s)}</div><div class="nt">From this chat</div>`, `top:${70 + i * 58}px`));
+const res = $("res");
+const rres = W49.map((r, i) => mk(res, "dr L", `<div class="nm">${esc(r[0])}</div><div class="sb">${r[1].replace('<b class="old">4</b> ', "")}</div><div class="ask">${esc(r[2])}</div>`, `top:${300 + i * 96}px`));
+const oldN = r49[1].querySelector(".old"), newN = r49[1].querySelector(".nw");
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+const CHIPPOS = [[300,215,-3],[1180,200,3],[230,615,2],[1270,630,-3],[740,705,1]];
+/* beats (seconds) */
+const OPEN_CHAT = 13.5, NEW_CHAT = 24.2;
+const TY = [[14.7, 34, M2], [25.2, 36, M3], [31.8, 38, M4], [38.6, 26, M5]];
+const SENDS = [17.2, 27.1, 33.9, 39.6];
+/* cursor: arrival points; one speed like a hand, clicks only where the story needs one */
+const CUR = [[12.2,1205,640],[OPEN_CHAT,268,450],[14.5,1450,880],[17.2,1607,944],[18.0,1700,640],[NEW_CHAT,246,193],[25.0,1450,880],[27.1,1607,944],[27.9,1700,640],[33.9,1607,944],[34.7,1700,640],[39.6,1607,944]];
+const CLICKS = [OPEN_CHAT, SENDS[0], NEW_CHAT, SENDS[1], SENDS[2], SENDS[3]];
+function curAt(T) {
+  if (T <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
+  let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= T) i++;
+  if (i === CUR.length - 1) return [CUR[i][1], CUR[i][2]];
+  const a = CUR[i], b = CUR[i + 1], dist = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(T, b[0] - dur, b[0]));
+  return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+
+function render(t) {
+  const spin = el => { el.firstChild.style.transform = `rotate(${t * 400}deg)`; };
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 1: kinetic open, Maya's repeated tasks around her name */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.3, 5.85));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.6 + i * 0.22, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 5.4 + i * 0.05, 6.1 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 820, f), y: lerp(hy, 560, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 5.9 + i * 0.05, 6.15 + i * 0.05)), b: (1 - k) * 16});
+  });
+
+  /* desk + window */
+  const dk = eo(seg(t, 5.8, 6.45)), dOut = eio(seg(t, 43.4, 44.2));
+  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.12, y: -dOut * 40, o: dk * (1 - dOut), b: (1 - dk) * 8 + dOut * 6});
+
+  /* sidebar: which chat is open; the week 49 chat joins the list when sent */
+  const ins = eio(seg(t, SENDS[1], SENDS[1] + 0.4));
+  st($("cC"), {y: 250, o: ins});
+  st($("cA"), {y: 250 + ins * 40});
+  st($("cB"), {y: 290 + ins * 40});
+  const actY = t < OPEN_CHAT ? 242 : (t < NEW_CHAT ? 282 : 242);
+  st($("act"), {y: actY, o: t >= NEW_CHAT && t < SENDS[1] ? 0 : (t >= SENDS[1] ? ins : 1)});
+  [["cA", t < OPEN_CHAT], ["cB", t >= OPEN_CHAT && t < NEW_CHAT], ["cC", t >= SENDS[1]]].forEach(([id, on]) => { $(id).style.color = on ? "var(--ink)" : ""; $(id).style.fontWeight = on ? 600 : 400; });
+
+  /* prompt box */
+  let ptxt = "", typing = false;
+  TY.forEach(([a, cps, s], i) => { if (t >= a - 0.4 && t < SENDS[i]) { ptxt = typed(s, t, a, cps); typing = true; } });
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  const pc = t >= 24.8 && t < SENDS[1] ? back(seg(t, 24.8, 25.15)) : 0;
+  st($("pfile"), {s: 0.7 + 0.3 * pc, o: cl(pc)});
+  $("ptext").style.top = pc > 0.01 ? "76px" : "22px";
+  const click = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15, o: (ptxt || click > 0) ? 1 : 0.4});
+
+  /* chat 1: AI fluency check (a click on another chat switches at once, as in Claude) */
+  const sw = x => eo(seg(t, x, x + 0.2));
+  st($("p0"), {o: 1 - sw(OPEN_CHAT + 0.05)});
+  const pl0 = eo(seg(t, 6.3, 6.6));
+  st($("pl0"), {o: pl0 * (1 - seg(t, 7.1, 7.4) * 0.4), x: (1 - pl0) * -20});
+  spin($("pl0")); $("pl0").classList.toggle("done", t > 7.1);
+  const ck = eo(seg(t, 7.1, 7.5));
+  st(chk, {o: ck, y: (1 - ck) * 30});
+  const hl = eio(seg(t, 9.0, 9.4));
+  crows.forEach((r, i) => {
+    const k = eo(seg(t, 7.4 + i * 0.2, 7.8 + i * 0.2)), gap = !PRACT[i][1];
+    st(r, {x: (1 - k) * -30, o: k * (gap ? 1 : 1 - hl * 0.55)});
+    r.style.background = gap ? `rgba(47,91,255,${hl * 0.08})` : "transparent";
+    r.classList.toggle("gap", gap && t > 9.0);
+  });
+  const cf = eo(seg(t, 9.6, 10.0));
+  st($("cfoot"), {o: cf, y: (1 - cf) * 14});
+
+  /* chat 2: last week's update, then the chat becomes an AI skill */
+  const p1out = eio(seg(t, SENDS[0], SENDS[0] + 0.6));
+  st($("p1"), {o: (t < OPEN_CHAT + 0.05 ? 0 : sw(OPEN_CHAT + 0.05)) * (1 - p1out), y: -p1out * 700});
+  st($("p2"), {o: t < SENDS[0] || t >= NEW_CHAT + 0.05 ? (t >= NEW_CHAT + 0.05 ? 1 - sw(NEW_CHAT + 0.05) : 0) : 1});
+  const m2 = eo(seg(t, SENDS[0] + 0.05, SENDS[0] + 0.5));
+  st($("m2"), {y: (1 - m2) * 60, o: m2});
+  const pl2 = eo(seg(t, 17.8, 18.1));
+  st($("pl2"), {o: pl2 * (1 - seg(t, 19.0, 19.3) * 0.4), x: (1 - pl2) * -20});
+  spin($("pl2")); $("pl2").classList.toggle("done", t > 19.0);
+  const t2 = eo(seg(t, 19.0, 19.3));
+  st($("t2"), {o: t2, y: (1 - t2) * 16});
+  const skk = eo(seg(t, 19.2, 19.6));
+  st(sk, {o: skk, y: (1 - skk) * 30});
+  srows.forEach((r, i) => { const k = eo(seg(t, 19.5 + i * 0.25, 19.9 + i * 0.25)); st(r, {x: (1 - k) * -30, o: k}); });
+  const sh = back(seg(t, 20.5, 20.85));
+  st($("shr"), {o: cl(sh), s: 0.8 + 0.2 * sh});
+
+  /* chat 3: next Friday */
+  const sc1 = eio(seg(t, SENDS[2], SENDS[2] + 0.6)), sc2 = eio(seg(t, SENDS[3], SENDS[3] + 0.6));
+  st($("p3"), {o: t < NEW_CHAT + 0.05 ? 0 : sw(NEW_CHAT + 0.05), y: -sc1 * 226 - sc2 * 284});
+  const m3 = eo(seg(t, SENDS[1] + 0.05, SENDS[1] + 0.5));
+  st($("m3"), {y: (1 - m3) * 60, o: m3 * (1 - sc1)});
+  const pl3 = eo(seg(t, 27.6, 27.9));
+  st($("pl3"), {o: pl3 * (1 - seg(t, 28.8, 29.1) * 0.4) * (1 - sc1), x: (1 - pl3) * -20});
+  spin($("pl3")); $("pl3").classList.toggle("done", t > 28.8);
+  const dk9 = eo(seg(t, 28.8, 29.2));
+  st($("d49"), {o: dk9 * (1 - sc2), y: (1 - dk9) * 30});
+  r49.forEach((r, i) => { const k = eo(seg(t, 29.0 + i * 0.25, 29.4 + i * 0.25)); st(r, {x: (1 - k) * -30, o: k}); });
+  /* the wrong count: struck in red once Claude fixes it, the new number in blue */
+  const fixed = t > 34.9;
+  oldN.classList.toggle("gone", fixed);
+  newN.style.display = fixed ? "inline" : "none";
+  newN.style.opacity = eo(seg(t, 35.0, 35.3));
+  const m4 = eo(seg(t, SENDS[2] + 0.1, SENDS[2] + 0.55));
+  st($("m4"), {y: (1 - m4) * 60, o: m4});
+  const t4 = eo(seg(t, 34.8, 35.1));
+  st($("t4"), {o: t4, y: (1 - t4) * 16});
+  const cg = back(seg(t, 35.6, 36.0));
+  st($("chg"), {o: cl(cg), s: 0.96 + 0.04 * cg});
+  st($("chg").querySelector(".q"), {o: eo(seg(t, 36.1, 36.4))});
+  const m5 = eo(seg(t, SENDS[3] + 0.1, SENDS[3] + 0.55));
+  st($("m5"), {y: (1 - m5) * 60, o: m5});
+  const pl5 = eo(seg(t, 40.2, 40.5));
+  st($("pl5"), {o: pl5 * (1 - seg(t, 41.2, 41.5) * 0.4), x: (1 - pl5) * -20});
+  spin($("pl5")); $("pl5").classList.toggle("done", t > 41.2);
+  const t5 = eo(seg(t, 41.3, 41.6));
+  st($("t5"), {o: t5, y: (1 - t5) * 16});
+
+  /* 6: result */
+  const rk = back(seg(t, 43.6, 44.2));
+  st(res, {s: 0.6 + 0.4 * cl(rk, 0, 1.1), o: cl(seg(t, 43.6, 43.9)) * (1 - eio(seg(t, 49.0, 49.4)))});
+  rres.forEach((r, i) => { const k = eo(seg(t, 44.2 + i * 0.12, 44.6 + i * 0.12)); st(r, {o: k, y: (1 - k) * 20}); });
+
+  /* end card */
+  const ek = eio(seg(t, 49.0, 49.7));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 49.0 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 49.4, 50.1))) * 40, o: eo(seg(t, 49.4, 50.1))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 49.8, 50.4))});
+
+  /* cursor */
+  const [cx, cy] = curAt(t);
+  const cvis = t > 12.2 && t < 40.0;
+  st($("cur"), {x: cx, y: cy, o: cvis ? eo(seg(t, 12.2, 12.5)) : 0});
+  const ckk = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ckk, o: cvis && ckk > 0 ? (1 - ckk) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
+function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>
