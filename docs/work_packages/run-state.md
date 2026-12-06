@@ -12,16 +12,18 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   You can spawn them as well … Steer the sessions, create them, rename them."
 - 2026-12-06, this tab: release gate "Your written go, no key" (production deploys need Viktor's written go).
 - 2026-12-06, this tab: "Push now" (first push of Phase 1 work, done: 2152d71..a617b98, then ce617b1).
-- PAL sessions ask Viktor directly in their own tab (his rule, relayed by the Sengi coordinator 2026-12-06).
+- 2026-12-06, this tab (replaces the earlier ask-Viktor-directly rule): "Please inform all of your sub sessions that they
+  need to be asking questions themselves and not myself. You're able to answer the majority, absolutely majority of
+  them. Ask me only about the critical questions or someone is really blocked."
 
 ## Roster
 
 | Session | Work package | Worktree | HEAD | Needs Stage/prod | State (2026-12-06 16:50Z) |
 |---|---|---|---|---|---|
 | pal - website - plan and page addresses | P1-WP-01 | websites/practical-ai-leadership/.claude-worktrees/pal-plan-addresses | ce617b1 | no | busy |
-| pal - website - skills from the Sengi skills | P1-WP-02 | .claude-worktrees/pal-skills | ce617b1 | no | busy |
-| pal - website - booking pages | P1-WP-04 | (to confirm) | ce617b1 | no | waiting (prompt open) |
-| pal - website - animated demos | P1-WP-05 | .claude-worktrees/pal-site-concept (shared with this tab) | 0b208ec | no | busy; videos nearly done |
+| pal - website - skills from the Sengi skills | P1-WP-02 | .claude-worktrees/pal-skills | ce617b1 (skills repo c3f9e55f) | no | closing: WP file push, ETA 10 min |
+| pal - website - booking pages | P1-WP-04 | .claude-worktrees/booking-pages (PAL repo) | be5981b (local) | no | busy: 11 pages in Google Calendar, ETA ~1.5 h |
+| pal - website - animated demos | P1-WP-05 | .claude-worktrees/pal-site-concept (shared with this tab) | b01b15e | no | waits on Viktor's film approval; then ~45 min recording; home film CRF 24+ for 8 MB (coordinator call) |
 
 ## Release train
 
@@ -35,9 +37,12 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Pending founder questions
 
-- None held here; sessions ask in their own tabs.
+- Film approval for recording (P1-WP-05): asked by the animated-demos tab in its own tab (his own approval rule).
+- All other questions come to this tab; it answers them or escalates only critical or blocking ones.
 
 ## Log
 
 - 2026-12-06 16:50Z: tab renamed "pal - session coordinator"; worker contract sent to the 4 PAL sessions; check cron
   every ~30 min.
+- 2026-12-06 17:05Z: Viktor's new question rule sent to all 4 PAL sessions; statuses in from WP-02, WP-04, WP-05;
+  file-size call for WP-05 made here (CRF 24+, at most 8 MB).
