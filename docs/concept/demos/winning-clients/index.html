@@ -6,9 +6,10 @@
 <title>Demo: Winning clients</title>
 <style>
 /* VOICE  calm product film, silent, for a recruitment agency owner
-   IDEA   an owner's real afternoon in Claude: who has a reason to hire, CRM record, first message, saved to the CRM
+   IDEA   a role goes well, the team has more strong candidates than one client can hire: who else hires for it,
+          the past client's CRM record, a first message, saved to the CRM
    PICTURE one 1920x1080 stage; every beat morphs into the next
-   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, one red for the hardest requirement
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only
    TYPE   Archivo 400-800 (the site's own font)
    LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
 @font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
@@ -34,7 +35,7 @@ body.rec #view{inset:0}
 #menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
 #menu span,#menu b{position:static}
 #win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
-#p1,#p2,#p3{left:0;top:0;width:1600px;height:1200px}
+#p0,#p1,#p2,#p3{left:0;top:0;width:1600px;height:1200px}
 #bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
 #bar i{top:18px;width:16px;height:16px;border-radius:50%}
 #bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
@@ -53,7 +54,7 @@ body.rec #view{inset:0}
 .wbar i{top:15px;width:14px;height:14px;border-radius:50%}
 .wbar b{left:0;right:0;top:12px;text-align:center;font-size:19px;font-weight:600;color:var(--mut)}
 .wb>:not(.wbar){margin-top:46px}
-.bub{max-width:1100px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35;white-space:nowrap}
+.bub{max-width:1100px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
 .bub span,#pt{position:static}
 .pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
 .pill *{position:static}
@@ -67,34 +68,27 @@ body.rec #view{inset:0}
 .tag.crm{background:var(--pb);color:#fff}
 .tag.mk{background:var(--tint);color:var(--pp)}
 /* list rows: who owns the hire, the reason to get in touch, the source */
-.srow{left:0;width:1100px;height:70px;border-top:1px solid var(--line)}
+.srow{left:0;width:1100px;height:76px;border-top:1px solid var(--line)}
 .srow .nm{left:28px;top:8px;font-size:25px;font-weight:700;white-space:nowrap}
 .srow .sb{left:28px;top:41px;font-size:19px;color:var(--mut);white-space:nowrap}
-.srow .why{left:440px;top:8px;width:420px;font-size:21px;line-height:1.3}
+.srow .why{left:430px;top:10px;width:460px;font-size:21px;line-height:1.3}
 .srow .tag{right:24px;top:17px}
 /* prompt box as in Claude: "+" bottom left, send bottom right, no model picker (Viktor, 6 Dec) */
 #prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
-#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
+/* two lines at most; they end above the "+" and the send button */
+#ptext{left:24px;right:24px;top:22px;height:76px;font-size:29px;line-height:1.3;overflow:hidden}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
 #caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
 #send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb)}
 #send svg{left:10px;top:10px;width:20px;height:20px}
-/* market map inside Claude: an app frame with its own title strip */
 .frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;font-weight:700;color:var(--mut);background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
-.mrow{left:0;width:1100px;height:50px}
-.mrow .lb{left:28px;top:10px;font-size:25px;width:460px}
-.track{left:500px;top:17px;width:300px;height:16px;border-radius:8px;background:var(--grey)}
-.fill{left:0;top:0;height:16px;border-radius:8px;background:var(--pb)}
-.mrow .v{left:822px;top:11px;font-size:22px;color:var(--mut);white-space:nowrap}
-/* the hardest requirement: the one problem the story shows, red and bold (Viktor, 6 Dec) */
-.mrow.lim .fill{background:#E5484D}
-.mrow.lim .lb,.mrow.lim .v{color:#D92D3A;font-weight:700}
-#chg{left:16px;width:1068px;height:58px;border-radius:12px;background:var(--tint)}
-#chg .lb{left:14px;top:13px;font-size:25px;font-weight:600}
-#chg .v{right:18px;top:13px;font-size:25px;font-weight:700;color:var(--pp);white-space:nowrap}
-#chg span{position:static}
 .mb{left:28px;top:68px;width:1044px;font-size:25px;line-height:1.42}
-#mtile{left:28px}
+/* the shortlist from earlier in the chat: name, current job, why they are strong */
+.card .cnt{right:28px;top:20px;font-size:23px;font-weight:700;color:var(--pp);white-space:nowrap}
+.lrow{left:0;width:1100px;height:58px;border-top:1px solid var(--line)}
+.lrow .nm{left:28px;top:14px;font-size:24px;font-weight:700;white-space:nowrap}
+.lrow .sb{left:250px;top:17px;font-size:21px;color:var(--mut);white-space:nowrap}
+.lrow .ev{left:680px;top:17px;font-size:21px;white-space:nowrap}
 /* the team's CRM: a neutral app window, no brand */
 .appw{border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
 .nav{left:0;top:0;height:2000px;background:#F1F2F5;border-right:1px solid var(--line)}
@@ -138,48 +132,48 @@ body.rec #ctl{display:none}
   <div id="desk" class="L">
     <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
     <div id="win" class="L">
-      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Next clients in our niche</div></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Senior Data Engineer</div></div>
+
+      <div id="p0" class="L">
+        <div class="ublk" style="top:72px"><div class="bub"><span>Who passed the first screening?</span></div></div>
+        <div class="card" id="c0" style="top:176px;height:440px">
+          <div class="hd">Shortlist · Senior Data Engineer, Berlin</div>
+          <div class="cnt">6 passed the first screening</div>
+        </div>
+      </div>
 
       <div id="p1" class="L">
         <div class="ublk L" id="m1" style="top:72px"><div class="bub"><span data-p="1"></span></div></div>
-        <div class="pill L" id="pl1" style="top:176px"><span class="spin"></span><span>Checking your CRM and market signals</span></div>
-        <div class="card L" id="c1" style="top:236px;height:458px">
-          <div class="hd">Reasons to get in touch · Berlin fintech</div>
+        <div class="pill L" id="pl1"><span class="spin"></span><span>Checking your CRM and the market for similar roles</span></div>
+        <div class="card L" id="c1" style="height:408px">
+          <div class="hd">Hiring for a similar role · Berlin</div>
           <div class="sh" style="top:66px">Who owns the hire</div>
-          <div class="sh" style="top:66px;left:440px">Reason to get in touch</div>
+          <div class="sh" style="top:66px;left:430px">Reason to get in touch</div>
           <div class="sh" style="top:66px;left:auto;right:24px">Source</div>
         </div>
       </div>
 
       <div id="p2" class="L">
         <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span data-p="2"></span></div></div>
-        <div class="pill L" id="pl2" style="top:176px"><span class="spin"></span><span>Mapping the Berlin market for the role</span></div>
-        <div class="card L" id="map" style="top:236px;height:412px">
-          <div class="frame">Market map · Senior Data Engineer, Berlin</div>
-          <div class="sh" style="top:62px">How many people fit each requirement</div>
-          <div class="sh" style="top:306px">Idea for the hardest requirement</div>
-          <div id="chg" class="L" style="top:336px"><div class="lb">Streaming data as a plus</div><div class="v">If yes: <span id="n1">38</span> → <span id="n2">160</span> profiles</div></div>
-        </div>
-        <div class="pill L" id="pl3" style="top:672px"><span class="spin"></span><span>Skill: personal outreach</span></div>
-        <div class="card msg L" id="msg" style="top:732px;height:318px">
+        <div class="pill L" id="pl3"><span class="spin"></span><span>Skill: personal outreach</span></div>
+        <div class="card msg L" id="msg">
           <div class="hd">First message to Jana Weber</div>
-          <div class="mb L" id="mb">Hi Jana, I hope you are doing well and still enjoy the team we placed you in back in 2023. I saw you are looking for a Senior Data Engineer, so I mapped the Berlin market for the role. Only 7% of profiles show streaming data at scale; as a plus, four times more people fit. Happy to share the map, and a long list if you want one. Tom</div>
-          <div class="ftile L" id="mtile" style="top:236px"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div>
+          <div class="mb L" id="mb">Hi Jana, I hope Sven, whom we placed with you in 2023, is doing well. I saw you are looking for a Senior Data Engineer. We are working with several strong candidates for this profile right now, with streaming data and Python experience, all in Berlin. Happy to send you their anonymized profiles if that helps. Best, Tom</div>
         </div>
       </div>
 
       <div id="p3" class="L">
         <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span data-p="3"></span></div></div>
-        <div class="pill L" id="pl4" style="top:176px"><span class="spin"></span><span>Your CRM: saving to Jana Weber</span></div>
-        <div class="card L" id="rec" style="top:236px;height:446px">
+        <div class="pill L" id="pl4"><span class="spin"></span><span>Your CRM: saving to Jana Weber</span></div>
+        <div class="card L" id="rec" style="height:446px">
           <div class="frame">Your CRM · Contacts / Jana Weber</div>
           <div class="rn">Jana Weber</div>
-          <div class="role L">Head of Data, a payments scale-up</div>
-          <div id="nx" class="L">
+          <div class="role L">Head of Data, a lending app</div>
+          <div id="nx" class="L" style="height:270px">
             <div class="sh">Next step</div>
             <div class="big L" id="nbig">Message ready to send</div>
-            <div class="fld L"><b>Why now</b><span>Her Senior Data Engineer role is open for 9 weeks.</span></div>
-            <div class="frow L"><div class="ftile"><span class="bd">MSG</span><span>First message to Jana</span></div><div class="ftile"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div></div>
+            <div class="fld L"><b>Why now</b><span>She is hiring a Senior Data Engineer, and we have strong candidates.</span></div>
+            <div class="frow L"><div class="ftile"><span class="bd">MSG</span><span>First message to Jana</span></div></div>
           </div>
         </div>
       </div>
@@ -190,15 +184,15 @@ body.rec #ctl{display:none}
     </div>
   </div>
 
-  <div id="title" class="L"><h1 id="h1">Your next clients</h1><p id="h2">Data and engineering roles · Berlin fintech</p></div>
+  <div id="title" class="L"><h1 id="h1">Senior Data Engineer</h1><p id="h2">For a client: a payments scale-up in Berlin</p></div>
 
   <div id="crmA" class="appw wb L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Your CRM</b></div>
     <div class="nav"><span style="top:40px">Candidates</span><span class="on" style="top:90px">Contacts</span><span style="top:140px">Companies</span><span style="top:190px">Jobs</span></div>
     <div class="crumb">Contacts / Jana Weber</div>
     <div class="who">Jana Weber</div>
-    <div class="fld L" style="top:160px"><b>Placed by you</b><span>Data Lead, a payments scale-up, March 2023</span></div>
+    <div class="fld L" style="top:160px"><b>Placed by you</b><span>Sven Albers, Data Engineer, March 2023</span></div>
     <div class="fld L" style="top:250px"><b>Last contact</b><span>March 2023</span></div>
-    <div class="fld L" style="top:340px"><b>Note</b><span>Very happy with the new team. Asked to stay in touch.</span></div>
+    <div class="fld L" style="top:340px"><b>Note</b><span>Very happy with Sven. Asked to stay in touch.</span></div>
   </div>
 
   <div id="end" class="L"><h2>Win mandates from companies that need your expertise</h2><p>Practical AI Leadership</p></div>
@@ -209,28 +203,34 @@ body.rec #ctl{display:none}
 
 <div id="ctl">
   <button id="pp" type="button">Pause</button>
-  <input id="sc" type="range" min="0" max="59" step="0.01" value="0" aria-label="Time">
+  <input id="sc" type="range" min="0" max="58" step="0.01" value="0" aria-label="Time">
   <span id="tm">0.0 s</span>
 </div>
 
 <script>
 {
 /* a new film: beats are written in real seconds with the pauses built in, so no motion can slow down inside a pause */
-const D = 59;
-const P1 = "Who in our niche has a reason to hire now? Start with people we placed.";
-const P2 = "Jana asked to stay in touch. Draft her a message with a market map.";
+const D = 58;
+const P1 = "This role is going really well. We have more strong data engineers than one client can hire. Who else is hiring for a similar role right now?";
+const P2 = "Jana asked to stay in touch. Draft her a first message about our strong candidates.";
 const P3 = "Looks good. Save it to Jana's record in our CRM.";
-const CHIPS = ["Candidate you placed now hires", "Role open for 9 weeks", "New funding", "New leader", "Contact who moved"];
-const SIG = [
-  ["Jana Weber", "Head of Data, a payments scale-up", "Placed by you in 2023. Her data role is open for 9 weeks.", "From your CRM", 1],
-  ["Elif Demir", "VP Engineering, a neobank", "New funding: raised a Series B last week.", "Market signal", 0],
-  ["Marc Feld", "CTO, an insurtech", "New leader: started as CTO in November.", "Market signal", 0],
-  ["Paul Richter", "Head of Platform, a lending app", "Your client contact. Moved to this company in October.", "From your CRM", 1],
-  ["Nora Lind", "Head of Engineering, a card issuer", "Look-alike of 2 clients where you filled data roles.", "Look-alike", 0]
+const CHIPS = ["5+ years as a data engineer", "Streaming data at scale", "Python and SQL", "In Berlin or will move there", "Shortlist: 6 strong candidates"];
+/* the shortlist from earlier in the chat */
+const SHORT = [
+  ["Lukas Brandt", "Data Engineer, a travel app", "7 years, streaming data at scale"],
+  ["Ravi Menon", "Senior Data Engineer, an online shop", "Python and SQL, led a team of 3"],
+  ["Lina Hoffmann", "Data Engineer, an energy start-up", "Streaming data, lives in Berlin"],
+  ["Jonas Keller", "Data Engineer, a media company", "6 years, will move to Berlin"],
+  ["Mia Schulz", "Senior Data Engineer, a bank", "Python and SQL, streaming data"],
+  ["Omar Haddad", "Data Engineer, a mobility start-up", "5 years, Python and SQL"]
 ];
-const REQ = ["5+ years as a data engineer", "Streaming data at scale", "Python and SQL", "In Berlin or will move there"];
-const SHARE = [68, 7, 84, 59];
-const LIM = 1;
+/* companies hiring for a similar role: who owns the hire, reason, source */
+const SIG = [
+  ["Jana Weber", "Head of Data, a lending app", "Hiring a Senior Data Engineer. We placed Sven Albers with her in 2023.", "From your CRM", 1],
+  ["Elif Demir", "VP Engineering, a neobank", "New funding: raised a Series B last week. Hiring 2 data engineers.", "Market signal", 0],
+  ["Marc Feld", "CTO, an insurtech", "New leader: started in November and is building a data team.", "Market signal", 0],
+  ["Nora Lind", "Head of Engineering, a card issuer", "Her Data Engineer role is open for 9 weeks.", "Market signal", 0]
+];
 const $ = id => document.getElementById(id);
 const stage = $("stage");
 const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
@@ -240,11 +240,26 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 [P1, P2, P3].forEach((x, i) => { document.querySelector(`[data-p="${i + 1}"]`).textContent = x; });
 const chips = CHIPS.map(m => mk(stage, "chip L", esc(m)));
 stage.insertBefore($("title"), chips[0]);
+SHORT.forEach((p, i) => mk($("c0"), "lrow", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="ev">${esc(p[2])}</div>`, `top:${68 + i * 60}px`));
 const c1 = $("c1");
-const srows = SIG.map((p, i) => mk(c1, "srow L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="why">${esc(p[2])}</div><div class="tag ${p[4] ? "crm" : "mk"}">${esc(p[3])}</div>`, `top:${98 + i * 70}px`));
-const map = $("map");
-const mrows = SHARE.map((s, i) => mk(map, "mrow L", `<div class="lb">${esc(REQ[i])}</div><div class="track"><div class="fill"></div></div><div class="v">${s}% of checked profiles</div>`, `top:${90 + i * 50}px`));
+const srows = SIG.map((p, i) => mk(c1, "srow L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="why">${esc(p[2])}</div><div class="tag ${p[4] ? "crm" : "mk"}">${esc(p[3])}</div>`, `top:${98 + i * 76}px`));
 const fA = [...$("crmA").querySelectorAll(".fld")];
+
+/* lay out each chat page from the height of its sent bubble: pill 20 px below, answer 60 px below the pill */
+function place(m, pl, card) {
+  const pt = 72 + $(m).offsetHeight + 20;
+  $(pl).style.top = pt + "px"; $(card).style.top = (pt + 60) + "px";
+  return pt + 60;
+}
+let c1top = 274;
+function layout() {
+  c1top = place("m1", "pl1", "c1");
+  place("m2", "pl3", "msg");
+  $("msg").style.height = ($("mb").offsetHeight + 96) + "px";
+  place("m3", "pl4", "rec");
+  /* Jana's name in the first row of the list, in stage pixels */
+  CUR[2][2] = 96 + c1top + 98 + 22;
+}
 
 /* timing helpers */
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -262,12 +277,13 @@ function st(el, o) {
 }
 const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
 
-const CHIPPOS = [[150,190,-3],[1180,180,3],[230,640,2],[1340,650,-3],[760,720,1]];
-const SENDS = [9.3, 27.6, 45.4];
-const TAPS = [17.3, 24.4];              /* Jana's row, the Claude composer */
+const CHIPPOS = [[150,190,-3],[1240,180,3],[180,640,2],[1240,650,-3],[700,760,1]];
+const TYPE = [[7.6, 38], [28.8, 38], [42.4, 36]];   /* start, characters per second */
+const SENDS = [11.7, 31.5, 44.1];
+const TAPS = [21.5, 28.0];              /* Jana's row, the Claude composer */
 const CLICKS = [...SENDS, ...TAPS];
 /* cursor: arrival points in real seconds; it travels at one speed */
-const CUR = [[6.8,1000,860],[9.3,1607,944],[17.3,700,452],[19.0,700,850],[27.6,1607,944],[45.4,1607,944]];
+const CUR = [[6.8,1300,950],[11.7,1607,944],[21.5,660,490],[23.4,700,850],[28.0,700,850],[31.5,1607,944],[44.1,1607,944]];
 function curAt(T) {
   if (T <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
   let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= T) i++;
@@ -288,104 +304,89 @@ function render(t) {
   st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
   st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
 
-  /* 0: kinetic open */
+  /* 0: kinetic open: the role and what it asks for */
   const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.6, 6.2));
   st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
   st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
   chips.forEach((c, i) => {
     const a = 0.6 + i * 0.25, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 5.7 + i * 0.05, 6.5 + i * 0.05));
-    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
-    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    const [px, py, pr] = CHIPPOS[i], side = px < 600 ? -1 : (px > 1000 ? 1 : 0);
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + (side ? 0 : (1 - k) * 120) + Math.cos(t * 1.1 + i) * 6;
     st(c, {x: lerp(hx, 960 - c.offsetWidth / 2, f), y: lerp(hy, 520, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 6.2 + i * 0.05, 6.5 + i * 0.05)), b: (1 - k) * 16 + f * 4});
   });
 
   /* desk: in, aside for the CRM record, back */
   const dk = eo(seg(t, 6.0, 6.7));
-  const aside = eio(seg(t, 17.6, 18.3)) * (1 - eio(seg(t, 24.4, 25.0)));
+  const aside = eio(seg(t, 21.8, 22.5)) * (1 - eio(seg(t, TAPS[1], TAPS[1] + 0.6)));
   st($("win"), {x: -150 * aside});
   st($("desk"), {s: lerp(1.05, 1, dk), o: dk, b: (1 - dk) * 8});
 
   /* prompt */
   let ptxt = "", typing = false;
-  if (t < SENDS[0]) { ptxt = typed(P1, t, 7.0, 34); typing = t > 6.8; }
-  else if (t >= TAPS[1] && t < SENDS[1]) { ptxt = typed(P2, t, 25.2, 36); typing = true; }
-  else if (t >= 43.6 && t < SENDS[2]) { ptxt = typed(P3, t, 43.6, 36); typing = true; }
+  if (t < SENDS[0]) { ptxt = typed(P1, t, TYPE[0][0], TYPE[0][1]); typing = t > 6.8; }
+  else if (t >= TAPS[1] && t < SENDS[1]) { ptxt = typed(P2, t, TYPE[1][0], TYPE[1][1]); typing = true; }
+  else if (t >= TYPE[2][0] && t < SENDS[2]) { ptxt = typed(P3, t, TYPE[2][0], TYPE[2][1]); typing = true; }
   $("pt").textContent = ptxt;
   $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
   const press = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
   st($("send"), {s: 1 - Math.sin(press * Math.PI) * 0.15, o: (ptxt || press > 0) ? 1 : 0.4});
 
-  /* 1: who has a reason to hire now */
+  /* earlier in the chat: the shortlist; it scrolls away when the first prompt is sent */
+  const p0out = eio(seg(t, SENDS[0], SENDS[0] + 0.6));
+  st($("p0"), {y: -p0out * 700, o: 1 - p0out});
+
+  /* 1: who else is hiring for a similar role */
   const p1out = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
-  st($("p1"), {y: -p1out * 700, o: 1 - p1out});
-  const m1 = eo(seg(t, SENDS[0], SENDS[0] + 0.45));
+  st($("p1"), {y: -p1out * 700, o: t < SENDS[0] ? 0 : 1 - p1out});
+  const m1 = eo(seg(t, SENDS[0] + 0.1, SENDS[0] + 0.55));
   st($("m1"), {y: (1 - m1) * 60, o: m1});
-  pill($("pl1"), 9.6, 11.0, t);
-  const c1k = eo(seg(t, 11.0, 11.4));
+  pill($("pl1"), 12.3, 13.8, t);
+  const c1k = eo(seg(t, 13.8, 14.2));
   st(c1, {o: c1k, y: (1 - c1k) * 30});
   srows.forEach((r, i) => {
-    const k = eo(seg(t, 11.2 + i * 0.3, 11.6 + i * 0.3));
+    const k = eo(seg(t, 14.0 + i * 0.3, 14.4 + i * 0.3));
     st(r, {x: (1 - k) * -30, o: k});
-    r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, 17.3, 17.6))})` : "transparent";
+    r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, TAPS[0], TAPS[0] + 0.3))})` : "transparent";
   });
 
   /* 2: Jana's CRM record opens beside Claude */
-  const ain = eio(seg(t, 17.6, 18.3)), aout = eio(seg(t, 24.4, 25.0));
-  st($("crmA"), {x: (1 - ain) * 1000 + aout * 1000, o: t < 17.6 || t > 25.0 ? 0 : 1});
-  fA.forEach((f, i) => { const k = eo(seg(t, 18.2 + i * 0.2, 18.6 + i * 0.2)); st(f, {x: (1 - k) * 30, o: k}); });
+  const ain = eio(seg(t, 21.8, 22.5)), aout = eio(seg(t, TAPS[1], TAPS[1] + 0.6));
+  st($("crmA"), {x: (1 - ain) * 1000 + aout * 1000, o: t < 21.8 || t > TAPS[1] + 0.6 ? 0 : 1});
+  fA.forEach((f, i) => { const k = eo(seg(t, 22.4 + i * 0.2, 22.8 + i * 0.2)); st(f, {x: (1 - k) * 30, o: k}); });
 
-  /* 3: market map */
-  const scroll = eio(seg(t, 34.8, 35.4)), p2out = eio(seg(t, SENDS[2], SENDS[2] + 0.6));
-  st($("p2"), {y: -420 * scroll - p2out * 700, o: t < SENDS[1] ? 0 : 1 - p2out});
+  /* 3: first message */
+  const p2out = eio(seg(t, SENDS[2], SENDS[2] + 0.6));
+  st($("p2"), {y: -p2out * 700, o: t < SENDS[1] ? 0 : 1 - p2out});
   const m2 = eo(seg(t, SENDS[1] + 0.2, SENDS[1] + 0.65));
   st($("m2"), {y: (1 - m2) * 60, o: m2});
-  pill($("pl2"), 28.2, 29.4, t);
-  const mp = eo(seg(t, 29.4, 29.8));
-  st(map, {o: mp, y: (1 - mp) * 30});
-  const hl = eio(seg(t, 31.6, 32.0));
-  mrows.forEach((r, i) => {
-    const k = eo(seg(t, 29.6 + i * 0.12, 30.0 + i * 0.12));
-    st(r, {x: (1 - k) * -40, o: k * (i === LIM ? 1 : 1 - hl * 0.55), b: (1 - k) * 6});
-    r.classList.toggle("lim", i === LIM && t > 31.6);
-    r.querySelector(".fill").style.width = (SHARE[i] / 100 * 300 * eo(seg(t, 29.8 + i * 0.12, 30.6 + i * 0.12))) + "px";
-  });
-  const cg = back(seg(t, 32.0, 32.4));
-  st($("chg"), {o: cl(cg), s: 0.96 + 0.04 * cg});
-  const pulse = Math.sin(seg(t, 32.3, 33.3) * Math.PI);
-  $("chg").style.boxShadow = `0 0 0 ${2 + 2 * pulse}px rgba(47,91,255,${0.6 * pulse})`;
-  $("n2").textContent = Math.round(lerp(38, 160, eio(seg(t, 32.4, 33.2))));
-
-  /* 4: first message */
-  pill($("pl3"), 35.2, 36.3, t);
-  const mg = eo(seg(t, 36.3, 36.7));
+  pill($("pl3"), 32.2, 33.6, t);
+  const mg = eo(seg(t, 33.6, 34.0));
   st($("msg"), {o: mg, y: (1 - mg) * 30});
-  st($("mb"), {o: eo(seg(t, 36.5, 36.9))});
-  const mt = eo(seg(t, 36.9, 37.2));
-  st($("mtile"), {o: mt, s: 0.9 + 0.1 * mt});
+  st($("mb"), {o: eo(seg(t, 33.8, 34.2))});
 
-  /* 5: saved to the CRM; the CRM tool shows Jana's record inside Claude */
+  /* 4: saved to the CRM; the CRM tool shows Jana's record inside Claude */
   st($("p3"), {o: t < SENDS[2] ? 0 : 1});
   const m3 = eo(seg(t, SENDS[2] + 0.1, SENDS[2] + 0.5));
   st($("m3"), {y: (1 - m3) * 60, o: m3});
-  pill($("pl4"), 46.0, 47.0, t);
-  const rk = eo(seg(t, 47.0, 47.4));
+  pill($("pl4"), 44.6, 45.6, t);
+  const rk = eo(seg(t, 45.6, 46.0));
   st($("rec"), {o: rk, y: (1 - rk) * 30});
-  st($("rec").querySelector(".role"), {o: eo(seg(t, 47.3, 47.6))});
-  const nk = back(seg(t, 47.6, 48.1));
-  st($("nx"), {o: cl(seg(t, 47.6, 47.9)), s: 0.94 + 0.06 * nk});
-  const np = Math.sin(seg(t, 48.2, 49.2) * Math.PI);
+  st($("rec").querySelector(".role"), {o: eo(seg(t, 45.9, 46.2))});
+  const nk = back(seg(t, 46.2, 46.7));
+  st($("nx"), {o: cl(seg(t, 46.2, 46.5)), s: 0.94 + 0.06 * nk});
+  const np = Math.sin(seg(t, 46.8, 47.8) * Math.PI);
   $("nx").style.boxShadow = `0 0 0 ${2 + 3 * np}px rgba(47,91,255,${0.5 * np})`;
-  [...$("nx").querySelectorAll(".fld,.frow")].forEach((f, i) => { const k = eo(seg(t, 48.0 + i * 0.25, 48.4 + i * 0.25)); st(f, {x: (1 - k) * 30, o: k}); });
+  [...$("nx").querySelectorAll(".fld,.frow")].forEach((f, i) => { const k = eo(seg(t, 46.6 + i * 0.25, 47.0 + i * 0.25)); st(f, {x: (1 - k) * 30, o: k}); });
 
   /* end card */
-  const ek = eio(seg(t, 55.0, 55.7));
-  st($("end"), {y: (1 - ek) * 1080, o: t < 55.0 ? 0 : 1});
-  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 55.4, 56.1))) * 40, o: eo(seg(t, 55.4, 56.1))});
-  st($("end").querySelector("p"), {o: eo(seg(t, 55.8, 56.4))});
+  const ek = eio(seg(t, 53.5, 54.2));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 53.5 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 53.9, 54.6))) * 40, o: eo(seg(t, 53.9, 54.6))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 54.3, 54.9))});
 
   /* cursor */
   const [cx, cy] = curAt(t);
-  const cvis = t > 6.8 && t < 46.0;
+  const cvis = t > 6.8 && t < 44.6;
   st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
   const ck = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
   st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ck, o: cvis && ck > 0 ? (1 - ck) : 0});
@@ -413,7 +414,7 @@ sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; s
 document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
 window.seek = t => { show(t); return true; };
 window.DURATION = D;
-document.fonts.ready.then(() => { window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+document.fonts.ready.then(() => { layout(); window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
 }
 </script>
 </body>
