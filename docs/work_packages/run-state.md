@@ -56,14 +56,8 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Pending founder questions
 
-- QUEUED (ask at about 19:30 local): PostHog has 6 of 6 projects in use after "PAL website Stage" (385883). The production
-  project "PAL website" needs a slot. Options: A (recommended) Viktor deletes 230460 "PAL - For Recruiting" (old agent
-  data, last event 21 Sep 2026; cannot be undone); B delete the old-site project 104927 after the cutover; C buy a higher
-  limit. Blocks only P1-WP-11.
-- QUEUED: (1) sign in once to Namecheap in the 9333 Chrome (agent then sets imani/johnathan.ns.cloudflare.com); (2) Zero
-  Trust Free checkout (billing address, payment method, Terms; $0) in the 9333 tab
-  dash.cloudflare.com/abfdbd6b13e6169830b74261d0cdb6e9/zero-trust/checkout/payment. Without it Stage has no Access. Account question closed: coordinator chose path A (second account "PAL website" in
-  the same Cloudflare login; free, can be undone; Viktor: "The same for Cloudflare").
+- ANSWERED 18:45Z (AskUserQuestion): PostHog "Delete 230460 (Recommended)"; Namecheap "I sign in now in 9333
+  (Recommended)"; Zero Trust "I complete it now (Recommended)".
 - FOR VIKTOR (note): page 01 says "clear misfits" in 4 places; the film says "Fake AI Bot Applications Filter".
 - FOR VIKTOR (note): booking daily limit is per page; 9 discovery pages can still book up to 9 calls on one day.
 - FOLLOW-UP for Viktor: the domain has no SPF and no DKIM record (mail unauthenticated today); not part of the move.
@@ -102,3 +96,7 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   stop the research and do HTML animation."); no VideoObject in release 1. P1-WP-10: account "PAL website" + zone
   (pending) + 3 tokens; guard chain 7e9ab4e; waits on the 2 founder steps. P1-WP-09 step A pushed (8c064e9, f5f2c99).
   P1-WP-08 started. main: ahead 0 behind 0 files 0.
+- 2026-12-06 18:45Z: Viktor back; 3 founder answers (above). P1-WP-11 release session started 17:50Z (prepare; test
+  matrix 35 rows). Decisions: WP-11 owns the live Playwright config and live verifier; production PostHog token lands
+  before the release SHA; video proof = "#tm advances"; legal gate texts = designed-page approval + consent quotes +
+  written go. WP-07 code done (demo_video_opened only on home tiles).
