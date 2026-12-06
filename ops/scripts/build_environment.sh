@@ -2,7 +2,8 @@
 # Build the static site for one environment into site/out (run by deploy_environment.sh, never by hand for a release).
 #   build_environment.sh staging|production
 # Skeleton: unset stray NEXT_PUBLIC_* variables, set the per-environment values, build, add the environment headers,
-# and refuse an empty build. P1-WP-07 adds the per-environment PostHog values here (project ID, public token, host).
+# and refuse an empty build. PostHog values per environment come from site/analytics/posthog-projects.json (P1-WP-07)
+# and are checked by site/analytics/check-env.mjs before the build; a missing file or a failed check stops the build.
 set -eu
 
 environment=${1:-}
@@ -21,8 +22,26 @@ for name in $(env | sed -n 's/^\(NEXT_PUBLIC_[A-Za-z0-9_]*\)=.*/\1/p'); do
   unset "$name"
 done
 
-NEXT_PUBLIC_PAL_DEPLOYMENT="$environment" NEXT_PUBLIC_PAL_SITE_ORIGIN="$origin" \
-  just --justfile site/Justfile --working-directory site build
+projects=site/analytics/posthog-projects.json
+check_env=site/analytics/check-env.mjs
+test -f "$projects" || { echo "missing $projects: the analytics values cannot be set" >&2; exit 1; }
+test -f "$check_env" || { echo "missing $check_env: the analytics values cannot be checked" >&2; exit 1; }
+posthog_value() {
+  node -e 'const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+    const p = d.projects.find((x) => x.deployment === process.argv[2]) || {};
+    const v = process.argv[3] === "token" ? p.token : d[process.argv[3]];
+    process.stdout.write(v == null ? "" : String(v));' "$projects" "$environment" "$1"
+}
+NEXT_PUBLIC_PAL_DEPLOYMENT="$environment"
+NEXT_PUBLIC_PAL_SITE_ORIGIN="$origin"
+NEXT_PUBLIC_PAL_POSTHOG_TOKEN=$(posthog_value token)
+NEXT_PUBLIC_PAL_POSTHOG_HOST=$(posthog_value host)
+NEXT_PUBLIC_PAL_POSTHOG_UI_HOST=$(posthog_value ui_host)
+export NEXT_PUBLIC_PAL_DEPLOYMENT NEXT_PUBLIC_PAL_SITE_ORIGIN NEXT_PUBLIC_PAL_POSTHOG_TOKEN NEXT_PUBLIC_PAL_POSTHOG_HOST \
+  NEXT_PUBLIC_PAL_POSTHOG_UI_HOST
+(cd site && node analytics/check-env.mjs "$environment")
+
+just --justfile site/Justfile --working-directory site build
 
 # The headers step belongs to the site (noindex header on Stage). A missing script stops the release.
 headers=site/scripts/prepare_environment_headers.mjs

@@ -56,7 +56,7 @@ apex; the first production release (P1-WP-11) does that, and only the four GitHu
 | `PAL_CLOUDFLARE_PREFLIGHT` | Preflight snapshot path (required) |
 | `PAL_STAGE_PASS_MANIFEST`, `PAL_STAGE_PASS_SHA256` | Production only |
 | `PAL_CF_CONFIG_DIR` | Token folder, default `~/.config/pal-website` (tests set it) |
-| `PAL_POSTHOG_SETTINGS_FILE` | Settings read to check, default `ops/analytics/posthog-release-settings.json` |
+| `PAL_POSTHOG_SETTINGS_FILE` | Settings read to check, default `site/analytics/posthog-release-settings.json` |
 
 Nothing else changes a guard: the `cf` binary, the identifiers file and the build commands are fixed paths, so the tests use
 committed stubs and fake binaries at the pinned `node_modules/.bin` paths.
@@ -95,9 +95,9 @@ written go and the Stage PASS manifest only (decision of 2026-12-06), and releas
 - [x] No reference-project variable, Worker name, host, proxy, PostHog ID or home path left (`tests/repo-hygiene.test.mjs`).
 - [x] Form relay, MCP analytics-link prerequisite, tutorial-voice check, form-email step removed.
 - [x] Production refuses the Stage token and Stage refuses the production token (file comparison and token-ID check).
-- [ ] PostHog freshness guard: points at the settings file variable, but `ops/analytics/posthog-release-settings.json` does not exist yet.
-  Until P1-WP-07 creates the file (with an ISO `retrieved_at`) or removes the guard and says so, a missing file only warns on Stage and
-  refuses production. A file that exists must be valid and fresh in both environments.
+- [x] PostHog freshness guard: kept, reads `site/analytics/posthog-release-settings.json` (P1-WP-07). Production refuses a missing,
+  invalid or older-than-24-hours read; Stage only warns about a missing or stale read. The build sets the PostHog values from
+  `site/analytics/posthog-projects.json` and runs `site/analytics/check-env.mjs <env>` before `next build`.
 - [ ] Site version pin: TODO for P1-WP-06's `just check` (the reference pins the version in a Python config check). `site/` is not part of this package.
 - [x] DNS guard accepts only the four GitHub Pages records (`tests/dns-guard.test.mjs`).
 - [ ] Release checks cover the Phase 1 success metrics: P1-WP-11 defines the checks. The manifest tool refuses an empty list but does not choose it.

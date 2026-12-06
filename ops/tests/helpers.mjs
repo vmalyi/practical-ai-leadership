@@ -69,6 +69,8 @@ export function freshEnvironment({
   postHogFresh = true,
   headersScript = true,
   emptyBuild = false,
+  analytics = true,
+  productionToken = "phc_productiontoken",
 } = {}) {
   const root = mkdtempSync(join(tmpdir(), "pal-release-"));
   const bare = join(root, "origin.git");
@@ -109,6 +111,26 @@ export function freshEnvironment({
       join(clone, "site/scripts/prepare_environment_headers.mjs"),
       "console.log(`headers ${process.argv[2]}`);\n",
     );
+  if (analytics) {
+    mkdirSync(join(clone, "site/analytics"), { recursive: true });
+    writeFileSync(
+      join(clone, "site/analytics/posthog-projects.json"),
+      JSON.stringify({
+        schema_version: 1,
+        host: "https://eu.i.posthog.com",
+        ui_host: "https://eu.posthog.com",
+        projects: [
+          { deployment: "staging", project_id: 1, token: "phc_stagingtoken" },
+          { deployment: "production", project_id: productionToken ? 2 : null, token: productionToken },
+        ],
+      }),
+    );
+    // Stand-in for the site's check: names the deployment and refuses a missing token.
+    writeFileSync(
+      join(clone, "site/analytics/check-env.mjs"),
+      "if (!process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN) { console.error(`check-env ${process.argv[2]}: token missing`); process.exit(1); }\nconsole.log(`check-env ${process.argv[2]}: pass`);\n",
+    );
+  }
   writeFileSync(join(clone, ".gitignore"), "node_modules/\nout/\n.cloudflare/\n");
   git(clone, "add", "-A");
   git(clone, "commit", "-q", "-m", "fixture");
