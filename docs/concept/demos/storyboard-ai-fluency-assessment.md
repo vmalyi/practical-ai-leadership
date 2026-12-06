@@ -54,7 +54,7 @@ Claude does. There is no menu clock: the third prompt says that days passed ("Si
 | 44–45 s | Click | The cursor clicks Mira Okafor; camera push into her row | her verdict |
 | 45–51.8 s | 6 Proof | Her CRM record (left) shows the saved verdict and "Proof: From the check of her session"; Claude (right, crumb "Shared sessions › Mira Okafor") shows "Meets the expectations for the role · 4 of 5 practices followed" and five rows: practice, Followed or Missed, the line from her session, why it matters for the role. The missed row turns red | the click |
 | 51.4–57.2 s | 7 Shortlist | Back in the Claude chat. Typed "Good. Put Mira and Sara on the shortlist for the client."; the answer card "Shortlist · Senior Marketing Manager", "2 candidates meet the expectations", "Each with proof of AI fluency for the role", rows Mira (4 of 5 practices followed) and Sara (5 of 5) | the proof |
-| 57.2–60 s | End card | Blue: "Win clients with proven AI fluency", "Practical AI Leadership" | – |
+| 57.2–60 s | End card | Blue: "Show clients candidates with proven AI fluency", "Practical AI Leadership" | – |
 
 Typing ends at least 0.2 s before each send in both cuts (sends at 9.6, 19.3, 38.2 and 53.8 s). The composer has no
 model selector. No answer has a pseudo link, file button or "Saved to …" line.
@@ -70,7 +70,7 @@ model selector. No answer has a pseudo link, file button or "Saved to …" line.
 | "Good. Put Mira and Sara on the shortlist for the client." | "Good. Put Mira and Sara on the shortlist for the hiring manager." |
 | "Your CRM", nav "Clients" | "Your ATS", nav "Applications" |
 | CRM field "Client: a fintech" | ATS field "Hiring manager: Head of Marketing" |
-| End card "Win clients with proven AI fluency" | "Hire people who are proficient with AI" |
+| End card "Show clients candidates with proven AI fluency" | "Hire candidates who are proficient with AI" |
 
 ## Must not show or claim
 

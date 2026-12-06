@@ -44,7 +44,7 @@ against her old record, and the film ends on the long list, ready for outreach.
 | 38–40 s | Click | The cursor clicks Lea Hartmann (From your CRM); camera push into her row | the CRM tag |
 | 40–48 s | 5 Lea | Her profile opens in Claude ("Long list › Lea Hartmann"); her CRM record opens beside it. Same rows: current role, location, last updated. CRM values struck through in red, "Outdated" next to "March 2024"; new values in blue; must-haves with Shown / Open | the click |
 | 48–53 s | 6 Result | Claude: "LONG LIST · Head of Fraud Risk, Berlin", "41 people, ready for outreach", "9 from your CRM · 32 new to your client", five rows | – |
-| 53–57 s | End card | Blue: "Show your clients new people for hard-to-fill roles", "Practical AI Leadership" | – |
+| 53–57 s | End card | Blue: "Show your clients new candidates for hard-to-fill roles", "Practical AI Leadership" | – |
 
 ## In-house cut (rule 14 words)
 
@@ -56,7 +56,7 @@ against her old record, and the film ends on the long list, ready for outreach.
 | "Your CRM", "From your CRM", "Clients" | "Your ATS", "From your ATS", "Applications" |
 | Last updated "March 2024" | "March 2024, when she applied" |
 | "9 from your CRM · 32 new to your client" | "9 from your ATS · 32 who never applied" |
-| End card "Show your clients new people for hard-to-fill roles" | "Fill hard-to-fill roles with your own team" |
+| End card "Show your clients new candidates for hard-to-fill roles" | "Fill hard-to-fill roles with your own team" |
 
 ## Must not show or claim
 
