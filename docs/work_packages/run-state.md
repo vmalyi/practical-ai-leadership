@@ -60,7 +60,11 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   project "PAL website" needs a slot. Options: A (recommended) Viktor deletes 230460 "PAL - For Recruiting" (old agent
   data, last event 21 Sep 2026; cannot be undone); B delete the old-site project 104927 after the cutover; C buy a higher
   limit. Blocks only P1-WP-11.
-- QUEUED: nameserver change at the registrar (P1-WP-10 prepares the values).
+- QUEUED: Cloudflare account for the PAL zone. Recommended: a new clean PAL account (Viktor: "The same for Cloudflare";
+  Sengi account writes fall under the Sengi change-declaration system). Alternative: the Sengi account. Same sitting:
+  add the zone, create 3 scoped tokens into ~/.config/pal-website/ (read, staging, production), then the nameserver
+  change at Namecheap (P1-WP-10 prepares values and clicks).
+- FOLLOW-UP for Viktor: the domain has no SPF and no DKIM record (mail unauthenticated today); not part of the move.
 
 - Film approval for recording (P1-WP-05): asked by the animated-demos tab in its own tab (his own approval rule).
 - All other questions come to this tab; it answers them or escalates only critical or blocking ones.
@@ -84,3 +88,5 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   main: ahead 0 behind 0 files 0.
 - 2026-12-06 17:20Z: WP-06 design gaps decided (mobile menu, in-place video, footer button by WP-07). WP-07: Stage
   project 385883 created; production slot queued for Viktor; public phc_ tokens + IDs in site/analytics/posthog-projects.json.
+- 2026-12-06 17:30Z: WP-10 DNS baseline done (Namecheap, no DNSSEC, 3 GitHub Pages A records, Google MX, DMARC p=none);
+  account question queued for Viktor; Namecheap read via 9333 only if signed in.
