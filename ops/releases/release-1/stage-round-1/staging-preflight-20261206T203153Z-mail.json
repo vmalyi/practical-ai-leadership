@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "account_id": "abfdbd6b13e6169830b74261d0cdb6e9",
+  "zone_id": "f358ef7dde95dc19cc7017e0e19d30b2",
+  "records": [
+    {
+      "id": "5a31f7c73e39d2ac31cc4209a0df42d7",
+      "type": "TXT",
+      "name": "practical-ai-leadership.com",
+      "content": "google-site-verification=hNnKIkGe8rcaH097jCLxla29lozF_MhfYgKCPaSRLWA",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "id": "718bbc57fe307aa8624751198eff63a1",
+      "type": "MX",
+      "name": "practical-ai-leadership.com",
+      "content": "smtp.google.com",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "id": "7567bd89b8274a100b0e3a7e68d0959b",
+      "type": "TXT",
+      "name": "_dmarc.practical-ai-leadership.com",
+      "content": "v=DMARC1; p=none;",
+      "proxied": false,
+      "ttl": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Stage round 1, SHA 3bb6a0f, version d9083b4c, run 2026-12-06 ~20:33-20:40Z, PAL_SITE_URL=https://staging.practical-ai-leadership.com, projects chrome webkit iphone
+  3 failed
+  146 skipped
+  436 passed (6.3m)
+✘  177 [webkit] › tests/browser/consent.spec.ts:226:1 › event bodies carry only the allowed properties: / (16.4s)
+✘  521 [iphone] › tests/browser/consent.spec.ts:226:1 › event bodies carry only the allowed properties: / (16.6s)
+✘  548 [iphone] › tests/browser/consent.spec.ts:318:1 › withdrawal from the footer settings stops all requests: / (6.0s)
+raw log sha256: de3dee94a1fac0fc3b6cb0bc73dd86fab02ce6b194de1631d9700c659a037c2d (kept outside the repo: /private/tmp/claude-501/s/518173617825/scratchpad/stage-r1-playwright.log)
