@@ -76,3 +76,10 @@ slots with silent animated demos that let a recruiter SEE the AI assistant doing
   does (working states, the result to read) before the next step starts. 30 s felt crowded.
 - Before each review round, check every frame for elements that do not serve the story, for layout slips and for
   flows or connectors that do not join the element they lead to.
+
+## Founder feedback on the second build (Viktor, 6 Dec)
+
+- Every screen element sits where it sits in the real product: the Claude composer (file tile above the text, "+"
+  at bottom left, send arrow at bottom right), the file tile above the user's message, separate app windows with
+  title bars. No pop-up or panel moves into a place the real app does not use (for example the sidebar).
+- The cursor moves at one constant speed in real time, like a person's hand. Pauses in the story never slow it down.
