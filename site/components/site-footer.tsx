@@ -2,6 +2,7 @@
 //   <section className="final ink" ...> ... <SiteFooter /> </section>
 // It must be rendered INSIDE `section.final`, after `div.final-inner` (the CSS depends on it).
 import Link from "next/link";
+import { AnalyticsSettingsButton } from "@/components/analytics-settings-button";
 
 export function SiteFooter() {
   return (
@@ -37,7 +38,9 @@ export function SiteFooter() {
                   Privacy
                 </Link>
               </li>
-              {/* P1-WP-07: footer "Analytics settings" <button> goes here */}
+              <li>
+                <AnalyticsSettingsButton />
+              </li>
             </ul>
           </nav>
         </div>
