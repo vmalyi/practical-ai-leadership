@@ -123,6 +123,15 @@ export function faqPage(
   };
 }
 
+const offer = (): JsonLd => ({
+  "@type": "Offer",
+  itemOffered: {
+    "@type": "Service",
+    serviceType: SERVICE_TYPE,
+    audience: { "@type": "Audience", audienceType: AUDIENCE_TYPE },
+  },
+});
+
 export function homeGraph(data: SiteData): JsonLd[] {
   const { origin } = data;
   return [
@@ -141,8 +150,9 @@ export function homeGraph(data: SiteData): JsonLd[] {
       "@id": idOrganization(origin),
       name: SITE_NAME,
       url: `${origin}/`,
-      serviceType: SERVICE_TYPE,
-      audience: { "@type": "Audience", audienceType: AUDIENCE_TYPE },
+      // serviceType and audience belong to a Service, not to the business
+      // itself (schema.org; the validator warns otherwise).
+      makesOffer: offer(),
       founder: { "@id": idPerson(origin) },
     },
   ];
@@ -167,7 +177,9 @@ export function aboutGraph(data: SiteData): JsonLd[] {
       "@id": idOrganization(origin),
       name: SITE_NAME,
       url: `${origin}/`,
-      serviceType: SERVICE_TYPE,
+      // serviceType and audience belong to a Service, not to the business
+      // itself (schema.org; the validator warns otherwise).
+      makesOffer: offer(),
       founder: { "@id": idPerson(origin) },
     },
   ];

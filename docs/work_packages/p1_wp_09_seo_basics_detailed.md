@@ -44,23 +44,24 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 ## Acceptance Criteria
 
-- [ ] Title and meta description of each page equal the approved values in the SEO pass; a test checks length limits
+- [x] Title and meta description of each page equal the approved values in the SEO pass; a test checks length limits
       and equality.
-- [ ] Each page has one canonical URL equal to its address in the address list, and Open Graph and Twitter tags with
+- [x] Each page has one canonical URL equal to its address in the address list, and Open Graph and Twitter tags with
       its own title, description and card image.
-- [ ] `sitemap.xml` lists exactly the 16 addresses; `robots.txt` names the sitemap and copies the sengi.ai bot rules;
+- [x] `sitemap.xml` lists exactly the 16 addresses; `robots.txt` names the sitemap and copies the sengi.ai bot rules;
       `llms.txt` describes PAL and lists the pages.
-- [ ] The JSON-LD of the wireframe pages in `docs/concept/pages/site/` is the starting point; home and the 11 challenge
+- [x] The JSON-LD of the wireframe pages in `docs/concept/pages/site/` is the starting point; home and the 11 challenge
       pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
       carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; a test compares markup and visible text.
       VideoObject deferred, films are HTML animations (P1-WP-05, c19393b; PAL coordinator, 2026-12-06).
-- [ ] The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors
+- [ ] (open, see execution record) The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors
       for home and 2 challenge pages; the result is saved in the execution record. P1-WP-11 repeats it by URL on
       production.
-- [ ] Stage answers with `noindex` (header); production does not.
-- [ ] A PAL favicon and a social card image exist; built pages declare the icon.
-- [ ] A new IndexNow key file exists (never the Sengi key), and `just indexnow` pings the sitemap URLs (run in P1-WP-11).
-- [ ] The PAL skill placeholder `<seo-files>` is filled and the skill version is bumped.
+- [ ] Stage answers with `noindex` (header); production does not. Script done and tested; the live check runs at the
+      first Stage deploy (P1-WP-10 build step, P1-WP-11).
+- [x] A PAL favicon and a social card image exist; built pages declare the icon.
+- [x] A new IndexNow key file exists (never the Sengi key), and `just indexnow` pings the sitemap URLs (run in P1-WP-11).
+- [x] The PAL skill placeholder `<seo-files>` is filled and the skill version is bumped.
 
 ---
 
@@ -68,11 +69,11 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Page metadata | Titles, descriptions, canonical, social tags | Pending |
-| 2 | SEO files | Sitemap, robots.txt, llms.txt, IndexNow key | Pending |
-| 3 | Structured data | FAQ, breadcrumb, video, site and person markup with tests | Pending |
-| 4 | Icon and card | Favicon and social card | Pending |
-| 5 | Skill facts | `<seo-files>` filled | Pending |
+| 1 | Page metadata | Titles, descriptions, canonical, social tags | Done |
+| 2 | SEO files | Sitemap, robots.txt, llms.txt, IndexNow key | Done |
+| 3 | Structured data | FAQ, breadcrumb, site and person markup with tests (video deferred) | Done |
+| 4 | Icon and card | Favicon and 16 social cards | Done |
+| 5 | Skill facts | `<seo-files>` filled (consulting-pal-website-deploy 1.0.3) | Done |
 
 ---
 
@@ -83,6 +84,27 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 - Social cards: one card per page (16), rendered by `site/scripts/render-og-image.mjs`.
 - Breadcrumb structured data on all 15 pages except home.
 - VideoObject deferred, films are HTML animations: release 1 has no video file to mark up.
+
+## Execution record (2026-12-06)
+
+Commits on origin/main: 8c064e9 (metadata helper, sitemap, robots, llms.txt, icons, cards, IndexNow key, Stage
+`noindex` script), f5f2c99 (JSON-LD builders), dba621c (no VideoObject), 181cca7 (pages wired, built-page tests on),
+and the commit that adds this record (schema fix). Skill: agent-skills-private c1f5680f.
+
+Checks in `site/`: `npm test` 47 pass, 0 fail, 1 skip (the skip is the P1-WP-08 privacy-claims file, not this package);
+`node --test ../ops/scripts/*.test.mjs` 12 pass; lint, typecheck, prettier and build pass.
+
+Structured-data validation (built HTML pasted, 2026-12-06 ~17:45Z):
+
+| Tool | Page | Result |
+|---|---|---|
+| Schema Markup Validator (validator.schema.org), code mode | home | WebSite, FAQPage detected; 0 errors; 2 warnings (`serviceType` and `audience` are not properties of ProfessionalService). Fixed afterwards: both now sit on a `Service` in `makesOffer` |
+| Schema Markup Validator, code mode | candidate-outreach | BreadcrumbList, FAQPage; 0 errors, 0 warnings ([screenshot](evidence/p1_wp_09/2026-12-06_schema-validator_candidate-outreach.png)) |
+| Rich Results Test, code mode | all | Not run: the code mode answered "Something went wrong. Log in and try again" for a signed-out browser, and the only signed-in browser holds a private Google account. A re-run of the validator after the fix met a reCAPTCHA |
+
+Home screenshot before the fix: [evidence](evidence/p1_wp_09/2026-12-06_schema-validator_home.png). Open: the Rich
+Results Test runs by URL on production in P1-WP-11 (already planned there), which also covers the home markup after
+the fix.
 
 ## Steps
 
