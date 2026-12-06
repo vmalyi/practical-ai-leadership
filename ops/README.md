@@ -16,7 +16,7 @@ Step 10.3). Nothing here pushes, and nothing calls Cloudflare unless a token fil
 | `scripts/cloudflare-snapshot.mjs`, `cloudflare-api.mjs` | Writes the preflight and post-deploy snapshots from the Cloudflare API (read token, GET only); the shapes come from the builders in `cloudflare-evidence.mjs` |
 | `scripts/verify_environment.mjs`, `verify_environment.sh` | Live command verifier: `staging` or `production`, an attempt record, optional `--stage-pass`; writes a closed draft and stops at `AWAITING_MANUAL_EVIDENCE` |
 | `scripts/release-evidence.mjs` | `finalize` merges the draft with the manual, gate-text, first-error and Cloudflare evidence; `validate` re-checks the manifest. Schemas: `releases/EVIDENCE-SCHEMAS.md` |
-| `scripts/stage_access.sh` | `plan`, `read`, `apply`: Cloudflare Access for the Stage host (service token, application, two policies); secrets only in `~/.config/pal-website/stage-access.env` |
+| `scripts/stage_access.sh` | `plan`, `read`, `apply`, `remove-plan`, `remove`: Cloudflare Access for the Stage host. Access was removed on 2026-12-06 by Viktor's decision; `remove` deletes the application and policies; the service token `pal-site-stage-checks` is kept unused |
 | `STAGE-FIRST-DEPLOY.md` | Copy-paste command sequence for the first Stage deploy |
 | `scripts/stage-pass-manifest.mjs` | Create and validate the Stage PASS manifest |
 | `scripts/cloudflare-evidence.mjs`, `dns-guard.mjs` | Snapshot and DNS and mail transition checks, the DNS guard |

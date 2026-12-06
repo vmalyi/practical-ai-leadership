@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { COMMAND_CHECK_IDS } from "../scripts/release-contract.mjs";
-import { makeFetcher, readSiteFacts, runChecks, STAGE_ORIGIN } from "../scripts/verify_environment.mjs";
+import { makeFetcher, readSiteFacts, robotsDisallowsAll, runChecks, STAGE_ORIGIN } from "../scripts/verify_environment.mjs";
 import { OPS } from "./helpers.mjs";
 import { homeH1, pages, run, startSite } from "./site-fixture.mjs";
 
@@ -68,6 +68,7 @@ const DEFECTS = [
   ["seo-files-200", "llms.txt is missing", (path, a) => (path === "/llms.txt" ? { ...a, status: 404 } : a)],
   ["structured-data", "FAQ markup differs from the visible text", (path, a) => (path === "/" ? { ...a, body: a.body.replace("An <strong>answer</strong>", "Another <strong>answer</strong>") } : a)],
   ["indexing-header", "Stage lacks noindex", (path, a) => ({ ...a, headers: { "x-robots-tag": "all" } })],
+  ["indexing-header", "Stage robots.txt allows crawling", (path, a) => (path === "/robots.txt" ? { ...a, body: "User-agent: *\nAllow: /\n" } : a)],
   ["cloudflare-headers", "no cf-ray", (path, a) => ({ ...a, headers: { "cf-ray": "" } })],
   ["cloudflare-headers", "another server", (path, a) => ({ ...a, headers: { server: "GitHub.com" } })],
 ];
@@ -97,6 +98,26 @@ test("production check: noindex on production fails, no noindex passes", async (
       await site.close();
     }
   }
+});
+
+test("production check: a robots.txt that disallows all fails production", async () => {
+  const facts = readSiteFacts();
+  const ld = await import(join(OPS, "../site/tests/support/ld-html.mjs"));
+  const site = await startSite({ environment: "production", mutate: (path, a) => (path === "/robots.txt" ? { ...a, body: "User-agent: *\nDisallow: /\n" } : a) });
+  try {
+    const checks = await runChecks({ environment: "production", facts, fetchPath: makeFetcher({ baseUrl: site.url }), ldHtml: ld });
+    assert.equal(checks.find(({ id }) => id === "indexing-header").status, "FAIL");
+  } finally {
+    await site.close();
+  }
+});
+
+test("robotsDisallowsAll reads the group for all crawlers", () => {
+  assert.equal(robotsDisallowsAll("User-agent: *\nDisallow: /\n"), true);
+  assert.equal(robotsDisallowsAll("User-agent: *\nAllow: /\nSitemap: https://x/s.xml\n"), false);
+  assert.equal(robotsDisallowsAll("User-agent: *\nDisallow: /private/\n"), false);
+  assert.equal(robotsDisallowsAll("User-agent: Bot\nDisallow: /\nUser-agent: *\nAllow: /\n"), false);
+  assert.equal(robotsDisallowsAll(""), false);
 });
 
 test("the Access login in place of the site is BLOCKED, not a site failure", async () => {

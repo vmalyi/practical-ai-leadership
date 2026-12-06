@@ -51,8 +51,7 @@ check: check-fast build test seo-copy audit verify route-check golden-master pag
 browser-check:
     npm run browser-check
 
-# All three browser projects against a live host: https://staging.practical-ai-leadership.com (needs CF_ACCESS_CLIENT_ID and
-# CF_ACCESS_CLIENT_SECRET), https://practical-ai-leadership.com, or http://127.0.0.1:<port>. No local server starts. The PostHog
+# All three browser projects against a live host: https://staging.practical-ai-leadership.com (no login since 2026-12-06), https://practical-ai-leadership.com, or http://127.0.0.1:<port>. No local server starts. The PostHog
 # values come from analytics/posthog-projects.json; a missing value fails the run.
 browser-live url:
     PAL_SITE_URL={{url}} npm run browser-check

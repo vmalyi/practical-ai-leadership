@@ -1,7 +1,7 @@
 #!/bin/sh
 # Thin wrapper: live command verifier for one environment. See verify_environment.mjs for the arguments and exit codes.
 #   sh ops/scripts/verify_environment.sh staging|production <attempt record> [--stage-pass <manifest> <sha256>]
-# Stage: export CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET first (from ~/.config/pal-website/stage-access.env).
+# Stage has no login since 2026-12-06: no Access variables are needed.
 set -eu
 case "${1:-}" in
   staging | production) ;;

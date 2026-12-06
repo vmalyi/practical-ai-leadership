@@ -4,6 +4,12 @@ Status: skeleton, nothing run. Every TODO is filled during P1-WP-11
 (`docs/work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md`). Checks and commands: `test-matrix.md` in this folder.
 Evidence files sit in `ops/releases/release-1/`. They hold no tokens and no personal data.
 
+## Decision: Stage has no login (2026-12-06)
+
+Viktor, verbatim: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement."
+
+The Cloudflare Access application for the Stage host is deleted by the release session (`ops/scripts/stage_access.sh remove`). The service token `pal-site-stage-checks` is kept unused. Stage checks run without the service token. Stage stays out of search engines: `X-Robots-Tag: noindex, nofollow` on every answer and a `robots.txt` that disallows all. The old Stage PASS manifest check `stage-access-login` is obsolete and is not part of later Stage PASS manifests.
+
 ## Release plan (PAL session coordinator, 2026-12-06)
 
 Viktor chose to wait for a clean production PostHog project "PAL website". The old project's slot frees on
@@ -12,7 +18,7 @@ Viktor chose to wait for a clean production PostHog project "PAL website". The o
 
 | Round | SHA | When | What | Result |
 |---|---|---|---|---|
-| 1. Stage, provisional | TODO (provisional SHA, no production token) | when Stage is ready (zone active, Stage Access) | full Stage round: deploy, command verifier, Playwright suite live, browser checks, Stage analytics read-back | TODO |
+| 1. Stage, provisional | TODO (provisional SHA, no production token) | when Stage is ready (zone active) | full Stage round: deploy, command verifier, Playwright suite live, browser checks, Stage analytics read-back | TODO |
 | 2. Stage, final | TODO (first SHA with the production token) | 2026-12-08 evening, after the token commit | short rerun on the final SHA: deploy, command verifier, Playwright suite live, Stage analytics read-back; writes the Stage PASS manifest production uses | TODO |
 | 3. Production and cutover | same SHA as round 2 | right after round 2, no push in between | coordinator confirms the go for this SHA; production deploy; apex attach; read-back; GitHub Pages records removed and Pages off; full production verification; Search Console; IndexNow | TODO |
 

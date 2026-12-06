@@ -33,13 +33,17 @@ ${crumb ? script(crumb) : ""}${faq.length ? script(faqPage(page.id, faq, data)) 
 </body></html>`;
 }
 
-// options.mutate(path, response) may change {status, headers, body} of any answer. options.environment: staging adds noindex.
+// options.mutate(path, response) may change {status, headers, body} of any answer. options.environment: staging adds noindex and a robots.txt that disallows all.
 export async function startSite({ environment = "staging", mutate = () => {} } = {}) {
   const seen = [];
   const answers = new Map();
   for (const page of pages) answers.set(page.address, { status: 200, type: "text/html; charset=utf-8", body: pageHtml(page) });
   answers.set("/sitemap.xml", { status: 200, type: "application/xml", body: `<urlset>${pages.map((p) => `<url><loc>${ORIGIN}${p.address}</loc></url>`).join("")}</urlset>` });
-  answers.set("/robots.txt", { status: 200, type: "text/plain", body: `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n` });
+  answers.set("/robots.txt", {
+    status: 200,
+    type: "text/plain",
+    body: environment === "staging" ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+  });
   answers.set("/llms.txt", { status: 200, type: "text/plain", body: "# Practical AI Leadership\n" });
   answers.set(`/${indexNowKey}.txt`, { status: 200, type: "text/plain", body: indexNowKey });
   const server = createServer((request, response) => {

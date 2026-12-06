@@ -36,7 +36,7 @@ Founder request, 2026-12-06: after the design review, the FAQ pass and the hero 
 website end to end "exactly the same as in Sengi, just for a different project". Decisions taken in that session:
 - The phase lives in this repo (vmalyi/practical-ai-leadership), next to the code.
 - Copy the `sengi-site` stack: Next.js static export, Playwright tests, Justfile, Cloudflare deploy scripts.
-- Stage behind Cloudflare Access, then production. A production deploy needs Viktor's written go, no key touch: the
+- Stage first, then production. (Stage was first planned behind Cloudflare Access; Viktor removed that login on 2026-12-06, see Key Learnings.) A production deploy needs Viktor's written go, no key touch: the
   PAL copies drop Sengi's approval window (`SENGI_APPROVAL_WINDOW` in `ops/site/scripts/deploy_environment.sh`).
 - A new, clean PostHog project in the EU cloud. Consent and privacy wording as on sengi.ai.
 - Old addresses get a 301 to the closest new page.
@@ -74,7 +74,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
   |
   v
 [CURRENT STATE]
-  +-- Phase 1 is defined; the 16 designed pages are approved; Stage runs behind Access; legal pages are final.
+  +-- Phase 1 is defined; the 16 designed pages are approved; Stage runs without a login (noindex, disallow-all robots.txt); legal pages are final.
   |
   v
 [IMMEDIATE NEXT]
@@ -116,7 +116,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | [P1-WP-07](../work_packages/p1_wp_07_analytics_and_consent_detailed.md) | Analytics and consent: new PostHog EU projects "PAL website" and "PAL website Stage", Sengi event set (page views, button and booking clicks, ask-your-AI clicks, video plays), internal-traffic marking, consent behaviour as on sengi.ai, choice kept in the browser | Not Started |
 | [P1-WP-08](../work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md) | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Completed 2026-12-06: Stage and production runs of the network-log test in P1-WP-11 |
 | [P1-WP-09](../work_packages/p1_wp_09_seo_basics_detailed.md) | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
-| [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Completed 2026-12-06 |
+| [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site (no login since 2026-12-06); production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Completed 2026-12-06 |
 | [P1-WP-11](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | Not Started |
 | P1-WP-12 | German pages (release 2); replaces the `/de/` redirects with the German pages | Deferred |
 | P1-WP-13 | Resources section with lead magnets | Deferred |
@@ -144,6 +144,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
   draft addresses in the ask-your-AI prompts.
 - 2026-12-06 (P1-WP-01): consent choice stays in the visitor's browser (PAL session coordinator decision; release 1 has
   no forms, so no relay Worker). Deferred: stored consent record = add with the first form (P1-WP-13).
+- 2026-12-06 (release 1): Viktor removed the Cloudflare Access login from Stage. His words: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement." Stage stays out of search engines with `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows all; Stage checks run without the service token (kept unused).
 - 2026-12-06 (P1-WP-01): the zone must be on Cloudflare before Stage (Access, Stage host, analytics proxy), so the
   nameserver move is the first step of P1-WP-10; the GitHub Pages records stay until the cutover in P1-WP-11.
 ---

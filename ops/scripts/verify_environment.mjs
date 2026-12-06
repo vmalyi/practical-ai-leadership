@@ -8,8 +8,9 @@
 // closed command draft under ops/releases/<environment>-verification/<attempt id>/. It never claims browser or
 // analytics proof: when every command check passes the verdict is AWAITING_MANUAL_EVIDENCE.
 //
-// Exit codes: 0 AWAITING_MANUAL_EVIDENCE, 1 FAIL, 2 refused arguments (no draft), 3 BLOCKED (Stage Access login).
-// The Stage Access headers (CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET) go only to https://staging.practical-ai-leadership.com.
+// Exit codes: 0 AWAITING_MANUAL_EVIDENCE, 1 FAIL, 2 refused arguments (no draft), 3 BLOCKED (a Cloudflare Access login answers).
+// Stage has no login since 2026-12-06. If CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET are set, they go only to
+// https://staging.practical-ai-leadership.com; Stage checks need neither.
 // --base-url exists for tests against a local server; the draft records it and release-evidence.mjs refuses a draft
 // whose base URL is not the environment's own host.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -67,7 +68,7 @@ export function readSiteFacts(siteDir = SITE) {
 export function makeFetcher({ baseUrl, env = process.env, fetchImpl = globalThis.fetch }) {
   const origin = new URL(baseUrl).origin;
   const headers = {};
-  // Access headers only for the exact Stage origin, never for a local test server or production.
+  // Optional Access headers (only if both variables are set), only for the exact Stage origin, never for a local server or production.
   if (origin === STAGE_ORIGIN && env.CF_ACCESS_CLIENT_ID && env.CF_ACCESS_CLIENT_SECRET) {
     headers["CF-Access-Client-Id"] = env.CF_ACCESS_CLIENT_ID;
     headers["CF-Access-Client-Secret"] = env.CF_ACCESS_CLIENT_SECRET;
@@ -111,6 +112,27 @@ const canonicalUrls = (html) =>
     .map(([tag]) => attribute(tag, "href"));
 const sitemapLocs = (xml) => [...xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map((match) => match[1]);
 const isFaqPage = (page) => page.id === "home" || (page.address.startsWith("/challenges/") && page.address !== "/challenges/");
+
+// True when the group for "User-agent: *" holds "Disallow: /" (the whole site).
+export function robotsDisallowsAll(body) {
+  let star = false;
+  let inGroupHead = false;
+  for (const raw of body.split("\n")) {
+    const line = raw.replace(/#.*/, "").trim();
+    const match = line.match(/^([a-z-]+)\s*:\s*(.*)$/i);
+    if (!match) continue;
+    const key = match[1].toLowerCase();
+    if (key === "user-agent") {
+      if (!inGroupHead) star = false;
+      inGroupHead = true;
+      if (match[2].trim() === "*") star = true;
+    } else {
+      inGroupHead = false;
+      if (star && key === "disallow" && match[2].trim() === "/") return true;
+    }
+  }
+  return false;
+}
 
 const ok = (id, observations) => ({ id, status: "PASS", observations });
 const verdictOf = (id, problems, observations) => (problems.length ? { id, status: "FAIL", observations: problems } : ok(id, observations));
@@ -227,8 +249,13 @@ export async function runChecks({ environment, facts, fetchPath, ldHtml }) {
     ]);
   });
 
-  await check("indexing-header", () => {
+  await check("indexing-header", async () => {
     const problems = [];
+    // robots.txt: Stage disallows everything for every crawler; production must not.
+    const robots = await fetchPath("/robots.txt");
+    const disallowsAll = robotsDisallowsAll(robots.body);
+    if (environment === "staging" && !disallowsAll) problems.push(`/robots.txt: Stage does not disallow all (status ${robots.status})`);
+    if (environment === "production" && disallowsAll) problems.push("/robots.txt: production disallows all");
     for (const page of pages) {
       const tag = got.get(page.address).headers["x-robots-tag"] ?? "";
       const noindex = /noindex/i.test(tag);
@@ -236,7 +263,9 @@ export async function runChecks({ environment, facts, fetchPath, ldHtml }) {
       if (environment === "production" && noindex) problems.push(`${page.address}: production answers X-Robots-Tag "${tag}"`);
     }
     return verdictOf("indexing-header", problems, [
-      environment === "staging" ? `noindex on all ${pages.length} pages` : `no noindex on any of ${pages.length} pages`,
+      environment === "staging"
+        ? `noindex on all ${pages.length} pages; robots.txt disallows all`
+        : `no noindex on any of ${pages.length} pages; robots.txt does not disallow all`,
     ]);
   });
 
@@ -296,7 +325,7 @@ export async function verifyEnvironment({
     checks = COMMAND_CHECK_IDS.map((id) => ({ id, status: "FAIL", observations: [`${base} did not answer: ${probe.error.message}`] }));
     verdict = "FAIL";
   } else if (looksLikeAccessLogin(probe)) {
-    const why = env.CF_ACCESS_CLIENT_ID && env.CF_ACCESS_CLIENT_SECRET ? "the Access headers were refused" : "no CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET in the environment";
+    const why = env.CF_ACCESS_CLIENT_ID && env.CF_ACCESS_CLIENT_SECRET ? "the Access headers were refused" : "an Access application still protects this host (Stage has had none since 2026-12-06)";
     checks = COMMAND_CHECK_IDS.map((id) => ({ id, status: "BLOCKED", observations: [`Cloudflare Access login answered instead of the site: ${why}`] }));
     verdict = "BLOCKED";
   } else {

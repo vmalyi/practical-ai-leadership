@@ -11,9 +11,9 @@ import { readFileSync } from "node:fs";
 // Every spec imports { test, expect } from here, so a new spec needs only that one import line.
 //
 // Allowed live targets: the Stage host, the production host, or a loopback address (a local check of the live code
-// path). The Cloudflare Access service-token headers (CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET) go only to
-// requests whose origin is the Stage origin: never as global extraHTTPHeaders (they would reach PostHog, Google
-// Calendar and font hosts).
+// path). Stage has no login since 2026-12-06, so no header is required. If CF_ACCESS_CLIENT_ID and
+// CF_ACCESS_CLIENT_SECRET are set, they go only to requests whose origin is the Stage origin: never as global
+// extraHTTPHeaders (they would reach PostHog, Google Calendar and font hosts).
 
 export const STAGE_ORIGIN = "https://staging.practical-ai-leadership.com";
 export const PRODUCTION_ORIGIN = "https://practical-ai-leadership.com";
@@ -23,7 +23,7 @@ export type Live = {
   kind: "staging" | "production" | "loopback";
 };
 
-/** The live target, or null for a local run. Throws for a URL that is not allowed or a Stage run without headers. */
+/** The live target, or null for a local run. Throws for a URL that is not allowed. */
 export function liveTarget(env: NodeJS.ProcessEnv = process.env): Live | null {
   const raw = env.PAL_SITE_URL;
   if (raw === undefined || raw === "") return null;
@@ -42,10 +42,6 @@ export function liveTarget(env: NodeJS.ProcessEnv = process.env): Live | null {
   else
     throw new Error(
       `PAL_SITE_URL "${raw}" refused: use ${STAGE_ORIGIN}, ${PRODUCTION_ORIGIN} or http://127.0.0.1:<port>`,
-    );
-  if (kind === "staging" && !stageHeaders(env))
-    throw new Error(
-      "PAL_SITE_URL is the Stage host: set CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET (Cloudflare Access service token)",
     );
   return { origin, kind };
 }
@@ -136,7 +132,7 @@ export const test = base.extend<{ _liveGuard: void }>({
     },
     { auto: true },
   ],
-  // API-style tests only ever call the target host, so the Access headers can sit on this context.
+  // API-style tests only ever call the target host, so the optional Access headers can sit on this context.
   request: async ({ playwright, baseURL }, use) => {
     const headers = live?.kind === "staging" ? stageHeaders() : null;
     const context = await playwright.request.newContext({

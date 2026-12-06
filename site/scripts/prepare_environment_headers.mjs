@@ -16,4 +16,9 @@ headers = headers
 if (environment === "staging")
   headers += "\n\n/*\n  X-Robots-Tag: noindex, nofollow";
 await writeFile(output, `${headers}\n`);
+// Stage is not behind a login, so robots.txt also tells crawlers to stay away. Production keeps the built file.
+if (environment === "staging") {
+  const robots = fileURLToPath(new URL("../out/robots.txt", import.meta.url));
+  await writeFile(robots, "User-agent: *\nDisallow: /\n");
+}
 console.log(`site headers prepared for ${environment}`);

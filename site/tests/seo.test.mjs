@@ -181,6 +181,10 @@ test("prepare_environment_headers: staging adds noindex once, production removes
   const headersFile = join(root, "out", "_headers");
   const base = "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n";
   writeFileSync(headersFile, base);
+  const robotsFile = join(root, "out", "robots.txt");
+  const builtRobots =
+    "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n";
+  writeFileSync(robotsFile, builtRobots);
   const run = (argument) =>
     spawnSync(
       process.execPath,
@@ -199,7 +203,18 @@ test("prepare_environment_headers: staging adds noindex once, production removes
   assert.equal(run("staging").status, 0);
   assert.equal(count(), 1, "staging twice adds the header once");
   assert.ok(readFileSync(headersFile, "utf8").startsWith(base.trimEnd()));
+  assert.equal(
+    readFileSync(robotsFile, "utf8"),
+    "User-agent: *\nDisallow: /\n",
+    "staging robots.txt disallows everything",
+  );
+  writeFileSync(robotsFile, builtRobots);
   assert.equal(run("production").status, 0);
+  assert.equal(
+    readFileSync(robotsFile, "utf8"),
+    builtRobots,
+    "production leaves the built robots.txt byte-identical",
+  );
   assert.equal(count(), 0);
   assert.equal(run("production").status, 0);
   assert.equal(

@@ -35,24 +35,12 @@ Send a test mail to viktor@practical-ai-leadership.com from another account, and
 must arrive. The snapshot guards later check that the MX and TXT records stay byte-identical, but only a real mail proves
 delivery.
 
-## 3. Access for the Stage host
+## 3. No login on the Stage host
 
-```sh
-ops/scripts/stage_access.sh read     # refuses "Zero Trust not set up" until the founder billing step is done
-ops/scripts/stage_access.sh plan     # what apply would create, no writes
-ops/scripts/stage_access.sh apply    # Stage token; secrets go only to ~/.config/pal-website/stage-access.env
-```
-
-If the service token exists but the file is missing, the script stops: the secret is shown once, so rotate the token
-in the dashboard (delete `pal-site-stage-checks`) and run `apply` again. Verify (the Access application protects the host
-once the Custom Domain exists in step 4, so run this check after the deploy):
-
-```sh
-set -a; . ~/.config/pal-website/stage-access.env; set +a
-curl -sI https://staging.practical-ai-leadership.com/ | grep -iE '^HTTP|^location'          # 302 to ...cloudflareaccess.com
-curl -sI -H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
-  https://staging.practical-ai-leadership.com/ | grep -iE '^HTTP|^server|^cf-ray'            # 200
-```
+Stage has no Cloudflare Access login. Viktor decided this on 2026-12-06. Stage stays out of search engines through
+`X-Robots-Tag: noindex, nofollow` on every answer and a `robots.txt` that disallows all (written by
+`site/scripts/prepare_environment_headers.mjs`). `ops/scripts/stage_access.sh remove` deletes the Access application
+and its policies. The service token `pal-site-stage-checks` is kept unused.
 
 ## 4. Preflight, deploy, post-deploy snapshot, identity
 
@@ -71,23 +59,15 @@ node ops/scripts/record_cloudflare_identity.mjs "$ATTEMPT" "$POST" \
   ops/releases/staging-cloudflare-identities.jsonl ops/releases/staging-deployment-attempts.jsonl
 ```
 
-Now run the Access verification from step 3.
-
 ## 5. Live checks and the Stage PASS manifest
 
 ```sh
 # The command verifier: all 16 pages, 8 redirects, 404, no "#" links, canonical and sitemap, SEO files, structured
-# data, noindex, server: cloudflare + cf-ray. The Access headers go only to the Stage host. It writes a draft under
-# ops/releases/staging-verification/ and stops at AWAITING_MANUAL_EVIDENCE (exit 0); FAIL exits 1, an Access login
-# in place of the site is BLOCKED (exit 3).
-set -a; . ~/.config/pal-website/stage-access.env; set +a
+# data, noindex, Stage robots.txt disallows all, server: cloudflare + cf-ray. No login and no secrets are needed. It writes a
+# draft under ops/releases/staging-verification/ and stops at AWAITING_MANUAL_EVIDENCE (exit 0); FAIL exits 1.
+# An Access login in place of the site is BLOCKED (exit 3).
 sh ops/scripts/verify_environment.sh staging "$ATTEMPT" | tee "$SCRATCH/verify-staging.json"
 DRAFT=$(node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).draft' < "$SCRATCH/verify-staging.json")
-set +a
-
-# Unauthenticated request is sent to the Access login.
-curl -sI https://staging.practical-ai-leadership.com/ > "$SCRATCH/access-unauthenticated.txt"
-grep -i 'cloudflareaccess.com' "$SCRATCH/access-unauthenticated.txt"
 ```
 
 Then do the browser and analytics checks by hand and write the manual files, take a fresh post-deploy snapshot, and finalize
@@ -104,8 +84,7 @@ node ops/scripts/release-evidence.mjs validate --manifest ops/releases/staging-e
 # The Stage PASS manifest lists the validated evidence. Write PASS only after validate printed PASS.
 cat > "$SCRATCH/checks.json" <<JSON
 [
-  {"id": "stage-release-evidence", "status": "PASS", "evidence": "ops/releases/staging-evidence.json"},
-  {"id": "stage-access-login", "status": "PASS", "evidence": "$SCRATCH/access-unauthenticated.txt"}
+  {"id": "stage-release-evidence", "status": "PASS", "evidence": "ops/releases/staging-evidence.json"}
 ]
 JSON
 node ops/scripts/stage-pass-manifest.mjs create "$ATTEMPT" "$SCRATCH/checks.json" ops/releases/stage-pass-manifest.json
@@ -113,6 +92,6 @@ node ops/scripts/stage-pass-manifest.mjs create "$ATTEMPT" "$SCRATCH/checks.json
 ```
 
 Production repeats the same with `sh ops/scripts/verify_environment.sh production "$ATTEMPT" --stage-pass <manifest> <sha256>`
-(no Access headers) and `finalize` after the founder gate texts exist.
+and `finalize` after the founder gate texts exist.
 
 Then commit `ops/releases/` (evidence, ledgers, attempt folder, manifest) in the worktree.

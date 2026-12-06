@@ -7,7 +7,7 @@ relative to it. The closed check ID lists live in `scripts/release-contract.mjs`
 ## Flow
 
 1. `node ops/scripts/verify_environment.mjs <staging|production> <attempt record> [--stage-pass <manifest> <sha256>]`
-   (or `sh ops/scripts/verify_environment.sh ...`). Stage sends `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`
+   (or `sh ops/scripts/verify_environment.sh ...`). Stage needs no login. If `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` are set, they go
    to `https://staging.practical-ai-leadership.com` only. It writes `ops/releases/<env>-verification/<attempt id>/command-draft-<time>.json`.
    Exit 0 = `AWAITING_MANUAL_EVIDENCE`, 1 = `FAIL`, 3 = `BLOCKED` (Access login), 2 = refused arguments (no draft).
 2. Do the browser and analytics checks by hand. Write the three manual files below. Take a fresh Cloudflare post-deploy snapshot.

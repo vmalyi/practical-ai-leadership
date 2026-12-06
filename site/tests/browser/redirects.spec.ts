@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 // The 4 old addresses of the previous site answer 301 to their new page, with and without the closing "/"
 // (8 forms); "/" itself answers 200. Locally the static server honours public/_redirects. For a live run set
 // PAL_SITE_URL (for example https://staging.practical-ai-leadership.com). The config then sets baseURL, and the `request`
-// fixture from live-target.ts sends the Cloudflare Access service-token headers only when the target is the Stage host.
+// fixture from live-target.ts sends the optional Cloudflare Access service-token headers (only if set) only when the target is the Stage host.
 
 const { redirects } = JSON.parse(
   readFileSync(new URL("../../content/pages.json", import.meta.url), "utf8"),

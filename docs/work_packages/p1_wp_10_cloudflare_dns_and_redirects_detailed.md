@@ -13,7 +13,7 @@ None currently.
 ## Overview
 
 practical-ai-leadership.com has its nameservers at the registrar, serves the old site from GitHub Pages and carries
-Google Workspace mail. Stage behind Cloudflare Access, a Stage subdomain, the analytics proxy and the Search Console DNS
+Google Workspace mail. A Stage subdomain, the analytics proxy and the Search Console DNS
 record all need the zone on Cloudflare. So the nameserver move comes first, with the GitHub Pages records copied
 unchanged; the old site stays live until the cutover in P1-WP-11.
 
@@ -21,10 +21,10 @@ Sengi's release tooling (`ops/site/scripts/`, the Cloudflare CLI wrapper, `cloud
 deploy skill (`consulting-pal-website-deploy`, P1-WP-02) lists what the port must keep and what it must remove: keep the
 clean-tree, exact-SHA, Stage-PASS, written-go and one-token-per-environment guards and the attempt record; remove the
 approval window, the key touch, the approval Worker, 1Password and the form relay. Sengi's site Stage is public with
-`noindex`; Access on Stage is new for PAL.
+`noindex`. PAL Stage was first built behind Cloudflare Access; Viktor removed that login on 2026-12-06 (see the Stage Access note below).
 
 **Objective:** The zone runs on Cloudflare with every mail record intact; Stage deploys through the ported release
-scripts to an Access-protected Stage host; the redirect map and the www rule are ready for the production cutover.
+scripts to a Stage host with no login (kept out of search engines by `noindex` and `robots.txt`); the redirect map and the www rule are ready for the production cutover.
 
 **Out of Scope:** the production deploy and cutover, and switching GitHub Pages off (P1-WP-11); site content.
 
@@ -37,7 +37,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 | Sub-problem | Established method | Source | Why it fits |
 |-------------|--------------------|--------|-------------|
 | DNS move | Zone migration with a full record inventory and before/after diff | Cloudflare docs, "Change your nameservers (full setup)"; Sengi P3-WP-03 cutover | Mail and the old site keep working during the move |
-| Stage protection | Zero-trust access policy plus service token for automation | Cloudflare Access docs, "Service tokens" | Viktor signs in; tests pass with a token |
+| Stage protection | Originally an Access policy plus service token; removed 2026-12-06 by Viktor. Now `noindex` header plus a `robots.txt` that disallows all | Sengi Stage is public with `noindex` | Stage answers without a login and stays out of search engines |
 | Redirects | Static `_redirects` 301 rules; zone redirect rule www → apex | Cloudflare Workers static assets docs; sengi.ai `public/_redirects` | Same format Sengi tests locally |
 | Release guards | Port of Sengi's guard chain (attempt record, preflight, identity record, Stage PASS manifest with SHA-256, gate texts) | sengi `ops/site/scripts/`; PAL deploy skill port checklist | Proven chain; only the approval part goes |
 
@@ -58,8 +58,8 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       write.
 - [x] A Stage Worker (`<worker-stage>`) serves the `site/` build on `<stage-host>` (proposed
       `staging.practical-ai-leadership.com`); `workersDev` and preview URLs are off.
-- [x] Cloudflare Access protects `<stage-host>`: an unauthenticated request gets the Access login; Viktor's account and a
-      service token pass. Test tools send the token headers only to the Stage origin (`<stage-access>`).
+- [x] (Changed 2026-12-06) `<stage-host>` has no Access login. Every answer carries `X-Robots-Tag: noindex, nofollow` and
+      `robots.txt` disallows all. History: Access first protected the host (`<stage-access>`); Viktor removed it.
 - [x] The release scripts are ported to `ops/scripts/`; their tests run through real git in a linked worktree, as the
       monorepo rule asks. Each item of the port checklist in
       `consulting-pal-website-deploy/references/website-deployment.md` is checked on its own:
@@ -74,7 +74,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
         P1-WP-06/P1-WP-11, see `ops/README.md`)
   - [x] the DNS guard accepts only the exact GitHub Pages records from `<dns-baseline>` as replaceable;
   - [ ] the release checks cover the phase success metrics. (open: P1-WP-11 sets the release check list; Stage PASS
-        manifest of 443b711 covers redirects, headers, Access and page status)
+        manifest of 443b711 covers redirects, headers, Access and page status; the Access part is obsolete since 2026-12-06)
 - [x] The evidence chain is kept: each Stage deploy writes an attempt record, a Cloudflare preflight, a Cloudflare
       identity record and, after the checks, a PASS manifest with its SHA-256; gate texts live in
       `ops/releases/gates-<env>/` (`<release-dir>` is `ops/releases/`, set in P1-WP-01).
@@ -98,7 +98,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
 | 1 | Zone on Cloudflare | Nameserver move with record diff and mail check | Done; outside inbound mail confirmed in P1-WP-11 Step 11.3 |
-| 2 | Stage | Stage Worker, host and Access with service token | Done (443b711, PASS manifest) |
+| 2 | Stage | Stage Worker and host (Access login added, then removed 2026-12-06) | Done (443b711, PASS manifest) |
 | 3 | Release scripts | Ported guard chain, CLI wrapper, tokens per environment, tests | Done (2 checklist items open for P1-WP-11) |
 | 4 | Redirects | `_redirects`, www rule prepared | Done |
 | 5 | Skill facts | Placeholders above filled | Done (skill 1.1.1) |
@@ -111,9 +111,8 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 Export all records; add the zone in the Cloudflare account; check the imported records against the export; ask for the
 founder step; diff after the move; mail check.
 
-### Step 10.2: Stage and Access
-Create the Stage Worker config from `cloudflare-deploy/`; attach `<stage-host>`; add the Access application and service
-token.
+### Step 10.2: Stage
+Create the Stage Worker config from `cloudflare-deploy/`; attach `<stage-host>`. (An Access application and service token were added here first; Viktor removed the Access application on 2026-12-06, the service token stays unused.)
 
 ### Step 10.3: Release scripts
 Port the Sengi scripts with the port checklist; write their tests; run a Stage deploy of the current `site/` build
@@ -123,7 +122,7 @@ through the PAL deploy skill.
 Write `_redirects`; test locally with `serve_static.py` and on Stage; prepare the www rule.
 
 **Validation:** Stage deploy completes with an attempt record and a Stage PASS manifest for the checks that exist at
-this point (the release manifest is made in P1-WP-11); Access and redirects proven by the live-verification skill on
+this point (the release manifest is made in P1-WP-11); headers, `robots.txt` and redirects proven by the live-verification skill on
 Stage.
 
 ---
@@ -144,7 +143,7 @@ DNS export saved before any zone change. Founder step confirmed by the PAL sessi
 ### Verification Checkpoints
 - Record diff before/after the move: no change.
 - Mail check passes within 1 hour of the move.
-- Stage: unauthenticated request blocked; service token passes; 4 redirects answer 301.
+- Stage: answers without a login; `noindex` header and a disallow-all `robots.txt`; 4 redirects answer 301.
 
 ### Iteration Protocol
 N/A — binary pass/fail verification.
@@ -223,7 +222,7 @@ refuses.
 **Redirects (`<redirect-map>`).** `site/public/_redirects` (from P1-WP-06) holds `/en/` → `/`, `/de/` → `/`,
 `/en/imprint/` → `/imprint/`, `/de/imprint/` → `/imprint/`, each also without the closing `/`, all 301.
 `site/tests/browser/redirects.spec.ts` checks the 8 forms and `/` (200); 11 of 11 pass locally; it runs against Stage
-with `PAL_SITE_URL` and the Access service-token variables.
+with `PAL_SITE_URL` (no Access variables needed since 2026-12-06).
 
 **Nameserver move (founder step done 2026-12-06).** Viktor signed in to Namecheap in the automation browser and finished
 the Zero Trust Free checkout himself. Before the change the Namecheap record page was read: the same 7 records as the
@@ -238,7 +237,7 @@ Workspace mailbox, default sender viktor@sengi.ai, so it stayed inside Google). 
 was not seen before this package closed; the MX record is byte-identical. Decision by the PAL session coordinator: no
 question to Viktor; P1-WP-11 confirms one outside inbound mail in Gmail before the production cutover (Step 11.3).
 
-**Stage Access (`<stage-access>`).** Zero Trust team domain `silent-sun-bc84.cloudflareaccess.com`; login method "Sign
+**Stage Access (`<stage-access>`). Update 2026-12-06: Viktor removed the Stage login (his words: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement."). Stage now has no Access application; it stays out of search engines through `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows all. The service token `pal-site-stage-checks` is kept unused. History:** Zero Trust team domain `silent-sun-bc84.cloudflareaccess.com`; login method "Sign
 in with Cloudflare" (no one-time PIN configured). Service token `pal-site-stage-checks`
 (`09429be3-316b-4a69-be07-97d4fbf857f1`, created 19:49 Berlin, 3 minutes before its declared time; the PAL session
 coordinator informed the Sengi coordinator). Access application `pal-site-staging`
