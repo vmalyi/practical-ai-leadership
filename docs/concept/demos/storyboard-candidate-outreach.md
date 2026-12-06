@@ -26,29 +26,29 @@ with all five drafted; she checks, picks and sends each one herself. Everything 
 
 ## Demo data (all made up)
 
-- Role: Senior Data Engineer, a logistics scale-up, Hamburg.
+- Role: Senior Data Engineer, a logistics scale-up, New York.
 - Shortlist (5): Nina Vogel, Arjun Mehta, Clara Weiss, Tom Becker, Ines Ruiz.
-- Found in public: Nina, talk at a Hamburg data meetup, Nov 2026; Arjun, open-source tool for stream processing, Oct
+- Found in public: Nina, talk at a New York data meetup, Nov 2026; Arjun, open-source tool for stream processing, Oct
   2026; Clara, post on data quality checks, Nov 2026; Tom, video of a conference talk, Sep 2026; Ines, little found in
   public (the page's FAQ case: the message stays short and plain).
 - Current job: four "Confirmed"; Nina "Changed jobs" (the one red problem).
 - Nina's job check: ATS or CRM (last updated May 2024, "Outdated") says Data Engineer, a delivery app, since 2021.
   Her public profile today says Senior Data Engineer, a freight platform, since September 2026.
 - The recruiter's past message (voice), "Your message to Jonas, March 2026": "Hi Jonas, I saw your post on fraud
-  checks in card payments. A Berlin fintech is looking for someone with your experience. Up for a short call?"
-- Draft A (Nina): "Hi Nina, congrats on your new senior role! I saw the talk you gave at the Hamburg data meetup on
+  checks in card payments. A New York fintech is looking for someone with your experience. Up for a short call?"
+- Draft A (Nina): "Hi Nina, congrats on your new senior role! I saw the talk you gave at the New York data meetup on
   late data in streaming pipelines. A logistics scale-up here is looking for someone with your experience. Up for a
   short call?"
-- Draft B (Nina): "Hi Nina, a logistics scale-up in Hamburg is looking for a Senior Data Engineer for its streaming
+- Draft B (Nina): "Hi Nina, a logistics scale-up in New York is looking for a Senior Data Engineer for its streaming
   pipelines. I saw your meetup talk on late data, and your experience fits what they need. Up for a short call?"
 - Next draft (Arjun): "Hi Arjun, I saw the open-source tool you built for stream processing. A logistics scale-up in
-  Hamburg is looking for someone with your experience. Up for a short call?"
+  New York is looking for someone with your experience. Up for a short call?"
 
 ## Steps (real seconds)
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "Personal messages to candidates" / "Senior Data Engineer, Hamburg · 5 people on your shortlist"; sidebar chat "5 candidate messages". Four chips close above and below: "Shortlist in your ATS or CRM", "Your past messages", "Their posts, videos and code", "Current job check"; readable about 3.5 s after the last lands | – |
+| 0–6 s | 1 Open | Kinetic title "Personal messages to candidates" / "Senior Data Engineer, New York · 5 people on your shortlist"; sidebar chat "5 candidate messages". Four chips close above and below: "Shortlist in your ATS or CRM", "Your past messages", "Their posts, videos and code", "Current job check"; readable about 3.5 s after the last lands | – |
 | 6 s | Transition | The chips fold down into the Claude composer as the Claude window appears (what Claude will use) | – |
 | 6.6–9.3 s | 2 Ask | Typed (44 characters/s, ends 9.04 s): "Let's write to Nina, Arjun, Clara, Tom and Ines about the Senior Data Engineer role. In my voice, please." (two lines in the composer). Cursor clicks send at 9.3 s | the shortlist she has |
 | 9.3–18 s | 2 Research | Pill "Skill: personal outreach" with a spinner (working state, about 2 s). Claude: "Checked all 5: what each person shares in public and where they work now." Card "Shortlist from your ATS or CRM · Senior Data Engineer" with five rows: name, "Found in public", "Current job". Nina's job turns red and bold: "Changed jobs" | the prompt |

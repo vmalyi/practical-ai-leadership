@@ -21,29 +21,29 @@ against her old record, and the film ends on the long list, ready for outreach.
 
 ## Demo data (all made up)
 
-- Role: Head of Fraud Risk, payments scale-up, Berlin. Employers only as types ("a neobank").
-- Must-haves: 6+ years in payments fraud or risk; Took a fraud model live; Has led a risk team; In Berlin or will move
+- Role: Head of Fraud Risk, payments scale-up, Amsterdam. Employers only as types ("a neobank").
+- Must-haves: 6+ years in payments fraud or risk; Took a fraud model live; Has led a risk team; In Amsterdam or will move
   there (all checked online); Has worked through a regulator audit (ask in the interview).
 - Market map: 72 %, 41 %, 9 %, 64 % of checked profiles; change line "Has led a risk team as a plus. If yes: 34 → 120
   profiles".
 - Long list: 41 people, 12 Fit and 29 Might fit, 9 from the CRM. Names: Lea Hartmann, Jonas Brandt, Mira Okafor,
   Tobias Lenz, Sara Nyberg.
-- Lea Hartmann: the CRM says Fraud Analyst, a payment provider, Munich, last updated March 2024 (outdated). Her profile
-  today: Head of Fraud Analytics, a neobank, Berlin; 3 of 3 must-haves shown, team lead open.
+- Lea Hartmann: the CRM says Fraud Analyst, a payment provider, Rotterdam, last updated March 2024 (outdated). Her profile
+  today: Head of Fraud Analytics, a neobank, Amsterdam; 3 of 3 must-haves shown, team lead open.
 
 ## Steps (real seconds, agency cut)
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–7 s | 1 Open | Kinetic title "New candidates for hard roles" (in-house: "New candidates, no agency fee") with the line "Head of Fraud Risk · Berlin payments scale-up" under it; sidebar chat "Fraud Risk candidates"; the five must-haves as chips close above and below it, readable about 3.5 s | – |
+| 0–7 s | 1 Open | Kinetic title "New candidates for hard roles" (in-house: "New candidates, no agency fee") with the line "Head of Fraud Risk · Amsterdam payments scale-up" under it; sidebar chat "Fraud Risk candidates"; the five must-haves as chips close above and below it, readable about 3.5 s | – |
 | 7–8 s | Transition | The chips fold into two file tiles in the Claude composer as the Claude window appears | – |
 | 8–18 s | 2 Intake | Meeting-app tile "Intake call with Paula" (meeting notes app transcript) and file "JD_draft_v3.docx"; typed: "Here's my call with our client Paula and her JD draft. What does she really need?" Pill "Comparing the call with the JD draft" (plain words: no real skill does this step). Answer "JD draft: 10+ years. On the call: 6+ is enough. One clear list:" and the card "Must-haves for Head of Fraud Risk" with notes "JD draft said 10+" and "Only on the call"; four tagged "Checked online", one "Ask in the interview" | the recruiter's real inputs |
 | 18–28 s | 3 Market map | Typed: "Good list. Now ask sengi.ai how many people match each one." Pill "sengi.ai: mapping the market". Map in a sengi.ai app frame inside Claude; "Has led a risk team" turns red (9 %); change row "Has led a risk team as a plus · If yes: 34 → 120 profiles" | the four online must-haves |
 | 28–31 s | 4 Long list asked | Typed: "I called Paula. Team lead is fine as a plus. Build the long list, CRM too." | the change the map suggested |
-| 31–38 s | 4 Long list | Source pills "Your CRM" and "Open market"; six lines of one style pour into the Claude window "LONG LIST · Head of Fraud Risk, Berlin"; rows with "From your CRM" or "New" and Fit / Might fit | the prompt |
+| 31–38 s | 4 Long list | Source pills "Your CRM" and "Open market"; six lines of one style pour into the Claude window "LONG LIST · Head of Fraud Risk, Amsterdam"; rows with "From your CRM" or "New" and Fit / Might fit | the prompt |
 | 38–40 s | Click | The cursor clicks Lea Hartmann (From your CRM); camera push into her row | the CRM tag |
 | 40–48 s | 5 Lea | Her profile opens in Claude ("Long list › Lea Hartmann"); her CRM record opens beside it. Same rows: current role, location, last updated. CRM values struck through in red, "Outdated" next to "March 2024"; new values in blue; must-haves with Shown / Open | the click |
-| 48–53 s | 6 Result | Claude: "LONG LIST · Head of Fraud Risk, Berlin", "41 people, ready for outreach", "9 from your CRM · 32 new to your client", five rows | – |
+| 48–53 s | 6 Result | Claude: "LONG LIST · Head of Fraud Risk, Amsterdam", "41 people, ready for outreach", "9 from your CRM · 32 new to your client", five rows | – |
 | 53–57 s | End card | Blue: "Show your clients new candidates for hard-to-fill roles", "Practical AI Leadership" | – |
 
 ## In-house cut (rule 14 words)

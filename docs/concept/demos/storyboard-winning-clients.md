@@ -31,14 +31,14 @@ record; the CRM tool shows the saved record inside Claude: who to contact, why, 
 
 ## Demo data (all made up)
 
-- The agency works data and engineering roles in Berlin. The recruiter signs as "Tom".
-- Current role: Senior Data Engineer for a client, "a payments scale-up in Berlin".
+- The agency works data and engineering roles in Chicago. The recruiter signs as "Tom".
+- Current role: Senior Data Engineer for a client, "a payments scale-up in Chicago".
 - Shortlist (earlier in the chat, "6 passed the first screening"): Lukas Brandt, Data Engineer, a travel app, "7 years,
   streaming data at scale"; Ravi Menon, Senior Data Engineer, an online shop, "Python and SQL, led a team of 3"; Lina
-  Hoffmann, Data Engineer, an energy start-up, "Streaming data, lives in Berlin"; Jonas Keller, Data Engineer, a media
-  company, "6 years, will move to Berlin"; Mia Schulz, Senior Data Engineer, a bank, "Python and SQL, streaming data";
+  Hoffmann, Data Engineer, an energy start-up, "Streaming data, lives in Chicago"; Jonas Keller, Data Engineer, a media
+  company, "6 years, will move to Chicago"; Mia Schulz, Senior Data Engineer, a bank, "Python and SQL, streaming data";
   Omar Haddad, Data Engineer, a mobility start-up, "5 years, Python and SQL".
-- List "Hiring for a similar role · Berlin" (who owns the hire, reason to get in touch, source):
+- List "Hiring for a similar role · Chicago" (who owns the hire, reason to get in touch, source):
   1. Jana Weber, Head of Data, a lending app: "Hiring a Senior Data Engineer. We placed Sven Albers with her in 2023."
      Source "From your CRM".
   2. Elif Demir, VP Engineering, a neobank: "New funding: raised a Series B last week. Hiring 2 data engineers."
@@ -53,17 +53,17 @@ record; the CRM tool shows the saved record inside Claude: who to contact, why, 
   happy with Sven. Asked to stay in touch."
 - First message (personal first, then the reason, no "congrats", no tag label): "Hi Jana, I hope Sven, whom we placed
   with you in 2023, is doing well. I saw you are looking for a Senior Data Engineer. We are working with several strong
-  candidates for this profile right now, with streaming data and Python experience, all in Berlin. Happy to send you
+  candidates for this profile right now, with streaming data and Python experience, all in Chicago. Happy to send you
   their anonymized profiles if that helps. Best, Tom"
 
 ## Steps (real seconds, `HOLDS = []`)
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | Open | Kinetic title "Win more clients" / "Senior Data Engineer · for a Berlin payments scale-up"; five chips close above and below it: "5+ years as a data engineer", "Streaming data at scale", "Python and SQL", "In Berlin or will move there", "Shortlist: 6 strong candidates". Last chip lands at 2.2 s, readable until 5.7 s | – |
+| 0–6 s | Open | Kinetic title "Win more clients" / "Senior Data Engineer · for a Chicago payments scale-up"; five chips close above and below it: "5+ years as a data engineer", "Streaming data at scale", "Python and SQL", "In Chicago or will move there", "Shortlist: 6 strong candidates". Last chip lands at 2.2 s, readable until 5.7 s | – |
 | 6–6.7 s | Transition | Title lifts away; chips fly into the centre and fade as the Claude window scales in | – |
-| 6.7–11.7 s | 1 Shortlist | The chat "4 new client leads" shows the earlier turn: "Who passed the first screening?" and the card "Shortlist · Senior Data Engineer, Berlin", "6 passed the first screening", six rows. The recruiter types (7.6–11.3 s, two lines): "This role is going really well. We have more strong data engineers than one client can hire. Who else is hiring for a similar role right now?" Cursor clicks send at 11.7 s | the strong shortlist |
-| 11.7–21.5 s | 2 List | The shortlist scrolls away; the bubble rises. Pill "Checking your CRM and the market for similar roles" with spinner, then done. Card "Hiring for a similar role · Berlin" with columns "Who owns the hire", "Reason to get in touch", "Source" and four rows; hold to read | the prompt |
+| 6.7–11.7 s | 1 Shortlist | The chat "4 new client leads" shows the earlier turn: "Who passed the first screening?" and the card "Shortlist · Senior Data Engineer, Chicago", "6 passed the first screening", six rows. The recruiter types (7.6–11.3 s, two lines): "This role is going really well. We have more strong data engineers than one client can hire. Who else is hiring for a similar role right now?" Cursor clicks send at 11.7 s | the strong shortlist |
+| 11.7–21.5 s | 2 List | The shortlist scrolls away; the bubble rises. Pill "Checking your CRM and the market for similar roles" with spinner, then done. Card "Hiring for a similar role · Chicago" with columns "Who owns the hire", "Reason to get in touch", "Source" and four rows; hold to read | the prompt |
 | 21.5 s | Click | Cursor clicks Jana's name in her row; the row turns light blue | her row says "From your CRM" |
 | 21.8–28 s | 3 CRM record | The Claude window moves left; the "Your CRM" window opens on the right: "Contacts / Jana Weber", Sven Albers placed in March 2023, last contact March 2023, note "Asked to stay in touch". The cursor moves to the Claude composer | the click |
 | 28–28.6 s | Back | Cursor clicks the Claude composer; the CRM window slides away and Claude moves back | the click |

@@ -34,8 +34,8 @@ chat: fresh profile and call note, ready for the next step.
 
 ## Demo data (all made up)
 
-- Role: Head of Customer Success, Hamburg, a B2B software firm. Must-haves (open chips): Has led a customer success
-  team; B2B software clients; German and English; Hamburg or nearby.
+- Role: Head of Customer Success, London, a B2B software firm. Must-haves (open chips): Has led a customer success
+  team; B2B software clients; English and French; London or nearby.
 - Brief file: `Brief_Head_of_Customer_Success.pdf`.
 - Search result, four people, "Found in" source and the words in their record:
   - Anna Weber, Account Team Lead, a software firm. CV: "Led 6 account managers for software clients". Profile from
@@ -53,7 +53,7 @@ chat: fresh profile and call note, ready for the next step.
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "Find candidates in your CRM" (in-house: "Find candidates in your ATS") / "Head of Customer Success · Hamburg B2B software firm"; sidebar chat "CRM candidate lookup" (in-house: "ATS candidate lookup"); the four must-haves as chips close above and below it, readable 3.5 s after the last chip lands | – |
+| 0–6 s | 1 Open | Kinetic title "Find candidates in your CRM" (in-house: "Find candidates in your ATS") / "Head of Customer Success · London B2B software firm"; sidebar chat "CRM candidate lookup" (in-house: "ATS candidate lookup"); the four must-haves as chips close above and below it, readable 3.5 s after the last chip lands | – |
 | 5.5–6.6 s | Transition | The chips fold into the file tile "Brief_Head_of_Customer_Success.pdf" in the Claude composer as the Claude window appears | – |
 | 6.8–9.1 s | 2 Ask | Typed: "Here's the client's brief. Who in our CRM could fit?" Cursor clicks send | the brief |
 | 9.1–17 s | 2 Search | Pill "Your CRM: searching CVs, notes and past applications". Answer "4 people in your CRM fit. Only one record says "customer success"." Card "From your CRM" with four rows: name, role, "Found in …" and the words in the record. Anna's row: red "Profile from May 2023" | the prompt |
