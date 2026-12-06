@@ -1,0 +1,15 @@
+HTTP/2 302 
+date: Sun, 06 Dec 2026 19:06:13 GMT
+content-type: text/html; charset=UTF-8
+location: https://silent-sun-bc84.cloudflareaccess.com/cdn-cgi/access/login/staging.practical-ai-leadership.com?kid=9b1f59452b758c34146f707f559a80d10f44d48c5a3dfdb72c6a5eacd2724f10&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImE1NDdjMmI0ZjkyNjIzNjQyNDMxMjNhMGU0YzAxY2Y5YjY5NjY4YWYyZTRlMDdhODNjMzg0NzE0MjkwMWQxOTMifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6IjliMWY1OTQ1MmI3NThjMzQxNDZmNzA3ZjU1OWE4MGQxMGY0NGQ0OGM1YTNkZmRiNzJjNmE1ZWFjZDI3MjRmMTAiLCJob3N0bmFtZSI6InN0YWdpbmcucHJhY3RpY2FsLWFpLWxlYWRlcnNoaXAuY29tIiwicmVkaXJlY3RfdXJsIjoiLyIsInNlcnZpY2VfdG9rZW5fc3RhdHVzIjpmYWxzZSwiaXNfd2FycCI6ZmFsc2UsImlzX2dhdGV3YXkiOmZhbHNlLCJleHAiOjE3OTY1ODQyNzMsIm5iZiI6MTc5NjU4Mzk3MywiaWF0IjoxNzk2NTgzOTczLCJhdXRoX3N0YXR1cyI6Ik5PTkUiLCJtdGxzX2F1dGgiOnsiY2VydF9pc3N1ZXJfZG4iOiIiLCJjZXJ0X3NlcmlhbCI6IiIsImNlcnRfaXNzdWVyX3NraSI6IiIsImNlcnRfcHJlc2VudGVkIjpmYWxzZSwiY29tbW9uX25hbWUiOiIiLCJhdXRoX3N0YXR1cyI6Ik5PTkUifSwicmVhbF9jb3VudHJ5IjoiREUiLCJhcHBfc2Vzc2lvbl9oYXNoIjoiYzlhM2IwMzA5NzA0NTc4YTdkYTFkMjc3ZDY1MTNmMmQ5NTExYjZmOTU3NDNmMWQ2ZmNlMmNjM2FmODkzMTVjYSJ9.llm6InawIrHpM6_z-_aKsKduEGAzOtFad8zQPkfuKkPCo1BFmhrPNERWC3uuqvR64FIqjnrWPQ3xLweTWj2d8BJPVTCmu_TA1kSctUXhQPM5JskZtzCtM3knVH3umw8REgn_JIhyCBMoU8rzeijA6h78TxG3YexJZ-teMg3_jcgMuqqRTAwL2tayJ3kTqw_Qb9H_SVLFOqtqo1MVnDO4kt44Mxrnn0uqKw3cFrgLiMIL_pABqQ0C9LjYEJZ1p4zbPxzTS7YC1uxR3wlWJulg1FxgqHqhuBxWv6bGtZ2KdyBZcNcANhI_AfKVVRk1Vs1QrUYYjMaM8dIMJLh45m-qkw&redirect_url=%2F
+set-cookie: CF_AppSession=0ef7eda93a9c3917; Expires=Mon, 07 Dec 2026 19:06:13 GMT; Path=/; Secure; HttpOnly
+www-authenticate: Cloudflare-Access resource_metadata="https://staging.practical-ai-leadership.com/.well-known/cloudflare-access-protected-resource/"
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+access-control-allow-credentials: true
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uY3VR4QrK%2B4b6GoBMZjqrWdVgVqaz8b274vpbloLNn9YAAUBgFWFnj5Y5vK7SRttl7RRQN94v2bxNF0EC8Zny7wJgOZXABFG35KZd6u4ClDIM%2FC7gIWSteuyUJOb0Ks0LldaQOmpEznUYCShiJkbfx0X1bLkiA%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a65d910b2c11e585-DUS
+alt-svc: h3=":443"; ma=86400
+

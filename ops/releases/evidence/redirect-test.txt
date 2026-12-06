@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ✓   1 [chrome] › tests/browser/redirects.spec.ts:24:1 › the content file lists the 4 old addresses (3ms)
+  ✓   2 [chrome] › tests/browser/redirects.spec.ts:33:1 › 8 redirect forms are checked (1ms)
+  ✓   3 [chrome] › tests/browser/redirects.spec.ts:39:3 › /en/ answers 301 to / (182ms)
+  ✓   4 [chrome] › tests/browser/redirects.spec.ts:39:3 › /en answers 301 to / (129ms)
+  ✓   5 [chrome] › tests/browser/redirects.spec.ts:39:3 › /de/ answers 301 to / (125ms)
+  ✓   6 [chrome] › tests/browser/redirects.spec.ts:39:3 › /de answers 301 to / (208ms)
+  ✓   7 [chrome] › tests/browser/redirects.spec.ts:39:3 › /en/imprint/ answers 301 to /imprint/ (161ms)
+  ✓   8 [chrome] › tests/browser/redirects.spec.ts:39:3 › /en/imprint answers 301 to /imprint/ (130ms)
+  ✓   9 [chrome] › tests/browser/redirects.spec.ts:39:3 › /de/imprint/ answers 301 to /imprint/ (208ms)
+  ✓  10 [chrome] › tests/browser/redirects.spec.ts:39:3 › /de/imprint answers 301 to /imprint/ (216ms)
+  ✓  11 [chrome] › tests/browser/redirects.spec.ts:54:1 › / answers 200 with the new home page (256ms)
+
+  11 passed (2.1s)

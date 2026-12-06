@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "443b711c8617cc226f52d810cc3c85fbb6819c8c",
+  "created_at": "2026-12-06T19:07:09.338Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/cf-stage-deploy/ops/releases/deployment-attempts/staging/20261206T190540Z-62321/release-attempt.json",
+    "sha256": "f34bbaa5431cb5079b076daf78055b1647763dd93942eeae7dd0f39d56d59844"
+  },
+  "checks": [
+    {
+      "id": "stage-redirects",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/cf-stage-deploy/ops/releases/evidence/redirect-test.txt",
+        "sha256": "1cdc4ccce9836e8ae22369150d54406862188e00cfcbd46defafc63c03ea4e1a"
+      }
+    },
+    {
+      "id": "stage-cloudflare-headers",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/cf-stage-deploy/ops/releases/evidence/response-headers.txt",
+        "sha256": "3c48ca085d6ffe6d056230b6dc8c27277132a496569eca772e8301ed3eb63417"
+      }
+    },
+    {
+      "id": "stage-access-login",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/cf-stage-deploy/ops/releases/evidence/access-unauthenticated.txt",
+        "sha256": "9014b92333b51f0d44484317ac5eefcd232d01ff76d735ffe674d5322ed4d93f"
+      }
+    },
+    {
+      "id": "stage-pages-200-and-404",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/cf-stage-deploy/ops/releases/evidence/stage-pages-status.txt",
+        "sha256": "53879c938e6df5fabd0adb8f3f49708eb558fe5b4a0e4b9687d64a2a0d1410e2"
+      }
+    }
+  ]
+}

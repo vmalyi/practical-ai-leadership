@@ -1,0 +1,6 @@
+[
+  {"id": "stage-redirects", "status": "PASS", "evidence": "ops/releases/evidence/redirect-test.txt"},
+  {"id": "stage-cloudflare-headers", "status": "PASS", "evidence": "ops/releases/evidence/response-headers.txt"},
+  {"id": "stage-access-login", "status": "PASS", "evidence": "ops/releases/evidence/access-unauthenticated.txt"},
+  {"id": "stage-pages-200-and-404", "status": "PASS", "evidence": "ops/releases/evidence/stage-pages-status.txt"}
+]

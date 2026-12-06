@@ -1,0 +1,17 @@
+200 /
+200 /challenges/
+200 /about/
+200 /imprint/
+200 /privacy/
+200 /challenges/ai-application-screening/
+200 /challenges/candidate-ai-fluency-assessment/
+200 /challenges/proving-ai-fluency-to-clients/
+200 /challenges/ats-integration-with-ai/
+200 /challenges/recruitment-crm-and-ai/
+200 /challenges/candidate-outreach/
+200 /challenges/hard-to-fill-roles/
+200 /challenges/hard-to-fill-roles-for-agencies/
+200 /challenges/team-ai-workflows/
+200 /challenges/win-clients-recruitment-agency/
+200 /challenges/ai-training-for-recruiters/
+404 /does-not-exist/

@@ -223,8 +223,33 @@ refuses.
 `site/tests/browser/redirects.spec.ts` checks the 8 forms and `/` (200); 11 of 11 pass locally; it runs against Stage
 with `PAL_SITE_URL` and the Access service-token variables.
 
-**Founder steps open (asked through the PAL session coordinator):** Namecheap sign-in in the automation browser for the
-nameserver change; Zero Trust Free billing details for Stage Access.
+**Nameserver move (founder step done 2026-12-06).** Viktor signed in to Namecheap in the automation browser and finished
+the Zero Trust Free checkout himself. Before the change the Namecheap record page was read: the same 7 records as the
+baseline (Custom MX `1 smtp.google.com`, 6 host records incl. `_dmarc`), saved as `namecheap-advanced-dns.txt` in the
+baseline folder. Nameservers set to Custom DNS `imani.ns.cloudflare.com`, `johnathan.ns.cloudflare.com` at 18:53Z;
+the `.com` registry showed them at once. Zone active at 18:58:35Z. Diff after the move (both Cloudflare nameservers,
+`cloudflare-after-move-*.tsv`): identical except Cloudflare's `_domainconnect` TXT. Public resolvers 1.1.1.1, 8.8.8.8 and
+9.9.9.9 return the same MX, TXT, DMARC and the 3 GitHub A records; the old site still serves from GitHub Pages.
+
+**Mail check.** A test mail to viktor@practical-ai-leadership.com arrived in the inbox (sent from the same Google
+Workspace mailbox, default sender viktor@sengi.ai, so it stayed inside Google). A mail from outside Google after the move
+is still to be seen; the MX record is byte-identical, so no change in delivery is expected.
+
+**Stage Access (`<stage-access>`).** Zero Trust team domain `silent-sun-bc84.cloudflareaccess.com`; login method "Sign
+in with Cloudflare" (no one-time PIN configured). Service token `pal-site-stage-checks`
+(`09429be3-316b-4a69-be07-97d4fbf857f1`, created 19:49 Berlin, 3 minutes before its declared time; the PAL session
+coordinator informed the Sengi coordinator). Access application `pal-site-staging`
+(`f9936d89-80ba-42a1-a585-d6f25f4c8b82`, 20:03 Berlin) with policies "allow viktor" (email
+viktor@practical-ai-leadership.com) and "service token" (non-identity).
+
+**First Stage deploy (lane granted by the PAL session coordinator).** Commit `443b711` from a clean detached worktree
+through `ops/scripts/deploy_environment.sh staging`: site checks passed (Lighthouse median performance 95, accessibility,
+SEO 100), upload of `pal-site-staging` version `3e775a8b-8223-47a6-b17a-8ea5ed5195af` on the Custom Domain
+`staging.practical-ai-leadership.com`; preflight, post-deploy snapshot and identity record in `ops/releases/`. Checks:
+unauthenticated request → 302 to the Access login; service token → 200 with `server: cloudflare`, `cf-ray` and
+`x-robots-tag: noindex, nofollow`; all 16 pages 200 and an unknown path 404; redirect test 11 of 11 on Stage.
+Stage PASS manifest `ops/releases/stage-pass-manifest.json`, SHA-256
+`20b5c76753157809c996af903211aee05ff4809a0f65206fea10e192d03c7fd0`.
 
 ---
 
