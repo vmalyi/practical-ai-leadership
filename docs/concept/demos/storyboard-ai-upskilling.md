@@ -14,8 +14,8 @@ types "Perfect. Turn what we just did into a skill." and the skill "create skill
 
 Two weeks later she asks Claude to look back over her chats: where did she keep correcting it? Claude finds three
 corrections she repeated (with counts) and adds each one as a rule to her skills. In a new chat she asks what she still
-does by hand every week. Claude shows proof from her own chats that the feedback skill works (11 messages, about 4
-minutes each instead of 15), lists the tasks she still repeats by hand with counts, and suggests interview invitations
+does by hand every week. Claude shows proof from her own chats that the feedback skill works (she sent 11 messages
+with it), lists the tasks she still repeats by hand with counts, and suggests interview invitations
 as the next skill. She types her next step: "Great. Let's make interview invitations my next skill."
 
 Viktor's direction (6 Dec): "for AI upskilling the scenario must be completely different. Based on the scenario on
@@ -25,7 +25,7 @@ their real work they need to do", inspired by four of his skills, translated int
 | --- | --- |
 | Learn from mistakes | Chat 2: Claude finds the corrections she repeated and makes each a rule |
 | Skill from conversation | Chat 1: one real task, one correction, "Turn what we just did into a skill" (pill "Skill: create skill from conversation") |
-| Local evidence search | Chat 3: proof from her own chats, "11 messages, about 4 minutes each instead of 15" |
+| Local evidence search | Chat 3: proof from her own chats, "Your feedback skill works: you sent 11 messages with it." |
 | Identify skill gaps | Chat 3: tasks she still does by hand, with counts; interview invitations suggested next |
 
 Only "create skill from conversation" appears by name. The other three ideas show as plain words in pills and answers.
@@ -58,11 +58,11 @@ Only "create skill from conversation" appears by name. The other three ideas sho
   strength, then give the decision.
 - Card "Corrections you repeated" (count on the right in blue): Salary as yearly gross, not monthly (5×); Notice period
   in every candidate summary (4×); Remote days per week in every role brief (3×). Each row: "You corrected this N times".
-- Card "Tasks you still do by hand · last two weeks": Interview invitations, "About 10 minutes each, the same steps
-  every time" (14×); Reference check notes, "About 20 minutes each" (5×); Role updates for hiring teams, "About 15
-  minutes each" (4×). Interview invitations: 14 × 10 = about 140 minutes, the most of the three (5 × 20 = 100,
-  4 × 15 = 60), so Claude suggests it.
-- Proof line: "Your feedback skill works: 11 messages, about 4 minutes each instead of 15."
+- Card "Tasks you still do by hand · last two weeks": Interview invitations, "The same steps every time"
+  (14×); Reference check notes, "The same note format every time" (5×); Role updates for hiring teams, "The same
+  update every week" (4×). Interview invitations come up most often, so Claude suggests it. No minutes on screen
+  (Viktor, 6 Dec: remove the time claim).
+- Proof line: "Your feedback skill works: you sent 11 messages with it."
 - Sidebar Recents (newest on top, current one highlighted): "Candidate feedback" → "Fewer corrections" → "Next skill to
   build".
 
