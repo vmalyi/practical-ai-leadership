@@ -1,8 +1,9 @@
 # practical-ai-leadership.com: concept for the new site (2026-12-02)
 
-> **Page-writing rules (4 Dec) win over this file.** They live in the skill `consulting-pal-website-development`
-> (`references/page-rules.md`): outcomes not deliverables, "your team provides / we build / your team runs it",
-> no "go deeper" block, no assistant brand names. Principles 2 and 9 below are older drafts where they differ.
+> **Page-writing rules win over this file.** They live in the skill `consulting-pal-website-development`
+> (`references/page-rules.md`): outcome headlines, "We analyze / We build / We support your team", Claude named
+> before ChatGPT and never Copilot, 2026 facts only. Principles 2 and 9 below are older drafts where they differ.
+> **The decisions of 6 Dec (end of section 8) and the plan in section 9 replace the release-1 scope of 2 Dec.**
 
 **Status:** agreed with Viktor on 2026-12-02, step by step, in one working session. Nothing is built yet.
 This file replaces the Built-In AI concept behind the current site.
@@ -215,6 +216,19 @@ each challenge page keeps its own "How we do it with your team" block. No German
 Challenges · Resources · About. The About page uses the approved LinkedIn About with the site rules plus Viktor's
 history in his own words. The challenges list is a plain grouped list. Order: About and challenges list, then home.
 
+**Decided on 6 Dec 2026 (release 1 scope and order):**
+- Release 1 is English only: home, the challenge pages (in-house and agency versions where agreed), About, the
+  challenges list, Imprint and Privacy. No separate How we work page: home section 5 ("We analyze / We build / We
+  support your team") replaces it, and every challenge page uses the same three steps.
+- After release 1: the Resources page (copy from an interview with Viktor), the German pages, subpages in waves,
+  demo videos, client quotes and logos.
+- Nav: "Recruitment challenges · Resources · About". Footer adds Imprint and Privacy; no LinkedIn link for now.
+- Home end headline stays "Better hires and less manual work, with the team you have" (Viktor's choice).
+- LinkedIn About and banner (D.14) are not part of release 1 work.
+- The design system for the pages: the PAL look stays; its text part is rewritten to the current positioning (it
+  still says "Built-In AI for SMEs" and "AI built-in. Same team, more output."). Which parts come from the Sengi design
+  system is decided from 3-4 visual options in an artifact.
+
 **Decided on 4 Dec 2026 (pages per reader):** where a challenge serves both readers, it may get two pages, each named
 the way that reader names it. Two pages: 2 candidate AI fluency, 3 ATS and AI, 5 candidate sourcing (in-house: "source
 like the best agencies, without the agency fee"). One shared page: 1 fake applications, 4 outreach, 6 team AI
@@ -230,9 +244,21 @@ build it themselves. The subpage "Client updates" is dropped.
 
 ## 9. Next steps
 
-1. Decide points A.
-2. Page outlines as ASCII for each page type (home, challenge, subpage, how we work, about, resources), with the
-   level-3 piece for each challenge.
-3. English copy (home first, then one challenge as the model), as artifacts with copy and rough layout; then German.
-4. Design and build in a worktree; local preview.
-5. Go live after Viktor's go, in the slot the coordinator gives (a push to `main` deploys to GitHub Pages).
+Done by 6 Dec: points A, page outlines, English copy for all release-1 pages as wireframe artifacts, imprint and
+privacy drafts.
+
+1. Last copy check: an independent review of the links between pages (page rule 47).
+2. SEO pass on the final copy: small word changes only, no rewrite. Keyword data from
+   `projects/ai-consultancy/ai-consultancy-gtm/docs/website/research/seo-keywords.md` (US, UK, English in
+   Germany), refreshed with the skills `meta-seo-ai-keyword-search-volume` (AI assistant demand) and
+   `meta-seo-ai-overview-keyword-finder` (terms that show a Google AI Overview); then `meta-seo-optimization` per
+   page (title, meta description, headings, FAQ, structured data). Viktor approves a per-page list of old and new words.
+3. Design system: choose the Sengi parts from visual options, rewrite the PAL text part, set up the final PAL design
+   system in Claude (Design System artifact type).
+4. Designed pages as artifacts, mobile first, before any build: one page first and several feedback rounds on it;
+   then the other pages.
+5. Captured for later, not dropped: the hero demos and animations (own session; placeholders until then), and the
+   brand package update to the new positioning (the design-system text part covers the website side).
+6. Build in a worktree (Cloudflare move, redirects, form Worker, booking page with routing, Attio, PostHog, SEO
+   plumbing), confirm the privacy placeholders, clean real names in the pain-post data, local preview, go live after
+   Viktor's go. Viktor discusses this step separately.
