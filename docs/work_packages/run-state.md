@@ -85,9 +85,11 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   them, rename them."). Consent conflict (approved privacy text "PostHog sets no cookie" vs 6 Dec "Same as sengi.ai"):
   coordinator chose the sengi.ai opt-in banner, the later founder decision; privacy section changes in WP-07/08.
   main: ahead 0 behind 0 files 0.
-- 2026-12-06 17:20Z: WP-06 design gaps decided (mobile menu, in-place video, footer button by WP-07). WP-07: Stage
+- 2026-12-06 ~17:11Z: WP-06 design gaps decided (mobile menu, in-place video, footer button by WP-07). WP-07: Stage
   project 385883 created; production slot queued for Viktor; public phc_ tokens + IDs in site/analytics/posthog-projects.json.
-- 2026-12-06 17:30Z: WP-10 DNS baseline done (Namecheap, no DNSSEC, 3 GitHub Pages A records, Google MX, DMARC p=none);
+- 2026-12-06 ~17:12Z: WP-10 DNS baseline done (Namecheap, no DNSSEC, 3 GitHub Pages A records, Google MX, DMARC p=none);
   account question queued for Viktor; Namecheap read via 9333 only if signed in.
-- 2026-12-06 17:45Z: 9333: Cloudflare signed in, Namecheap not. Path A decided by the coordinator; WP-10 creates the account,
+- 2026-12-06 ~17:13Z: 9333: Cloudflare signed in, Namecheap not. Path A decided by the coordinator; WP-10 creates the account,
   zone and tokens now.
+- 2026-12-06 17:14Z: check. P1-WP-04 landed (3fe6bda, 8408525; booking map on main), DONE line awaited. WP-07 pushed
+  eb0c816, 1d41798. main: ahead 0 behind 0 files 0. (Earlier log times corrected to date -u.)
