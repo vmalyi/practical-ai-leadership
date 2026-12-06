@@ -48,6 +48,10 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Next to start
 
+- DATED ACTION 2026-12-08 after 18:51 UTC: PostHog finishes deleting 230460; create EU project "PAL website" (Stage
+  settings), commit its token, final-SHA Stage rerun, then production under the written go (Viktor 18:58Z: "Wait until
+  8 Dec evening (Recommended)"; Boost USD 250/month declined by that choice).
+
 - P1-WP-08 (legal) and P1-WP-09 (SEO): when the P1-WP-06 skeleton is on origin/main.
 - P1-WP-11 (release): when P1-WP-04 to P1-WP-10 are done.
 - (old) 
@@ -100,3 +104,7 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   matrix 35 rows). Decisions: WP-11 owns the live Playwright config and live verifier; production PostHog token lands
   before the release SHA; video proof = "#tm advances"; legal gate texts = designed-page approval + consent quotes +
   written go. WP-07 code done (demo_video_opened only on home tiles).
+- 2026-12-06 19:00Z: P1-WP-09 DONE (8f67fe4), tab closed. Nameservers moved to Cloudflare 18:53Z (imani/johnathan);
+  records identical after the move; inbound test mail arrived; zone pending activation. PostHog 230460 deletion is
+  scheduled, not instant: slot free on 8 Dec 18:51 UTC; Viktor chose to wait. Stage round runs on a provisional SHA.
+  main: ahead 0 behind 0 files 0.
