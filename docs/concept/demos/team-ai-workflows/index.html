@@ -117,6 +117,11 @@ body.rec #view{inset:0}
 #ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
 #ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
 body.rec #ctl{display:none}
+body.embed #ctl{display:none}
+body.embed #view{inset:0}
+#emb{display:none}
+body.embed #emb{display:flex;position:fixed;right:14px;bottom:14px;z-index:9;min-width:44px;height:44px;padding:0 14px;align-items:center;justify-content:center;border-radius:22px;border:0;background:rgba(14,21,37,.72);color:#fff;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
 #ctl input{flex:1;accent-color:var(--pb)}
 #tm{font-variant-numeric:tabular-nums;width:92px}
@@ -198,6 +203,7 @@ body.rec #ctl{display:none}
   <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
 </div></div></div>
 
+<button id="emb" type="button">Play</button>
 <div id="ctl">
   <button id="pp" type="button">Pause</button>
   <input id="sc" type="range" min="0" max="60" step="0.01" value="0" aria-label="Time">
@@ -439,13 +445,18 @@ function render(T) {
 /* playback */
 const rec = /[?&]rec=1/.test(location.search);
 if (rec) document.body.classList.add("rec");
+/* ?embed=1: the page slot. No review bar; a pause button (WCAG 2.2.2); plays only while on screen;
+   with reduced motion it shows one still frame and plays only on a click. */
+const embed = !rec && /[?&]embed=1/.test(location.search);
+const still = embed && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (embed) document.body.classList.add("embed");
 function fit() {
   const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
   stage.style.transform = `scale(${s})`;
   $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
 }
 const ro = new ResizeObserver(fit); ro.observe($("view"));
-let T = 0, playing = !rec, last = null;
+let T = 0, playing = !rec && !embed, last = null;
 const sc = $("sc"), tm = $("tm"), pp = $("pp");
 sc.max = D.toFixed(2);
 function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
@@ -456,9 +467,25 @@ function loop(ts) {
 pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
 sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
 document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+if (embed) {
+  const eb = $("emb"); let held = !still, onScreen = false;
+  const sync = () => { eb.textContent = pp.textContent; eb.setAttribute("aria-label", pp.textContent + " the demo"); };
+  new MutationObserver(sync).observe(pp, {childList: true});
+  const toggle = () => { held = false; pp.click(); };
+  eb.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+  $("view").addEventListener("click", toggle);
+  const auto = () => {
+    const want = onScreen && !document.hidden;
+    if (!want && playing) { held = true; pp.click(); }
+    else if (want && held && !playing) { held = false; pp.click(); }
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; auto(); }, {threshold: 0.5}).observe($("view"));
+  document.addEventListener("visibilitychange", auto);
+  pp.textContent = "Play"; sync();
+}
 window.seek = t => { show(t); return true; };
 window.DURATION = D;
-document.fonts.ready.then(() => { window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+document.fonts.ready.then(() => { window.READY = true; show(still ? D * 0.4 : 0); if (!rec) requestAnimationFrame(loop); });
 }
 </script>
 </body>
