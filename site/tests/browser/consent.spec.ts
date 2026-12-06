@@ -237,7 +237,7 @@ test("event bodies carry only the allowed properties: /", async ({
       }),
     ),
   );
-  const video = await waitForEvent(seen, "hero_video_played");
+  const video = await waitForEvent(seen, "demo_video_opened");
   expect(video.properties.film).toBe("home-film");
   expect(video.properties).not.toHaveProperty("page");
 

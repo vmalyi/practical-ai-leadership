@@ -227,7 +227,7 @@
       ]
     },
     {
-      "event": "hero_video_played",
+      "event": "demo_video_opened",
       "identity_mode": "anonymous_after_consent",
       "max_bytes": 2048,
       "required_properties": ["deployment", "film"],

@@ -29,7 +29,7 @@ first-party cookie after Accept.
 
 **Further decisions (PAL session coordinator, 2026-12-06):**
 - Data beyond the sengi.ai set, approved: `ask_ai_prompt_opened` (assistant from a fixed list, placement),
-  `hero_video_played` (film slug), and the internal-traffic mark. Sengi's form, blog, lead-magnet, identify,
+  `demo_video_opened` (film slug; only when a visitor opens a home demo tile, since the hero films autoplay, coordinator 2026-12-06), and the internal-traffic mark. Sengi's form, blog, lead-magnet, identify,
   rage-click and error events are dropped.
 - Internal test traffic: a browser whose owner sets localStorage `pal-internal-traffic` = `1` (no URL trigger) sends
   `$internal_or_test_user = true` and person processing on every event after Accept. Every other visitor stays
@@ -173,6 +173,6 @@ Code and tests; Stage proof record.
   only in a marked browser.
 - Open: Stage proof (needs the Stage host, Access and release scripts of P1-WP-10); production project (founder
   decision); withdrawal test runs once the footer button is on the page.
-- For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI and video clicks, and session
+- For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI clicks, demo video openings, and session
   replay with masking.
 

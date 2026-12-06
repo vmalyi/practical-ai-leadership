@@ -47,7 +47,7 @@ const CLOSED_VALUES: Record<string, readonly (string | number)[]> = {
     "ask_ai_claude",
     "ask_ai_perplexity",
     "ask_ai_gemini",
-    "hero_video",
+    "demo_video",
     "privacy_link",
     "analytics_settings",
     "analytics_accept",

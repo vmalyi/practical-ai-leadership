@@ -95,7 +95,7 @@ test("the TypeScript NamedEvent union equals the schema's named events, exactly"
     "analytics_settings_opened",
     "ask_ai_prompt_opened",
     "booking_link_opened",
-    "hero_video_played",
+    "demo_video_opened",
     "landing_cta_clicked",
   ]);
   const sdk = schemas.events

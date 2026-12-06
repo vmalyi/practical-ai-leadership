@@ -42,7 +42,7 @@ changed `policy_version` asks again.
 | `booking_link_opened`                                                              | `placement`                                                            |
 | `landing_cta_clicked`                                                              | `destination`, `placement`                                             |
 | `ask_ai_prompt_opened`                                                             | `assistant` (`chatgpt`, `claude`, `perplexity`, `gemini`), `placement` |
-| `hero_video_played`                                                                | `film` (slug, `^[a-z0-9-]{1,64}$`)                                     |
+| `demo_video_opened`                                                                | `film` (slug, `^[a-z0-9-]{1,64}$`)                                     |
 | `analytics_settings_opened`                                                        | none                                                                   |
 | `$pageview`, `$pageleave`, `$web_vitals`, `$autocapture`, `$$heatmap`, `$snapshot` | SDK events, filtered by the sanitizer                                  |
 | `$set`                                                                             | only `{ $internal_or_test_user: true }`                                |
@@ -50,7 +50,7 @@ changed `policy_version` asks again.
 Every event carries `deployment`. Page events carry `route_key` (one of the 16 pages). Only `$pageview` carries
 `$raw_user_agent`.
 
-The page build raises two DOM signals. The video player dispatches `pal:video-play` on `document` with
+The page build raises two DOM signals. A home demo video tile dispatches `pal:video-play` on `window` when a visitor opens it (autoplaying hero films send nothing) with
 `detail: { film }` (`VIDEO_PLAY_EVENT`). Booking links carry `data-booking` and `data-placement`. The consent loader
 listens for both, so booking components must not capture the event again.
 

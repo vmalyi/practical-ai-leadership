@@ -4,7 +4,7 @@ export type NamedEvent =
   | "booking_link_opened"
   | "landing_cta_clicked"
   | "ask_ai_prompt_opened"
-  | "hero_video_played"
+  | "demo_video_opened"
   | "analytics_settings_opened";
 
 export type SafeProperties = Record<string, boolean | number | string>;
@@ -15,7 +15,8 @@ export const ANALYTICS_EVENT = "pal:analytics-event";
 export const ANALYTICS_READY = "pal:analytics-ready";
 // Fired by the footer button; the consent panel listens for it.
 export const ANALYTICS_SETTINGS_EVENT = "pal:analytics-settings";
-// Fired on document by the page's video player when a film starts: detail { film } (a slug).
+// Fired on window when a visitor opens a demo video tile on the home page (never by an autoplaying hero film):
+// detail { film } (a slug).
 export const VIDEO_PLAY_EVENT = "pal:video-play";
 
 // The assistants an "ask your AI" prompt can open; one list for the schema check, the sanitizer and the call sites.
@@ -85,9 +86,9 @@ export function captureAskAiPromptOpened(
   captureEvent("ask_ai_prompt_opened", { assistant, placement });
 }
 
-export function captureHeroVideoPlayed(film: string): void {
+export function captureDemoVideoOpened(film: string): void {
   if (!FILM_SLUG.test(film)) return;
-  captureEvent("hero_video_played", { film });
+  captureEvent("demo_video_opened", { film });
 }
 
 export function captureAnalyticsSettingsOpened(): void {
@@ -105,11 +106,11 @@ function filmFrom(event: Event): string | null {
   return null;
 }
 
-/** Listens for the page's video start event and sends hero_video_played with the film slug only. */
+/** Listens for a visitor opening a demo video tile and sends demo_video_opened with the film slug only. */
 export function attachVideoPlayTracking(): () => void {
   const listener = (event: Event) => {
     const film = filmFrom(event);
-    if (film !== null) captureHeroVideoPlayed(film);
+    if (film !== null) captureDemoVideoOpened(film);
   };
   // The video tile dispatches on window; a bubbling event from an element reaches window too.
   window.addEventListener(VIDEO_PLAY_EVENT, listener);
