@@ -136,3 +136,11 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   Viktor's sign-in; SPF + DKIM records after the cutover read-back), "pal - website - search and AI discovery",
   "pal - website - German pages artifact" (private review artifact, no commits). Booking pages renamed to
   "Viktor Malyi - <call type>" (3f9df53); tab closed. Todoist task 6j7cmMqx5rhQV9CG now = analytics-on on 8 Dec.
+- 2026-12-06 22:00Z: RELEASE 1 LIVE. Production 21:51:44Z, b307f33 (Worker pal-site-production 5d84dab3), Stage round 2
+  PASS manifest (one analytics test excluded by coordinator decision: production runs analytics off). Apex on
+  Cloudflare, 3 GitHub A records deleted, www -> apex 301, GitHub Pages off 21:53:45Z, IndexNow 202 for 16 URLs.
+  Production checks 10/10, Playwright 0 failures on 3 browsers. Mail: MX unchanged; SPF + DKIM added 21:55:04Z,
+  Google Admin "Authenticating email with DKIM". Stage without login since 21:15:16Z (noindex header). P1-WP-11
+  stays In Progress for the 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG): PostHog project, Stage
+  booking_link_opened failure, iPhone cookie fix. German preview artifact UXBHWVVykx7q5DfpWv72h1 (Sie, review by
+  Viktor). Morning questions: test mail to an outside checker; sameAs links on About; German "Sie" and hero texts.
