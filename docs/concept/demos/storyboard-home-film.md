@@ -96,7 +96,7 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
   Source: his conference talk in Berlin, November 2026. Ravi Menon changed jobs (the ATS or CRM record is out of
   date; his draft names the new job). Result: 41 first messages, two drafts each.
 - Screening: 212 applications, 31 passed the first screening, 5 unclear for a recruiter, 176 set aside (97 bot
-  applications, 56 clear misfits, 14 fake CVs, 9 repeat applicants). The 212, 31, 14 and 9 match the home page's hero
+  applications, 56 mass-sent AI applications, 14 fake CVs, 9 repeat applicants). The 212, 31, 14 and 9 match the home page's hero
   picture.
 - AI fluency (candidates): Lina Park meets the expectations (4 of 5 expectations met; table columns Candidate, Result, Expectations met), Ben Akin meets (5 of 5), Lukas
   Brenner meets (4 of 5), Ravi Menon partly meets (2 of 5), 2 more below the expectations.

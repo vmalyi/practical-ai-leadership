@@ -366,7 +366,7 @@ const LONG = [
   ["Ravi Menon","Data Lead, a freight platform","From your ATS or CRM",1,"Might fit","3 of 4"]
 ];
 const r3 = LONG.map((p, i) => mk($("c3"), "row L", `<div class="nm" style="left:76px">${esc(p[0])}</div><div class="sb" style="left:76px">${esc(p[1])}</div><div class="src" style="left:28px;top:18px;font-size:24px;font-weight:800;color:var(--pb)">${i + 1}</div><div class="tag ${p[3] ? "on" : ""}" style="left:430px;top:18px">${esc(p[2])}</div><div class="st ${p[4] === "Fit" ? "fit" : ""}" style="left:690px;top:18px">${p[4]}</div><div class="src" style="right:28px;top:22px">${p[5]} must-haves shown</div>`, `top:${154 + i * 66}px;height:66px`));
-const WHY = [["Bot application",97],["Clear misfit",56],["Fake CV",14],["Repeat applicant",9]];
+const WHY = [["Bot application",97],["Mass-sent AI application",56],["Fake CV",14],["Repeat applicant",9]];
 const r5 = WHY.map((w, i) => mk($("c5"), "why L", `<span>${w[0]}</span><b>${w[1]}</b>`, `left:${28 + (i % 2) * 540}px;top:${232 + Math.floor(i / 2) * 32}px`));
 const FLU = [
   ["Lina Park","Meets the expectations","on","4 of 5"],
