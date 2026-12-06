@@ -46,7 +46,7 @@ body.rec #view{inset:0}
 #side{left:0;top:52px;width:270px;height:848px;background:var(--grey);border-right:1px solid var(--line)}
 #side .nc{left:20px;top:22px;width:230px;height:44px;border-radius:10px;font-size:21px;font-weight:600;color:var(--ink);padding:9px 12px}
 #side .nt{left:32px;top:96px;font-size:20px;font-weight:700;color:var(--mut)}
-#side .ni{left:20px;top:130px;width:230px;padding:8px 12px;border-radius:10px;background:#E9ECF2;font-size:20px;font-weight:600;line-height:1.25}
+#side .ni{left:20px;top:130px;width:230px;padding:8px 12px;border-radius:10px;font-size:20px;font-weight:600;line-height:1.25;white-space:nowrap}
 #side .me{left:20px;bottom:22px;width:230px;display:flex;align-items:center;gap:12px}
 #side .me>*{position:static}
 #side .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pb);color:#fff;font-size:16px;font-weight:800}
@@ -114,6 +114,9 @@ body.rec #view{inset:0}
 #caret{display:inline-block;position:static!important;width:3px;height:30px;background:var(--pb);vertical-align:-5px;margin-left:2px}
 #send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb)}
 #send svg{left:10px;top:10px;width:20px;height:20px}
+/* scene change: soft blue wash and the chapter title in big kinetic type; it settles into the chapter line */
+#spl{inset:0;background:radial-gradient(1100px 700px at 50% 50%,rgba(255,255,255,.97),rgba(230,236,255,.97))}
+#splt{left:0;right:0;top:480px;text-align:center;font-size:120px;font-weight:800;letter-spacing:-.015em;line-height:1;color:var(--ink);white-space:nowrap;transform-origin:960px 60px}
 /* end card */
 #end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
 #end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
@@ -139,29 +142,14 @@ body.rec #ctl{display:none}
       <div id="side">
         <div class="nc" id="nc">+&nbsp; New chat</div>
         <div class="nt">Chats</div>
-        <div class="ni L" id="chatname"></div>
+        <div id="chats"></div>
         <div class="me"><span class="av">SR</span><div><b>Sofia R.</b><i>Recruiter</i></div></div>
       </div>
       <div id="chat">
 
-        <!-- 1 winning clients -->
+        <!-- 1 ATS or CRM search -->
         <div class="pg L" id="pg1">
-          <div class="ublk L"><div class="bub" data-p="0"></div></div>
-          <div class="pill L"><span class="spin"></span><span>Your ATS or CRM: reading past clients and placements</span></div>
-          <div class="pill L" data-g="12"><span class="spin"></span><span>Checking their open roles and company news</span></div>
-          <div class="card L" id="c1" style="height:330px">
-            <div class="hd">Past clients who are hiring now</div>
-            <div class="sh" style="left:28px;top:62px">Who owns the hire</div><div class="sh" style="left:380px;top:62px">Reason to get in touch</div><div class="sh" style="right:24px;top:62px">Source</div>
-          </div>
-          <div class="card L" id="c1b" style="height:190px">
-            <div class="hd">First message to Paula Meyer</div>
-            <div class="msg">Hi Paula, I hope Jana is doing well and still enjoys her work in your team. I saw you have been <b>looking for a Senior Data Engineer for 9 weeks</b> now. We placed two streaming data engineers in Berlin this year, so I may be able to help. Would a short call work for you? Sofia</div>
-          </div>
-        </div>
-
-        <!-- 2 ATS or CRM search -->
-        <div class="pg L" id="pg2">
-          <div class="ublk L"><div class="frow"><div class="ftile"><span class="bd">PDF</span><span>Brief_Senior_Data_Engineer.pdf</span></div></div><div class="bub" data-p="1"></div></div>
+          <div class="ublk L"><div class="frow"><div class="ftile"><span class="bd">PDF</span><span>Brief_Senior_Data_Engineer.pdf</span></div></div><div class="bub" data-p="0"></div></div>
           <div class="pill L"><span class="spin"></span><span>Your ATS or CRM: searching CVs, notes and past applications</span></div>
           <div class="txt L">3 people in your ATS or CRM fit. Only one record says “streaming”.</div>
           <div class="card L" id="c2" style="height:292px">
@@ -170,9 +158,9 @@ body.rec #ctl{display:none}
           </div>
         </div>
 
-        <!-- 3 sourcing -->
-        <div class="pg L" id="pg3">
-          <div class="ublk L"><div class="bub" data-p="2"></div></div>
+        <!-- 2 sourcing -->
+        <div class="pg L" id="pg2">
+          <div class="ublk L"><div class="bub" data-p="1"></div></div>
           <div class="pill L"><span class="spin"></span><span>sengi.ai: searching your ATS or CRM and the open market</span></div>
           <div class="card app L" id="c3" style="height:418px">
             <div class="strip">sengi.ai · Long list · Senior Data Engineer, Berlin</div>
@@ -182,9 +170,9 @@ body.rec #ctl{display:none}
           </div>
         </div>
 
-        <!-- 4 outreach -->
-        <div class="pg L" id="pg4">
-          <div class="ublk L"><div class="bub" data-p="3"></div></div>
+        <!-- 3 outreach -->
+        <div class="pg L" id="pg3">
+          <div class="ublk L"><div class="bub" data-p="2"></div></div>
           <div class="pill L"><span class="spin"></span><span>Skill: personal outreach</span></div>
           <div class="txt L">I checked what each person shares in public and where they work now.</div>
           <div class="card L" id="c4" style="height:214px">
@@ -200,9 +188,9 @@ body.rec #ctl{display:none}
           <div class="txt L" style="font-weight:700;color:var(--pp)">41 first messages, two drafts each, ready for you to check and send.</div>
         </div>
 
-        <!-- 5 application screening -->
-        <div class="pg L" id="pg5">
-          <div class="ublk L"><div class="bub" data-p="4"></div></div>
+        <!-- 4 application screening -->
+        <div class="pg L" id="pg4">
+          <div class="ublk L"><div class="bub" data-p="3"></div></div>
           <div class="pill L"><span class="spin"></span><span>Your ATS or CRM: reading 212 new applications and the job</span></div>
           <div class="pill L" data-g="12"><span class="spin"></span><span>Checking each application against the must-haves</span></div>
           <div class="card L" id="c5" style="height:300px">
@@ -215,9 +203,9 @@ body.rec #ctl{display:none}
           <div class="txt L">Each result and its reason is saved in your ATS or CRM.</div>
         </div>
 
-        <!-- 6 AI fluency check (candidates) -->
-        <div class="pg L" id="pg6">
-          <div class="ublk L"><div class="frow"><div class="ftile"><span class="bd">AI</span><span>Session · Lina Park</span></div><div class="ftile"><span class="bd">AI</span><span>Session · Ben Akin</span></div><div class="ftile"><span class="bd">+4</span><span>more sessions</span></div></div><div class="bub" data-p="5"></div></div>
+        <!-- 5 AI fluency check (candidates) -->
+        <div class="pg L" id="pg5">
+          <div class="ublk L"><div class="frow"><div class="ftile"><span class="bd">AI</span><span>Session · Lina Park</span></div><div class="ftile"><span class="bd">AI</span><span>Session · Ben Akin</span></div><div class="ftile"><span class="bd">+4</span><span>more sessions</span></div></div><div class="bub" data-p="4"></div></div>
           <div class="pill L"><span class="spin"></span><span>Checking 6 AI sessions against what the role expects</span></div>
           <div class="card L" id="c6" style="height:314px">
             <div class="hd">AI fluency · Senior Data Engineer</div>
@@ -225,18 +213,18 @@ body.rec #ctl{display:none}
           </div>
         </div>
 
-        <!-- 7a AI upskilling: one real task in a normal conversation -->
-        <div class="pg L" id="pg7">
-          <div class="ublk L"><div class="bub" data-p="6"></div></div>
+        <!-- 6a AI upskilling: one real task in a normal conversation -->
+        <div class="pg L" id="pg6">
+          <div class="ublk L"><div class="bub" data-p="5"></div></div>
           <div class="pill L"><span class="spin"></span><span>Your ATS or CRM: reading their screening results</span></div>
           <div class="card L" id="c7" style="height:330px">
             <div class="hd">For Paula: 3 candidates for Senior Data Engineer</div>
           </div>
         </div>
 
-        <!-- 7b AI upskilling: the conversation becomes a skill -->
-        <div class="pg L" id="pg8">
-          <div class="ublk L"><div class="bub" data-p="7"></div></div>
+        <!-- 6b AI upskilling: the conversation becomes a skill -->
+        <div class="pg L" id="pg7">
+          <div class="ublk L"><div class="bub" data-p="6"></div></div>
           <div class="pill L"><span class="spin"></span><span>Skill: create skill from conversation</span></div>
           <div class="card L" id="c8" style="height:336px">
             <div class="hd">New skill: Client shortlist</div>
@@ -245,9 +233,9 @@ body.rec #ctl{display:none}
           </div>
         </div>
 
-        <!-- 8 team AI skills -->
-        <div class="pg L" id="pg9">
-          <div class="ublk L"><div class="bub" data-p="8"></div></div>
+        <!-- 7 team AI skills -->
+        <div class="pg L" id="pg8">
+          <div class="ublk L"><div class="bub" data-p="7"></div></div>
           <div class="pill L"><span class="spin"></span><span>Counting this month's skill runs for your team</span></div>
           <div class="card L" id="c9" style="height:340px">
             <div class="hd">Team skills · time saved this month</div>
@@ -257,10 +245,29 @@ body.rec #ctl{display:none}
           </div>
         </div>
 
+        <!-- 8 winning clients: the last challenge, caused by the role -->
+        <div class="pg L" id="pg9">
+          <div class="ublk L"><div class="bub" data-p="8"></div></div>
+          <div class="pill L"><span class="spin"></span><span>Your ATS or CRM: reading past clients and placements</span></div>
+          <div class="pill L" data-g="12"><span class="spin"></span><span>Checking job ads and company news for similar roles</span></div>
+          <div class="card L" id="c1" style="height:330px">
+            <div class="hd">Hiring for a similar role now</div>
+            <div class="sh" style="left:28px;top:62px">Who owns the hire</div><div class="sh" style="left:380px;top:62px">Reason to get in touch</div><div class="sh" style="right:24px;top:62px">Source</div>
+          </div>
+          <div class="pill L"><span class="spin"></span><span>Skill: personal outreach</span></div>
+          <div class="card L" id="c1b" style="height:194px">
+            <div class="hd">First message to Henrik Saar</div>
+            <div class="msg">Hi Henrik, I hope Jana, whom we placed with you, is doing well. I saw you are <b>looking for a Senior Data Engineer</b>. We know several strong data engineers with streaming experience who are open to a move, so I may be able to help. Would a short call work for you? Sofia</div>
+          </div>
+        </div>
+
       </div>
       <div id="prompt"><div id="pfile" class="L"></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
+
+  <div id="spl" class="L"></div>
+  <div id="splt" class="L"></div>
 
   <div id="title" class="L"><h1>Sofia's week</h1><p id="h2">Recruiter · data and engineering roles · Berlin</p></div>
 
@@ -272,7 +279,7 @@ body.rec #ctl{display:none}
 
 <div id="ctl">
   <button id="pp" type="button">Pause</button>
-  <input id="sc" type="range" min="0" max="130" step="0.01" value="0" aria-label="Time">
+  <input id="sc" type="range" min="0" max="139" step="0.01" value="0" aria-label="Time">
   <span id="tm">0.0 s</span>
 </div>
 
@@ -285,35 +292,40 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 /* all beats in real seconds (HOLDS = []), so no motion can slow down inside a pause */
 const HOLDS = [];
-const CPS = 32;
+const CPS = 36;
 /* the home page's own headline for each challenge (no "N of 8" counter) */
+/* short chapter titles in buyer words (Viktor: "make them a bit more concise") */
 const CAPS = [
-  "Get more clients who need your expertise and pay full fees",
-  "Find the right people in your ATS or CRM by asking in plain words",
-  "Fill hard-to-fill roles with a ranked long list and proof for each person",
-  "Reach each candidate with a personal message",
-  "Let only real applicants who fit the role reach your team",
-  "Find out which candidates are proficient with AI",
-  "Get every recruiter using AI well in their daily work",
-  "Turn your team's best ways of working into shared AI skills"
+  "Search your ATS or CRM",
+  "Fill hard-to-fill roles",
+  "Personal outreach",
+  "Screen applications",
+  "Check AI fluency",
+  "Turn work into skills",
+  "Team skills that save time",
+  "Get more clients"
 ];
 const TILE = (bd, name) => `<div class="ftile"><span class="bd">${bd}</span><span>${esc(name)}</span></div>`;
 /* one entry per send. ch = chapter. hold = seconds from this send to the next beat (or to the end card) */
 const BEATS = [
-  {ch: 0, hold: 11.0, chat: "New clients", p: "Okay, new business. Which of our past clients are hiring again? Draft a first message to the best one."},
-  {ch: 1, hold: 7.5, nc: true, chat: "Senior Data Engineer for Paula", files: TILE("PDF", "Brief_Senior_Data_Engineer.pdf"), p: "Paula signed our search contract for the Senior Data Engineer role! Who in our ATS or CRM fits her brief?"},
-  {ch: 2, hold: 9.0, p: "Oh, only three? That's way too few. Let's build a proper long list with sengi.ai, our ATS or CRM included."},
-  {ch: 3, hold: 10.0, p: "Great list. Draft first messages to Lukas, Ben, Ana and Ravi, then to the rest."},
-  {ch: 4, hold: 9.5, p: "Okay, now let's deal with the inbound applications. The messages and the job ad brought in 212."},
-  {ch: 5, hold: 7.5, files: TILE("AI", "Session · Lina Park") + TILE("AI", "Session · Ben Akin") + TILE("+4", "more sessions"), p: "I gave our 6 shortlisted candidates Paula's task. Here are their AI sessions. How did they do?"},
-  {ch: 6, hold: 10.0, p: "Good, let's move forward with Lina, Ben and Lukas, the three who met the expectations. Write Paula a short summary of each."},
-  {ch: 6, hold: 9.0, p: "Perfect. Turn what we just did into a skill, so I can do this for every client."},
-  {ch: 7, hold: 8.6, nc: true, chat: "Team skills", p: "The team has used Client shortlist all week. How much time are our skills saving us this month?"}
+  {ch: 0, hold: 6.8, chat: "Data Engineer search", files: TILE("PDF", "Brief_Senior_Data_Engineer.pdf"), p: "Our client Paula signed the search contract for her Senior Data Engineer role! Who in our ATS or CRM fits her brief?"},
+  {ch: 1, hold: 8.0, nc: true, chat: "Long list for Paula", p: "Oh, only three people in our ATS or CRM fit Paula's role? That's way too few. Let's build a proper long list with sengi.ai."},
+  {ch: 2, hold: 9.2, nc: true, chat: "First messages", p: "Draft first messages to Lukas, Ben, Ana and Ravi from Paula's long list, then to the rest."},
+  {ch: 3, hold: 9.0, nc: true, chat: "Inbound applications", p: "Okay, now let's deal with the inbound applications. The messages and the job ad brought in 212."},
+  {ch: 4, hold: 7.0, nc: true, chat: "AI fluency check", files: TILE("AI", "Session · Lina Park") + TILE("AI", "Session · Ben Akin") + TILE("+4", "more sessions"), p: "I gave our 6 shortlisted candidates Paula's task. Here are their AI sessions. How did they do?"},
+  {ch: 5, hold: 9.0, nc: true, chat: "Shortlist summary", p: "Good, let's move forward with Lina, Ben and Lukas, the three who met the expectations. Write Paula a short summary of each."},
+  {ch: 5, hold: 8.0, p: "Perfect. Turn what we just did into a skill, so I can do this for every client."},
+  {ch: 6, hold: 7.8, nc: true, chat: "Team skills this month", p: "The team has used Client shortlist all week. How much time are our skills saving us this month?"},
+  {ch: 7, hold: 11.5, nc: true, chat: "Who else is hiring", p: "Paula's role was fun, and we have more strong data engineers than she can hire. Who else is hiring for a similar role now?"}
 ];
-{ let b = 6.8;
+/* scene change: the chapter title pops in big over a blue wash, holds, then settles into the chapter line */
+const SPL = 1.8;
+{ let b = 6.7, seen = new Set();
   BEATS.forEach(x => {
     x.b = +b.toFixed(2);
-    if (x.nc) { x.nc = +(b + 0.35).toFixed(2); x.ty = +(b + 1.2).toFixed(2); } else x.ty = +(b + 0.5).toFixed(2);
+    if (!seen.has(x.ch)) { seen.add(x.ch); b += SPL; }
+    x.w = +b.toFixed(2);                 /* work starts after the splash */
+    if (x.nc) { x.nc = +(b + 0.2).toFixed(2); x.ty = +(b + 0.9).toFixed(2); } else x.ty = +(b + 0.5).toFixed(2);
     x.s = +(x.ty + x.p.length / CPS + 0.45).toFixed(2);
     b = x.s + x.hold;
   }); }
@@ -322,15 +334,15 @@ const END = +(S[S.length - 1] + BEATS[BEATS.length - 1].hold).toFixed(2), D = +(
 document.querySelectorAll(".bub[data-p]").forEach(el => { el.textContent = BEATS[+el.dataset.p].p; });
 
 /* repeated parts */
-const CHIPS = ["Winning clients","ATS or CRM search","Sourcing","Outreach","Application screening","AI fluency check","AI upskilling","Team AI skills"];
+const CHIPS = ["ATS or CRM search","Sourcing","Outreach","Application screening","AI fluency check","AI upskilling","Team AI skills","Winning clients"];
 const CHIPPOS = [[170,190,-3],[600,150,2],[1060,170,-2],[1460,215,3],[150,640,2],[620,705,-2],[1080,690,2],[1450,630,-3]];
 const chips = CHIPS.map(c => mk(stage, "chip L", esc(c)));
 stage.insertBefore($("title"), chips[0]);
 
 const SIG = [
-  ["Paula Meyer","Head of Data, a payments scale-up","We placed Jana Wolf with her in 2023. <b>Her data engineer role is open for 9 weeks.</b>","From your ATS or CRM",1],
-  ["Henrik Saar","VP Engineering, a neobank","Past client. New funding last week, 4 data roles open.","Company news",0],
-  ["Ruth Adler","CTO, an insurtech","Hired data engineers through you in 2024. Now CTO, building a data team.","Company news",0]
+  ["Henrik Saar","VP Engineering, a neobank","We placed Jana Wolf with him in 2023. <b>Now hiring a Senior Data Engineer.</b>","From your ATS or CRM",1],
+  ["Ruth Adler","CTO, an insurtech","Past client, 2024. Job ad for a Data Engineer, streaming data.","Job ad",0],
+  ["Omar Haddad","Head of Data, an energy start-up","New funding last week, 3 data engineer roles open.","Company news",0]
 ];
 const r1 = SIG.map((s, i) => mk($("c1"), "row L", `<div class="nm">${esc(s[0])}</div><div class="sb">${esc(s[1])}</div><div class="rs" style="left:420px;top:9px;width:420px">${s[2]}</div><div class="tag ${s[4] ? "on" : ""}" style="right:20px;top:20px">${esc(s[3])}</div>`, `top:${92 + i * 76}px;height:76px`));
 const FOUND = [
@@ -390,7 +402,6 @@ const pill = (el, t, a, done) => { const k = eo(seg(t, a, a + 0.3)); st(el, {x: 
 /* page layout: children flow from their measured heights, so a two-line message never overlaps the next element.
    APP = when each child appears, in seconds after the send; [start, done] for pills. */
 const APP = [
-  [0, [0.5, 1.4], [1.5, 2.5], 2.4, 5.2],
   [0, [0.5, 1.7], 1.8, 2.0],
   [0, [0.5, 1.9], 1.7],
   [0, [0.5, 1.7], 1.8, 2.1, 4.3, 5.6],
@@ -398,7 +409,8 @@ const APP = [
   [0, [0.5, 1.7], 1.9],
   [0, [0.5, 1.6], 1.8],
   [0, [0.5, 2.0], 2.2],
-  [0, [0.5, 1.7], 1.9]
+  [0, [0.5, 1.7], 1.9],
+  [0, [0.5, 1.3], [1.4, 2.3], 2.2, [4.3, 5.0], 5.2]
 ];
 const VIEW = 626;                       /* the chat shows content down to here; Claude's answer scrolls on past it */
 const pages = BEATS.map((_, i) => $("pg" + (i + 1)));
@@ -439,6 +451,7 @@ function curAt(T) {
   const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(T, Math.max(b[0] - dur, a[0]), b[0]));  /* a move never starts before the last arrival */
   return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 }
+const CHATS = BEATS.filter(x => x.chat).map((x, j) => ({at: j === 0 ? 0 : x.nc, el: mk($("chats"), "ni L", esc(x.chat))}));
 const CHSTART = CAPS.map((_, c) => BEATS.find(x => x.ch === c).b);
 const GROW = 56;                        /* composer growth with attached files */
 
@@ -462,24 +475,42 @@ function render(t) {
 
   /* desk */
   const dk = eo(seg(t, 5.95, 6.6)), dOut = eio(seg(t, END, END + 0.7));
-  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.08, o: dk, b: (1 - dk) * 8});
+  /* scene change splash: pop in (zoom with a small overshoot), hold about 1 s, settle into the chapter line */
+  let kc = -1; CHSTART.forEach((b, c) => { if (t >= b) kc = c; });
+  let wash = 0, pop = 0, set = 0, sa = -1;
+  if (kc >= 0 && t < CHSTART[kc] + SPL) {
+    sa = CHSTART[kc];
+    wash = eio(seg(t, sa, sa + 0.4)) * (1 - eio(seg(t, sa + 1.2, sa + 1.7)));
+    pop = seg(t, sa + 0.05, sa + 0.55); set = eio(seg(t, sa + 1.2, sa + 1.7));
+  }
+  st($("spl"), {o: wash});
+  if (sa >= 0) {
+    $("splt").textContent = CAPS[kc];
+    const sc0 = lerp(0.6, 1, back(pop)), y = lerp(0, -450, set), sc1 = lerp(sc0, 0.4, set);
+    st($("splt"), {y, s: sc1, o: eo(pop) * (1 - seg(t, sa + 1.65, sa + 1.75)), b: (1 - eo(pop)) * 12});
+  } else st($("splt"), {o: 0});
+  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.08 - wash * 0.03, o: dk, b: (1 - dk) * 8 + wash * 4});
   $("desk").style.transformOrigin = "960px 580px";
 
   /* which send is current */
   let k = -1; BEATS.forEach((x, i) => { if (t >= x.b) k = i; });
 
-  /* chapter line: the home page's own words for each challenge */
-  let kc = -1; CHSTART.forEach((b, c) => { if (t >= b) kc = c; });
+  /* chapter line: the old title fades as the splash starts; the new one takes over where the splash text lands */
   if (kc >= 0) {
-    const a = CHSTART[kc], sw = seg(t, a, a + 0.25), sin = eo(seg(t, a + 0.25, a + 0.6));
-    const leaving = t < a + 0.25 && kc > 0;
+    const a = CHSTART[kc], leaving = t < a + 0.25 && kc > 0;
     $("capt").textContent = CAPS[leaving ? kc - 1 : kc];
-    st($("cap"), {o: leaving ? 1 - sw : sin, y: leaving ? -sw * 14 : (1 - sin) * 14});
+    st($("cap"), {o: leaving ? 1 - seg(t, a, a + 0.25) : seg(t, a + 1.65, a + 1.75)});
   } else st($("cap"), {o: 0});
 
   /* sidebar chat name: changes when a new chat opens */
-  let chat = BEATS[0].chat; BEATS.forEach(x => { if (x.chat && x.nc && t >= x.nc) chat = x.chat; });
-  $("chatname").textContent = chat;
+  /* every earlier chat stays listed; a new chat joins at the top and the others move down */
+  CHATS.forEach((c, j) => {
+    const k = j === 0 ? 1 : eo(seg(t, c.at, c.at + 0.35));
+    let down = 0; CHATS.forEach((d, m) => { if (m > j) down += eio(seg(t, d.at, d.at + 0.35)); });
+    const nx = CHATS[j + 1], cur = nx ? 1 - seg(t, nx.at, nx.at + 0.35) : 1;
+    st(c.el, {y: down * 46 + (1 - k) * -12, o: k});
+    c.el.style.background = `rgba(233,236,242,${k * cur})`;
+  });
   const ncs = BEATS.filter(x => x.nc).map(x => seg(t, x.nc - 0.05, x.nc + 0.35)).find(v => v > 0 && v < 1) || 0;
   $("nc").style.background = `rgba(47,91,255,${0.12 * Math.sin(ncs * Math.PI)})`;
 
@@ -487,7 +518,7 @@ function render(t) {
   let ptxt = "", typing = false, files = "", fk = 0, grow = 0;
   BEATS.forEach(x => {
     if (t >= x.ty && t < x.s) { ptxt = typed(x.p, t, x.ty); typing = true; }
-    const fa = x.nc ? x.nc + 0.2 : x.b + 0.2;
+    const fa = x.nc ? x.nc + 0.2 : x.w + 0.2;
     if (x.files && t >= fa && t < x.s) { files = x.files; fk = eo(seg(t, fa, fa + 0.3)); }
     if (x.files && t >= fa) grow = Math.max(grow, eo(seg(t, fa, fa + 0.3)) * (1 - eo(seg(t, x.s, x.s + 0.3))));
   });
@@ -524,34 +555,34 @@ function render(t) {
     });
   });
 
-  /* 1 winning clients */
-  { const s = S[0];
-    r1.forEach((r, i) => { left(r, t, s + 2.6 + i * 0.15); r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, s + 4.0, s + 4.4))})` : "transparent"; }); }
-  /* 2 ATS or CRM search */
-  r2.forEach((r, i) => left(r, t, S[1] + 2.2 + i * 0.15));
+  /* 1 ATS or CRM search */
+  r2.forEach((r, i) => left(r, t, S[0] + 2.2 + i * 0.15));
   /* 3 sourcing: sengi.ai inside Claude */
-  { const s = S[2], n = eo(seg(t, s + 1.9, s + 3.4));
+  { const s = S[1], n = eo(seg(t, s + 1.9, s + 3.4));
     $("n3").textContent = Math.round(41 * n); $("n3f").textContent = Math.round(12 * n); $("n3m").textContent = Math.round(29 * n);
     r3.forEach((r, i) => { const a = s + 2.1 + i * 0.4, q = ex(seg(t, a, a + 0.5)); st(r, {y: (1 - q) * -30, o: q, b: (1 - q) * 8}); }); }
   /* 4 outreach */
-  { const s = S[3]; st($("c4b").children[1], {s: 0.8 + 0.2 * back(seg(t, s + 4.6, s + 4.9)), o: eo(seg(t, s + 4.6, s + 4.9))}); }
+  { const s = S[2]; st($("c4b").children[1], {s: 0.8 + 0.2 * back(seg(t, s + 4.6, s + 4.9)), o: eo(seg(t, s + 4.6, s + 4.9))}); }
   /* 5 application screening */
-  { const s = S[4], n = eo(seg(t, s + 2.6, s + 3.5));
+  { const s = S[3], n = eo(seg(t, s + 2.6, s + 3.5));
     $("b51").textContent = Math.round(31 * n); $("b52").textContent = Math.round(5 * n); $("b53").textContent = Math.round(176 * n);
     r5.forEach((r, i) => left(r, t, s + 3.7 + i * 0.15)); }
   /* 6 AI fluency check (candidates) */
-  { const s = S[5];
+  { const s = S[4];
     r6.forEach((r, i) => { left(r, t, s + 2.1 + i * 0.15); r.querySelector(".tag").style.opacity = eo(seg(t, s + 2.4 + i * 0.15, s + 2.7 + i * 0.15)); }); }
   /* 7a the summary for Paula, one paragraph per person */
-  r7.forEach((r, i) => up(r, t, S[6] + 2.1 + i * 0.5, 0.4, 14));
+  r7.forEach((r, i) => up(r, t, S[5] + 2.1 + i * 0.5, 0.4, 14));
   /* 7b the conversation becomes the Client shortlist skill */
-  { const s = S[7];
+  { const s = S[6];
     r8.forEach((r, i) => left(r, t, s + 2.5 + i * 0.25));
     up($("f8"), t, s + 3.8, 0.4, 12); }
   /* 8 team AI skills: the team uses Client shortlist */
-  { const s = S[8];
+  { const s = S[7];
     $("n9").textContent = Math.round(63 * eo(seg(t, s + 2.1, s + 3.1)));
     r9.forEach((r, i) => { left(r, t, s + 2.1 + i * 0.15); r.style.background = i === 2 ? `rgba(47,91,255,${0.09 * eio(seg(t, s + 3.6, s + 4.0))})` : "transparent"; }); }
+  /* 9 winning clients: who else hires for a similar role; Henrik's row lights up, then his first message */
+  { const s = S[8];
+    r1.forEach((r, i) => { left(r, t, s + 2.4 + i * 0.15); r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, s + 3.6, s + 4.0))})` : "transparent"; }); }
 
   /* end card: the home page's button text */
   const ek = eio(seg(t, END, END + 0.7));
@@ -562,7 +593,7 @@ function render(t) {
   /* cursor */
   const [cx, cy] = curAt(t);
   const cvis = t > 6.5 && t < S[S.length - 1] + 1.2;
-  st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
+  st($("cur"), {x: cx, y: cy, o: cvis ? 1 - wash : 0});
   const ck = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(v => v > 0 && v < 1) || 0;
   st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ck, o: cvis && ck > 0 ? (1 - ck) : 0});
 }
