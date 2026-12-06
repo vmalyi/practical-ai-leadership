@@ -164,6 +164,70 @@ grants.
 
 ---
 
+## Execution Record
+
+### 2026-12-06 (session "pal - website - Cloudflare, DNS and redirects")
+
+**DNS baseline (`<dns-baseline>`).** Saved before any zone change in `~/.config/pal-website/dns-baseline/2026-12-06/`
+(outside the public repo): `registrar-probe.tsv` (sorted name, type, value from `ops/scripts/dns_probe.sh` against
+`dns1.registrar-servers.com`), `registrar-ns-answers.txt` (with TTLs), `whois.txt`. Registrar: Namecheap (BasicDNS,
+`dns1/dns2.registrar-servers.com`). No DS record at the `.com` parent, so DNSSEC is off and needs no step.
+Records (7):
+
+| Name | Type | Value | Role |
+|---|---|---|---|
+| apex | A | 185.199.108.153, 185.199.109.153, 185.199.110.153 | GitHub Pages (3 of the 4 GitHub IPs) |
+| `www` | CNAME | `vmalyi.github.io` | GitHub Pages |
+| apex | MX | `1 smtp.google.com` | Google Workspace mail |
+| apex | TXT | `google-site-verification=hNnK…LWA` | Google site verification |
+| `_dmarc` | TXT | `v=DMARC1; p=none;` | DMARC |
+
+Absent today (finding, not changed by the move; logged as a follow-up by the PAL session coordinator): no SPF TXT, no
+DKIM at `google._domainkey`. The Namecheap record page was not read (Namecheap not signed in); the probe covers a fixed
+list of 50 names plus a wildcard probe.
+
+**Account and zone (`<cf-account>`).** Decision by the PAL session coordinator under Viktor's delegation ("create a new
+project, a clean one ... The same for Cloudflare."): a second account "PAL website" in the same Cloudflare login,
+`abfdbd6b13e6169830b74261d0cdb6e9`; zone `practical-ai-leadership.com` `f358ef7dde95dc19cc7017e0e19d30b2`, Free
+plan, assigned nameservers `imani.ns.cloudflare.com` and `johnathan.ns.cloudflare.com`. The other Cloudflare account was
+not written. IDs in `ops/resource-identifiers.env`.
+
+**Tokens (`<cf-token-stage>`, `<cf-token-prod>`).** Three user tokens, each scoped to the PAL account and the PAL zone
+only, one file each (mode 600, never in the repo, no 1Password): `~/.config/pal-website/cloudflare-read.env`
+(`pal-website-read`), `cloudflare-staging.env` (`pal-website-staging`), `cloudflare-production.env`
+(`pal-website-production`). Token IDs in `ops/resource-identifiers.env`; all three verified active.
+
+**Record import and pre-move diff.** `ops/scripts/dns_import_baseline.sh` created the 7 records, all DNS only (not
+proxied). `dns_probe.sh` against both Cloudflare nameservers matches the registrar baseline on every name, type and
+value; the only extra row is Cloudflare's automatic `_domainconnect` TXT, which Cloudflare serves on every zone and which
+has no mail effect. Email Routing and suggested SPF/DMARC records were not accepted.
+
+**Managed robots.txt and bot settings.** At zone setup AI crawlers stayed "Allow" and "Bot Preference Sync" (managed
+robots.txt) was turned off. API read: `is_robots_txt_managed: false`, `bot_preference_sync_enabled: false`,
+`ai_bots_protection: disabled`, `crawler_protection: disabled`. Cloudflare adds no robots.txt rules.
+
+**www (`<www-host>`).** Decision: zone redirect rule www → apex, 301, keeping path and query, as on the reference site.
+The rule exists (ruleset `3594730b5c5649e59d627a0e8ffcdaa9`, rule `5733bf790f984406827b1ea0424e9e1c`, made with
+`ops/scripts/www_redirect_rule.sh apply`). It is inert until the cutover, because `www` stays a DNS-only CNAME to
+GitHub Pages; P1-WP-11 makes `www` proxied after the GitHub Pages records go.
+
+**Release scripts (`<release-scripts>`, `<cf-cli>`).** Ported to `ops/` (commit `7e9ab4e`): guard chain in
+`ops/scripts/`, CLI wrapper `ops/cf-cli/cf.sh` (`read`, `operator staging|production`), Worker config
+`site/cloudflare-deploy/` (`pal-site-staging`, `pal-site-production`, `workersDev` and preview URLs off). 66 tests run
+through real git in a linked worktree. Port checklist with each item's state: `ops/README.md`. Decision (approved by the
+PAL session coordinator): the PostHog settings guard only warns on Stage while P1-WP-07 has no settings file; production
+refuses.
+
+**Redirects (`<redirect-map>`).** `site/public/_redirects` (from P1-WP-06) holds `/en/` → `/`, `/de/` → `/`,
+`/en/imprint/` → `/imprint/`, `/de/imprint/` → `/imprint/`, each also without the closing `/`, all 301.
+`site/tests/browser/redirects.spec.ts` checks the 8 forms and `/` (200); 11 of 11 pass locally; it runs against Stage
+with `PAL_SITE_URL` and the Access service-token variables.
+
+**Founder steps open (asked through the PAL session coordinator):** Namecheap sign-in in the automation browser for the
+nameserver change; Zero Trust Free billing details for Stage Access.
+
+---
+
 ## Estimated Complexity
 - Step 10.1: Medium (founder step, mail risk)
 - Step 10.2: Low

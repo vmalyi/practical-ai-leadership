@@ -16,8 +16,8 @@ function fakeAccess({ org = true } = {}) {
   s.handle = (method, url, body) => {
     const path = url.pathname.replace(/^\/client\/v4\/accounts\/[^/]+\/access/, "");
     if (method !== "GET") s.writes.push(`${method} ${path}`);
-    if (path === "/organizations")
-      return org ? ok({ auth_domain: "pal.cloudflareaccess.com" }) : { status: 403, body: { success: false, errors: [{ code: 10000, message: "Authentication error" }] } };
+    if (!org)
+      return { status: 400, body: { success: false, errors: [{ code: 9999, message: "access.api.error.not_enabled: Access is not enabled." }] } };
     if (path === "/service_tokens" && method === "GET") return ok(s.tokens);
     if (path === "/service_tokens" && method === "POST") {
       const t = { id: `st${++s.n}`, name: body.name, duration: body.duration, client_id: `cid${s.n}.access`, client_secret: SECRET };

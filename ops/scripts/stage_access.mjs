@@ -33,15 +33,15 @@ export async function run({ mode, client, scope, accountId, envFile = accessEnvF
   if (scope !== (mode === "apply" ? "staging" : "read"))
     throw new Error(`refused: ${mode} needs the ${mode === "apply" ? "Stage" : "read"} token, not the ${scope || "unknown"} token`);
   const base = `/accounts/${accountId}/access`;
-  // Precondition: the Zero Trust organization exists.
-  let org;
+  // Precondition: Zero Trust (Access) is enabled. The apps list answers "access.api.error.not_enabled" until the
+  // Zero Trust plan is chosen. (The organizations endpoint needs a permission the PAL tokens do not carry.)
+  let existingApps;
   try {
-    org = await client.get(`${base}/organizations`);
+    existingApps = await client.list(`${base}/apps`);
   } catch (error) {
     throw new Error(`${ZERO_TRUST_MISSING}; Cloudflare said: ${error.message}`);
   }
-  if (!org?.auth_domain) throw new Error(ZERO_TRUST_MISSING);
-  out(`zero trust organization: ${org.auth_domain}`);
+  out(`zero trust access: enabled (${existingApps.length} application(s))`);
 
   const apply = mode === "apply";
   const say = (verb, what) => out(`${apply ? "" : mode === "plan" ? "would " : ""}${verb} ${what}`);

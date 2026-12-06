@@ -38,7 +38,7 @@ delivery.
 ## 3. Access for the Stage host
 
 ```sh
-ops/scripts/stage_access.sh read     # needs the Zero Trust organization (founder step: billing page)
+ops/scripts/stage_access.sh read     # refuses "Zero Trust not set up" until the founder billing step is done
 ops/scripts/stage_access.sh plan     # what apply would create, no writes
 ops/scripts/stage_access.sh apply    # Stage token; secrets go only to ~/.config/pal-website/stage-access.env
 ```
