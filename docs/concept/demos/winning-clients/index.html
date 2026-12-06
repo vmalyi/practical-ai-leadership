@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Winning clients</title>
+<style>
+/* VOICE  calm product film, silent, for a recruitment agency owner
+   IDEA   an owner's real afternoon in Claude: signal watch, CRM record, first message, back to the CRM
+   PICTURE one 1920x1080 stage; every beat morphs into the next
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, one red for the hardest requirement
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0))}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:132px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#desk{left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#menu .clock{margin-left:auto}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+#p1,#p2,#p3{left:0;top:0;width:1600px;height:1200px}
+#bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line)}
+#side .nt{left:28px;top:30px;font-size:22px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;font-size:21px;color:var(--mut)}
+/* below the composer the chat fades to white, as in Claude */
+#pmask{left:271px;top:684px;width:1329px;height:236px;background:linear-gradient(rgba(255,255,255,0),#fff 22px)}
+/* user turn: bubble right-aligned, as Claude shows it */
+.ublk{left:385px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk>*{position:static!important}
+.ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
+.ftile>*{position:static!important}
+.ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.wbar{left:0;top:0;right:0;height:46px;border-bottom:1px solid var(--line);background:#FBFBFD;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wbar i{top:15px;width:14px;height:14px;border-radius:50%}
+.wbar b{left:0;right:0;top:12px;text-align:center;font-size:19px;font-weight:600;color:var(--mut)}
+.wb>:not(.wbar){margin-top:46px}
+.bub{max-width:1100px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35;white-space:nowrap}
+.bub span,#pt{position:static}
+.pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin{border-color:var(--pb);background:var(--pb)}
+.txt{left:385px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:385px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.card .hd{left:28px;top:18px;font-size:25px;font-weight:700}
+.sh{left:28px;font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.tag{padding:5px 16px;border-radius:999px;font-size:20px;font-weight:600;white-space:nowrap}
+.tag.crm{background:var(--pb);color:#fff}
+.tag.mk{background:var(--tint);color:var(--pp)}
+/* signal watch rows: who owns the hire, the reason to get in touch, the source */
+.srow{left:0;width:1100px;height:70px;border-top:1px solid var(--line)}
+.srow .nm{left:28px;top:8px;font-size:25px;font-weight:700;white-space:nowrap}
+.srow .sb{left:28px;top:41px;font-size:19px;color:var(--mut);white-space:nowrap}
+.srow .why{left:440px;top:8px;width:420px;font-size:21px;line-height:1.3}
+.srow .tag{right:24px;top:17px}
+/* prompt box as in Claude: "+" bottom left, model picker and send bottom right */
+#prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
+#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
+#plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb)}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
+/* market map inside Claude: an app frame with its own title strip */
+.frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;font-weight:700;color:var(--mut);background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+.mrow{left:0;width:1100px;height:50px}
+.mrow .lb{left:28px;top:10px;font-size:25px;width:460px}
+.track{left:500px;top:17px;width:300px;height:16px;border-radius:8px;background:var(--grey)}
+.fill{left:0;top:0;height:16px;border-radius:8px;background:var(--pb)}
+.mrow .v{left:822px;top:11px;font-size:22px;color:var(--mut);white-space:nowrap}
+/* the hardest requirement: the one problem the story shows, red and bold (Viktor, 6 Dec) */
+.mrow.lim .fill{background:#E5484D}
+.mrow.lim .lb,.mrow.lim .v{color:#D92D3A;font-weight:700}
+#chg{left:16px;width:1068px;height:58px;border-radius:12px;background:var(--tint)}
+#chg .lb{left:14px;top:13px;font-size:25px;font-weight:600}
+#chg .v{right:18px;top:13px;font-size:25px;font-weight:700;color:var(--pp);white-space:nowrap}
+#chg span{position:static}
+.msg .tag{right:24px;top:16px}
+.mb{left:28px;top:68px;width:1044px;font-size:25px;line-height:1.42}
+#mtile{left:28px}
+#lnk{left:385px;font-size:29px;font-weight:600;color:var(--pb);text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+/* the team's CRM: a neutral app window, no brand */
+.appw{border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+.nav{left:0;top:0;height:2000px;background:#F1F2F5;border-right:1px solid var(--line)}
+.nav span{left:30px;font-size:24px;color:var(--mut)}
+.nav span.on{color:var(--ink);font-weight:600}
+.crumb{top:28px;font-size:22px;color:var(--mut)}
+.who{top:64px;font-size:46px;font-weight:800}
+.fld{font-size:25px}
+.fld *{position:static!important}
+.fld>b,.fld>span{display:block}
+.fld>b{font-weight:600;color:var(--mut);font-size:20px;margin-bottom:4px}
+#crmA{left:1010px;top:130px;width:850px;height:790px}
+#crmA .nav{width:220px}
+#crmA .crumb,#crmA .who,#crmA .fld{left:262px}
+#crmA .fld{width:550px}
+#crmB{left:300px;top:96px;width:1320px;height:890px}
+#crmB .nav{width:250px}
+#crmB .crumb,#crmB .who,#crmB .role{left:300px}
+#crmB .role{top:128px;font-size:27px;font-weight:700;color:var(--pp)}
+#nx{left:300px;top:186px;width:960px;height:340px;border-radius:16px;background:var(--tint);border:2px solid var(--soft)}
+#nx .sh{left:32px;top:24px}
+#nx .big{left:32px;top:52px;font-size:54px;font-weight:800;letter-spacing:-.02em}
+#nx .fld{left:32px;width:880px}
+#nx .frow{left:32px;top:252px;display:flex;gap:12px}
+#nx .frow>*{position:static!important}
+#crmB .low{left:300px;top:560px;width:960px;border-top:1px solid var(--line);padding-top:24px;display:flex;gap:80px}
+#crmB .low>*{position:static!important}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="clock">Tue 14:05</span></div>
+    <div id="win" class="L">
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Signal watch</div></div>
+
+      <div id="p1" class="L">
+        <div class="ublk L" id="m1" style="top:72px"><div class="bub"><span>Run the signal watch for our niche. Start with people we placed.</span></div></div>
+        <div class="pill L" id="pl1" style="top:176px"><span class="spin"></span><span>Skill: signal watch</span></div>
+        <div class="card L" id="c1" style="top:236px;height:458px">
+          <div class="hd">Signal watch · Berlin fintech</div>
+          <div class="sh" style="top:66px">Who owns the hire</div>
+          <div class="sh" style="top:66px;left:440px">Reason to get in touch</div>
+          <div class="sh" style="top:66px;left:auto;right:24px">Source</div>
+        </div>
+      </div>
+
+      <div id="p2" class="L">
+        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>Draft a first message to Jana. Bring a market map for her open role.</span></div></div>
+        <div class="pill L" id="pl2" style="top:176px"><span class="spin"></span><span>Skill: market map</span></div>
+        <div class="card L" id="map" style="top:236px;height:412px">
+          <div class="frame">Market map · Senior Data Engineer, Berlin</div>
+          <div class="sh" style="top:62px">How many people fit each requirement</div>
+          <div class="sh" style="top:306px">Idea for the hardest requirement</div>
+          <div id="chg" class="L" style="top:336px"><div class="lb">Streaming data as a plus</div><div class="v">If yes: <span id="n1">38</span> → <span id="n2">160</span> profiles</div></div>
+        </div>
+        <div class="pill L" id="pl3" style="top:672px"><span class="spin"></span><span>Skill: personal outreach</span></div>
+        <div class="card msg L" id="msg" style="top:732px;height:318px">
+          <div class="hd">First message to Jana Weber</div>
+          <div class="tag mk">In your voice</div>
+          <div class="mb L" id="mb">Hi Jana, congrats on the Head of Data role! Your Senior Data Engineer role has been open for 9 weeks, so I mapped the Berlin market for it. Only 7% of profiles show streaming data at scale. As a plus, four times more people fit. Happy to share the map, and a long list if you want one. Tom</div>
+          <div class="ftile L" id="mtile" style="top:236px"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div>
+        </div>
+      </div>
+
+      <div id="p3" class="L">
+        <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span>Looks good. Save it to Jana's record in our CRM.</span></div></div>
+        <div class="pill L" id="pl4" style="top:176px"><span class="spin"></span><span>Your CRM: saving to Jana Weber</span></div>
+        <div class="txt L" id="t3" style="top:236px">Saved to Jana's record: the reason to get in touch, the first message and the market map.</div>
+        <div id="lnk" class="L" style="top:336px">Open Jana Weber in your CRM ↗</div>
+      </div>
+
+      <div id="pmask"></div>
+      <div id="prompt"><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1">Your next clients</h1><p id="h2">Data and engineering roles · Berlin fintech</p></div>
+
+  <div id="crmA" class="appw wb L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Your CRM</b></div>
+    <div class="nav"><span style="top:40px">Candidates</span><span class="on" style="top:90px">Contacts</span><span style="top:140px">Companies</span><span style="top:190px">Jobs</span></div>
+    <div class="crumb">Contacts / Jana Weber</div>
+    <div class="who">Jana Weber</div>
+    <div class="fld L" style="top:160px"><b>Placed by you</b><span>Data Lead, a payments scale-up, March 2023</span></div>
+    <div class="fld L" style="top:250px"><b>Last contact</b><span>March 2023</span></div>
+    <div class="fld L" style="top:340px"><b>Note</b><span>Very happy with the new team. Asked to stay in touch.</span></div>
+  </div>
+
+  <div id="crmB" class="appw wb L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Your CRM</b></div>
+    <div class="nav"><span style="top:40px">Candidates</span><span class="on" style="top:90px">Contacts</span><span style="top:140px">Companies</span><span style="top:190px">Jobs</span></div>
+    <div class="crumb">Contacts / Jana Weber</div>
+    <div class="who">Jana Weber</div>
+    <div class="role L">Head of Data, a payments scale-up</div>
+    <div id="nx" class="L">
+      <div class="sh">Next step</div>
+      <div class="big L" id="nbig">Message ready to send</div>
+      <div class="fld L" style="top:140px"><b>Why now</b><span>Her Senior Data Engineer role is open for 9 weeks.</span></div>
+      <div class="sh" style="top:222px">Attached</div>
+      <div class="frow L"><div class="ftile"><span class="bd">MSG</span><span>First message to Jana</span></div><div class="ftile"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div></div>
+    </div>
+    <div class="low L"><div class="fld"><b>Placed by you</b><span>Data Lead, March 2023</span></div><div class="fld"><b>Last contact</b><span>March 2023</span></div></div>
+  </div>
+
+  <div id="end" class="L"><h2>Win mandates from companies that need your expertise</h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="59" step="0.01" value="0" aria-label="Time">
+  <span id="tm">0.0 s</span>
+</div>
+
+<script>
+{
+/* a new film: beats are written in real seconds with the pauses built in, so no motion can slow down inside a pause */
+const D = 59;
+const P1 = "Run the signal watch for our niche. Start with people we placed.";
+const P2 = "Draft a first message to Jana. Bring a market map for her open role.";
+const P3 = "Looks good. Save it to Jana's record in our CRM.";
+const CHIPS = ["Candidate you placed now hires", "Role open for 9 weeks", "New funding", "New leader", "Contact who moved"];
+const SIG = [
+  ["Jana Weber", "Head of Data, a payments scale-up", "Placed by you in 2023. Her data role is open for 9 weeks.", "From your CRM ↗", 1],
+  ["Elif Demir", "VP Engineering, a neobank", "New funding: raised a Series B last week.", "Market signal", 0],
+  ["Marc Feld", "CTO, an insurtech", "New leader: started as CTO in November.", "Market signal", 0],
+  ["Paul Richter", "Head of Platform, a lending app", "Your client contact. Moved to this company in October.", "From your CRM ↗", 1],
+  ["Nora Lind", "Head of Engineering, a card issuer", "Look-alike of 2 clients where you filled data roles.", "Look-alike", 0]
+];
+const REQ = ["5+ years as a data engineer", "Streaming data at scale", "Python and SQL", "In Berlin or will move there"];
+const SHARE = [68, 7, 84, 59];
+const LIM = 1;
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* build repeated parts */
+const chips = CHIPS.map(m => mk(stage, "chip L", esc(m)));
+stage.insertBefore($("title"), chips[0]);
+const c1 = $("c1");
+const srows = SIG.map((p, i) => mk(c1, "srow L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="why">${esc(p[2])}</div><div class="tag ${p[4] ? "crm" : "mk"}">${esc(p[3])}</div>`, `top:${98 + i * 70}px`));
+const map = $("map");
+const mrows = SHARE.map((s, i) => mk(map, "mrow L", `<div class="lb">${esc(REQ[i])}</div><div class="track"><div class="fill"></div></div><div class="v">${s}% of checked profiles</div>`, `top:${90 + i * 50}px`));
+const fA = [...$("crmA").querySelectorAll(".fld")];
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+const CHIPPOS = [[150,190,-3],[1180,180,3],[230,640,2],[1340,650,-3],[760,720,1]];
+const SENDS = [9.3, 27.6, 45.4];
+const TAPS = [17.3, 24.4, 48.2];        /* Jana's CRM tag, the Claude composer, the CRM link */
+const CLICKS = [...SENDS, ...TAPS];
+/* cursor: arrival points in real seconds; it travels at one speed */
+const CUR = [[6.8,1000,860],[9.3,1607,944],[17.3,1520,462],[19.0,700,850],[27.6,1607,944],[45.4,1607,944],[48.2,760,446]];
+function curAt(T) {
+  if (T <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
+  let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= T) i++;
+  if (i === CUR.length - 1) return [CUR[i][1], CUR[i][2]];
+  const a = CUR[i], b = CUR[i + 1], dist = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(T, b[0] - dur, b[0]));
+  return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+const spin = (el, t) => { el.firstChild.style.transform = `rotate(${t * 400}deg)`; };
+function pill(el, a, done, t) {
+  const k = eo(seg(t, a, a + 0.3));
+  st(el, {o: k * (1 - seg(t, done, done + 0.3) * 0.4), x: (1 - k) * -20});
+  spin(el, t); el.classList.toggle("done", t > done);
+}
+
+function render(t) {
+  /* background drift */
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 0: kinetic open */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.6, 6.2));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.6 + i * 0.25, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 5.7 + i * 0.05, 6.5 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 960 - c.offsetWidth / 2, f), y: lerp(hy, 520, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 6.2 + i * 0.05, 6.5 + i * 0.05)), b: (1 - k) * 16 + f * 4});
+  });
+
+  /* desk: in, aside for the CRM record, back, then recedes behind the CRM result */
+  const dk = eo(seg(t, 6.0, 6.7));
+  const aside = eio(seg(t, 17.6, 18.3)) * (1 - eio(seg(t, 24.4, 25.0)));
+  const rc = eio(seg(t, 48.4, 49.1));
+  st($("win"), {x: -150 * aside});
+  st($("desk"), {s: lerp(1.05, 1, dk) - rc * 0.06, o: dk * (1 - rc * 0.55), b: (1 - dk) * 8 + rc * 4});
+
+  /* prompt */
+  let ptxt = "", typing = false;
+  if (t < SENDS[0]) { ptxt = typed(P1, t, 7.0, 34); typing = t > 6.8; }
+  else if (t >= TAPS[1] && t < SENDS[1]) { ptxt = typed(P2, t, 25.2, 36); typing = true; }
+  else if (t >= 43.6 && t < SENDS[2]) { ptxt = typed(P3, t, 43.6, 36); typing = true; }
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  const press = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(press * Math.PI) * 0.15, o: (ptxt || press > 0) ? 1 : 0.4});
+
+  /* 1: signal watch */
+  const p1out = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
+  st($("p1"), {y: -p1out * 700, o: 1 - p1out});
+  const m1 = eo(seg(t, SENDS[0], SENDS[0] + 0.45));
+  st($("m1"), {y: (1 - m1) * 60, o: m1});
+  pill($("pl1"), 9.6, 11.0, t);
+  const c1k = eo(seg(t, 11.0, 11.4));
+  st(c1, {o: c1k, y: (1 - c1k) * 30});
+  srows.forEach((r, i) => {
+    const k = eo(seg(t, 11.2 + i * 0.3, 11.6 + i * 0.3));
+    st(r, {x: (1 - k) * -30, o: k});
+    r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, 17.3, 17.6))})` : "transparent";
+  });
+
+  /* 2: Jana's CRM record opens beside Claude */
+  const ain = eio(seg(t, 17.6, 18.3)), aout = eio(seg(t, 24.4, 25.0));
+  st($("crmA"), {x: (1 - ain) * 1000 + aout * 1000, o: t < 17.6 || t > 25.0 ? 0 : 1});
+  fA.forEach((f, i) => { const k = eo(seg(t, 18.2 + i * 0.2, 18.6 + i * 0.2)); st(f, {x: (1 - k) * 30, o: k}); });
+
+  /* 3: market map */
+  const scroll = eio(seg(t, 34.8, 35.4)), p2out = eio(seg(t, SENDS[2], SENDS[2] + 0.6));
+  st($("p2"), {y: -420 * scroll - p2out * 700, o: t < SENDS[1] ? 0 : 1 - p2out});
+  const m2 = eo(seg(t, SENDS[1] + 0.2, SENDS[1] + 0.65));
+  st($("m2"), {y: (1 - m2) * 60, o: m2});
+  pill($("pl2"), 28.2, 29.4, t);
+  const mp = eo(seg(t, 29.4, 29.8));
+  st(map, {o: mp, y: (1 - mp) * 30});
+  const hl = eio(seg(t, 31.6, 32.0));
+  mrows.forEach((r, i) => {
+    const k = eo(seg(t, 29.6 + i * 0.12, 30.0 + i * 0.12));
+    st(r, {x: (1 - k) * -40, o: k * (i === LIM ? 1 : 1 - hl * 0.55), b: (1 - k) * 6});
+    r.classList.toggle("lim", i === LIM && t > 31.6);
+    r.querySelector(".fill").style.width = (SHARE[i] / 100 * 300 * eo(seg(t, 29.8 + i * 0.12, 30.6 + i * 0.12))) + "px";
+  });
+  const cg = back(seg(t, 32.0, 32.4));
+  st($("chg"), {o: cl(cg), s: 0.96 + 0.04 * cg});
+  const pulse = Math.sin(seg(t, 32.3, 33.3) * Math.PI);
+  $("chg").style.boxShadow = `0 0 0 ${2 + 2 * pulse}px rgba(47,91,255,${0.6 * pulse})`;
+  $("n2").textContent = Math.round(lerp(38, 160, eio(seg(t, 32.4, 33.2))));
+
+  /* 4: first message */
+  pill($("pl3"), 35.2, 36.3, t);
+  const mg = eo(seg(t, 36.3, 36.7));
+  st($("msg"), {o: mg, y: (1 - mg) * 30});
+  st($("mb"), {o: eo(seg(t, 36.5, 36.9))});
+  const mt = eo(seg(t, 36.9, 37.2));
+  st($("mtile"), {o: mt, s: 0.9 + 0.1 * mt});
+
+  /* 5: saved to the CRM */
+  st($("p3"), {o: t < SENDS[2] ? 0 : 1});
+  const m3 = eo(seg(t, SENDS[2] + 0.1, SENDS[2] + 0.5));
+  st($("m3"), {y: (1 - m3) * 60, o: m3});
+  pill($("pl4"), 46.0, 47.0, t);
+  st($("t3"), {o: eo(seg(t, 47.0, 47.3)), y: (1 - eo(seg(t, 47.0, 47.3))) * 16});
+  st($("lnk"), {o: eo(seg(t, 47.2, 47.5)), y: (1 - eo(seg(t, 47.2, 47.5))) * 16});
+
+  /* 6: result in the CRM */
+  const bin = eo(seg(t, 48.4, 49.1));
+  st($("crmB"), {y: (1 - bin) * 80, s: 0.96 + 0.04 * bin, o: bin});
+  const B = $("crmB");
+  st(B.querySelector(".role"), {o: eo(seg(t, 49.0, 49.3))});
+  const nk = back(seg(t, 49.2, 49.7));
+  st($("nx"), {o: cl(seg(t, 49.2, 49.5)), s: 0.94 + 0.06 * nk});
+  const np = Math.sin(seg(t, 49.8, 50.8) * Math.PI);
+  $("nx").style.boxShadow = `0 0 0 ${2 + 3 * np}px rgba(47,91,255,${0.5 * np})`;
+  const nf = [...$("nx").querySelectorAll(".fld,.frow")];
+  nf.forEach((f, i) => { const k = eo(seg(t, 49.6 + i * 0.25, 50.0 + i * 0.25)); st(f, {x: (1 - k) * 30, o: k}); });
+  st(B.querySelector(".low"), {o: eo(seg(t, 50.2, 50.6))});
+
+  /* end card */
+  const ek = eio(seg(t, 55.0, 55.7));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 55.0 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 55.4, 56.1))) * 40, o: eo(seg(t, 55.4, 56.1))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 55.8, 56.4))});
+
+  /* cursor */
+  const [cx, cy] = curAt(t);
+  const cvis = t > 6.8 && t < 48.6;
+  st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
+  const ck = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ck, o: cvis && ck > 0 ? (1 - ck) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
+function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>
