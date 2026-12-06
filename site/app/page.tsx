@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { HomePageView, type HomePage } from "../components/home-page";
 import { pageMetadata } from "@/lib/seo";
+import { filmFor, homeTiles } from "../lib/films";
 import { pageBooking } from "../lib/page-booking";
 
 const page = JSON.parse(
@@ -12,5 +13,11 @@ const page = JSON.parse(
 export const metadata = pageMetadata("home");
 
 export default function Page() {
-  return <HomePageView page={page} booking={pageBooking("home")} />;
+  return (
+    <HomePageView
+      page={page}
+      booking={pageBooking("home")}
+      videos={{ hero: filmFor("home"), tiles: homeTiles() }}
+    />
+  );
 }

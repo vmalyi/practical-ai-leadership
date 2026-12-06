@@ -167,6 +167,7 @@ def main():
             node.attrs["id"] for node in trees[page["id"]].walk() if "id" in node.attrs
         }
 
+    video_map = json.loads((ROOT / "content" / "video-map.json").read_text())
     check_booking_table(pages, booking)
     drafts = read_drafts()
 
@@ -177,6 +178,7 @@ def main():
         nodes = list(root.walk())
         check_hrefs(page, nodes, by_address, ids)
         check_booking(page, nodes, booking)
+        check_videos(page, nodes, video_map)
         check_prompts(page, nodes, drafts)
         check_analytics_and_resources(page, nodes)
 
@@ -197,10 +199,25 @@ def check_hrefs(page, nodes, by_address, ids):
                 fail(pid, f'{label} has href="{href}"')
                 continue
             check_target(pid, label, href, by_address, ids, own_ids)
+        if node.tag == "iframe":
+            check_iframe(pid, node)
         if node.tag in ("img", "source", "video", "script") and "src" in node.attrs:
             src = node.attrs["src"].strip()
             if src.startswith("/") and not src.startswith("//"):
                 check_target(pid, f"<{node.tag}> src", src, by_address, ids, own_ids)
+
+
+def check_iframe(pid, node):
+    """An iframe src must be an internal film address whose out/videos/<film>/index.html exists."""
+    src = node.attrs.get("src", "").strip()
+    match = re.match(r"^/videos/([a-z0-9-]+)/(\?[^#]*)?$", src)
+    if not match:
+        fail(pid, f"<iframe> src {src!r} is not an internal /videos/<film>/ address")
+        return
+    if not (OUT / "videos" / match.group(1) / "index.html").is_file():
+        fail(pid, f"<iframe> src {src!r}: out/videos/{match.group(1)}/index.html does not exist")
+    if not node.attrs.get("title", "").strip():
+        fail(pid, f"<iframe> src {src!r} has no title")
 
 
 def check_target(pid, label, href, by_address, ids, own_ids):
@@ -221,10 +238,42 @@ def check_target(pid, label, href, by_address, ids, own_ids):
         return
     if (OUT / path.lstrip("/")).is_file():
         return
+    if path.endswith("/") and (OUT / path.lstrip("/") / "index.html").is_file():
+        return  # a film folder such as /videos/<film>/
     if not path.endswith("/") and path + "/" in by_address:
         fail(pid, f"{label} links to {href} without the closing slash")
     else:
         fail(pid, f"{label} links to {href}: not a page address and no such file in out/")
+
+
+def check_videos(page, nodes, video_map):
+    """The hero slot iframe (and, on home, the 8 tile links) equal content/video-map.json."""
+    pid = page["id"]
+    slug = "home" if pid == "home" else page["address"].strip("/").split("/")[-1]
+    entry = video_map.get(slug)
+    frames = [n for n in nodes if n.tag == "iframe"]
+    if not isinstance(entry, dict):
+        if frames:
+            fail(pid, "has an iframe but content/video-map.json has no entry for the page")
+        return
+    if len(frames) != 1:
+        fail(pid, f"{len(frames)} iframes, expected 1 hero film")
+    elif frames[0].attrs.get("src") != entry["src"] or frames[0].attrs.get("title") != entry["title"]:
+        fail(pid, f"hero iframe {frames[0].attrs.get('src')!r} is not the video-map entry {entry['src']!r}")
+    elif frames[0].attrs.get("loading") != "lazy":
+        fail(pid, 'hero iframe is not loading="lazy"')
+    slot = [n for n in nodes if "hero-demo" in n.attrs.get("class", "").split()]
+    if len(slot) != 1 or slot[0].attrs.get("data-video") != entry["film"]:
+        fail(pid, "hero slot (.hero-demo) missing or its data-video is not the film")
+    elif slot[0].tag == "a":
+        fail(pid, "hero slot must not be a link")
+    if pid == "home":
+        tiles = [n for n in nodes if n.tag == "a" and "ch-demo" in n.attrs.get("class", "").split()]
+        expected = video_map["home-tiles"]
+        if [t.attrs.get("href") for t in tiles] != [t["src"] for t in expected]:
+            fail(pid, "the 8 demo tile links are not the video-map home-tiles (in order)")
+        if [t.attrs.get("data-video") for t in tiles] != [t["film"] for t in expected]:
+            fail(pid, "the 8 demo tiles have another data-video than the video-map films")
 
 
 def check_booking(page, nodes, booking):

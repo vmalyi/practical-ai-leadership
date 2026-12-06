@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Candidate outreach</title>
+<style>
+/* VOICE  calm product film, silent, for a recruiting leader
+   IDEA   a recruiter's real afternoon in Claude: shortlist, research, two drafts in her voice, one fix that sticks
+   PICTURE one 1920x1080 stage; every beat morphs into the next
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, red only for the one problem (a job she left)
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF;--red:#D92D3A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+.tx *{position:static!important}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0))}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:100px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+#bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line)}
+#side .nt{left:28px;top:30px;font-size:22px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;top:80px;width:220px;font-size:21px;color:var(--ink);font-weight:600;line-height:1.3}
+/* chat: the column scrolls as Claude writes; the composer zone stays on top */
+#chatv{left:270px;top:52px;width:1330px;height:868px;overflow:hidden}
+#chat{left:0;top:0;width:1330px;height:3000px}
+#cz{left:270px;top:676px;width:1330px;height:244px;background:linear-gradient(rgba(255,255,255,0),#fff 22px)}
+.ublk{left:115px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk>*{position:static!important}
+.bub{max-width:900px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
+.bub *{position:static}
+.pill{left:115px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin{border-color:var(--pb);background:var(--pb)}
+.txt{left:115px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:115px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.card .hd{left:28px;top:18px;font-size:25px;font-weight:700;white-space:nowrap}
+.sh{font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.tag{padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
+.tag.on{background:var(--tint);color:var(--pp)}
+.tag.bad{background:#FDECEC;color:var(--red);font-weight:800}
+/* shortlist overview */
+.orow{left:0;width:1100px;height:52px;border-top:1px solid var(--line)}
+.orow .nm{left:28px;top:11px;font-size:25px;font-weight:700}
+.orow .fd{left:300px;top:12px;font-size:24px;white-space:nowrap}
+.orow .fd.thin{color:var(--mut)}
+.orow .tag{right:24px;top:9px}
+/* job check: both sides share the same rows, so the eye reads across (pilot rule) */
+.jcol{top:62px;font-size:24px;font-weight:700;white-space:nowrap}
+.jsub{top:96px;font-size:20px;color:var(--mut);white-space:nowrap}
+.jsub *{position:static}
+#outd{display:inline-block;font-style:normal;margin-left:10px;padding:2px 12px;border-radius:999px;background:#FDECEC;color:var(--red);font-size:17px;font-weight:800;vertical-align:1px}
+.jf{width:480px}
+.jf>b,.jf>span{display:block;position:static}
+.jf>b{font-weight:600;color:var(--mut);font-size:19px;margin-bottom:2px}
+.jf>span{font-size:26px;white-space:nowrap}
+.jf>span.old.gone{color:#B4232E;text-decoration:line-through}
+.jf>span.new{color:var(--pp);font-weight:700}
+/* drafts */
+.dr{width:540px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.dr .dh{left:26px;top:18px;font-size:22px;white-space:nowrap;color:var(--mut)}
+.dr .dh b{position:static;color:var(--ink)}
+.dr .db{left:26px;top:62px;width:488px;font-size:25px;line-height:1.42}
+.dr .ds{left:26px;bottom:20px;width:488px;font-size:19px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.dr .ds b{position:static;color:var(--pp);font-weight:600}
+.mk{border-radius:5px;padding:0 3px;margin:0 -3px}
+.nw{border-radius:5px;padding:0 3px;margin:0 -3px}
+.cut{color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px}
+/* the past message Claude quotes as her voice, inside the answer */
+.quo{left:115px;width:1100px;padding:16px 26px;border-left:4px solid var(--soft);background:var(--grey);border-radius:0 14px 14px 0;font-size:24px;line-height:1.42}
+.quo>*{position:static!important}
+.quo .qh{display:block;font-size:19px;font-weight:600;color:var(--mut);margin-bottom:4px}
+/* composer as in Claude */
+#prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
+#ptext{left:24px;right:24px;top:20px;font-size:29px;line-height:1.3;max-height:76px;overflow:hidden}
+#pt{position:static}
+#plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb)}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+/* result: Claude's last answer, a card in the chat */
+.orow .tag.pk{background:var(--pb);color:#fff}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+body.embed #ctl{display:none}
+body.embed #view{inset:0}
+#emb{display:none}
+body.embed #emb{display:flex;position:fixed;right:14px;bottom:14px;z-index:9;min-width:44px;height:44px;padding:0 14px;align-items:center;justify-content:center;border-radius:22px;border:0;background:rgba(14,21,37,.72);color:#fff;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div id="win">
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni">5 candidate messages</div></div>
+      <div id="chatv"><div id="chat" class="L">
+        <div class="ublk L" id="m1" style="top:20px"><div class="bub" id="b1"></div></div>
+        <div class="pill L" id="pl1" style="top:0"><span class="spin"></span><span>Skill: personal outreach</span></div>
+        <div class="txt L" id="i1" style="top:0">Checked all 5: what each person shares in public and where they work now.</div>
+        <div class="card L" id="ov" style="top:0"><div class="hd">Shortlist from your ATS or CRM · Senior Data Engineer</div><div class="sh" style="left:300px;top:58px">Found in public</div><div class="sh" style="right:24px;top:58px">Current job</div></div>
+
+        <div class="card L" id="jc" style="top:0;height:350px"><div class="hd">Nina Vogel · current job check</div>
+          <div class="jcol" style="left:28px">Your ATS or CRM</div><div class="jsub" style="left:28px">Last updated May 2024<em id="outd">Outdated</em></div>
+          <div class="jcol" style="left:580px">Her public profile</div><div class="jsub" style="left:580px">Today</div>
+        </div>
+        <div class="txt L" id="i2" style="top:0">No draft names the job she left.</div>
+
+        <div class="txt L" id="i3" style="top:0">Two drafts for Nina, written the way you write, as in this past message:</div>
+        <div class="quo L" id="vq" style="top:0"><span class="qh">Your message to Jonas, March 2026</span><span class="mk vm">Hi Jonas,</span> <span class="mk vm">I saw</span> your post on fraud checks in card payments. A New York fintech is looking for someone with your experience. <span class="mk vm">Up for a short call?</span></div>
+        <div class="dr L" id="dA" style="left:115px;top:0;height:360px"><div class="dh tx"><b>Draft A</b> · Starts with her work</div><div class="db tx"><span class="mk dm">Hi Nina,</span> congrats on your new senior role! <span class="mk dm">I saw</span> the talk you gave at the New York data meetup on late data in streaming pipelines. A logistics scale-up here is looking for someone with your experience. <span class="mk dm">Up for a short call?</span></div><div class="ds tx">Source: <b>her meetup talk, 12 Nov 2026</b></div></div>
+        <div class="dr L" id="dB" style="left:675px;top:0;height:360px"><div class="dh tx"><b>Draft B</b> · Starts with the role</div><div class="db tx"><span class="mk dm">Hi Nina,</span> a logistics scale-up in New York is looking for a Senior Data Engineer for its streaming pipelines. <span class="mk dm">I saw</span> your meetup talk on late data, and your experience fits what they need. <span class="mk dm">Up for a short call?</span></div><div class="ds tx">Source: <b>her meetup talk, 12 Nov 2026</b></div></div>
+
+        <div class="ublk L" id="m2" style="top:0"><div class="bub" id="b2"></div></div>
+        <div class="pill L" id="pl2" style="top:0"><span class="spin"></span><span>Skill: personal outreach</span></div>
+        <div class="txt L" id="i4" style="top:0">Saved as your rule for every first message: no congrats.</div>
+        <div class="dr L" id="dC" style="left:115px;top:0;height:340px"><div class="dh tx"><b>Nina Vogel</b> · Draft A, changed</div><div class="db tx">Hi Nina, <span class="cut" id="cut">congrats on your new senior role!</span> <span class="nw">I saw the talk you gave at the New York data meetup</span> on late data in streaming pipelines. A logistics scale-up here is looking for someone with your experience. Up for a short call?</div><div class="ds tx">Source: <b>her meetup talk, 12 Nov 2026</b></div></div>
+        <div class="dr L" id="dD" style="left:675px;top:0;height:340px"><div class="dh tx"><b>Next draft</b> · Arjun Mehta</div><div class="db tx">Hi Arjun, <span class="nw">I saw the open-source tool you built for stream processing.</span> A logistics scale-up in New York is looking for someone with your experience. Up for a short call?</div><div class="ds tx">Source: <b>his open-source project, Oct 2026</b></div></div>
+      
+        <div class="txt L" id="i5" style="top:0">All five drafted with your rule. You check, pick and send each one.</div>
+        <div class="card L" id="res" style="top:0"><div class="hd">First messages · Senior Data Engineer</div><div class="sh" style="left:300px;top:58px">Builds on</div><div class="sh" style="right:24px;top:58px">Drafts</div></div>
+      </div></div>
+      <div id="cz"></div>
+      <div id="prompt"><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1">Personal messages to candidates</h1><p id="h2">Senior Data Engineer, New York · 5 people on your shortlist</p></div>
+
+  <div id="end" class="L"><h2>Send each candidate a personal message, in less time</h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<button id="emb" type="button">Play</button>
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="56" step="0.01" value="0" aria-label="Time">
+  <span id="tm">0.0 s</span>
+</div>
+
+<script>
+{
+/* one clock: all beats are written in real seconds with the pauses built in, so no motion slows inside a pause */
+const D = 56;
+const M1 = "Let's write to Nina, Arjun, Clara, Tom and Ines about the Senior Data Engineer role. In my voice, please.";
+const M2 = "Go with A for Nina, but drop the congrats. No congrats in any first message.";
+const CHIPS = ["Shortlist in your ATS or CRM", "Your past messages", "Their posts, videos and code", "Current job check"];
+const CHIPPOS = [[170,200,-3],[1210,190,3],[150,630,2],[1170,640,-3]];
+const SHORT = [
+  ["Nina Vogel", "Talk at a New York data meetup, Nov 2026", 1],
+  ["Arjun Mehta", "Open-source tool for stream processing, Oct 2026", 0],
+  ["Clara Weiss", "Post on data quality checks, Nov 2026", 0],
+  ["Tom Becker", "Video of a conference talk, Sep 2026", 0],
+  ["Ines Ruiz", "Little found in public", 0]
+];
+const JOB = [["Role", "Data Engineer", "Senior Data Engineer"], ["Employer", "a delivery app", "a freight platform"], ["Since", "2021", "September 2026"]];
+const RES = [
+  ["Nina Vogel", "Her meetup talk, Nov 2026", "Draft A picked"],
+  ["Arjun Mehta", "His open-source tool, Oct 2026", "2 drafts"],
+  ["Clara Weiss", "Her post on data quality, Nov 2026", "2 drafts"],
+  ["Tom Becker", "His conference talk video, Sep 2026", "2 drafts"],
+  ["Ines Ruiz", "Little found in public: short and plain", "2 drafts"]
+];
+/* chat column positions (px, inside the scrolling chat) */
+const Y = {pl1: 170, i1: 230, ov: 278, jc: 700, i2: 1066, i3: 1150, vq: 1204, dr: 1352, m2: 1770, pl2: 1920, i4: 1984, dr2: 2040, i5: 2420, res: 2472};
+const SCROLL = [[18.4, -Y.jc + 24], [24.6, -Y.i3 + 24], [37.1, -Y.m2 + 20], [39.4, -Y.m2], [45.0, -(Y.res + 360 - 610)]];
+const SENDS = [9.3, 37.1];
+const CUR = [[6.6, 1250, 720], [9.3, 1607, 944], [34.7, 1230, 640], [37.1, 1607, 944]];
+
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* build repeated parts */
+const chips = CHIPS.map(c => mk(stage, "chip L", esc(c)));
+stage.insertBefore($("title"), chips[0]);
+$("b1").textContent = M1; $("b2").textContent = M2;
+for (const k of ["pl1","i1","ov","jc","i2","i3","vq","m2","pl2","i4","i5","res"]) $(k).style.top = Y[k] + "px";
+$("dA").style.top = $("dB").style.top = Y.dr + "px";
+$("dC").style.top = $("dD").style.top = Y.dr2 + "px";
+const ov = $("ov");
+ov.style.height = (92 + SHORT.length * 52 + 8) + "px";
+const orows = SHORT.map((p, i) => mk(ov, "orow L", `<div class="nm">${esc(p[0])}</div><div class="fd ${i === 4 ? "thin" : ""}">${esc(p[1])}</div><div class="tag on">Confirmed</div>`, `top:${92 + i * 52}px`));
+const ninaTag = orows[0].querySelector(".tag");
+const jc = $("jc");
+const jrows = JOB.map((r, i) => {
+  const a = mk(jc, "jf L", `<b>${r[0]}</b><span class="old">${esc(r[1])}</span>`, `left:28px;top:${140 + i * 66}px`);
+  const b = mk(jc, "jf L", `<b>${r[0]}</b><span class="new">${esc(r[2])}</span>`, `left:580px;top:${140 + i * 66}px`);
+  return [a, b];
+});
+const res = $("res");
+res.style.height = (92 + RES.length * 52 + 8) + "px";
+const rrows = RES.map((p, i) => mk(res, "orow L", `<div class="nm">${esc(p[0])}</div><div class="fd ${i === 4 ? "thin" : ""}">${esc(p[1])}</div><div class="tag ${i === 0 ? "pk" : "on"}">${esc(p[2])}</div>`, `top:${92 + i * 52}px`));
+const marks = [...document.querySelectorAll(".mk")];
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+/* cursor: arrival points; it travels at one speed (about 1300 px/s) */
+function curAt(t) {
+  if (t <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
+  let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= t) i++;
+  if (i === CUR.length - 1) return [CUR[i][1], CUR[i][2]];
+  const a = CUR[i], b = CUR[i + 1], dist = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(t, b[0] - dur, b[0]));
+  return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+function scrollAt(t) {
+  let y = 0;
+  for (const [a, to] of SCROLL) y = lerp(y, to, eio(seg(t, a, a + 0.8)));
+  return y;
+}
+const fadeUp = (el, t, a, d = 0.4, dy = 24) => { const k = eo(seg(t, a, a + d)); st(el, {o: k, y: (1 - k) * dy}); return k; };
+
+function render(t) {
+  const spin = el => { el.firstChild.style.transform = `rotate(${t * 400}deg)`; };
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 1: kinetic open; the chips are what Claude will use, so they fold into the composer */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.4, 5.95));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.6 + i * 0.3, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 5.5 + i * 0.05, 6.3 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 700, f), y: lerp(hy, 830, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 6.1 + i * 0.05, 6.3 + i * 0.05)), b: (1 - k) * 16});
+  });
+
+  /* desk: in; it stays to the end, the result is Claude's last answer */
+  const dk = eo(seg(t, 5.95, 6.6));
+  st($("desk"), {s: lerp(1.05, 1, dk), o: dk, b: (1 - dk) * 8});
+  /* her voice: the same greeting, opening and closing question light up in the past message and both drafts */
+  const mkk = eio(seg(t, 27.4, 27.9)) * (1 - seg(t, 33.9, 34.4));
+  marks.forEach(m => { m.style.background = `rgba(47,91,255,${0.16 * mkk})`; m.style.boxShadow = `0 -3px 0 0 rgba(47,91,255,${mkk}) inset`; });
+
+  /* composer */
+  let ptxt = "", typing = false;
+  if (t >= 6.65 && t < SENDS[0]) { ptxt = typed(M1, t, 6.65, 44); typing = true; }
+  else if (t >= 34.8 && t < SENDS[1]) { ptxt = typed(M2, t, 34.8, 40); typing = true; }
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing ? (Math.floor(t * 2.4) % 2 === 0 ? 1 : 0.15) : 0;
+  const click = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15, o: (ptxt || click > 0) ? 1 : 0.4});
+
+  /* chat scrolls as Claude writes */
+  st($("chat"), {y: scrollAt(t)});
+
+  /* 2: research */
+  fadeUp($("m1"), t, SENDS[0], 0.45, 60);
+  const p1 = eo(seg(t, 10.0, 10.3));
+  st($("pl1"), {o: p1 * (1 - seg(t, 12.2, 12.5) * 0.4), x: (1 - p1) * -20});
+  spin($("pl1")); $("pl1").classList.toggle("done", t > 12.2);
+  fadeUp($("i1"), t, 12.3, 0.35, 16);
+  fadeUp(ov, t, 12.5, 0.4, 30);
+  orows.forEach((r, i) => { const k = eo(seg(t, 12.7 + i * 0.3, 13.1 + i * 0.3)); st(r, {x: (1 - k) * -30, o: k}); });
+  const bad = t > 15.0;
+  ninaTag.textContent = bad ? "Changed jobs" : "Confirmed";
+  ninaTag.className = bad ? "tag bad" : "tag on";
+  st(ninaTag, {s: 1 + 0.12 * Math.sin(seg(t, 15.0, 15.4) * Math.PI)});
+  orows[0].style.background = `rgba(217,45,58,${0.05 * eo(seg(t, 15.0, 15.4))})`;
+
+  /* 3: job check, same rows on both sides */
+  fadeUp(jc, t, 18.6, 0.4, 30);
+  jrows.forEach((r, i) => { const k = eo(seg(t, 19.3 + i * 0.2, 19.7 + i * 0.2)); r.forEach(e => st(e, {x: (1 - k) * 20, o: k})); });
+  const gone = t > 20.4;
+  jc.querySelectorAll(".old").forEach(e => e.classList.toggle("gone", gone));
+  st($("outd"), {o: eo(seg(t, 20.4, 20.7)), s: 0.8 + 0.2 * back(seg(t, 20.4, 20.7))});
+  jc.querySelectorAll(".new").forEach(e => { e.style.background = `rgba(47,91,255,${0.1 * eo(seg(t, 20.4, 20.7))})`; e.style.display = "inline-block"; e.style.padding = "0 8px"; e.style.marginLeft = "-8px"; e.style.borderRadius = "6px"; });
+  fadeUp($("i2"), t, 20.9, 0.35, 16);
+
+  /* 4: two drafts */
+  fadeUp($("i3"), t, 24.9, 0.35, 16);
+  fadeUp($("vq"), t, 25.3, 0.4, 24);
+  fadeUp($("dA"), t, 25.9, 0.45, 30);
+  fadeUp($("dB"), t, 26.2, 0.45, 30);
+
+  /* 5: the fix becomes her rule; the next draft already follows it */
+  fadeUp($("m2"), t, SENDS[1], 0.45, 60);
+  const p2 = eo(seg(t, 37.8, 38.1));
+  st($("pl2"), {o: p2 * (1 - seg(t, 39.2, 39.5) * 0.4), x: (1 - p2) * -20});
+  spin($("pl2")); $("pl2").classList.toggle("done", t > 39.2);
+  fadeUp($("i4"), t, 39.3, 0.35, 16);
+  fadeUp($("dC"), t, 39.6, 0.45, 30);
+  fadeUp($("dD"), t, 40.0, 0.45, 30);
+  const ck = eo(seg(t, 40.6, 41.0));
+  $("cut").style.textDecorationColor = `rgba(91,100,120,${ck})`;
+  $("cut").style.opacity = 1 - 0.45 * ck;
+  document.querySelectorAll(".nw").forEach(e => { const k = eo(seg(t, 41.0, 41.4)); e.style.background = `rgba(47,91,255,${0.14 * k})`; e.style.color = k > 0.5 ? "var(--pp)" : ""; });
+
+  /* 6: result, Claude goes on in the same answer: all five drafts follow the rule */
+  fadeUp($("i5"), t, 45.4, 0.35, 16);
+  fadeUp(res, t, 45.7, 0.4, 30);
+  rrows.forEach((r, i) => { const k = eo(seg(t, 46.0 + i * 0.3, 46.4 + i * 0.3)); st(r, {x: (1 - k) * -30, o: k}); });
+
+  /* end card */
+  const ek = eio(seg(t, 51.3, 52.0));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 51.3 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 51.7, 52.4))) * 40, o: eo(seg(t, 51.7, 52.4))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 52.1, 52.7))});
+
+  /* cursor: only while the recruiter types and sends */
+  const [cx, cy] = curAt(t);
+  const cvis = (t > 6.6 && t < 9.9) || (t > 34.7 && t < 37.8);
+  st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
+  const cr = SENDS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + cr, o: cvis && cr > 0 ? (1 - cr) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+/* ?embed=1: the page slot. No review bar; a pause button (WCAG 2.2.2); plays only while on screen;
+   with reduced motion it shows one still frame and plays only on a click. */
+const embed = !rec && /[?&]embed=1/.test(location.search);
+const still = embed && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (embed) document.body.classList.add("embed");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec && !embed, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
+function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+if (embed) {
+  const eb = $("emb"); let held = !still, onScreen = false;
+  const sync = () => { eb.textContent = pp.textContent; eb.setAttribute("aria-label", pp.textContent + " the demo"); };
+  new MutationObserver(sync).observe(pp, {childList: true});
+  const toggle = () => { held = false; pp.click(); };
+  eb.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+  $("view").addEventListener("click", toggle);
+  const auto = () => {
+    const want = onScreen && !document.hidden;
+    if (!want && playing) { held = true; pp.click(); }
+    else if (want && held && !playing) { held = false; pp.click(); }
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; auto(); }, {threshold: 0.5}).observe($("view"));
+  document.addEventListener("visibilitychange", auto);
+  pp.textContent = "Play"; sync();
+}
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { window.READY = true; show(still ? D * 0.4 : 0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>

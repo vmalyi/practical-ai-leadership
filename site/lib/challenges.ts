@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ChallengePage, Shared } from "../content/types";
 import { SITE_ORIGIN } from "../components/labels";
+import { filmFor, type FilmRef } from "./films";
 
 const content = join(process.cwd(), "content");
 const readJson = <T>(...parts: string[]) =>
@@ -17,10 +18,6 @@ export interface Booking {
 export const shared = readJson<Shared>("shared.json");
 export const bookingLinks =
   readJson<Record<string, Booking | string>>("booking-links.json");
-const videoMap =
-  readJson<Record<string, { film: string; file: string } | string>>(
-    "video-map.json",
-  );
 const pages = readJson<{ pages: { id: string; address: string }[] }>(
   "pages.json",
 ).pages;
@@ -35,7 +32,7 @@ export function challengeSlugs(): string[] {
 export function loadChallenge(slug: string): {
   page: ChallengePage;
   booking: Booking;
-  video: { film: string; file: string };
+  video: FilmRef;
   pageUrl: string;
 } {
   const page = readJson<ChallengePage>("challenges", `${slug}.json`);
@@ -45,10 +42,8 @@ export function loadChallenge(slug: string): {
     throw new Error(`${slug}: address not in content/pages.json`);
   }
   const booking = bookingLinks[slug];
-  const video = videoMap[slug];
+  const video = filmFor(slug);
   if (!booking || typeof booking === "string")
     throw new Error(`${slug}: no booking link`);
-  if (!video || typeof video === "string")
-    throw new Error(`${slug}: no video entry`);
   return { page, booking, video, pageUrl: SITE_ORIGIN + entry.address };
 }

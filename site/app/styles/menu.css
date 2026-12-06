@@ -28,3 +28,12 @@
     display: none !important;
   }
 }
+
+/* Home challenges list: the buttons carry aria-expanded (accordion pattern); pal.css styles aria-selected=true. Same look. */
+.ch-btn[aria-expanded="true"] {
+  color: var(--pb-press);
+}
+.ch-btn[aria-expanded="true"]:after {
+  color: var(--pb);
+  transform: translateX(4px);
+}

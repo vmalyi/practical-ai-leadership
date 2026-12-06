@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import {
+  expect,
+  test,
+  type Frame,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -184,68 +190,110 @@ test("the video test covers home and 11 challenge pages", () => {
   expect(videoPages).toHaveLength(12);
 });
 
-test.describe("video play", () => {
+// The films are HTML animations in an iframe (?embed=1). Same origin, so the test reads the film's own
+// elements: its pause button `#emb` shows "Pause" while it plays, and its time label `#tm` ("12.3 s")
+// counts up. The page announces the first play of each slot as the window event "pal:video-play".
+type Plays = { film: string; page: string }[];
+const filmTime = (frame: Frame) =>
+  frame.evaluate(() => ({
+    button: document.getElementById("emb")?.textContent ?? "",
+    seconds: parseFloat(document.getElementById("tm")?.textContent ?? "0"),
+  }));
+
+async function collectPlays(page: Page) {
+  await page.addInitScript(() => {
+    if (window !== window.top) return;
+    const w = window as unknown as { palPlays: Plays };
+    w.palPlays = [];
+    window.addEventListener("pal:video-play", (event) => {
+      w.palPlays.push((event as CustomEvent).detail);
+    });
+  });
+}
+const plays = (page: Page) =>
+  page.evaluate(() => (window as unknown as { palPlays: Plays }).palPlays);
+
+async function expectFilmPlays(page: Page, slot: Locator, film: string) {
+  const iframe = slot.locator("iframe");
+  await expect(iframe).toHaveCount(1);
+  await iframe.scrollIntoViewIfNeeded();
+  const frame = await (await iframe.elementHandle())!.contentFrame();
+  expect(frame, "the iframe holds a document").not.toBeNull();
+  await expect
+    .poll(async () => (await filmTime(frame!)).button, { timeout: 15_000 })
+    .toBe("Pause");
+  const first = (await filmTime(frame!)).seconds;
+  await expect
+    .poll(async () => (await filmTime(frame!)).seconds, { timeout: 10_000 })
+    .toBeGreaterThan(first + 0.5);
+  await expect
+    .poll(async () => (await plays(page)).filter((p) => p.film === film))
+    .toHaveLength(1);
+  await page.waitForTimeout(500);
+  const own = (await plays(page)).filter((p) => p.film === film);
+  expect(own, "one pal:video-play event for the slot").toHaveLength(1);
+  expect(own[0].page).toBe(new URL(page.url()).pathname);
+}
+
+const videoMap = JSON.parse(
+  readFileSync(
+    new URL("../../content/video-map.json", import.meta.url),
+    "utf8",
+  ),
+) as Record<
+  string,
+  { film: string; src: string } | { film: string; src: string }[]
+>;
+
+test.describe("hero film plays", () => {
   for (const item of videoPages) {
-    test(`every video tile on ${item.address} plays in place`, async ({
+    test(`the hero film on ${item.address} plays on screen`, async ({
       page,
     }) => {
-      test.setTimeout(180_000);
+      test.setTimeout(120_000);
+      const key =
+        item.address === "/"
+          ? "home"
+          : item.address.replace(/^\/challenges\/|\/$/g, "");
+      const entry = videoMap[key] as { film: string; src: string };
+      await collectPlays(page);
       await page.goto(item.address);
-      const total = await page.locator("a[data-video]").count();
-      test.skip(total === 0, "MP4 files from P1-WP-05 not delivered yet");
-      if (item.address === "/") {
-        expect(total, "home: hero film + 8 demo tiles").toBe(9);
-      } else {
-        expect(total, "one film per challenge page").toBe(1);
-      }
-      for (let index = 0; index < total; index++) {
-        await test.step(`tile ${index + 1} of ${total}`, async () => {
-          await page.goto(item.address);
-          await page.evaluate(() => {
-            const w = window as unknown as { palPlays: number };
-            w.palPlays = 0;
-            window.addEventListener(
-              "pal:video-play",
-              () => {
-                w.palPlays += 1;
-              },
-              true,
-            );
-          });
-          const tile = page.locator("a[data-video]").nth(index);
-          if (!(await tile.isVisible())) {
-            // Home demo tiles sit in tab panels; open the tile's panel first.
-            const panelId = await tile.evaluate(
-              (node) => node.closest("[role=tabpanel]")?.id ?? "",
-            );
-            expect(panelId, "hidden tile needs a tab panel").not.toBe("");
-            await page
-              .locator(`[role=tab][aria-controls="${panelId}"]`)
-              .click();
-          }
-          await tile.scrollIntoViewIfNeeded();
-          await tile.click();
-          const video = page.locator("video").first();
-          await expect(video).toBeVisible({ timeout: 10_000 });
-          await expect
-            .poll(
-              () =>
-                video.evaluate(
-                  (node) => (node as HTMLVideoElement).currentTime,
-                ),
-              {
-                timeout: 10_000,
-              },
-            )
-            .toBeGreaterThan(0.5);
-          expect(
-            await page.evaluate(
-              () => (window as unknown as { palPlays: number }).palPlays,
-            ),
-            "one pal:video-play event",
-          ).toBe(1);
-        });
-      }
+      const slot = page.locator(".hero-demo.pal-video");
+      await expect(slot).toHaveCount(1);
+      await expect(slot).toHaveAttribute("data-video", entry.film);
+      await expect(slot.locator("iframe")).toHaveAttribute("src", entry.src);
+      await expectFilmPlays(page, slot, entry.film);
+    });
+  }
+});
+
+test.describe("home demo tiles", () => {
+  const tiles = (videoMap["home-tiles"] as { film: string; src: string }[]).map(
+    (tile, index) => ({ ...tile, index }),
+  );
+  test("the home page has 8 demo tiles", () => {
+    expect(tiles).toHaveLength(8);
+  });
+  for (const tile of tiles) {
+    test(`demo tile ${tile.index + 1} (${tile.film}) opens its film and plays`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await collectPlays(page);
+      await page.goto("/");
+      await expect(page.locator("a.ch-demo")).toHaveCount(8);
+      const panel = page.locator(`#chp${tile.index}`);
+      const link = panel.locator("a.ch-demo");
+      await expect(link).toHaveAttribute("href", tile.src);
+      await expect(link).toHaveAttribute("data-video", tile.film);
+      if (tile.index > 0) await page.locator(`#cht${tile.index}`).click();
+      await link.scrollIntoViewIfNeeded();
+      await link.click();
+      const slot = panel.locator(".ch-demo[data-video]");
+      await expect(slot.locator("iframe")).toHaveAttribute("src", tile.src);
+      await expect(slot.locator("a")).toHaveCount(0);
+      await expectFilmPlays(page, slot, tile.film);
+      await expect(slot.locator("iframe")).toBeFocused();
     });
   }
 });

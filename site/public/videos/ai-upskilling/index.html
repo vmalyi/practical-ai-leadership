@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: AI upskilling for recruiters</title>
+<style>
+/* VOICE  calm product film, silent, for a recruiting leader
+   IDEA   one recruiter solves one real task with one correction and turns the chat into a skill; two weeks on, Claude reads her chats for repeated corrections and for tasks she still does by hand
+   PICTURE one 1920x1080 stage; every beat follows from a click or a typed prompt
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0));}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:108px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+.pg{left:0;top:0;width:1600px;height:920px}
+#bar{left:0;top:0;width:1600px;height:52px;z-index:5;border-bottom:1px solid var(--line);background:#FBFBFD}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line)}
+#side .newc{left:16px;top:22px;width:238px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;padding:10px 16px;white-space:nowrap}
+#side .newc *{position:static}
+#side .nt{left:28px;font-size:18px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;font-size:21px;color:var(--mut);white-space:nowrap}
+#side .act{left:12px;width:246px;height:40px;border-radius:10px;background:#E4E8F1}
+/* user turn: file tiles above the bubble, both right-aligned, as Claude shows them */
+.ublk{left:385px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk>*{position:static!important}
+.ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
+.ftile>*{position:static!important}
+.ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.ftile .bd.app{background:var(--pp);color:#fff}
+.ftile .bd.app svg{width:22px;height:22px}
+.ftile .two>*{position:static!important}
+.ftile .two{display:flex;flex-direction:column;line-height:1.15}
+.ftile .two small{font-size:16px;font-weight:500;color:var(--mut,#6b7280)}
+.frow{display:flex;gap:10px}
+.frow>*{position:static!important}
+.bub{max-width:900px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
+.bub.wide{max-width:1000px}
+.bub span,#pt{position:static}
+.pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin{border-color:var(--pb);background:var(--pb)}
+.txt{left:385px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:385px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
+/* answer cards: one row per candidate, correction or task */
+.dr{left:0;width:1100px;height:66px;border-top:1px solid var(--line)}
+.dr .nm{left:28px;top:7px;font-size:26px;font-weight:700;white-space:nowrap}
+.dr .sb{left:28px;right:28px;top:38px;font-size:21px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr .sb b{position:static;color:var(--pp);font-weight:700}
+.dr.cnt .sb{right:130px}
+.dr .ask{right:28px;top:12px;font-size:34px;font-weight:800;color:var(--pp);white-space:nowrap}
+.skc{border:2px solid var(--soft)}
+.sr{left:0;width:1096px;height:58px;border-top:1px solid var(--line)}
+.sr .no{left:28px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--pb);color:#fff;font-size:17px;font-weight:800;display:grid;place-items:center}
+.sr .lb{left:76px;top:13px;font-size:25px}
+.sr.fix .lb{color:var(--pp);font-weight:700}
+#tfade{left:270px;top:52px;width:1330px;height:64px;background:linear-gradient(#fff 22px,rgba(255,255,255,0))}
+#fade{left:270px;top:640px;width:1330px;height:280px;background:linear-gradient(rgba(255,255,255,0),#fff 50px)}
+#prompt{left:385px;top:680px;width:1100px;height:220px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
+#pfile{left:16px;top:14px;display:flex;gap:10px}
+#pfile>*{position:static!important}
+#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3}
+#plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; no model picker */
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb);transition:none}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+body.embed #ctl{display:none}
+body.embed #view{inset:0}
+#emb{display:none}
+body.embed #emb{display:flex;position:fixed;right:14px;bottom:14px;z-index:9;min-width:44px;height:44px;padding:0 14px;align-items:center;justify-content:center;border-radius:22px;border:0;background:rgba(14,21,37,.72);color:#fff;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div id="win" class="L">
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+      <div id="side">
+        <div class="newc"><span>+&nbsp; New chat</span></div>
+        <div class="nt" style="top:100px">Projects</div>
+        <div class="ni" style="top:138px;color:var(--ink);font-weight:600">Open roles</div>
+        <div class="nt" style="top:206px">Recents</div>
+        <div class="act L" id="act"></div>
+        <div class="ni L" id="cA">Candidate feedback</div>
+        <div class="ni L" id="cB">Fewer corrections</div>
+        <div class="ni L" id="cC">Next skill to build</div>
+      </div>
+
+      <!-- chat 1: one real task, one correction, then the conversation becomes a skill -->
+      <div id="p1" class="pg L">
+        <div class="ublk L" id="m1" style="top:72px"><div class="frow" id="m1f"></div><div class="bub"><span id="b1"></span></div></div>
+        <div class="txt L" id="t1">Here are the three drafts:</div>
+        <div class="card L" id="c1"><div class="hd">Feedback drafts · Payroll Specialist</div></div>
+        <div class="ublk L" id="m2"><div class="bub"><span id="b2"></span></div></div>
+        <div class="txt L" id="t2">Here they are, less formal, each with one strength from the interview:</div>
+        <div class="card L" id="c2"><div class="hd">Feedback drafts · Payroll Specialist</div></div>
+        <div class="ublk L" id="m3"><div class="bub"><span id="b3"></span></div></div>
+        <div class="pill L" id="pl3"><span class="spin"></span><span>Skill: create skill from conversation</span></div>
+        <div class="txt L" id="t3">I made a skill from this conversation. Your correction became steps 2 and 3:</div>
+        <div class="card skc L" id="sk" style="height:314px"><div class="hd">Skill · Candidate feedback</div></div>
+      </div>
+
+      <!-- chat 2, two weeks later: where did she keep correcting Claude -->
+      <div id="p2" class="pg L">
+        <div class="ublk L" id="m4" style="top:72px"><div class="bub"><span id="b4"></span></div></div>
+        <div class="pill L" id="pl4"><span class="spin"></span><span>Reading your chats from the last two weeks</span></div>
+        <div class="txt L" id="t4">You kept correcting me on three things. Each is now a rule in your skills:</div>
+        <div class="card L" id="c4"><div class="hd">Corrections you repeated</div></div>
+      </div>
+
+      <!-- chat 3: what she still does by hand, and proof from her own chats -->
+      <div id="p3" class="pg L">
+        <div class="ublk L" id="m5" style="top:72px"><div class="bub"><span id="b5"></span></div></div>
+        <div class="pill L" id="pl5"><span class="spin"></span><span>Reading your chats from the last two weeks</span></div>
+        <div class="txt L" id="t5">Your feedback skill works: you sent 11 messages with it.</div>
+        <div class="card L" id="c5"><div class="hd">Tasks you still do by hand · last two weeks</div></div>
+        <div class="txt L" id="t6">Interview invitations would save you the most time. I suggest that skill next.</div>
+        <div class="ublk L" id="m6"><div class="bub"><span id="b6"></span></div></div>
+      </div>
+
+      <div id="tfade"></div>
+      <div id="fade"></div>
+      <div id="prompt"><div id="pfile" class="L"></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1">Every recruiter using AI well</h1><p id="h2">Maya, recruiter · her own work, two weeks</p></div>
+
+  <div id="end" class="L"><h2>Help each recruiter use AI on their own work every day</h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<button id="emb" type="button">Play</button>
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="60.5" step="0.01" value="0" aria-label="Time">
+  <span id="tm">0.0 s</span>
+</div>
+
+<script>
+{
+/* one clock: every beat is written in real seconds with the reading pauses built in, so no motion runs across a pause */
+const D = 60.5;
+const TASKS = ["Candidate feedback", "Interview invitations", "Reference check notes", "Role updates", "Candidate summaries"];
+const PEOPLE = ["Jonas Weber", "Priya Shah", "Leo Martin"];
+const V1 = ["Dear Mr Weber, thank you for your interest in the Payroll Specialist position. After careful consideration, we have decided …",
+  "Dear Ms Shah, we appreciate the time you invested in our selection process. Unfortunately, we will not be moving forward …",
+  "Dear Mr Martin, thank you for your application. After careful consideration, we have decided to continue with other candidates …"];
+const V2 = ["Hi Jonas, thank you for Tuesday. <b>The way you cleaned up the payroll audit at the retail chain</b> really stood out …",
+  "Hi Priya, thanks for your time. <b>Your clear answers on payroll tax for part-time staff</b> were great to hear …",
+  "Hi Leo, thanks for the good talk. <b>Your month-end checklist for payroll errors</b> was a smart idea …"];
+const STEPS = ["Read each candidate's interview transcript", "Find one real strength from the interview", "Write short and warm, not formal", "Thank them, name the strength, then give the decision"];
+const CORR = [["Salary as yearly gross, not monthly", "You corrected this 5 times", "5×"], ["Notice period in every candidate summary", "You corrected this 4 times", "4×"], ["Remote days per week in every role brief", "You corrected this 3 times", "3×"]];
+const HAND = [["Interview invitations", "The same steps every time", "14×"], ["Reference check notes", "The same note format every time", "5×"], ["Role updates for hiring teams", "The same update every week", "4×"]];
+const M1 = "Write short, kind feedback to Jonas, Priya and Leo. We're not moving forward with them for the Payroll Specialist role.";
+const M2 = "Less formal, please, and name one real strength from each interview.";
+const M3 = "Perfect. Turn what we just did into a skill.";
+const M4 = "Look back over my chats from the last two weeks. Where did I keep correcting you?";
+const M5 = "What do I still do by hand every week?";
+const M6 = "Great. Let's make interview invitations my next skill.";
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+/* a meeting-app tile, as the meeting notes app attaches a transcript */
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const MEET = name => `<div class="ftile"><span class="bd app">${MIC}</span><span class="two"><span>Interview · ${esc(name)}</span><small>Meeting notes app · transcript</small></span></div>`;
+
+/* build repeated parts */
+const chips = TASKS.map(m => mk(stage, "chip L", esc(m)));
+stage.insertBefore($("title"), chips[0]);
+[["b1", M1], ["b2", M2], ["b3", M3], ["b4", M4], ["b5", M5], ["b6", M6]].forEach(([id, m]) => { $(id).textContent = m; });
+$("m1f").innerHTML = PEOPLE.map(MEET).join("");
+$("pfile").innerHTML = PEOPLE.map(MEET).join("");
+const rows = (card, data, cls) => { card.style.height = (66 + data.length * 66 + 4) + "px"; return data.map((r, i) => mk(card, "dr L" + (cls ? " " + cls : ""), `<div class="nm">${esc(r[0])}</div><div class="sb">${r[1]}</div>${r[2] ? `<div class="ask">${esc(r[2])}</div>` : ""}`, `top:${66 + i * 66}px`)); };
+const r1 = rows($("c1"), PEOPLE.map((p, i) => [p, esc(V1[i])]));
+const r2 = rows($("c2"), PEOPLE.map((p, i) => [p, V2[i]]));
+const r4 = rows($("c4"), CORR.map(r => [r[0], esc(r[1]), r[2]]), "cnt");
+const r5 = rows($("c5"), HAND.map(r => [r[0], esc(r[1]), r[2]]), "cnt");
+const sk = $("sk");
+const srows = STEPS.map((s, i) => mk(sk, "sr L" + (i === 1 || i === 2 ? " fix" : ""), `<div class="no">${i + 1}</div><div class="lb">${esc(s)}</div>`, `top:${70 + i * 58}px`));
+
+/* layout: stack each chat from the measured heights; the scrolls follow from it */
+let Y1 = 0, Y2 = 0, Y3 = 0;
+function layout() {
+  const put = (id, top) => { $(id).style.top = top + "px"; return top + $(id).offsetHeight; };
+  let y = 72 + $("m1").offsetHeight + 28;
+  y = put("t1", y) + 12; y = put("c1", y) + 32;
+  y = put("m2", y) + 26; y = put("t2", y) + 12; const c2b = put("c2", y); y = c2b + 32;
+  y = put("m3", y) + 24; y = put("pl3", y) + 18; y = put("t3", y) + 12; const skb = put("sk", y);
+  Y1 = c2b - 640; Y2 = skb - 640;
+  y = 72 + $("m4").offsetHeight + 24; y = put("pl4", y) + 18; y = put("t4", y) + 12; const c4b = put("c4", y);
+  y = 72 + $("m5").offsetHeight + 24; y = put("pl5", y) + 18; y = put("t5", y) + 12; y = put("c5", y) + 22; const t6b = put("t6", y); y = t6b + 32;
+  const m6b = put("m6", y);
+  Y3 = Math.max(0, m6b - 640);
+  window.LAYOUT = {Y1, Y2, Y3, c2b, skb, c4b, t6b, m6b};
+}
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+const CHIPPOS = [[260,215,-3],[1150,200,3],[200,615,2],[1270,630,-3],[700,705,1]];
+/* beats (seconds) */
+const NEW1 = 31.6, NEW2 = 42.4;
+const TY = [[7.0, 48, M1], [14.0, 40, M2], [21.6, 30, M3], [32.2, 48, M4], [43.0, 30, M5], [53.0, 40, M6]];
+const SENDS = [9.9, 16.1, 23.5, 34.3, 45.1, 54.8];
+const FILES = [[6.4, SENDS[0]]];
+const ENDC = 56.4;
+/* cursor: arrival points; one speed like a hand, clicks only where the story needs one */
+const SEND_XY = [1607, 960], NEW_XY = [246, 193];
+const CUR = [[6.5, 1200, 620]];
+TY.forEach(([a], i) => {
+  if (i === 3) CUR.push([NEW1, ...NEW_XY]);
+  if (i === 4) CUR.push([NEW2, ...NEW_XY]);
+  CUR.push([a - 0.1, 1400, 890], [SENDS[i], ...SEND_XY], [SENDS[i] + 0.7, 1700, 620]);
+});
+const CLICKS = [...SENDS, NEW1, NEW2];
+function curAt(T) {
+  if (T <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
+  let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= T) i++;
+  if (i === CUR.length - 1) return [CUR[i][1], CUR[i][2]];
+  const a = CUR[i], b = CUR[i + 1], dist = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(T, b[0] - dur, b[0]));
+  return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+let T0 = 0;
+const pop = (id, a, dy = 60) => { const k = eo(seg(T0, a, a + 0.45)); st($(id), {y: (1 - k) * dy, o: k}); };
+const fadeIn = (el, a, dy = 16) => { const k = eo(seg(T0, a, a + 0.3)); st(el, {o: k, y: (1 - k) * dy}); };
+const pill = (el, a, done) => { const k = eo(seg(T0, a, a + 0.3)); st(el, {o: k * (1 - seg(T0, done, done + 0.3) * 0.4), x: (1 - k) * -20}); el.firstChild.style.transform = `rotate(${T0 * 400}deg)`; el.classList.toggle("done", T0 > done); };
+const slideRows = (list, a, k0 = 0.25) => list.forEach((r, i) => { const k = eo(seg(T0, a + i * k0, a + 0.4 + i * k0)); st(r, {x: (1 - k) * -30, o: k}); });
+
+function render(t) {
+  T0 = t;
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 1: kinetic open, the tasks Maya repeats around the title */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.3, 5.85));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.6 + i * 0.22, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 5.4 + i * 0.05, 6.1 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 820, f), y: lerp(hy, 560, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 5.9 + i * 0.05, 6.15 + i * 0.05)), b: (1 - k) * 16});
+  });
+
+  /* desk + window */
+  const dk = eo(seg(t, 5.8, 6.45)), dOut = eio(seg(t, ENDC - 0.4, ENDC + 0.4));
+  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.12, y: -dOut * 40, o: dk * (1 - dOut), b: (1 - dk) * 8 + dOut * 6});
+
+  /* sidebar: a chat joins Recents on top when its first message is sent; earlier chats move down */
+  const inA = eio(seg(t, SENDS[0], SENDS[0] + 0.4)), inB = eio(seg(t, SENDS[3], SENDS[3] + 0.4)), inC = eio(seg(t, SENDS[4], SENDS[4] + 0.4));
+  st($("cC"), {y: 250, o: inC});
+  st($("cB"), {y: 250 + inC * 40, o: inB});
+  st($("cA"), {y: 250 + (inB + inC) * 40, o: inA});
+  const onA = t >= SENDS[0] && t < NEW1, onB = t >= SENDS[3] && t < NEW2, onC = t >= SENDS[4];
+  st($("act"), {y: 242, o: onA ? inA : (onB ? inB : (onC ? inC : 0))});
+  [["cA", onA], ["cB", onB], ["cC", onC]].forEach(([id, on]) => { $(id).style.color = on ? "var(--ink)" : ""; $(id).style.fontWeight = on ? 600 : 400; });
+
+  /* prompt box: the interview transcripts are attached before the first request */
+  let ptxt = "", typing = false;
+  TY.forEach(([a, cps, s], i) => { if (t >= a - 0.4 && t < SENDS[i]) { ptxt = typed(s, t, a, cps); typing = true; } });
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  const fw = FILES.find(([a, b]) => t >= a && t < b);
+  const pc = fw ? back(seg(t, fw[0], fw[0] + 0.35)) : 0;
+  st($("pfile"), {s: 0.7 + 0.3 * pc, o: cl(pc)});
+  $("ptext").style.top = pc > 0.01 ? "76px" : "22px";
+  const click = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15, o: (ptxt || click > 0) ? 1 : 0.4});
+
+  /* chat 1: drafts, one correction, then the skill */
+  const sw = x => eo(seg(t, x, x + 0.2));
+  const sc1 = eio(seg(t, SENDS[1], SENDS[1] + 0.6)), sc2 = eio(seg(t, SENDS[2], SENDS[2] + 0.6));
+  st($("p1"), {o: 1 - sw(NEW1 + 0.05), y: -(Y1 * sc1 + (Y2 - Y1) * sc2)});
+  pop("m1", SENDS[0] + 0.05);
+  fadeIn($("t1"), 10.4);
+  fadeIn($("c1"), 10.6, 30);
+  slideRows(r1, 10.8);
+  pop("m2", SENDS[1] + 0.1);
+  fadeIn($("t2"), 16.7);
+  fadeIn($("c2"), 16.9, 30);
+  slideRows(r2, 17.1);
+  pop("m3", SENDS[2] + 0.1);
+  pill($("pl3"), 24.0, 25.5);
+  fadeIn($("t3"), 25.5);
+  fadeIn(sk, 25.7, 30);
+  slideRows(srows, 26.0, 0.3);
+
+  /* chat 2, two weeks later: repeated corrections become rules */
+  st($("p2"), {o: t < NEW1 + 0.05 ? 0 : sw(NEW1 + 0.05) * (1 - sw(NEW2 + 0.05))});
+  pop("m4", SENDS[3] + 0.05);
+  pill($("pl4"), 34.8, 36.2);
+  fadeIn($("t4"), 36.2);
+  fadeIn($("c4"), 36.4, 30);
+  slideRows(r4, 36.6);
+
+  /* chat 3: tasks still done by hand, proof from her chats, her next skill */
+  const sc3 = eio(seg(t, SENDS[5], SENDS[5] + 0.6));
+  st($("p3"), {o: t < NEW2 + 0.05 ? 0 : sw(NEW2 + 0.05), y: -Y3 * sc3});
+  pop("m5", SENDS[4] + 0.05);
+  pill($("pl5"), 45.6, 46.9);
+  fadeIn($("t5"), 46.9);
+  fadeIn($("c5"), 47.1, 30);
+  slideRows(r5, 47.3);
+  fadeIn($("t6"), 48.4);
+  pop("m6", SENDS[5] + 0.1);
+
+  /* end card */
+  const ek = eio(seg(t, ENDC, ENDC + 0.7));
+  st($("end"), {y: (1 - ek) * 1080, o: t < ENDC ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, ENDC + 0.4, ENDC + 1.1))) * 40, o: eo(seg(t, ENDC + 0.4, ENDC + 1.1))});
+  st($("end").querySelector("p"), {o: eo(seg(t, ENDC + 0.8, ENDC + 1.4))});
+
+  /* cursor */
+  const [cx, cy] = curAt(t);
+  const cvis = t > 6.5 && t < SENDS[5] + 0.9;
+  st($("cur"), {x: cx, y: cy, o: cvis ? eo(seg(t, 6.5, 6.8)) : 0});
+  const ckk = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ckk, o: cvis && ckk > 0 ? (1 - ckk) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+/* ?embed=1: the page slot. No review bar; a pause button (WCAG 2.2.2); plays only while on screen;
+   with reduced motion it shows one still frame and plays only on a click. */
+const embed = !rec && /[?&]embed=1/.test(location.search);
+const still = embed && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (embed) document.body.classList.add("embed");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec && !embed, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
+function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+if (embed) {
+  const eb = $("emb"); let held = !still, onScreen = false;
+  const sync = () => { eb.textContent = pp.textContent; eb.setAttribute("aria-label", pp.textContent + " the demo"); };
+  new MutationObserver(sync).observe(pp, {childList: true});
+  const toggle = () => { held = false; pp.click(); };
+  eb.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+  $("view").addEventListener("click", toggle);
+  const auto = () => {
+    const want = onScreen && !document.hidden;
+    if (!want && playing) { held = true; pp.click(); }
+    else if (want && held && !playing) { held = false; pp.click(); }
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; auto(); }, {threshold: 0.5}).observe($("view"));
+  document.addEventListener("visibilitychange", auto);
+  pp.textContent = "Play"; sync();
+}
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { layout(); window.READY = true; show(still ? D * 0.4 : 0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>

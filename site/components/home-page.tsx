@@ -1,9 +1,9 @@
 // HomePageView: the home page, rendered from content/home.json (types below).
-//   <HomePageView page={json} booking={{area, url}} />
+//   <HomePageView page={json} booking={{area, url}} videos={{hero, tiles}} />
 // Server component. Same markup as the designed index.html; differences: booking links instead of "#",
-// no Resources link, final addresses, VideoSlot for the hero film and the 8 demo tiles, `id="main"`.
-// The demo tiles (`a.ch-demo`) use VideoSlot with className="ch-demo": linked MP4 when the file is
-// delivered, a non-link span with `data-video` until then. Fields ending in `Html` are trusted
+// no Resources link, final addresses, VideoSlot (lazy film iframe) for the hero film and VideoTile for the
+// 8 demo tiles (`a.ch-demo`, a link to the film that swaps for the iframe on click), `id="main"`.
+// The films come from content/video-map.json (`videos` prop). Fields ending in `Html` are trusted
 // build-time content.
 import { PageJsonLd } from "@/components/page-json-ld";
 import { BookingLink } from "./booking-link";
@@ -13,12 +13,10 @@ import { HomeCarousel, type HomePost } from "./home/home-carousel";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { VideoSlot } from "./video-slot";
+import { VideoTile } from "./video-tile";
+import type { FilmRef } from "../lib/films";
 import { SITE_ORIGIN } from "./labels";
 
-interface Video {
-  film: string;
-  file: string;
-}
 interface Step {
   h3: string;
   html: string;
@@ -33,7 +31,6 @@ export interface HomePage {
     audience: string;
     videoAriaLabel: string;
     playLabel: string;
-    video: Video;
   };
   problem: {
     h2: string;
@@ -57,7 +54,6 @@ export interface HomePage {
       demoAria: string;
       textHtml: string;
       linksHtml: string;
-      video: Video;
     }[];
   };
   how: { h2: string; steps: Step[] };
@@ -77,9 +73,11 @@ const html = (value: string) => ({ __html: value });
 export function HomePageView({
   page,
   booking,
+  videos,
 }: {
   page: HomePage;
   booking: { area: string; url: string };
+  videos: { hero: FilmRef; tiles: FilmRef[] };
 }) {
   const { hero, problem, why, challenges, how, founder, faq, ask } = page;
   return (
@@ -108,39 +106,11 @@ export function HomePageView({
               <p className="audience">{hero.audience}</p>
             </div>
             <VideoSlot
-              film={hero.video.film}
-              file={hero.video.file}
-              ariaLabel={hero.videoAriaLabel}
-              className="hero-demo pal-video"
-            >
-              <span className="scene-bg"></span>
-              <span className="menu">
-                <b>Claude</b>
-                <span>File</span>
-                <span>Edit</span>
-                <span>View</span>
-                <span>Window</span>
-                <span>Help</span>
-                <span>Tue 9:41</span>
-              </span>{" "}
-              <span className="win">
-                <span className="bar">
-                  <i style={{ background: "#ff5f57" }}></i>
-                  <i style={{ background: "#febc2e" }}></i>
-                  <i style={{ background: "#28c840" }}></i>
-                </span>{" "}
-                <span className="msg" style={{ display: "block" }}>
-                  Screen the 212 new applications for the Senior Data Engineer
-                  role and update the ATS.
-                </span>{" "}
-                <span className="ans" style={{ display: "block" }}>
-                  <strong>212 checked.</strong> 31 fit the must-haves. 9
-                  duplicates and 14 likely fake CVs are flagged for your review.
-                  Each reason is saved in your ATS.
-                </span>
-              </span>{" "}
-              <span className="play">{hero.playLabel}</span>
-            </VideoSlot>
+              film={videos.hero.film}
+              src={videos.hero.src}
+              title={videos.hero.title}
+              className="hero-demo pal-video demo-ph"
+            />
           </div>
         </section>
 
@@ -194,14 +164,14 @@ export function HomePageView({
             </div>
             <ChallengeTabs
               ariaLabel={challenges.ariaLabel}
-              items={challenges.items.map((item) => ({
+              items={challenges.items.map((item, index) => ({
                 label: item.label,
                 pane: (
                   <>
-                    <VideoSlot
-                      film={item.video.film}
-                      file={item.video.file}
-                      ariaLabel={item.demoAria}
+                    <VideoTile
+                      film={videos.tiles[index].film}
+                      src={videos.tiles[index].src}
+                      title={videos.tiles[index].title}
                       className="ch-demo"
                     >
                       <span className="ch-demo-bar">
@@ -213,7 +183,7 @@ export function HomePageView({
                       <span className="ch-demo-play">
                         {challenges.playLabel}
                       </span>
-                    </VideoSlot>
+                    </VideoTile>
                     <p dangerouslySetInnerHTML={html(item.textHtml)} />
                     <div
                       className="ch-links"

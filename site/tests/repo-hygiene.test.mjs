@@ -64,7 +64,12 @@ test("no file contains a reference-site identifier", () => {
 test("the product domain appears only in files under content/ and the host allow-list", () => {
   for (const path of files) {
     const rel = relative(siteRoot, path);
-    if (rel.startsWith("content/") || PRODUCT_DOMAIN_FILES.has(rel)) continue;
+    if (
+      rel.startsWith("content/") ||
+      rel.startsWith("public/videos/") ||
+      PRODUCT_DOMAIN_FILES.has(rel)
+    )
+      continue;
     const text = readFileSync(path, "utf8").toLowerCase();
     assert.ok(
       !text.includes(PRODUCT_DOMAIN),

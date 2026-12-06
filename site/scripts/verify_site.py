@@ -50,6 +50,10 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         if re.search(r"""href=["']#["']""", text):
             failures.append(f"{page['address']}: contains href=\"#\"")
+        for src in re.findall(r"""<iframe[^>]*?\ssrc=["']([^"']*)["']""", text):
+            film = re.match(r"^/videos/([a-z0-9-]+)/(?:\?[^#]*)?$", src.replace("&amp;", "&"))
+            if not film or not (OUT / "videos" / film.group(1) / "index.html").is_file():
+                failures.append(f"{page['address']}: iframe src {src} does not point to an existing out/videos/<film>/index.html")
         if f"<h1" not in text:
             failures.append(f"{page['address']}: no h1")
     html_files = sorted(OUT.rglob("*.html"))

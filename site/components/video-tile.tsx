@@ -1,73 +1,73 @@
 "use client";
-// VideoTile: client part of VideoSlot (use VideoSlot, not this file). Renders the design's
-// `a.hero-demo.pal-video.demo-ph` as a real link to the MP4 (works without JavaScript). On click it
-// swaps the tile for a <video> of the same 16:9 box and announces the first play with the window
-// event "pal:video-play" ({ film, page }).
-import { useRef, useState, type ReactNode } from "react";
+// VideoTile: a demo tile of the home page's challenges block (`a.ch-demo`, the design's button-like preview).
+//   <VideoTile film="..." src="/videos/<film>/?embed=1" title="Demo video: ...">
+//     <span className="ch-demo-bar">...</span><span className="ch-demo-play">...</span>
+//   </VideoTile>
+// Without JavaScript the tile is a link to the film page. With JavaScript a click swaps the tile in place for
+// the lazy film iframe in the same box (the film autoplays because it is on screen) and moves focus to it.
+// The link has no aria-label: its name is its visible text ("Demo: sourcing Watch the demo"), which keeps
+// the accessible name equal to the visible label (Lighthouse audit label-content-name-mismatch).
+// The first play is announced like in VideoSlot ("pal:video-play").
+import { useEffect, useState, type ReactNode } from "react";
+import { useFilmPlayEvent } from "./video-slot";
 
 export function VideoTile({
   film,
-  file,
-  ariaLabel,
-  className,
+  src,
+  title,
+  className = "ch-demo",
   children,
 }: {
   film: string;
-  file: string;
-  ariaLabel: string;
-  className: string;
+  src: string;
+  title: string;
+  className?: string;
   children: ReactNode;
 }) {
-  const [playing, setPlaying] = useState(false);
-  const announced = useRef(false);
-  const src = `/videos/${film}/${file}`;
-  const poster = `/videos/${film}/${file.replace(/\.mp4$/, "")}-poster.jpg`;
-
-  if (playing) {
+  const [open, setOpen] = useState(false);
+  if (open)
     return (
-      <div className={className} data-video={film}>
-        <video
-          ref={(element) => element?.focus()}
-          controls
-          playsInline
-          autoPlay
-          muted
-          poster={poster}
-          src={src}
-          aria-label={ariaLabel}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-          onPlay={() => {
-            if (announced.current) return;
-            announced.current = true;
-            window.dispatchEvent(
-              new CustomEvent("pal:video-play", {
-                detail: { film, page: location.pathname },
-              }),
-            );
-          }}
-        />
-      </div>
+      <OpenTile film={film} src={src} title={title} className={className} />
     );
-  }
-
   return (
     <a
       className={className}
       href={src}
       data-video={film}
-      aria-label={ariaLabel}
       onClick={(event) => {
         event.preventDefault();
-        setPlaying(true);
+        setOpen(true);
       }}
     >
       {children}
     </a>
+  );
+}
+
+function OpenTile({
+  film,
+  src,
+  title,
+  className,
+}: {
+  film: string;
+  src: string;
+  title: string;
+  className: string;
+}) {
+  const frame = useFilmPlayEvent(film);
+  useEffect(() => {
+    frame.current?.focus();
+  }, [frame]);
+  return (
+    <div className={`${className} is-film`} data-video={film}>
+      <iframe
+        ref={frame}
+        src={src}
+        title={title}
+        loading="lazy"
+        style={{ width: "100%", aspectRatio: "16/9", border: 0 }}
+      />
+    </div>
   );
 }

@@ -54,6 +54,10 @@ browser-check:
 lighthouse:
     npm run lighthouse
 
+# Re-copy the 9 hero films from docs/concept/demos/ to public/videos/ (byte for byte).
+videos-sync:
+    node scripts/videos-sync.mjs
+
 serve:
     python3 scripts/serve_static.py
 

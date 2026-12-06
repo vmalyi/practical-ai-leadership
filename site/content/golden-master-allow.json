@@ -14,6 +14,32 @@
       "added": "Skip to main content",
       "reason": "The layout adds a skip link as the first element of the body (app/layout.tsx); the designed pages have none.",
       "owner": "P1-WP-06"
+    },
+    {
+      "page": [
+        "application-screening",
+        "candidate-ai-fluency-in-house",
+        "proving-ai-fluency-agencies",
+        "ats-integration-in-house",
+        "recruitment-crm-agencies",
+        "candidate-outreach",
+        "hard-to-fill-roles-in-house",
+        "hard-to-fill-roles-agencies",
+        "team-ai-workflows",
+        "win-clients-agencies",
+        "ai-upskilling-recruiters"
+      ],
+      "op": "delete",
+      "removed": "Watch the demo",
+      "reason": "Video placeholder replaced by the HTML film (P1-WP-05, Viktor 6 Dec)",
+      "owner": "P1-WP-06"
+    },
+    {
+      "page": "home",
+      "op": "delete",
+      "removed": "ClaudeFileEditViewWindowHelpTue 9:41 Screen the 212 new applications for the Senior Data Engineer role and update the ATS. 212 checked. 31 fit the must-haves. 9 duplicates and 14 likely fake CVs are flagged for your review. Each reason is saved in your ATS. Watch: 2 min",
+      "reason": "Video placeholder replaced by the HTML film (P1-WP-05, Viktor 6 Dec)",
+      "owner": "P1-WP-06"
     }
   ]
 }

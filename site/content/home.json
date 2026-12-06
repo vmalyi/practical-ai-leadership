@@ -10,11 +10,7 @@
     "button": "Make AI work for your recruitment team",
     "audience": "For in-house TA teams and agencies. It starts with a short discovery call.",
     "videoAriaLabel": "Play the video: a recruitment team works with AI, 2 minutes",
-    "playLabel": "Watch: 2 min",
-    "video": {
-      "film": "home-film",
-      "file": "home-film.mp4"
-    }
+    "playLabel": "Watch: 2 min"
   },
   "problem": {
     "h2": "Most recruitment teams use AI without structure, know-how or the right tools",
@@ -111,88 +107,56 @@
         "demoLabel": "Demo: sourcing",
         "demoAria": "Play the demo: sourcing",
         "textHtml": "People from your ATS or CRM and the open market, ranked with proof and ready within an hour. It runs on sengi.ai, the sourcing tool we built.",
-        "linksHtml": "<a href=\"/challenges/hard-to-fill-roles/\">For in-house teams →</a><a href=\"/challenges/hard-to-fill-roles-for-agencies/\">For agencies →</a>",
-        "video": {
-          "film": "hard-to-fill-roles",
-          "file": "hard-to-fill-roles.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/hard-to-fill-roles/\">For in-house teams →</a><a href=\"/challenges/hard-to-fill-roles-for-agencies/\">For agencies →</a>"
       },
       {
         "label": "Reach each candidate with a personal message",
         "demoLabel": "Demo: outreach",
         "demoAria": "Play the demo: outreach",
         "textHtml": "Each message is based on the candidate's work and interests and written in your recruiter's own voice, so your team keeps the personal touch while it sends more outreach.",
-        "linksHtml": "<a href=\"/challenges/candidate-outreach/\">For in-house teams and agencies →</a>",
-        "video": {
-          "film": "candidate-outreach",
-          "file": "candidate-outreach.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/candidate-outreach/\">For in-house teams and agencies →</a>"
       },
       {
         "label": "Let only real applicants who fit the role reach your team",
         "demoLabel": "Demo: application screening",
         "demoAria": "Play the demo: application screening",
         "textHtml": "Fake CVs, bot applications and repeat applicants are set aside before your team looks. Unclear cases go to a recruiter with the reason, and every result is saved in your ATS or CRM.",
-        "linksHtml": "<a href=\"/challenges/ai-application-screening/\">For in-house teams and agencies →</a>",
-        "video": {
-          "film": "application-screening",
-          "file": "application-screening.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/ai-application-screening/\">For in-house teams and agencies →</a>"
       },
       {
         "label": "Find out which candidates are proficient with AI",
         "demoLabel": "Demo: AI fluency check",
         "demoAria": "Play the demo: AI fluency check",
         "textHtml": "Candidates complete a real task in their own AI assistant, and you see how they work with AI against what the role expects.",
-        "linksHtml": "<a href=\"/challenges/candidate-ai-fluency-assessment/\">For in-house teams →</a><a href=\"/challenges/proving-ai-fluency-to-clients/\">For agencies →</a>",
-        "video": {
-          "film": "ai-fluency-assessment",
-          "file": "ai-fluency-assessment.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/candidate-ai-fluency-assessment/\">For in-house teams →</a><a href=\"/challenges/proving-ai-fluency-to-clients/\">For agencies →</a>"
       },
       {
         "label": "Find the right people in your ATS or CRM by asking in plain words",
         "demoLabel": "Demo: ATS or CRM search",
         "demoAria": "Play the demo: ATS or CRM search",
         "textHtml": "Ask your AI assistant who in your ATS or CRM fits a role, and see your whole pipeline without a dashboard. You fill roles from people you already know.",
-        "linksHtml": "<a href=\"/challenges/ats-integration-with-ai/\">For in-house teams →</a><a href=\"/challenges/recruitment-crm-and-ai/\">For agencies →</a>",
-        "video": {
-          "film": "ats-and-ai",
-          "file": "ats-and-ai.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/ats-integration-with-ai/\">For in-house teams →</a><a href=\"/challenges/recruitment-crm-and-ai/\">For agencies →</a>"
       },
       {
         "label": "Turn your team's best ways of working into shared AI skills",
         "demoLabel": "Demo: team AI skills",
         "demoAria": "Play the demo: team AI skills",
         "textHtml": "The whole team builds on one repeatable way of working with AI, and every skill run shows the time it saved.",
-        "linksHtml": "<a href=\"/challenges/team-ai-workflows/\">For in-house teams and agencies →</a>",
-        "video": {
-          "film": "team-ai-workflows",
-          "file": "team-ai-workflows.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/team-ai-workflows/\">For in-house teams and agencies →</a>"
       },
       {
         "label": "Get every recruiter using AI well in their daily work",
         "demoLabel": "Demo: AI upskilling",
         "demoAria": "Play the demo: AI upskilling",
         "textHtml": "Each recruiter starts with a free AI fluency check, then learns a system for working with AI, step by step, on their own work.",
-        "linksHtml": "<a href=\"/challenges/ai-training-for-recruiters/\">For in-house teams and agencies →</a>",
-        "video": {
-          "film": "ai-upskilling",
-          "file": "ai-upskilling.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/ai-training-for-recruiters/\">For in-house teams and agencies →</a>"
       },
       {
         "label": "Get more clients who need your expertise and pay full fees",
         "demoLabel": "Demo: winning clients",
         "demoAria": "Play the demo: winning clients",
         "textHtml": "Your team sees which companies have a reason to hire now and contacts the person who owns the hire, opening with that reason.",
-        "linksHtml": "<a href=\"/challenges/win-clients-recruitment-agency/\">For agencies →</a>",
-        "video": {
-          "film": "winning-clients",
-          "file": "winning-clients.mp4"
-        }
+        "linksHtml": "<a href=\"/challenges/win-clients-recruitment-agency/\">For agencies →</a>"
       }
     ]
   },

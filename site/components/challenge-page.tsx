@@ -1,5 +1,5 @@
 // ChallengePageView: the 13 sections of a challenge page, rendered from one content JSON.
-//   <ChallengePageView page={json} shared={shared} booking={{area, url}} video={{film, file}} pageUrl="https://..." />
+//   <ChallengePageView page={json} shared={shared} booking={{area, url}} video={{film, cut, src, title}} pageUrl="https://..." />
 // Server component. Same markup as the designed page; differences: booking links instead of "#", no Resources
 // link, the ask prompt with the final URL, the video slot, the mobile menu, `id="main"` on <main> (skip link target).
 // Fields ending in `Html` are trusted build-time content and go in with dangerouslySetInnerHTML on the
@@ -14,6 +14,7 @@ import { PostCarousel } from "./post-carousel";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { VideoSlot } from "./video-slot";
+import type { FilmRef } from "../lib/films";
 
 const html = (value: string) => ({ __html: value });
 const escapeHtml = (value: string) =>
@@ -79,7 +80,7 @@ export function ChallengePageView({
   page: ChallengePage;
   shared: Shared;
   booking: { area: string; url: string };
-  video: { film: string; file: string };
+  video: FilmRef;
   pageUrl: string;
 }) {
   const C = shared.constants;
@@ -134,13 +135,10 @@ export function ChallengePageView({
             </div>
             <VideoSlot
               film={video.film}
-              file={video.file}
-              ariaLabel={hero.videoAriaLabel}
+              src={video.src}
+              title={video.title}
               className="hero-demo pal-video demo-ph"
-            >
-              <span className="scene-bg"></span>
-              <span className="play">{C.videoPlayLabel}</span>
-            </VideoSlot>
+            />
           </div>
         </section>
 

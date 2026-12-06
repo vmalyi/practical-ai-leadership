@@ -1,0 +1,24 @@
+/* Hero film slots and demo tiles (components/video-slot.tsx, components/video-tile.tsx). Loaded after pal.css. */
+/* The film is an iframe: block, so no inline baseline gap shows under it. */
+.pal-video iframe,
+.ch-demo iframe {
+  display: block;
+}
+/* The slot box: same box as the design's .demo-ph, also on the home hero. */
+.pal-video[data-video] {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+/* The film fills the slot box exactly (no sub-pixel line under it). */
+.pal-video[data-video] iframe {
+  height: 100%;
+}
+/* An opened demo tile gets the film's 16:9 box (the closed tile preview is 16:10), so no bars show. */
+.ch-demo.is-film {
+  aspect-ratio: 16 / 9;
+}
+.ch-demo.is-film iframe {
+  height: 100%;
+}

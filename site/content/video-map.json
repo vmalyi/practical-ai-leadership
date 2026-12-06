@@ -1,47 +1,137 @@
 {
-  "_comment": "Hero film per challenge page (docs/concept/demos/page-map.md). Files are served from public/videos/<film>/<file> once delivered; a poster sits next to it as <file without .mp4>-poster.jpg.",
+  "_comment": "Hero film per page (docs/concept/demos/page-map.md). The films are HTML animations in public/videos/<film>/ (copied by `just videos-sync`); `src` is the iframe address, `cut` is agency, inhouse or one, `title` is the iframe title. Keys: address slug per challenge page, `home` for the home hero, `home-tiles` for the 8 demo tiles in their page order.",
   "ai-application-screening": {
+    "pageId": "application-screening",
     "film": "application-screening",
-    "file": "application-screening.mp4"
+    "cut": "one",
+    "src": "/videos/application-screening/?embed=1",
+    "title": "Demo video: application screening"
   },
   "candidate-ai-fluency-assessment": {
+    "pageId": "candidate-ai-fluency-in-house",
     "film": "ai-fluency-assessment",
-    "file": "ai-fluency-assessment-in-house.mp4"
+    "cut": "inhouse",
+    "src": "/videos/ai-fluency-assessment/?embed=1&v=inhouse",
+    "title": "Demo video: candidate AI fluency check"
   },
   "proving-ai-fluency-to-clients": {
+    "pageId": "proving-ai-fluency-agencies",
     "film": "ai-fluency-assessment",
-    "file": "ai-fluency-assessment.mp4"
+    "cut": "agency",
+    "src": "/videos/ai-fluency-assessment/?embed=1",
+    "title": "Demo video: proving candidates' AI fluency to clients"
   },
   "ats-integration-with-ai": {
+    "pageId": "ats-integration-in-house",
     "film": "ats-and-ai",
-    "file": "ats-and-ai-in-house.mp4"
+    "cut": "inhouse",
+    "src": "/videos/ats-and-ai/?embed=1&v=inhouse",
+    "title": "Demo video: ATS Integration with Claude or ChatGPT for In-House Teams"
   },
   "recruitment-crm-and-ai": {
+    "pageId": "recruitment-crm-agencies",
     "film": "ats-and-ai",
-    "file": "ats-and-ai.mp4"
+    "cut": "agency",
+    "src": "/videos/ats-and-ai/?embed=1",
+    "title": "Demo video: Recruitment CRM and AI"
   },
   "candidate-outreach": {
+    "pageId": "candidate-outreach",
     "film": "candidate-outreach",
-    "file": "candidate-outreach.mp4"
+    "cut": "one",
+    "src": "/videos/candidate-outreach/?embed=1",
+    "title": "Demo video: candidate outreach"
   },
   "hard-to-fill-roles": {
+    "pageId": "hard-to-fill-roles-in-house",
     "film": "hard-to-fill-roles",
-    "file": "hard-to-fill-roles-in-house.mp4"
+    "cut": "inhouse",
+    "src": "/videos/hard-to-fill-roles/?embed=1&v=inhouse",
+    "title": "Demo video: candidate sourcing"
   },
   "hard-to-fill-roles-for-agencies": {
+    "pageId": "hard-to-fill-roles-agencies",
     "film": "hard-to-fill-roles",
-    "file": "hard-to-fill-roles.mp4"
+    "cut": "agency",
+    "src": "/videos/hard-to-fill-roles/?embed=1",
+    "title": "Demo video: candidate sourcing"
   },
   "team-ai-workflows": {
+    "pageId": "team-ai-workflows",
     "film": "team-ai-workflows",
-    "file": "team-ai-workflows.mp4"
+    "cut": "one",
+    "src": "/videos/team-ai-workflows/?embed=1",
+    "title": "Demo video: how your team works with AI"
   },
   "win-clients-recruitment-agency": {
+    "pageId": "win-clients-agencies",
     "film": "winning-clients",
-    "file": "winning-clients.mp4"
+    "cut": "one",
+    "src": "/videos/winning-clients/?embed=1",
+    "title": "Demo video: winning new clients"
   },
   "ai-training-for-recruiters": {
+    "pageId": "ai-upskilling-recruiters",
     "film": "ai-upskilling",
-    "file": "ai-upskilling.mp4"
-  }
+    "cut": "one",
+    "src": "/videos/ai-upskilling/?embed=1",
+    "title": "Demo video: AI upskilling for recruiters"
+  },
+  "home": {
+    "pageId": "home",
+    "film": "home-film",
+    "cut": "one",
+    "src": "/videos/home-film/?embed=1",
+    "title": "Demo video: a recruitment team works with AI, 2 minutes"
+  },
+  "home-tiles": [
+    {
+      "film": "hard-to-fill-roles",
+      "cut": "agency",
+      "src": "/videos/hard-to-fill-roles/?embed=1",
+      "title": "Demo video: sourcing"
+    },
+    {
+      "film": "candidate-outreach",
+      "cut": "agency",
+      "src": "/videos/candidate-outreach/?embed=1",
+      "title": "Demo video: outreach"
+    },
+    {
+      "film": "application-screening",
+      "cut": "agency",
+      "src": "/videos/application-screening/?embed=1",
+      "title": "Demo video: application screening"
+    },
+    {
+      "film": "ai-fluency-assessment",
+      "cut": "agency",
+      "src": "/videos/ai-fluency-assessment/?embed=1",
+      "title": "Demo video: AI fluency check"
+    },
+    {
+      "film": "ats-and-ai",
+      "cut": "agency",
+      "src": "/videos/ats-and-ai/?embed=1",
+      "title": "Demo video: ATS or CRM search"
+    },
+    {
+      "film": "team-ai-workflows",
+      "cut": "agency",
+      "src": "/videos/team-ai-workflows/?embed=1",
+      "title": "Demo video: team AI skills"
+    },
+    {
+      "film": "ai-upskilling",
+      "cut": "agency",
+      "src": "/videos/ai-upskilling/?embed=1",
+      "title": "Demo video: AI upskilling"
+    },
+    {
+      "film": "winning-clients",
+      "cut": "agency",
+      "src": "/videos/winning-clients/?embed=1",
+      "title": "Demo video: winning clients"
+    }
+  ]
 }

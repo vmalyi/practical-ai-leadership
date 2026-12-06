@@ -11,3 +11,5 @@ app/styles/pal.css
 next-env.d.ts
 next-env.d.ts
 cloudflare-deploy
+# The HTML films are byte-for-byte copies of docs/concept/demos (just videos-sync); never reformat.
+public/videos
