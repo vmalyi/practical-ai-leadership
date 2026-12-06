@@ -69,6 +69,13 @@ Template per PAL page: the nine discovery pages copy Discovery Call, "PAL – Ne
 Note: the daily maximum counts per page, so nine discovery pages at 3 each no longer cap all discovery calls at 3 a day.
 Google Calendar has no "duplicate" action for booking pages, so each page is built by hand.
 
+**Viktor's decisions (2026-12-06):**
+- "PAL – Working together" is a **new page**. "sengi.ai: Moving forward together" and its link stay unchanged.
+- Descriptions: each discovery page uses the approved "In a short discovery call, we look at ..." sentence of its
+  challenge page (shared pages 02, 03, 05 use the in-house "your team" wording; 03 says "the ATS or CRM you use").
+  "PAL – Discovery call (general)" uses the home page sentence. "PAL – Next steps": "We agree on the next steps for
+  your team." "PAL – Working together": "Final details on how we work together next."
+
 ---
 
 ## Acceptance Criteria
@@ -77,7 +84,7 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
       video link) are recorded here, and the PAL pages copy them unless Viktor decides otherwise.
 - [ ] All 11 PAL booking pages exist in the practical-ai-leadership workspace calendar with the names above.
 - [ ] Each page's public link opens in a private browser window and shows free times (checked, not booked).
-- [ ] Whether "PAL – Working together" is a new page or the existing `iE16wK6wVCa31GNs9` renamed is Viktor's
+- [x] Whether "PAL – Working together" is a new page or the existing `iE16wK6wVCa31GNs9` renamed is Viktor's
       recorded decision.
 - [ ] `docs/concept/2026-12-07_booking-links.md` maps each page file to its booking URL for P1-WP-06.
 
