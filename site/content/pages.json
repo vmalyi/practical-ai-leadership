@@ -1,0 +1,147 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home",
+      "designFile": "index.html",
+      "address": "/",
+      "breadcrumb": []
+    },
+    {
+      "id": "challenges",
+      "name": "Recruitment challenges (list)",
+      "designFile": "challenges.html",
+      "address": "/challenges/",
+      "breadcrumb": ["Recruitment challenges"]
+    },
+    {
+      "id": "about",
+      "name": "About",
+      "designFile": "about.html",
+      "address": "/about/",
+      "breadcrumb": ["About"]
+    },
+    {
+      "id": "imprint",
+      "name": "Imprint",
+      "designFile": "imprint.html",
+      "address": "/imprint/",
+      "breadcrumb": ["Imprint"]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "designFile": "privacy.html",
+      "address": "/privacy/",
+      "breadcrumb": ["Privacy"]
+    },
+    {
+      "id": "application-screening",
+      "name": "Inbound application screening (in-house and agencies)",
+      "designFile": "01-application-screening.html",
+      "address": "/challenges/ai-application-screening/",
+      "breadcrumb": ["Recruitment challenges", "Inbound application screening"]
+    },
+    {
+      "id": "candidate-ai-fluency-in-house",
+      "name": "Candidate AI fluency assessment (in-house)",
+      "designFile": "02-candidate-ai-fluency-in-house.html",
+      "address": "/challenges/candidate-ai-fluency-assessment/",
+      "breadcrumb": [
+        "Recruitment challenges",
+        "Candidate AI fluency assessment"
+      ]
+    },
+    {
+      "id": "proving-ai-fluency-agencies",
+      "name": "Proving AI fluency to clients (agencies)",
+      "designFile": "02-candidate-ai-fluency-assessment.html",
+      "address": "/challenges/proving-ai-fluency-to-clients/",
+      "breadcrumb": ["Recruitment challenges", "Proving AI fluency to clients"]
+    },
+    {
+      "id": "ats-integration-in-house",
+      "name": "ATS integration with AI (in-house)",
+      "designFile": "03-ats-and-ai-in-house.html",
+      "address": "/challenges/ats-integration-with-ai/",
+      "breadcrumb": ["Recruitment challenges", "ATS integration with AI"]
+    },
+    {
+      "id": "recruitment-crm-agencies",
+      "name": "Recruitment CRM and AI (agencies)",
+      "designFile": "03-ats-and-ai.html",
+      "address": "/challenges/recruitment-crm-and-ai/",
+      "breadcrumb": ["Recruitment challenges", "Recruitment CRM and AI"]
+    },
+    {
+      "id": "candidate-outreach",
+      "name": "Candidate outreach (in-house and agencies)",
+      "designFile": "04-candidate-outreach.html",
+      "address": "/challenges/candidate-outreach/",
+      "breadcrumb": ["Recruitment challenges", "Candidate outreach"]
+    },
+    {
+      "id": "hard-to-fill-roles-in-house",
+      "name": "Hard-to-fill roles (in-house)",
+      "designFile": "05-candidate-sourcing-in-house.html",
+      "address": "/challenges/hard-to-fill-roles/",
+      "breadcrumb": ["Recruitment challenges", "Hard-to-fill roles"]
+    },
+    {
+      "id": "hard-to-fill-roles-agencies",
+      "name": "Hard-to-fill roles (agencies)",
+      "designFile": "05-candidate-sourcing.html",
+      "address": "/challenges/hard-to-fill-roles-for-agencies/",
+      "breadcrumb": ["Recruitment challenges", "Hard-to-fill roles"]
+    },
+    {
+      "id": "team-ai-workflows",
+      "name": "How your team works with AI (in-house and agencies)",
+      "designFile": "06-team-ai-workflows.html",
+      "address": "/challenges/team-ai-workflows/",
+      "breadcrumb": ["Recruitment challenges", "How your team works with AI"]
+    },
+    {
+      "id": "win-clients-agencies",
+      "name": "Winning new clients for recruitment agencies",
+      "designFile": "07-winning-clients-for-agencies.html",
+      "address": "/challenges/win-clients-recruitment-agency/",
+      "breadcrumb": [
+        "Recruitment challenges",
+        "Winning new clients for recruitment agencies"
+      ]
+    },
+    {
+      "id": "ai-upskilling-recruiters",
+      "name": "AI upskilling for your recruiters (in-house and agencies)",
+      "designFile": "08-ai-upskilling-for-recruiters.html",
+      "address": "/challenges/ai-training-for-recruiters/",
+      "breadcrumb": [
+        "Recruitment challenges",
+        "AI upskilling for your recruiters"
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "from": "/en/",
+      "to": "/",
+      "status": 301
+    },
+    {
+      "from": "/de/",
+      "to": "/",
+      "status": 301
+    },
+    {
+      "from": "/en/imprint/",
+      "to": "/imprint/",
+      "status": 301
+    },
+    {
+      "from": "/de/imprint/",
+      "to": "/imprint/",
+      "status": 301
+    }
+  ]
+}

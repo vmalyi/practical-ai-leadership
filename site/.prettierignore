@@ -1,0 +1,12 @@
+.next
+out
+node_modules
+test-results
+playwright-report
+package-lock.json
+# Verbatim copies of the approved design CSS (only the font urls differ); never reformat.
+app/styles/site.css
+app/styles/site2.css
+app/styles/pal.css
+next-env.d.ts
+next-env.d.ts

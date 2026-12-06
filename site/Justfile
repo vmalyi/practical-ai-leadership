@@ -1,0 +1,48 @@
+set shell := ["/bin/sh", "-eu", "-c"]
+
+dev-ready:
+    npm ci
+    npx playwright install chrome
+    npx playwright install webkit
+
+fmt:
+    npm run fmt
+
+fmt-check:
+    npm run fmt-check
+
+lint:
+    npm run lint
+
+typecheck:
+    npm run typecheck
+
+test:
+    npm test
+
+audit:
+    npm audit --omit=dev
+    node scripts/audit_dev_exceptions.mjs
+
+build:
+    npm run build
+
+verify:
+    python3 scripts/verify_site.py
+
+route-check:
+    python3 scripts/verify_routes.py
+
+check-fast: fmt-check lint typecheck
+
+# build runs before test: the tests and the checks read out/ (the checks read out/, so a fresh worktree needs the build first).
+check: check-fast build test audit verify route-check lighthouse
+
+browser-check:
+    npm run browser-check
+
+lighthouse:
+    npm run lighthouse
+
+serve:
+    python3 scripts/serve_static.py
