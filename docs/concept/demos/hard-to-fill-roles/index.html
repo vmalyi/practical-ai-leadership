@@ -42,7 +42,7 @@ body.rec #view{inset:0}
 #side .nt{left:28px;top:30px;font-size:22px;font-weight:700;color:var(--mut)}
 #side .ni{left:28px;font-size:21px;color:var(--mut)}
 /* user turn: file tile above the bubble, both right-aligned, as Claude shows them */
-.ublk{left:330px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk{left:385px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .ublk>*{position:static!important}
 .ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
 .ftile>*{position:static!important}
@@ -53,19 +53,19 @@ body.rec #view{inset:0}
 .wb>:not(.wbar){margin-top:46px}
 .bub{max-width:900px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
 .bub span,.bub i,.bub br,#pt{position:static}
-.pill{left:330px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
 .pill *{position:static}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
 .pill.done .spin{border-color:var(--pb);background:var(--pb)}
-.txt{left:330px;width:1100px;font-size:29px;line-height:1.35}
-.card{left:330px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.txt{left:385px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:385px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
 .card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
 .row{left:0;width:1100px;height:50px;background:transparent;border-top:1px solid var(--line)}
 .row .lb{left:28px;top:11px;font-size:26px}
 .tag{top:9px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
 .tag.on{background:var(--tint);color:var(--pp)}
 .tag.ask{background:var(--ink);color:#fff}
-#prompt{left:330px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
+#prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
 #pfile{left:16px;top:14px}
 #ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
@@ -344,7 +344,7 @@ const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)
 const CHIPPOS = [[180,170,-4],[1300,150,3],[120,760,3],[1250,780,-3],[640,900,1]];
 const SENDS = [5.6, 11.6, 18.2];
 /* cursor: arrival points in story time; it travels at one speed in real time */
-const CUR = [[3.4,1200,720],[5.6,1552,944],[8.0,1150,640],[11.6,1552,944],[14.6,1020,716],[18.2,1552,944],[19.4,1450,760],[27.8,1250,860],[28.7,475,583],[29.8,475,647]];
+const CUR = [[3.4,1255,720],[5.6,1607,944],[8.0,1205,640],[11.6,1607,944],[14.6,1075,716],[18.2,1607,944],[19.4,1450,760],[27.8,1250,860],[28.7,475,583],[29.8,475,647]];
 function inv(o) {
   let to = 0, tn = 0;
   for (const [h, d] of HOLDS) {
@@ -380,7 +380,7 @@ function render(t, T) {
     const a = 0.6 + i * 0.22, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 2.3 + i * 0.05, 3.1 + i * 0.05));
     const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
     const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
-    st(c, {x: lerp(hx, 510, f), y: lerp(hy, 824, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 2.9 + i * 0.05, 3.1 + i * 0.05)), b: (1 - k) * 16});
+    st(c, {x: lerp(hx, 565, f), y: lerp(hy, 824, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 2.9 + i * 0.05, 3.1 + i * 0.05)), b: (1 - k) * 16});
   });
 
   /* desk + window */
