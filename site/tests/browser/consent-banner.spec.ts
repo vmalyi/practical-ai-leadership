@@ -1,7 +1,14 @@
-import { expect, test } from "./live-target";
+import { analyticsOff, expect, test } from "./live-target";
 
 // Banner and footer control of an analytics build. Builds nothing itself: it runs only when the served build has the
 // banner (see `just analytics-browser-check`); on the normal build it skips with a reason.
+
+test.beforeEach(() => {
+  test.skip(
+    analyticsOff !== null,
+    `analytics off on this target: ${analyticsOff}`,
+  );
+});
 
 async function bannerOrSkip(page: import("@playwright/test").Page) {
   await page.goto("/");

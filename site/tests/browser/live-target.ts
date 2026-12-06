@@ -48,8 +48,11 @@ export function liveTarget(env: NodeJS.ProcessEnv = process.env): Live | null {
 
 // The analytics specs read NEXT_PUBLIC_PAL_* from the test process. For a Stage or production run they come from
 // analytics/posthog-projects.json (the lookup ops/scripts/build_environment.sh uses). A missing value throws when the
-// config loads, so a live run can never pass by skipping the analytics specs.
-function applyAnalyticsEnv(target: Live): void {
+// config loads, so a live run can never pass by skipping the analytics specs. One exception: a project entry with a
+// null token AND a non-empty string "analytics_off" (production until 2026-12-08) means analytics are off on purpose.
+// Then no token or host variable is set, the function returns the reason, the analytics specs skip with it, and
+// analytics-off.spec.ts checks the off state. Every other missing value still throws.
+function applyAnalyticsEnv(target: Live): string | null {
   const { host, ui_host, projects } = JSON.parse(
     readFileSync(
       new URL("../../analytics/posthog-projects.json", import.meta.url),
@@ -58,9 +61,24 @@ function applyAnalyticsEnv(target: Live): void {
   ) as {
     host?: string;
     ui_host?: string;
-    projects: { deployment: string; token: string | null }[];
+    projects: {
+      deployment: string;
+      token: string | null;
+      analytics_off?: unknown;
+    }[];
   };
-  const token = projects.find((p) => p.deployment === target.kind)?.token;
+  const entry = projects.find((p) => p.deployment === target.kind);
+  const token = entry?.token;
+  if (
+    entry &&
+    !token &&
+    typeof entry.analytics_off === "string" &&
+    entry.analytics_off !== ""
+  ) {
+    process.env.NEXT_PUBLIC_PAL_DEPLOYMENT = target.kind;
+    process.env.NEXT_PUBLIC_PAL_SITE_ORIGIN = target.origin;
+    return entry.analytics_off;
+  }
   if (!token || !host || !ui_host)
     throw new Error(
       `No analytics values for ${target.kind} in analytics/posthog-projects.json (token, host, ui_host): a live run must not skip the analytics specs`,
@@ -70,10 +88,13 @@ function applyAnalyticsEnv(target: Live): void {
   process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN = token;
   process.env.NEXT_PUBLIC_PAL_POSTHOG_HOST = host;
   process.env.NEXT_PUBLIC_PAL_POSTHOG_UI_HOST = ui_host;
+  return null;
 }
 
 export const live = liveTarget();
-if (live && live.kind !== "loopback") applyAnalyticsEnv(live);
+/** The reason analytics are off on this target (production until 2026-12-08), or null when they are on or the run is local. */
+export const analyticsOff: string | null =
+  live && live.kind !== "loopback" ? applyAnalyticsEnv(live) : null;
 /** True when the suite runs against a real Stage or production host (not loopback). */
 export const liveRemote = live !== null && live.kind !== "loopback";
 

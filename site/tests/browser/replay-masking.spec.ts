@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { type Page } from "@playwright/test";
-import { expect, liveRemote, test } from "./live-target";
+import { analyticsOff, expect, liveRemote, test } from "./live-target";
 
 // Session replay proof on the legal pages: after Accept, the replay stream that posthog-js sends must not contain the
 // three personal values of the imprint (street line, email address, W-IdNr). Replay requests (path /s/ on the PostHog
@@ -135,6 +135,13 @@ function isPostHog(url: string): boolean {
   const host = new URL(url).hostname;
   return host === CONFIGURED_HOST || host.endsWith(".posthog.com");
 }
+
+test.beforeEach(() => {
+  test.skip(
+    analyticsOff !== null,
+    `analytics off on this target: ${analyticsOff}`,
+  );
+});
 
 async function banner(page: Page) {
   test.skip(

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { type Page, type Request } from "@playwright/test";
-import { expect, live, liveRemote, test } from "./live-target";
+import { analyticsOff, expect, live, liveRemote, test } from "./live-target";
 
 // Consent proof on every page: a request log, not a PostHog receipt. PostHog requests are answered here with a local
 // 200, so this test never sends real data. It needs a build with analytics on (NEXT_PUBLIC_PAL_DEPLOYMENT=local, a
@@ -79,6 +79,13 @@ async function watch(page: Page): Promise<Request[]> {
   });
   return seen;
 }
+
+test.beforeEach(() => {
+  test.skip(
+    analyticsOff !== null,
+    `analytics off on this target: ${analyticsOff}`,
+  );
+});
 
 async function banner(page: Page) {
   // The banner is lazy-loaded after hydration. With the analytics variables set for this run it must appear; without
