@@ -229,7 +229,7 @@ main section:not(.hero):not(.final):not(.home-faq) h2{max-width:34ch!important}
 .stack-box span{color:var(--pal-ink-soft);font-size:15px}
 .stack-box.main{background:var(--tint);border-color:#cdd8ff}
 .stack-box ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.stack-box li{background:#fff;border:1px solid #cdd8ff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--pb-press)}
+.stack-box li{background:#fff;border:1px solid #cdd8ff;border-radius:14px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--pb-press)}
 .stack-arrow{font-size:24px;color:var(--pb)}
 .stack-note{margin:16px 0 0;color:var(--pal-ink-soft)}
 .steps.who h3{font-size:16px!important;color:var(--pb-press)}
