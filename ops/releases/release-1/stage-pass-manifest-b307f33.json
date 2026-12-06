@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "b307f331be841cbd2a94556333d9f53a09895d4d",
+  "created_at": "2026-12-06T21:30:38.805Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/deployment-attempts/staging/20261206T211718Z-79255/release-attempt.json",
+    "sha256": "de4d5fd40c1ad479a64242c209175701f57cf538d7d84a7351ed597f373a30f1"
+  },
+  "checks": [
+    {
+      "id": "stage-command-checks-10-of-10",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/staging-verification/20261206T211718Z-79255/command-draft-20261206T211744Z.json",
+        "sha256": "a26bcbfda084b5d5ddd9243da4778b06f3cc414c8331eab21336e8d23aab4810"
+      }
+    },
+    {
+      "id": "stage-playwright-chrome-all-but-analytics-event-bodies",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/release-1/stage-round-2/playwright-chrome.txt",
+        "sha256": "5d5363866bc797c1e33905018bcbcd88a94ca0d1002e454aa18f5c1eea150a2e"
+      }
+    },
+    {
+      "id": "stage-playwright-webkit-all-but-analytics-event-bodies",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/release-1/stage-round-2/playwright-webkit.txt",
+        "sha256": "15591065f6be73aff036d0f692c12b287cf51021a3a0639ccf965d168909ba81"
+      }
+    },
+    {
+      "id": "stage-playwright-iphone-all-but-analytics-event-bodies",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/release-1/stage-round-2/playwright-iphone.txt",
+        "sha256": "58fecdd1820b13b4b61d2d64a8bce9ea76a390ca0a5e0be272d4d7969b543d84"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "attempt_id": "20261206T215127Z-6116",
+  "environment": "production",
+  "commit": "b307f331be841cbd2a94556333d9f53a09895d4d",
+  "started_at": "2026-12-06T21:51:27.356Z",
+  "verification_complete": false,
+  "identity_status": "PENDING_CLOUDFLARE_READ",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/production/20261206T215127Z-6116/preflight.json",
+    "sha256": "c69c4e5266de4f759af526d2abeaa5d604c7b95c8d61d0919483ebcd3ebc6b1f"
+  },
+  "components": {
+    "site": {
+      "status": "pending",
+      "worker": "pal-site-production",
+      "version_id": "pending",
+      "deployment_id": "pending",
+      "log_path": "pending",
+      "log_sha256": "pending",
+      "error": "pending"
+    }
+  }
+}

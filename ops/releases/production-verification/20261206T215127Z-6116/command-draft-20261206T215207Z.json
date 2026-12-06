@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "kind": "command_draft",
+  "environment": "production",
+  "commit": "b307f331be841cbd2a94556333d9f53a09895d4d",
+  "attempt_id": "20261206T215127Z-6116",
+  "attempt_record": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/deployment-attempts/production/20261206T215127Z-6116/release-attempt.json",
+    "sha256": "cf93acfbf2abb0900bcb9cbf3528ea2b5999a747fe08274898aa45ff61cf9b5b"
+  },
+  "stage_pass": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/release-1/stage-pass-manifest-b307f33.json",
+    "sha256": "bd60226e33e49642c7004e50a9b7661a15de4ce76110070114d985618f617c8c"
+  },
+  "base_url": "https://practical-ai-leadership.com",
+  "generated_at": "2026-12-06T21:52:07.628Z",
+  "page_count": 16,
+  "checks": [
+    {
+      "id": "pages-200-html",
+      "status": "FAIL",
+      "observations": [
+        "/challenges/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/about/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/imprint/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/privacy/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/ai-application-screening/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/candidate-ai-fluency-assessment/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/proving-ai-fluency-to-clients/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/ats-integration-with-ai/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/recruitment-crm-and-ai/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/candidate-outreach/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/hard-to-fill-roles/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/hard-to-fill-roles-for-agencies/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/team-ai-workflows/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/win-clients-recruitment-agency/: status 404, content-type \"text/html; charset=utf-8\"",
+        "/challenges/ai-training-for-recruiters/: status 404, content-type \"text/html; charset=utf-8\""
+      ]
+    },
+    {
+      "id": "missing-path-404",
+      "status": "PASS",
+      "observations": [
+        "/no-such-page-mxcdmz40/: 404"
+      ]
+    },
+    {
+      "id": "redirects-301",
+      "status": "FAIL",
+      "observations": [
+        "/en/: status 200, location \"\", expected 301 to /",
+        "/en: status 301, location \"https://practical-ai-leadership.com/en/\", expected 301 to /",
+        "/de/: status 200, location \"\", expected 301 to /",
+        "/de: status 301, location \"https://practical-ai-leadership.com/de/\", expected 301 to /",
+        "/en/imprint/: status 200, location \"\", expected 301 to /imprint/",
+        "/en/imprint: status 301, location \"https://practical-ai-leadership.com/en/imprint/\", expected 301 to /imprint/",
+        "/de/imprint/: status 200, location \"\", expected 301 to /imprint/",
+        "/de/imprint: status 301, location \"https://practical-ai-leadership.com/de/imprint/\", expected 301 to /imprint/"
+      ]
+    },
+    {
+      "id": "home-200-new-h1",
+      "status": "FAIL",
+      "observations": [
+        "/: h1 is [], expected one h1 \"Better hires and less manual work, with AI that fits how your recruitment team works.\""
+      ]
+    },
+    {
+      "id": "no-hash-links",
+      "status": "PASS",
+      "observations": [
+        "no href=\"#\" on 16 pages"
+      ]
+    },
+    {
+      "id": "canonical-and-sitemap",
+      "status": "FAIL",
+      "observations": [
+        "/: canonical is [], expected https://practical-ai-leadership.com/",
+        "/challenges/: canonical is [], expected https://practical-ai-leadership.com/challenges/",
+        "/about/: canonical is [], expected https://practical-ai-leadership.com/about/",
+        "/imprint/: canonical is [], expected https://practical-ai-leadership.com/imprint/",
+        "/privacy/: canonical is [], expected https://practical-ai-leadership.com/privacy/",
+        "/challenges/ai-application-screening/: canonical is [], expected https://practical-ai-leadership.com/challenges/ai-application-screening/",
+        "/challenges/candidate-ai-fluency-assessment/: canonical is [], expected https://practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/",
+        "/challenges/proving-ai-fluency-to-clients/: canonical is [], expected https://practical-ai-leadership.com/challenges/proving-ai-fluency-to-clients/",
+        "/challenges/ats-integration-with-ai/: canonical is [], expected https://practical-ai-leadership.com/challenges/ats-integration-with-ai/",
+        "/challenges/recruitment-crm-and-ai/: canonical is [], expected https://practical-ai-leadership.com/challenges/recruitment-crm-and-ai/",
+        "/challenges/candidate-outreach/: canonical is [], expected https://practical-ai-leadership.com/challenges/candidate-outreach/",
+        "/challenges/hard-to-fill-roles/: canonical is [], expected https://practical-ai-leadership.com/challenges/hard-to-fill-roles/",
+        "/challenges/hard-to-fill-roles-for-agencies/: canonical is [], expected https://practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/",
+        "/challenges/team-ai-workflows/: canonical is [], expected https://practical-ai-leadership.com/challenges/team-ai-workflows/",
+        "/challenges/win-clients-recruitment-agency/: canonical is [], expected https://practical-ai-leadership.com/challenges/win-clients-recruitment-agency/",
+        "/challenges/ai-training-for-recruiters/: canonical is [], expected https://practical-ai-leadership.com/challenges/ai-training-for-recruiters/",
+        "sitemap lacks https://practical-ai-leadership.com/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/",
+        "sitemap lacks https://practical-ai-leadership.com/about/",
+        "sitemap lacks https://practical-ai-leadership.com/imprint/",
+        "sitemap lacks https://practical-ai-leadership.com/privacy/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/ai-application-screening/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/proving-ai-fluency-to-clients/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/ats-integration-with-ai/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/recruitment-crm-and-ai/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/candidate-outreach/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/hard-to-fill-roles/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/team-ai-workflows/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/win-clients-recruitment-agency/",
+        "sitemap lacks https://practical-ai-leadership.com/challenges/ai-training-for-recruiters/",
+        "sitemap lists unknown address https://practical-ai-leadership.com/en/",
+        "sitemap lists unknown address https://practical-ai-leadership.com/de/",
+        "sitemap lists unknown address https://practical-ai-leadership.com/en/imprint/",
+        "sitemap lists unknown address https://practical-ai-leadership.com/de/imprint/"
+      ]
+    },
+    {
+      "id": "seo-files-200",
+      "status": "FAIL",
+      "observations": [
+        "/llms.txt: status 404",
+        "/e7979171cbd747e0ccc3f616f9c081a4.txt: status 404"
+      ]
+    },
+    {
+      "id": "structured-data",
+      "status": "FAIL",
+      "observations": [
+        "/: expected 1 FAQPage, found 0",
+        "/challenges/: expected 1 BreadcrumbList, found 0",
+        "/about/: expected 1 BreadcrumbList, found 0",
+        "/imprint/: expected 1 BreadcrumbList, found 0",
+        "/privacy/: expected 1 BreadcrumbList, found 0",
+        "/challenges/ai-application-screening/: expected 1 FAQPage, found 0",
+        "/challenges/ai-application-screening/: expected 1 BreadcrumbList, found 0",
+        "/challenges/candidate-ai-fluency-assessment/: expected 1 FAQPage, found 0",
+        "/challenges/candidate-ai-fluency-assessment/: expected 1 BreadcrumbList, found 0",
+        "/challenges/proving-ai-fluency-to-clients/: expected 1 FAQPage, found 0",
+        "/challenges/proving-ai-fluency-to-clients/: expected 1 BreadcrumbList, found 0",
+        "/challenges/ats-integration-with-ai/: expected 1 FAQPage, found 0",
+        "/challenges/ats-integration-with-ai/: expected 1 BreadcrumbList, found 0",
+        "/challenges/recruitment-crm-and-ai/: expected 1 FAQPage, found 0",
+        "/challenges/recruitment-crm-and-ai/: expected 1 BreadcrumbList, found 0",
+        "/challenges/candidate-outreach/: expected 1 FAQPage, found 0",
+        "/challenges/candidate-outreach/: expected 1 BreadcrumbList, found 0",
+        "/challenges/hard-to-fill-roles/: expected 1 FAQPage, found 0",
+        "/challenges/hard-to-fill-roles/: expected 1 BreadcrumbList, found 0",
+        "/challenges/hard-to-fill-roles-for-agencies/: expected 1 FAQPage, found 0",
+        "/challenges/hard-to-fill-roles-for-agencies/: expected 1 BreadcrumbList, found 0",
+        "/challenges/team-ai-workflows/: expected 1 FAQPage, found 0",
+        "/challenges/team-ai-workflows/: expected 1 BreadcrumbList, found 0",
+        "/challenges/win-clients-recruitment-agency/: expected 1 FAQPage, found 0",
+        "/challenges/win-clients-recruitment-agency/: expected 1 BreadcrumbList, found 0",
+        "/challenges/ai-training-for-recruiters/: expected 1 FAQPage, found 0",
+        "/challenges/ai-training-for-recruiters/: expected 1 BreadcrumbList, found 0"
+      ]
+    },
+    {
+      "id": "indexing-header",
+      "status": "PASS",
+      "observations": [
+        "no noindex on any of 16 pages; robots.txt allows crawling and names the sitemap"
+      ]
+    },
+    {
+      "id": "cloudflare-headers",
+      "status": "FAIL",
+      "observations": [
+        "server header is \"GitHub.com\", expected cloudflare",
+        "cf-ray header is missing"
+      ]
+    }
+  ],
+  "verdict": "FAIL"
+}

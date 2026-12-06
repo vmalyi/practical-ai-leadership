@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "kind": "command_draft",
+  "environment": "production",
+  "commit": "b307f331be841cbd2a94556333d9f53a09895d4d",
+  "attempt_id": "20261206T215127Z-6116",
+  "attempt_record": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/deployment-attempts/production/20261206T215127Z-6116/release-attempt.json",
+    "sha256": "cf93acfbf2abb0900bcb9cbf3528ea2b5999a747fe08274898aa45ff61cf9b5b"
+  },
+  "stage_pass": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-1/ops/releases/release-1/stage-pass-manifest-b307f33.json",
+    "sha256": "bd60226e33e49642c7004e50a9b7661a15de4ce76110070114d985618f617c8c"
+  },
+  "base_url": "https://practical-ai-leadership.com",
+  "generated_at": "2026-12-06T21:53:13.211Z",
+  "page_count": 16,
+  "checks": [
+    {
+      "id": "pages-200-html",
+      "status": "PASS",
+      "observations": [
+        "16 addresses answer 200 text/html",
+        "/: 200 text/html",
+        "/challenges/: 200 text/html",
+        "/about/: 200 text/html",
+        "/imprint/: 200 text/html",
+        "/privacy/: 200 text/html",
+        "/challenges/ai-application-screening/: 200 text/html",
+        "/challenges/candidate-ai-fluency-assessment/: 200 text/html",
+        "/challenges/proving-ai-fluency-to-clients/: 200 text/html",
+        "/challenges/ats-integration-with-ai/: 200 text/html",
+        "/challenges/recruitment-crm-and-ai/: 200 text/html",
+        "/challenges/candidate-outreach/: 200 text/html",
+        "/challenges/hard-to-fill-roles/: 200 text/html",
+        "/challenges/hard-to-fill-roles-for-agencies/: 200 text/html",
+        "/challenges/team-ai-workflows/: 200 text/html",
+        "/challenges/win-clients-recruitment-agency/: 200 text/html",
+        "/challenges/ai-training-for-recruiters/: 200 text/html"
+      ]
+    },
+    {
+      "id": "missing-path-404",
+      "status": "PASS",
+      "observations": [
+        "/no-such-page-mxcdog2g/: 404"
+      ]
+    },
+    {
+      "id": "redirects-301",
+      "status": "PASS",
+      "observations": [
+        "/en/ -> 301 /",
+        "/en -> 301 /",
+        "/de/ -> 301 /",
+        "/de -> 301 /",
+        "/en/imprint/ -> 301 /imprint/",
+        "/en/imprint -> 301 /imprint/",
+        "/de/imprint/ -> 301 /imprint/",
+        "/de/imprint -> 301 /imprint/"
+      ]
+    },
+    {
+      "id": "home-200-new-h1",
+      "status": "PASS",
+      "observations": [
+        "/: 200 with h1 \"Better hires and less manual work, with AI that fits how your recruitment team works.\""
+      ]
+    },
+    {
+      "id": "no-hash-links",
+      "status": "PASS",
+      "observations": [
+        "no href=\"#\" on 16 pages"
+      ]
+    },
+    {
+      "id": "canonical-and-sitemap",
+      "status": "PASS",
+      "observations": [
+        "16 canonical URLs equal their production URL and sit in the sitemap"
+      ]
+    },
+    {
+      "id": "seo-files-200",
+      "status": "PASS",
+      "observations": [
+        "/robots.txt: 200",
+        "/sitemap.xml: 200",
+        "/llms.txt: 200",
+        "/e7979171cbd747e0ccc3f616f9c081a4.txt: 200"
+      ]
+    },
+    {
+      "id": "structured-data",
+      "status": "PASS",
+      "observations": [
+        "FAQPage on 12 pages (home and the challenge pages), BreadcrumbList on 15 pages, each equal to the visible text"
+      ]
+    },
+    {
+      "id": "indexing-header",
+      "status": "PASS",
+      "observations": [
+        "no noindex on any of 16 pages; robots.txt allows crawling and names the sitemap"
+      ]
+    },
+    {
+      "id": "cloudflare-headers",
+      "status": "PASS",
+      "observations": [
+        "/: server cloudflare, cf-ray a65e85aa89517175-DUS"
+      ]
+    }
+  ],
+  "verdict": "AWAITING_MANUAL_EVIDENCE"
+}

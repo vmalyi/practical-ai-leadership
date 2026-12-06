@@ -184,3 +184,51 @@ Declared to the Sengi session coordinator for 21:15 UTC; run 2026-12-06 21:15:04
 ("service token") and the Access application `pal-site-staging` (`f9936d89`). Service token kept, unused. Read-back
 21:15:31 UTC: `https://staging.practical-ai-leadership.com/` answers 200 without login, `x-robots-tag: noindex, nofollow`,
 `server: cloudflare`.
+
+## Stage round 2 (release SHA b307f331be841cbd2a94556333d9f53a09895d4d)
+
+- Deployed to Stage 2026-12-06 21:17:36 UTC, Worker `pal-site-staging` version `f45587cd-0b89-4317-a430-f1275790e1bf`,
+  attempt `ops/releases/deployment-attempts/staging/20261206T211718Z-79255/`; evidence in `stage-round-2/`.
+- Command checks without any Access token: 10 of 10 PASS (draft in `ops/releases/staging-verification/20261206T211718Z-79255/`).
+- Playwright, `--workers=2`, one project at a time: chrome 199 passed, 1 failed; webkit 135 passed, 1 failed, 64
+  skipped by design; iphone 116 passed, 1 failed, 83 skipped by design (`stage-round-2/playwright-<project>.txt`).
+- The one failure in each project: consent.spec "event bodies carry only the allowed properties: /": no
+  `booking_link_opened` captured after a booking click on Stage. Re-run alone fails; the round 1 version of the test
+  fails too; no analytics code changed since round 1. Consent (no request before a choice, Reject, withdrawal,
+  internal marker), booking links, redirects, the network-log privacy test and replay masking all pass.
+- Coordinator decision A (2026-12-06 about 21:40 UTC, under Viktor's "Ship if minor" rule): go to production tonight,
+  because production loads no PostHog script, so the booking-click event cannot fail there. Must pass in the
+  8 December analytics-on round (scope of the 8 December Todoist task), together with the iPhone cookie fix.
+- Stage PASS manifest: `ops/releases/release-1/stage-pass-manifest-b307f33.json`, SHA-256
+  `bd60226e33e49642c7004e50a9b7661a15de4ce76110070114d985618f617c8c`; its check IDs name the excluded test.
+
+## Production (release SHA b307f331be841cbd2a94556333d9f53a09895d4d)
+
+- Go: Viktor's written go and overnight answers in `ops/releases/gates-production/founder-stage-check.txt`; Stage
+  binding: the Stage PASS manifest above.
+- Preflight 2026-12-06 21:50:31 UTC (`production/production-preflight-20261206T215031Z*.json`): 8 DNS records, 3 of
+  them mail, no Worker, no Custom Domain. A first run at 21:50:12 UTC stopped before any change (the Cloudflare CLI
+  asked for `--force` on the delete); its preflight is kept.
+- DNS: deleted the 3 GitHub Pages A records `789ab80022c4f533d8884592451ed5ef`, `2105fbb82135c88e388b4aa24d9a02e7`,
+  `c63b49cb7425c60d4a6fa1179c59c909` at 21:50:35-39 UTC. Rollback: recreate A `@` to the GitHub Pages addresses in
+  the preflight DNS file, then detach the apex Custom Domain.
+- Deployed 21:51:44 UTC, Worker `pal-site-production` version `5d84dab3-3fa1-4bc2-826f-39f3f21ff729`, attempt
+  `ops/releases/deployment-attempts/production/20261206T215127Z-6116/`. Post-deploy snapshot 21:51:47 UTC: 6 DNS
+  records, the 3 mail records byte-identical.
+- Command checks: 10 of 10 PASS at 21:53 UTC (`ops/releases/production-verification/20261206T215127Z-6116/command-draft-20261206T215313Z.json`).
+  The two earlier drafts (21:51:54 and 21:52:07 UTC) failed because this Mac's DNS cache still pointed to GitHub
+  Pages; kept as records.
+- www: deleted CNAME `4871eb2a` (www to vmalyi.github.io) at 21:53:29 UTC; created CNAME `6027578bf1a161f6cf725cdc442c7e68`
+  www to the apex, proxied, at 21:53:33 UTC. www answers 301 to the apex with path and query kept. Rollback: delete
+  that CNAME, recreate www CNAME to vmalyi.github.io.
+- GitHub Pages switched off for `vmalyi/practical-ai-leadership` at 21:53:45 UTC (the Pages API answers 404).
+- IndexNow: HTTP 202 for 16 URLs at 21:53:49 UTC.
+- All Cloudflare writes were declared to the Sengi session coordinator first; the mail session got the read-back
+  signal for SPF and DKIM.
+- Playwright on production, `--workers=2`, one project at a time (`production/playwright-<project>.txt`): chrome 112
+  passed, 0 failed, 90 skipped; webkit 112 passed, 0 failed, 90 skipped; iphone 93 passed, 0 failed, 109 skipped.
+  The analytics specs skip with the reason from `analytics/posthog-projects.json`; the new `analytics-off.spec.ts`
+  passes on every project (no PostHog request, no banner, no `window.posthog`, no cookies on `/` and `/imprint/`).
+- Open for the 8 December analytics-on round: the PostHog project for production, the analytics specs on production,
+  the Stage `booking_link_opened` failure, the iPhone cookie fix, and the finalized evidence manifest
+  (`release-evidence.mjs finalize`; its analytics checks cannot close while analytics are off).

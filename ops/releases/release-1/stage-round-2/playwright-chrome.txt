@@ -1,0 +1,6 @@
+Stage round 2, SHA b307f33, version f45587cd, project chrome, --workers=2, no Access token, 2026-12-06 ~21:18-21:27Z
+  1 failed
+  199 passed (4.6m)
+✘   48 [chrome] › tests/browser/consent.spec.ts:251:1 › event bodies carry only the allowed properties: / (16.0s)
+Only failure: consent.spec 'event bodies carry only the allowed properties: /' (no booking_link_opened captured on Stage). Re-run alone: fails; the round-1 version of the test fails too. Coordinator decision A (2026-12-06 ~21:40Z, under Viktor's 'Ship if minor' rule): production goes live tonight because production loads no PostHog script; must pass in the 8 Dec analytics-on round.
+raw log sha256: d3b15b352e2e3364854181f1104cd66cafd62eeaba1f66fed83c5d923becbb62 (outside the repo: /private/tmp/claude-501/s/518173617825/scratchpad/stage-r2-pw-chrome.log)
