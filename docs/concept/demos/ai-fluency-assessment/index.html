@@ -32,9 +32,8 @@ body.rec #view{inset:0}
 .chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
 #menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
 #menu span,#menu b{position:static}
-#menu .clock{margin-left:auto}
 #win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
-#p1,#p2,#p3{left:0;top:0;width:1600px;height:920px}
+#p1,#p2,#p3,#p4{left:0;top:0;width:1600px;height:920px}
 #bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
 #bar i{top:18px;width:16px;height:16px;border-radius:50%}
 #bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
@@ -69,13 +68,12 @@ body.rec #view{inset:0}
 #pfile{left:16px;top:14px;display:flex;gap:10px}
 #pfile>*,.frow>*{position:static!important}
 .frow{display:flex;gap:10px}
-#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
+#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:normal}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
 #caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
-/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; model picker to its left */
+/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; no model picker */
 #send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb);transition:none}
 #send svg{left:10px;top:10px;width:20px;height:20px}
-#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
 .sh{left:28px;font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
 /* task card */
 #task .tq{left:28px;right:28px;top:64px;font-size:30px;font-weight:700;line-height:1.3}
@@ -94,16 +92,15 @@ body.rec #view{inset:0}
 .vd.w{background:#fff;color:var(--mut);border:2px solid var(--line);padding:3px 14px;display:flex;gap:10px;align-items:center}
 .vd.w>*{position:static!important}
 .vd.w .spin{width:18px;height:18px}
-#saved{left:28px;font-size:23px;color:var(--pp);font-weight:600}
 /* candidate sessions: a neutral chat window, no brand */
 #flow{left:0;top:0;width:1920px;height:1080px}
 #rib{left:0;top:0;width:1920px;height:1080px}
 #tchip{left:0;top:78px;padding:18px 34px;border-radius:999px;background:var(--pb);color:#fff;font-size:32px;font-weight:700;box-shadow:0 12px 30px rgba(47,91,255,.25);white-space:nowrap}
-.sw{top:250px;width:840px;height:660px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
+.sw{top:250px;width:840px;height:720px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
 .sw .wbar b{font-size:24px;top:9px;color:var(--ink)}
 .sw .sbody{left:32px;right:32px;top:78px;display:flex;flex-direction:column;gap:18px}
 .sw .sbody>*{position:static!important}
-.sb{align-self:flex-end;max-width:640px;padding:16px 22px;border-radius:18px;background:var(--grey);font-size:24px;line-height:1.35}
+.sb{align-self:flex-end;max-width:700px;padding:16px 22px;border-radius:18px;background:var(--grey);font-size:29px;line-height:1.35}
 .sa{align-self:flex-start;max-width:700px;font-size:24px;line-height:1.4;color:#2A3346}
 .sp{align-self:flex-start;display:flex;gap:10px;align-items:center;padding:8px 18px 8px 12px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:21px;font-weight:600;color:var(--pp)}
 .sp>*{position:static!important}
@@ -140,14 +137,11 @@ body.rec #view{inset:0}
 /* the one missed practice: red, so the viewer sees what the candidate did not do */
 .pr.miss .q{background:#fff;border:2px solid var(--red)}
 .pr.miss .lb,.pr.miss .s{color:var(--red)}
-#res{left:360px;top:250px;width:1200px;height:530px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
-#res .fr{left:36px;top:70px;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pb)}
-#res .big{left:36px;top:110px;font-size:60px;font-weight:800;letter-spacing:-.02em}
-#res .l2{left:36px;top:192px;font-size:30px;font-weight:600;color:var(--pp)}
-.rr{left:36px;width:1128px;height:110px;border-top:1px solid var(--line)}
-.rr .nm{left:0;top:20px;font-size:30px;font-weight:700}
-.rr .sb2{left:0;top:62px;font-size:22px;color:var(--mut)}
-.rr .ftile{right:0;top:24px}
+#sl .big{left:28px;top:66px;font-size:48px;font-weight:800;letter-spacing:-.02em}
+#sl .l2{left:28px;top:132px;font-size:26px;font-weight:600;color:var(--pp)}
+.rr{left:28px;width:1044px;height:100px;border-top:1px solid var(--line)}
+.rr .nm{left:0;top:18px;font-size:30px;font-weight:700}
+.rr .sb2{left:0;top:60px;font-size:22px;color:var(--mut)}
 #end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
 #end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 #end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
@@ -166,21 +160,21 @@ body.rec #ctl{display:none}
   <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
 
   <div id="desk" class="L">
-    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="clock" id="clock">Tue 14:05</span></div>
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
     <div id="win" class="L">
       <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
       <div id="side"><div class="nt">Chats</div><div class="ni">Senior Marketing Manager</div></div>
 
       <div id="p1" class="L">
         <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">PDF</span><span data-t="jd"></span></div></div><div class="bub"><span data-t="m1"></span></div></div>
-        <div class="pill L" id="pl1" style="top:278px"><span class="spin"></span><span>Skill: AI fluency expectations</span></div>
+        <div class="pill L" id="pl1" style="top:278px"><span class="spin"></span><span>Reading the JD and the tools the role uses</span></div>
         <div class="txt L" id="i1" style="top:332px">From the JD: weekly reports from web analytics and a fixed campaign budget.</div>
         <div class="card L" id="c1" style="top:382px;height:314px"><div class="hd">AI fluency expectations · Senior Marketing Manager</div></div>
       </div>
 
       <div id="p2" class="L">
         <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span data-t="m2"></span></div></div>
-        <div class="pill L" id="pl2" style="top:182px"><span class="spin"></span><span>Skill: task builder</span></div>
+        <div class="pill L" id="pl2" style="top:182px"><span class="spin"></span><span>Building a task from the work of the role</span></div>
         <div class="card L" id="task" style="top:240px;height:350px">
           <div class="hd">Task for candidates · Senior Marketing Manager</div>
           <div class="tq L" id="tq">Sign-ups fell 18% in August. Find out why and write a plan for September.</div>
@@ -192,12 +186,17 @@ body.rec #ctl{display:none}
       </div>
 
       <div id="p3" class="L">
-        <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span>4 candidates shared their sessions. Check them against the expectations.</span></div></div>
-        <div class="pill L" id="pl3" style="top:222px"><span class="spin"></span><span>Skill: AI fluency check</span></div>
-        <div class="card L" id="chk" style="top:280px;height:386px"><div class="frame">AI fluency check · Senior Marketing Manager</div><div id="saved" class="L" style="top:332px" data-t="saved"></div></div>
+        <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span id="m3t"></span></div></div>
+        <div class="pill L" id="pl3" style="top:222px"><span class="spin"></span><span>Reviewing the 4 shared sessions</span></div>
+        <div class="card L" id="chk" style="top:280px;height:312px"><div class="frame">Check of the shared sessions · Senior Marketing Manager</div></div>
       </div>
 
-      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">PDF</span><span data-t="jd"></span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="p4" class="L">
+        <div class="ublk L" id="m4" style="top:72px"><div class="bub"><span data-t="m4"></span></div></div>
+        <div class="card L" id="sl" style="top:190px;height:386px"><div class="hd">Shortlist · Senior Marketing Manager</div><div class="big">2 candidates meet the expectations</div><div class="l2">Each with proof of AI fluency for the role</div></div>
+      </div>
+
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">PDF</span><span data-t="jd"></span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
 
@@ -235,20 +234,14 @@ body.rec #ctl{display:none}
       <div class="fld" style="top:295px"><b data-t="ctxK"></b><span data-t="ctxV"></span></div>
       <div class="fld" style="top:380px"><b>Task session</b><span>Shared by the candidate</span></div>
       <div class="fld" style="top:465px"><b>AI fluency for the role</b><span class="new" id="fv">Meets the expectations</span></div>
-      <div class="fld" style="top:550px"><b>Proof</b><span>From the AI fluency check, today</span></div>
+      <div class="fld" style="top:550px"><b>Proof</b><span>From the check of her session</span></div>
     </div>
     <div id="proof" class="L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
-      <div class="pcrumb">AI fluency check › Mira Okafor</div>
+      <div class="pcrumb">Shared sessions › Mira Okafor</div>
       <div class="pn">Mira Okafor</div>
       <div class="pv"><span class="vd y">Meets the expectations for the role</span><i>4 of 5 practices followed</i></div>
       <div class="psec" style="top:262px">Practices in her session</div>
     </div>
-  </div>
-
-  <div id="res" class="L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
-    <div class="fr">Shortlist · Senior Marketing Manager</div>
-    <div class="big">2 candidates meet the expectations</div>
-    <div class="l2" data-t="r2"></div>
   </div>
 
   <div id="end" class="L"><h2 data-t="end"></h2><p>Practical AI Leadership</p></div>
@@ -295,24 +288,25 @@ function inv(o) {
 const TXT = {
   agency: {
     jd: "Client_JD_Senior_Marketing_Manager.pdf",
-    m1: "Here's the client's JD. Set the AI fluency expectations for this role.",
-    m2: "Build a task from the real work of the client's role.",
-    saved: "Saved to your CRM.", crmName: "Your CRM", nav2: "Clients",
+    m1: "Here's the fintech's JD. What AI fluency should we expect for this role?",
+    m2: "Looks right. Now build a task from this role's real work.",
+    m4: "Good. Put Mira and Sara on the shortlist for the client.",
+    crmName: "Your CRM", nav2: "Clients",
     ctxK: "Client", ctxV: "A fintech",
-    r2: "Proof of AI fluency for the role, ready for your client",
     end: "Win clients with proven AI fluency"
   },
   inhouse: {
     jd: "JD_Senior_Marketing_Manager.pdf",
-    m1: "Here's the JD for our open role. Set the AI fluency expectations.",
-    m2: "Build a task from our team's real work for this role.",
-    saved: "Saved to your ATS.", crmName: "Your ATS", nav2: "Applications",
+    m1: "Here's the JD from our Head of Marketing. What AI fluency should we expect?",
+    m2: "Looks right. Now build a task from our team's real work.",
+    m4: "Good. Put Mira and Sara on the shortlist for the hiring manager.",
+    crmName: "Your ATS", nav2: "Applications",
     ctxK: "Hiring manager", ctxV: "Head of Marketing",
-    r2: "Proof of AI fluency for the role, ready for the hiring manager",
     end: "Hire people who are proficient with AI"
   }
 };
-const M3 = "4 candidates shared their sessions. Check them against the expectations.";
+/* the days that passed show in the prompt, not in a menu clock */
+const M3 = "Since Tuesday, Mira, Sara, Jonas and Tobias shared their sessions. Please check them.";
 /* the practices, from the page's own list */
 const PR = ["Gives the AI context before the first question","States the goal and the limits","Connects the right tools for the task","Challenges the AI's answers","Saves the steps for next time"];
 const CHIPS = ["Gives the AI context","States the goal and the limits","Connects the right tools","Challenges the AI's answers","Saves the steps for next time"];
@@ -326,7 +320,7 @@ const PROOF = [
   ["Followed","Found the missing week 33 and asked for a recheck.","A wrong number leads to a wrong plan."],
   ["Missed","No saved steps or instructions for the next report.","The report comes back every week."]
 ];
-const SHORT = [["Mira Okafor","Meets the expectations · 4 of 5 practices"],["Sara Nyberg","Meets the expectations · 5 of 5 practices"]];
+const SHORT = [["Mira Okafor","Meets the expectations · 4 of 5 practices followed"],["Sara Nyberg","Meets the expectations · 5 of 5 practices followed"]];
 const $ = id => document.getElementById(id);
 const stage = $("stage");
 const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
@@ -343,8 +337,8 @@ const chk = $("chk");
 const crows = CAND.map((c, i) => mk(chk, "cr L", `<div class="nm">${esc(c[0])}</div><div class="vd w"><span class="spin"></span><span>Reviewing</span></div><div class="vd ${c[1]}">${esc(c[2])}</div>`, `top:${46 + i * 66}px;height:66px`));
 const proof = $("proof");
 const prow = PROOF.map((p, i) => mk(proof, `pr L${p[0] === "Missed" ? " mx" : ""}`, `<div class="q"></div><div class="lb">${esc(PR[i])}${p[0] === "Missed" ? " (a plus)" : ""}</div><div class="s">${p[0]}</div><div class="r" style="top:38px"><b>In her session:</b> ${esc(p[1])}</div><div class="r" style="top:68px"><b>Why it matters for the role:</b> ${esc(p[2])}</div>`, `top:${300 + i * 116}px`));
-const res = $("res");
-const rrows = SHORT.map((p, i) => mk(res, "rr L", `<div class="nm">${esc(p[0])}</div><div class="sb2">${esc(p[1])}</div><div class="ftile"><span class="bd">PDF</span><span>AI fluency proof</span></div>`, `top:${270 + i * 120}px`));
+$("m3t").textContent = M3;
+const rrows = SHORT.map((p, i) => mk($("sl"), "rr L", `<div class="nm">${esc(p[0])}</div><div class="sb2">${esc(p[1])}</div>`, `top:${186 + i * 100}px`));
 const sess = [...$("sw1").querySelectorAll(".sbody>*")], sess2 = [...$("sw2").querySelectorAll(".sbody>*")];
 const shd = [$("sw1").querySelector(".shd"), $("sw2").querySelector(".shd")];
 
@@ -378,13 +372,14 @@ function st(el, o) {
 const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
 
 const CHIPPOS = [[180,200,-3],[1180,190,3],[140,640,2],[1190,650,-3],[640,760,1]];
-const TYPE = [[6.9, 33], [17.3, 34], [35.6, 34]];
-const SENDS = [9.6, 19.3, 38.2];
+const TYPE = [[6.9, 33], [17.3, 34], [35.5, 37], [51.85, 40]];
+const SENDS = [9.6, 19.3, 38.2, 53.8];
 const ROWCLICK = 43.95;
 /* cursor: arrival points in real seconds; it travels at one speed */
-const CUR = [[6.8,1255,720],[SENDS[0],1609,944],[12.4,1690,610],[SENDS[1],1609,944],[21.6,1075,716],[35.3,1230,700],[SENDS[2],1609,944],[ROWCLICK - 0.05,700,456]];
+const CUR = [[6.8,1255,720],[SENDS[0],1609,944],[12.4,1690,610],[SENDS[1],1609,944],[21.6,1075,716],[35.3,1230,700],[SENDS[2],1609,944],[ROWCLICK - 0.05,700,456],[51.9,1255,720],[SENDS[3],1609,944]];
 const CURR = CUR.map(c => [inv(c[0]), c[1], c[2]]);
 const CLICKS = [...SENDS, ROWCLICK].map(inv);
+const SENDC = SENDS.map(inv);
 function curAt(T) {
   if (T <= CURR[0][0]) return [CURR[0][1], CURR[0][2]];
   let i = 0; while (i < CURR.length - 1 && CURR[i + 1][0] <= T) i++;
@@ -413,16 +408,17 @@ function render(t, T) {
   /* desk: in after the open, out for the candidates' sessions, back two days later */
   const dk = eo(seg(t, 5.65, 6.3)), dOut = eio(seg(t, 25.6, 26.4)), dBack = eo(seg(t, 34.8, 35.5)), dPush = eio(seg(t, 44.05, 44.85));
   let dS, dY = 0, dO, dB;
+  const dRet = eo(seg(t, 51.4, 52.0));
   if (t < 30) { dS = lerp(1.05, 1, dk) - dOut * 0.12; dY = -dOut * 40; dO = dk * (1 - dOut); dB = (1 - dk) * 8; }
-  else { dS = lerp(1.05, 1, dBack) + dPush * 0.5; dO = dBack * (1 - eio(seg(t, 44.35, 44.85))); dB = (1 - dBack) * 8 + dPush * 6; }
+  else if (t < 51.2) { dS = lerp(1.05, 1, dBack) + dPush * 0.5; dO = dBack * (1 - eio(seg(t, 44.35, 44.85))); dB = (1 - dBack) * 8 + dPush * 6; }
+  else { dS = lerp(1.05, 1, dRet); dO = dRet; dB = (1 - dRet) * 8; }
   $("desk").style.transformOrigin = "700px 456px";
   st($("desk"), {s: dS, y: dY, o: dO, b: dB});
-  $("clock").textContent = t < 30 ? "Tue 14:05" : "Thu 09:40";
 
   /* prompt */
   let ptxt = "", typing = false;
-  const msgs = [V.m1, V.m2, M3];
-  for (let k = 0; k < 3; k++) {
+  const msgs = [V.m1, V.m2, M3, V.m4];
+  for (let k = 0; k < 4; k++) {
     const [a, cps] = TYPE[k];
     if (t >= a - 0.1 && t < SENDS[k]) { ptxt = typed(msgs[k], T, inv(a), cps); typing = true; }
   }
@@ -431,7 +427,7 @@ function render(t, T) {
   const pc = t >= 5.9 && t < SENDS[0] ? eo(seg(t, 5.9, 6.2)) : 0;
   st($("pfile"), {s: 0.7 + 0.3 * pc, o: pc});
   $("ptext").style.top = pc > 0.01 ? "76px" : "22px";
-  const click = CLICKS.slice(0, 3).map(c => seg(T, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  const click = SENDC.map(c => seg(T, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
   st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15, o: (ptxt || click > 0) ? 1 : 0.4});
 
   /* page 1: expectations */
@@ -478,7 +474,8 @@ function render(t, T) {
   shd.forEach((e, i) => { const a = 32.0 + i * 0.25, k = back(seg(T, inv(a), inv(a) + 0.45)); st(e, {o: cl(k), s: 0.8 + 0.2 * k}); });
 
   /* page 3: the check */
-  st($("p3"), {o: t < 30 ? 0 : 1});
+  const p3out = eio(seg(t, SENDS[3], SENDS[3] + 0.6));
+  st($("p3"), {y: -p3out * 700, o: t < 30 ? 0 : 1 - p3out});
   const m3 = eo(seg(t, SENDS[2], SENDS[2] + 0.45));
   st($("m3"), {y: (1 - m3) * 60, o: m3});
   const pl3 = eo(seg(t, 38.6, 38.9));
@@ -493,12 +490,11 @@ function render(t, T) {
     const [w, f] = r.querySelectorAll(".vd");
     st(w, {o: k * (1 - cl(seg(T, inv(v), inv(v) + 0.15)))}); spin(w);
     st(f, {o: cl(vk), s: 0.85 + 0.15 * vk});
-    r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, 43.75, 44.05))})` : "transparent";
+    r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, 43.75, 44.05)) * (1 - seg(t, 51.0, 51.2))})` : "transparent";
   });
-  st($("saved"), {o: eo(seg(t, 41.0, 41.4)), y: (1 - eo(seg(t, 41.0, 41.4))) * 10});
 
   /* Mira's proof in Claude, her CRM record beside it */
-  const pin = eo(seg(t, 44.5, 45.2)), pout = eio(seg(t, 52.6, 53.2));
+  const pin = eo(seg(t, 44.5, 45.2)), pout = eio(seg(t, 51.2, 51.8));
   $("pf").style.transformOrigin = "960px 540px";
   st($("pf"), {s: lerp(0.94, 1, pin) - pout * 0.4, o: pin * (1 - pout), b: (1 - pin) * 10 + pout * 6});
   const side = eio(seg(t, 45.0, 45.6));
@@ -509,20 +505,23 @@ function render(t, T) {
   st(prow[4].querySelector(".s"), {s: 1 + 0.25 * Math.sin(seg(t, 46.5, 46.9) * Math.PI)});
   $("fv").style.background = `rgba(47,91,255,${0.1 * eo(seg(t, 46.0, 46.3))})`;
 
-  /* result: the shortlist with proof */
-  const rk = back(seg(t, 53.0, 53.6));
-  st(res, {s: 0.6 + 0.4 * cl(rk, 0, 1.1), o: cl(seg(t, 53.0, 53.3)) * (1 - eio(seg(t, 56.4, 56.8)))});
-  rrows.forEach((r, i) => { const a = 53.6 + i * 0.15, k = eo(seg(T, inv(a), inv(a) + 0.4)); st(r, {o: k, y: (1 - k) * 20}); });
+  /* page 4: the shortlist, asked for in the chat */
+  st($("p4"), {o: t < SENDS[3] ? 0 : 1});
+  const m4 = eo(seg(t, SENDS[3] + 0.2, SENDS[3] + 0.65));
+  st($("m4"), {y: (1 - m4) * 60, o: m4});
+  const slk = eo(seg(t, 54.3, 54.7));
+  st($("sl"), {o: slk, y: (1 - slk) * 30});
+  rrows.forEach((r, i) => { const a = 54.6 + i * 0.15, k = eo(seg(T, inv(a), inv(a) + 0.4)); st(r, {o: k, y: (1 - k) * 20}); });
 
   /* end card */
-  const ek = eio(seg(t, 56.4, 57.1));
-  st($("end"), {y: (1 - ek) * 1080, o: t < 56.4 ? 0 : 1});
-  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 56.8, 57.5))) * 40, o: eo(seg(t, 56.8, 57.5))});
-  st($("end").querySelector("p"), {o: eo(seg(t, 57.2, 57.8))});
+  const ek = eio(seg(t, 57.2, 57.9));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 57.2 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 57.6, 58.3))) * 40, o: eo(seg(t, 57.6, 58.3))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 58.0, 58.6))});
 
   /* cursor: hidden while the candidates work, since no recruiter hand acts there */
   const [cx, cy] = curAt(T);
-  const cvis = (t > 6.3 && t < 25.6) || (t > 35.2 && t < 44.3);
+  const cvis = (t > 6.3 && t < 25.6) || (t > 35.2 && t < 44.3) || (t > 51.9 && t < 55.0);
   st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
   const ckk = CLICKS.map(c => seg(T, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
   st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ckk, o: cvis && ckk > 0 ? (1 - ckk) : 0});

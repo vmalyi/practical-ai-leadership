@@ -1,4 +1,4 @@
-# Storyboard: candidate AI fluency demo (first build, 6 Dec 2026)
+# Storyboard: candidate AI fluency demo (second build, 6 Dec 2026: rules from the home film review)
 
 Pages: `docs/concept/design/02-candidate-ai-fluency-assessment.html` (agency) and
 `02-candidate-ai-fluency-in-house.html` (in-house). Slot: `a.hero-demo.pal-video.demo-ph`, 16:9. Silent, no voice, no
@@ -10,9 +10,13 @@ in-house cut. Review artifact: https://claude.ai/artifact/CLHcpqchksbJdZWURjy5BA
 A recruiter has the job description for a Senior Marketing Manager role. Claude sets the expectations for AI fluency
 from it, then builds a task from the real work of the role. Two candidates do the task in their own AI assistant and
 share the session: one gives context, connects her analytics tool and challenges the AI; the other asks one short
-question. Back in Claude, the check reviews the four shared sessions against the expectations and saves each result in
-the CRM. The recruiter opens Mira's proof: each practice followed or missed, with the line from her session and why it
-matters for the role. The film ends on two candidates with proof, ready for the client.
+question. Back in Claude, the check reviews the four shared sessions against the expectations; each result is in the
+CRM record. The recruiter opens Mira's proof: each practice followed or missed, with the line from her session and why it
+matters for the role. Then the recruiter asks Claude to put Mira and Sara on the shortlist for the client. The film ends
+on that shortlist: two candidates who meet the expectations, each with proof.
+
+No skill or tool names are invented: no PAL product skill does this work, so the status pills say in plain words what
+Claude does. There is no menu clock: the third prompt says that days passed ("Since Tuesday, …").
 
 | Page line it shows | Step |
 | --- | --- |
@@ -43,31 +47,36 @@ matters for the role. The film ends on two candidates with proof, ready for the 
 | --- | --- | --- | --- |
 | 0–6 s | 1 Open | Kinetic title "Senior Marketing Manager / AI fluency for the role"; the five practices as chips above and below, readable about 3.5 s | – |
 | 6–7 s | Transition | The chips fold into the JD file tile in the Claude composer as the Claude window appears | – |
-| 7–17 s | 2 Expectations | File "JD_Senior_Marketing_Manager.pdf"; typed prompt; pill "Skill: AI fluency expectations"; answer "From the JD: weekly reports from web analytics and a fixed campaign budget."; card "AI fluency expectations · Senior Marketing Manager" with five rows, "Expected" or "A plus", and JD notes on two rows | the client's job description |
-| 17–26 s | 3 Task | Typed "Build a task from …"; pill "Skill: task builder"; card "Task for candidates": the task, the files, "Work in your own AI assistant (Claude or ChatGPT). Share the session when you finish.", and "What the task shows" with the five practices as tags | the expectations |
-| 26–35 s | 4 Candidates | The Claude window steps back; the task card becomes a chip "Task · Senior Marketing Manager" that splits by two lines into two windows "Mira Okafor · her own AI assistant" and "Tobias Lenz · his own AI assistant". Mira types context, goal and limits, connects web analytics, and asks the AI to check the data again. Tobias types one short question. Both get "Session shared with your team" | the task goes to the candidates (off screen) |
-| 35–44 s | 5 Check | Claude again, two days later (menu clock Thu). Typed "4 candidates shared their sessions. Check them against the expectations."; pill "Skill: AI fluency check"; card "AI fluency check · Senior Marketing Manager" with four rows and verdicts; "Saved to your CRM." | the shared sessions |
+| 7–17 s | 2 Expectations | File "Client_JD_Senior_Marketing_Manager.pdf"; typed "Here's the fintech's JD. What AI fluency should we expect for this role?"; pill "Reading the JD and the tools the role uses"; answer "From the JD: weekly reports from web analytics and a fixed campaign budget."; card "AI fluency expectations · Senior Marketing Manager" with five rows, "Expected" or "A plus", and JD notes on two rows | the client's job description |
+| 17–26 s | 3 Task | Typed "Looks right. Now build a task from this role's real work."; pill "Building a task from the work of the role"; card "Task for candidates": the task, the files, "Work in your own AI assistant (Claude or ChatGPT). Share the session when you finish.", and "What the task shows" with the five practices as tags | the expectations |
+| 26–35 s | 4 Candidates | The Claude window steps back; the task card becomes a chip "Task · Senior Marketing Manager" that splits by two lines into two windows "Mira Okafor · her own AI assistant" and "Tobias Lenz · his own AI assistant". Mira types context, goal and limits, connects web analytics, and asks the AI to check the data again. Tobias types one short question. Both get "Session shared with your team". Candidate messages use the same font size as the recruiter's (29 px) | the task goes to the candidates (off screen) |
+| 35–44 s | 5 Check | Claude again. Typed "Since Tuesday, Mira, Sara, Jonas and Tobias shared their sessions. Please check them."; pill "Reviewing the 4 shared sessions"; frame "Check of the shared sessions · Senior Marketing Manager" with four rows and verdicts | the shared sessions |
 | 44–45 s | Click | The cursor clicks Mira Okafor; camera push into her row | her verdict |
-| 45–53 s | 6 Proof | Her CRM record (left) shows the saved verdict; Claude (right) shows "Meets the expectations for the role · 4 of 5 practices followed" and five rows: practice, Followed or Missed, the line from her session, why it matters for the role. The missed row turns red | the click |
-| 53–56.5 s | 7 Result | Claude: "Shortlist · Senior Marketing Manager", "2 candidates meet the expectations", "Proof of AI fluency for the role, ready for your client", two rows "Proof attached" | – |
-| 56.5–60 s | End card | Blue: "Win clients with proven AI fluency", "Practical AI Leadership" | – |
+| 45–51.8 s | 6 Proof | Her CRM record (left) shows the saved verdict and "Proof: From the check of her session"; Claude (right, crumb "Shared sessions › Mira Okafor") shows "Meets the expectations for the role · 4 of 5 practices followed" and five rows: practice, Followed or Missed, the line from her session, why it matters for the role. The missed row turns red | the click |
+| 51.4–57.2 s | 7 Shortlist | Back in the Claude chat. Typed "Good. Put Mira and Sara on the shortlist for the client."; the answer card "Shortlist · Senior Marketing Manager", "2 candidates meet the expectations", "Each with proof of AI fluency for the role", rows Mira (4 of 5 practices followed) and Sara (5 of 5) | the proof |
+| 57.2–60 s | End card | Blue: "Win clients with proven AI fluency", "Practical AI Leadership" | – |
+
+Typing ends at least 0.2 s before each send in both cuts (sends at 9.6, 19.3, 38.2 and 53.8 s). The composer has no
+model selector. No answer has a pseudo link, file button or "Saved to …" line.
 
 ## In-house cut (rule 14 words)
 
 | Agency | In-house |
 | --- | --- |
 | File "Client_JD_Senior_Marketing_Manager.pdf" | "JD_Senior_Marketing_Manager.pdf" |
-| "Here's the client's JD. Set the AI fluency expectations for this role." | "Here's the JD for our open role. Set the AI fluency expectations." |
-| "Build a task from the real work of the client's role." | "Build a task from our team's real work for this role." |
-| "Saved to your CRM.", "Your CRM", nav "Clients" | "Saved to your ATS.", "Your ATS", nav "Applications" |
+| "Here's the fintech's JD. What AI fluency should we expect for this role?" | "Here's the JD from our Head of Marketing. What AI fluency should we expect?" |
+| "Looks right. Now build a task from this role's real work." | "Looks right. Now build a task from our team's real work." |
+| "Good. Put Mira and Sara on the shortlist for the client." | "Good. Put Mira and Sara on the shortlist for the hiring manager." |
+| "Your CRM", nav "Clients" | "Your ATS", nav "Applications" |
 | CRM field "Client: a fintech" | ATS field "Hiring manager: Head of Marketing" |
-| "Proof of AI fluency for the role, ready for your client" | "… ready for the hiring manager" |
 | End card "Win clients with proven AI fluency" | "Hire people who are proficient with AI" |
 
 ## Must not show or claim
 
 - A provided AI seat, an "AI level", a "bar", grades or percentages (page words win over the interview).
-- A time claim (no task length, no "checked in N minutes"). The menu clock changes day only.
+- A time claim (no task length, no "checked in N minutes"). No menu clock; only the third prompt says "Since Tuesday".
+- Invented skill or tool names ("Skill: AI fluency check" and similar), tag labels on answer cards, the model selector,
+  pseudo links or buttons, or a status the step has not earned ("ready for your client").
 - A send action; real people, companies, ATS or CRM brands; an imitation of the ChatGPT screen.
 - sengi.ai (the stack names it only on the sourcing pages).
 - The word "MCP": the label says "Connects the right tools", "Connected: web analytics".
