@@ -37,6 +37,8 @@ for (const width of [320, 390, 768, 1280, 1440]) {
   test(`no horizontal overflow at ${width}px on all 16 pages`, async ({
     page,
   }) => {
+    // 16 page loads with film iframes in one test: 30 s was too short on a busy machine.
+    test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 800 });
     for (const item of pages) {
       await page.goto(item.address);
