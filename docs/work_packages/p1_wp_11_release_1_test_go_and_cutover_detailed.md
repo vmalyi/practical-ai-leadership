@@ -68,11 +68,11 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Stage release | Stage PASS manifest for the release SHA | Pending |
-| 2 | Production cutover | Apex on Cloudflare, GitHub Pages off | Pending |
-| 3 | Release record | `ops/releases/release-1/record.md` with all 7 metrics proven | Pending |
-| 4 | Search Console | Property and sitemap | Pending |
-| 5 | Skill facts | `<release-dir>`, `<search-console>` filled | Pending |
+| 1 | Stage release | Stage PASS manifest for the release SHA | Done 2026-12-06: `stage-pass-manifest-b307f33.json`; one excluded test (Stage `booking_link_opened`), decision A |
+| 2 | Production cutover | Apex on Cloudflare, GitHub Pages off | Done 2026-12-06 21:51:44 UTC; www 301, Pages off 21:53:45 UTC |
+| 3 | Release record | `ops/releases/release-1/record.md` with all 7 metrics proven | In progress: production section written; analytics metrics wait for the 8 December analytics-on round |
+| 4 | Search Console | Property and sitemap | Handed to "pal - website - search and AI discovery" at go-live; IndexNow done |
+| 5 | Skill facts | `<release-dir>`, `<search-console>` filled | `<release-dir>` and evidence part done (deploy skill 1.1.3, then 1.1.8); `<search-console>` with the search session |
 
 ---
 
