@@ -128,3 +128,11 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   "We don't need any login there. Just remove it." -> release session removes the Stage Access app (declared to the
   Sengi coordinator; noindex stays). Viktor: rename all booking pages to "Viktor Malyi - Practical AI Leadership -
   [CALL TYPE]" -> new tab "pal - website - booking page names". main: ahead 0 behind 0 files 0.
+- 2026-12-06 21:05Z: OVERNIGHT MODE. Viktor ~20:55Z: "Push everything to the new website, including the domain,
+  everything." Production tonight after the automated Stage pass ("Yes, go after auto pass"); Safari/iPhone-only
+  visual or timing failures do not block, privacy/consent/booking/redirect failures do ("Ship if minor"); analytics
+  OFF in production until 8 Dec ("No analytics until 8 Dec"); no directory submissions, but Google Search Console,
+  Bing, Brave and reindexing at once. New tabs: "pal - website - mail SPF and DKIM" (DKIM key generated after
+  Viktor's sign-in; SPF + DKIM records after the cutover read-back), "pal - website - search and AI discovery",
+  "pal - website - German pages artifact" (private review artifact, no commits). Booking pages renamed to
+  "Viktor Malyi - <call type>" (3f9df53); tab closed. Todoist task 6j7cmMqx5rhQV9CG now = analytics-on on 8 Dec.
