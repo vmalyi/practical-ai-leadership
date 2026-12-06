@@ -82,8 +82,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 [IMMEDIATE NEXT]
   +-- [P1-WP-06: Site stack and page build - Not Started] <- IMMEDIATE NEXT STEP
         Details: Stack and pages can start now; booking and video tests wait for P1-WP-04 and P1-WP-05.
-  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Not Started] <- IMMEDIATE NEXT STEP
-        Details: DNS inventory, zone move (founder step) and Stage Access start now; deploy needs P1-WP-06.
+  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Completed 2026-12-06]
+        Details: Zone on Cloudflare (account "PAL website"), records unchanged; Stage behind Access; first Stage PASS (443b711).
   |
   v
 [LATER]
@@ -122,7 +122,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | [P1-WP-07](../work_packages/p1_wp_07_analytics_and_consent_detailed.md) | Analytics and consent: new PostHog EU projects "PAL website" and "PAL website Stage", Sengi event set (page views, button and booking clicks, ask-your-AI clicks, video plays), internal-traffic marking, consent behaviour as on sengi.ai, choice kept in the browser | Not Started |
 | [P1-WP-08](../work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md) | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Not Started |
 | [P1-WP-09](../work_packages/p1_wp_09_seo_basics_detailed.md) | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
-| [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Not Started |
+| [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Completed 2026-12-06 |
 | [P1-WP-11](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | Not Started |
 | P1-WP-12 | German pages (release 2); replaces the `/de/` redirects with the German pages | Deferred |
 | P1-WP-13 | Resources section with lead magnets | Deferred |
