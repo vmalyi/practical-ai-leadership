@@ -3,6 +3,9 @@
 //   plan    read token: print what apply would create or change (no writes)
 //   read    read token: print what exists
 //   apply   Stage token: create what is missing, idempotent by name
+//   remove-plan  read token: print what remove would delete (no writes)
+//   remove  Stage token: delete the Access application of the Stage host and its policies; the service token stays
+//           (Viktor, 2026-12-06: Stage needs no login; Stage stays out of search engines by noindex and robots.txt)
 // Prints ids and names only. The service token's client ID and secret go only to
 // $PAL_CF_CONFIG_DIR/stage-access.env (default ~/.config/pal-website, mode 600), never to the terminal.
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -28,8 +31,32 @@ const desiredPolicies = (serviceTokenId) => [
 ];
 const sameRules = (a, b) => a.decision === b.decision && JSON.stringify(a.include) === JSON.stringify(b.include);
 
+export async function removeAccess({ mode, client, scope, accountId, out = console.log }) {
+  const write = mode === "remove";
+  if (scope !== (write ? "staging" : "read"))
+    throw new Error(`refused: ${mode} needs the ${write ? "Stage" : "read"} token, not the ${scope || "unknown"} token`);
+  const base = `/accounts/${accountId}/access`;
+  const apps = (await client.list(`${base}/apps`)).filter((a) => a.name === APP_NAME || a.domain === HOST);
+  if (apps.length === 0) {
+    out(`access application ${APP_NAME}: none (nothing to remove)`);
+    return;
+  }
+  for (const app of apps) {
+    if (app.domain !== HOST) throw new Error(`refused: Access application ${app.name} (${app.id}) covers ${app.domain}, not ${HOST}`);
+    const policies = await client.list(`${base}/apps/${app.id}/policies`);
+    for (const policy of policies) {
+      if (write) await client.send("DELETE", `${base}/apps/${app.id}/policies/${policy.id}`);
+      out(`${write ? "deleted" : "would delete"} policy "${policy.name}" (${policy.id})`);
+    }
+    if (write) await client.send("DELETE", `${base}/apps/${app.id}`);
+    out(`${write ? "deleted" : "would delete"} access application ${app.name} (${app.id}) for ${app.domain}`);
+  }
+  out(`service token ${SERVICE_TOKEN_NAME}: kept`);
+}
+
 export async function run({ mode, client, scope, accountId, envFile = accessEnvFile(), out = console.log }) {
-  if (!["plan", "read", "apply"].includes(mode)) throw new Error("mode must be plan, read or apply");
+  if (mode === "remove" || mode === "remove-plan") return removeAccess({ mode, client, scope, accountId, out });
+  if (!["plan", "read", "apply"].includes(mode)) throw new Error("mode must be plan, read, apply, remove-plan or remove");
   if (scope !== (mode === "apply" ? "staging" : "read"))
     throw new Error(`refused: ${mode} needs the ${mode === "apply" ? "Stage" : "read"} token, not the ${scope || "unknown"} token`);
   const base = `/accounts/${accountId}/access`;

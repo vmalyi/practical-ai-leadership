@@ -43,6 +43,15 @@ function fakeAccess({ org = true } = {}) {
       s.policies[m[1]][i] = { id: m[2], ...body };
       return ok(s.policies[m[1]][i]);
     }
+    if (m && method === "DELETE" && m[2]) {
+      s.policies[m[1]] = s.policies[m[1]].filter((p) => p.id !== m[2]);
+      return ok({ id: m[2] });
+    }
+    const a = path.match(/^\/apps\/([^/]+)$/);
+    if (a && method === "DELETE") {
+      s.apps = s.apps.filter((x) => x.id !== a[1]);
+      return ok({ id: a[1] });
+    }
     return { status: 404, body: { success: false, errors: [{ code: 7003, message: path }] } };
   };
   return s;
@@ -163,4 +172,34 @@ test("stage_access.sh with an unknown mode prints usage", async () => {
     execFile("sh", [join(f.worktree, "ops/scripts/stage_access.sh"), "delete"], { encoding: "utf8" }, (error, stdout, stderr) => resolve({ status: error ? error.code : 0, stderr })));
   assert.equal(result.status, 2);
   assert.match(result.stderr, /Usage/);
+});
+
+test("remove deletes the Stage Access application and its policies, keeps the service token; remove-plan writes nothing", async () => {
+  const s = fakeAccess();
+  s.tokens.push({ id: "st9", name: SERVICE_TOKEN_NAME, client_id: "cid9.access" });
+  s.apps.push({ id: "app9", name: APP_NAME, domain: "staging.practical-ai-leadership.com" });
+  s.policies.app9 = [{ id: "pol1", name: "allow viktor" }, { id: "pol2", name: "service token" }];
+  s.apps.push({ id: "other", name: "other-app", domain: "other.example.com" });
+  await assert.rejects(harness(s, "remove", "read").go(), /needs the Stage token/);
+  await assert.rejects(harness(s, "remove-plan", "staging").go(), /needs the read token/);
+  const plan = harness(s, "remove-plan", "read");
+  await plan.go();
+  assert.deepEqual(s.writes, []);
+  assert.equal(plan.lines.filter((l) => l.startsWith("would delete")).length, 3);
+  const live = harness(s, "remove", "staging");
+  await live.go();
+  assert.deepEqual(s.writes, ["DELETE /apps/app9/policies/pol1", "DELETE /apps/app9/policies/pol2", "DELETE /apps/app9"]);
+  assert.deepEqual(s.apps.map((a) => a.id), ["other"]);
+  assert.equal(s.tokens.length, 1);
+  const again = harness(s, "remove", "staging");
+  await again.go();
+  assert.match(again.lines[0], /nothing to remove/);
+});
+
+test("remove refuses an application of the same name on another host", async () => {
+  const s = fakeAccess();
+  s.apps.push({ id: "app1", name: APP_NAME, domain: "www.practical-ai-leadership.com" });
+  s.policies.app1 = [];
+  await assert.rejects(harness(s, "remove", "staging").go(), /covers www\.practical-ai-leadership\.com/);
+  assert.deepEqual(s.writes, []);
 });
