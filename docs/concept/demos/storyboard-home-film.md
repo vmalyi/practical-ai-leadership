@@ -19,7 +19,7 @@ https://claude.ai/artifact/Uj2iFTZ7VZwayH2Psorng1
 ## The one story
 
 Sofia, a recruiter at an agency for data and engineering roles in Berlin, works through one week in Claude. Her
-client Paula Meyer, Head of Data at a payments scale-up, signed the search contract for a Senior Data Engineer role
+client Paula Meyer, Head of Data at a payments scale-up, gave the agency the mandate for a Senior Data Engineer role
 and sent her brief. Sofia asks who in the agency's ATS or CRM fits it. Only 3 people fit, so sengi.ai builds a ranked
 long list from the ATS or CRM and the open market. Claude drafts a personal first message for Lukas, Ben, Ana, Ravi
 and the rest. The messages and the job ad bring 212 applications, which Claude screens. The 6 people on her shortlist
@@ -35,7 +35,7 @@ Home page order: sourcing, outreach, application screening, AI fluency check, AT
 upskilling, winning clients. Film order: ATS or CRM search → sourcing → outreach → application screening → AI
 fluency check → AI upskilling → team AI skills → winning clients. Each link is a cause:
 
-1. Paula, an existing client, signed the search contract and sent her brief → Sofia searches the people the agency
+1. Paula, an existing client, gave us the mandate and sent her brief → Sofia searches the people the agency
    already knows.
 2. Only 3 fit → sengi.ai searches the ATS or CRM and the open market together for a long list.
 3. The long list → personal first messages to the people on it, by name.
@@ -83,7 +83,7 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 ## Demo data (all made up)
 
 - Recruiter: Sofia R. Agency for data and engineering roles, Berlin.
-- Client: Paula Meyer, Head of Data, a payments scale-up, an existing client. She signed the search contract for the
+- Client: Paula Meyer, Head of Data, a payments scale-up, an existing client. She gave us the mandate for the
   role. Role: Senior Data Engineer, Berlin. Her brief: Brief_Senior_Data_Engineer.pdf.
 - ATS or CRM search, 3 people: Ben Akin (past application 2024, "Streaming data for 2 million users"), Ravi Menon (CV,
   "Real-time pipelines for card payments"), Greta Holm (call note 2025, "Live event data for fraud checks").
@@ -118,7 +118,7 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 
 ## Typed prompts
 
-1. (with Brief_Senior_Data_Engineer.pdf) "Our client Paula signed the search contract for her Senior Data Engineer
+1. (with Brief_Senior_Data_Engineer.pdf) "Our client Paula gave us the mandate for her Senior Data Engineer
    role! Who in our ATS or CRM fits her brief?"
 2. "Oh, only three people in our ATS or CRM fit Paula's role? That's way too few. Let's build a proper long list with
    sengi.ai."
@@ -140,7 +140,7 @@ joins the sidebar list.
 | Time | Beat | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
 | 0–6.7 | Open | Kinetic title "Sofia's week" / "Recruiter · data and engineering roles · Berlin"; the 8 demo names in film order as chips above and below, readable about 3.5 s; chips fold into the Claude window as it appears | – |
-| 6.7–19.5 | 1 ATS or CRM search | Splash "Search your ATS or CRM". Chat "Data Engineer search". File tile, composer grows; prompt 1. Pill "Your ATS or CRM: searching CVs, notes and past applications". "3 people in your ATS or CRM fit. Only one record says “streaming”." Card "From your ATS or CRM" | Paula signed the search contract |
+| 6.7–19.5 | 1 ATS or CRM search | Splash "Search your ATS or CRM". Chat "Data Engineer search". File tile, composer grows; prompt 1. Pill "Your ATS or CRM: searching CVs, notes and past applications". "3 people in your ATS or CRM fit. Only one record says “streaming”." Card "From your ATS or CRM" | Paula gave us the mandate |
 | 19.5–34.0 | 2 Sourcing | Splash "Fill hard-to-fill roles". New chat "Long list for Paula". Prompt 2. Pill "sengi.ai: searching your ATS or CRM and the open market". App frame "sengi.ai · Long list · Senior Data Engineer, Berlin": "41 people, ranked with proof", counts, four ranked rows | only 3 people |
 | 34.0–48.9 | 3 Outreach | Splash "Personal outreach". New chat "First messages". Prompt 3. Pill "Skill: personal outreach". Card: Lukas's first message with its source. Row: Ravi Menon "Changed jobs" (red). "41 first messages, two drafts each, ready for you to check and send." | the long list |
 | 48.9–63.7 | 4 Application screening | Splash "Screen applications". New chat "Inbound applications". Prompt 4. Two pills. Card "Screening · Senior Data Engineer, Berlin": 31 Passed the first screening (blue), 5 Unclear, for a recruiter, 176 Set aside; why set aside | the outreach and the job ad |
