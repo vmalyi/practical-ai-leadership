@@ -46,15 +46,15 @@ touch).
 
 ## Acceptance Criteria
 
-- [ ] The final skill list is recorded in this file with a reason for each copied or skipped Sengi skill.
-- [ ] `consulting-pal-website-deploy` and `consulting-pal-website-live-verification` exist; the deploy skill releases
+- [x] The final skill list is recorded in this file with a reason for each copied or skipped Sengi skill.
+- [x] `consulting-pal-website-deploy` and `consulting-pal-website-live-verification` exist; the deploy skill releases
       Stage freely and production only after Viktor's written go, with no approval window and no key touch.
-- [ ] Every other copied skill exists with its PAL name and description.
-- [ ] A grep for `sengi`, `Sengi`, `sengi.ai`, `sengi-site`, `SENGI_` over the new skills returns only intended
+- [x] Every other copied skill exists with its PAL name and description.
+- [x] A grep for `sengi`, `Sengi`, `sengi.ai`, `sengi-site`, `SENGI_` over the new skills returns only intended
       references (for example "built like sengi.ai"), each listed in this file.
-- [ ] Each new skill passes the repo's skill checks (frontmatter, version, links) and is installed per the repo's
+- [x] Each new skill passes the repo's skill checks (frontmatter, version, links) and is installed per the repo's
       setup; the skills repo commit is pushed (repo rule: direct push to main allowed).
-- [ ] Skills that depend on facts set later (Cloudflare names, PostHog project, page addresses) mark them as
+- [x] Skills that depend on facts set later (Cloudflare names, PostHog project, page addresses) mark them as
       placeholders that P1-WP-07, P1-WP-10 and P1-WP-01 fill, not invented values.
 
 ---
@@ -63,9 +63,9 @@ touch).
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Release skills | Deploy and live verification for the PAL website | Pending |
-| 2 | Growth skills | Search visibility, directories, blog, testimonials (per final list) | Pending |
-| 3 | Substitution table and leftover report | In this file | Pending |
+| 1 | Release skills | Deploy and live verification for the PAL website | Completed 2026-12-06 |
+| 2 | Growth skills | Search visibility, directories, blog, testimonials (per final list) | Completed 2026-12-06 |
+| 3 | Substitution table and leftover report | In this file | Completed 2026-12-06 |
 
 ---
 
@@ -85,6 +85,101 @@ Same method for the remaining skills.
 
 ---
 
+## Results (2026-12-06)
+
+**Status:** Completed 2026-12-06. Skills repo `vmalyi/agent-skills-private`: verbatim copy `c5761756`, adapted
+skills `c3f9e55f` (pushed to main, installed with `setup.sh`). Validation: frontmatter parse and name match, every
+relative link resolves, `blur_regions.py --help` runs, leftover grep below, and one independent dry read of the deploy
+skill (16 findings; all fixed before the push: script copy list, token separation, gate-text location, new Stage round
+after a new SHA, preflight after a partial upload, DNS guard allowlist, mail byte check, no Stage founder gate).
+Growth skills: search visibility and blog only; directories and testimonials were skipped by Viktor.
+
+### Final skill list
+
+| Sengi skill | Decision | Reason |
+|---|---|---|
+| `sengi-ai-deploy` (website part) | Copied as `consulting-pal-website-deploy` 1.0.0 | Release 1 needs it (P1-WP-11). MCP product parts dropped. |
+| `sengi-ai-live-verification` (website part) | Copied as `consulting-pal-website-live-verification` 1.0.0 | Release 1 needs it. Checks mapped to the Phase 1 success metrics 1 to 7. |
+| `sengi-ai-search-visibility` | Copied as `consulting-pal-website-search-visibility` 1.0.0 | P1-WP-09, P1-WP-11, P1-WP-12, P1-WP-14 |
+| `sengi-ai-blog-article-orchestrator` | Copied as `consulting-pal-website-blog-article` 1.0.0 | P1-WP-15. Stops after Gate 1 until the blog exists. |
+| `sengi-ai-website-testimonial-publish` | Skipped | Viktor, 2026-12-06: "Skip the skill for now". Sengi reads consent from its product database; PAL has none. |
+| `sengi-ai-directory-publish` | Skipped | Viktor, 2026-12-06: "Skip it". The Sengi skill only publishes to the MCP Registry and plugin directories; PAL has neither. P1-WP-14 decides PAL directories. |
+| `sengi-ai-implementation-orchestrator` | Skipped (decided in this package) | Its content is Sengi-only: engine evals, data-boundary gate, MCP push preflight, Codex handovers. PAL build packages run through `project-workflow-execution` and the PAL deploy and verification skills. |
+
+### Substitution table (Sengi → PAL)
+
+| Sengi term | PAL term |
+|---|---|
+| `sengi.ai`, `staging.sengi.ai` | `practical-ai-leadership.com`, `<stage-host>` |
+| Two Workers: `sengi-site-*` and `sengi-form-relay-*` | One Worker `<worker-stage>` / `<worker-prod>`; no form relay in release 1 |
+| `product/sengi-site`, `ops/site` in the Sengi project | `<site-dir>`, `<release-scripts>` in the PAL repo |
+| `ops/infra/cf-cli/cf.sh`, Stage token in `~/.config/sengi/operator.env` | `<cf-cli>`, `<cf-token-stage>` |
+| Production token from the approval Worker (key touch or night window, `SENGI_APPROVAL_WINDOW`) | `<cf-token-prod>`, no approval Worker; production gate = Viktor's written go |
+| `SENGI_*` release variables, `~/.config/sengi/site-releases/` | `<release-scripts>` variables, `<release-dir>` |
+| PostHog `248442` / `248436`, proxy `hedgehog.*`, dashboard `1075331` | `<posthog-project>` (new EU project; old `104927` never used) |
+| Sengi link tagging (`just link`) | `<link-tagging>` |
+| IndexNow key `fa3946…`, `just indexnow` | `<seo-files>` |
+| Search Console property `https://sengi.ai/` | `<search-console>` |
+| Form submission and mailbox proof | Booking-link, video-play and third-party network checks |
+| Namecheap parking record replacement | GitHub Pages records in `<dns-baseline>`, removed only on Viktor's go |
+| Blog-only release straight to production | Not copied; every blog change goes Stage, then production on the written go, until P1-WP-15 decides |
+| "free longlist" link in LinkedIn articles | One next step Viktor picks at Gate 1 |
+
+### Script and reference disposition
+
+| Sengi file | Decision |
+|---|---|
+| `sengi-ai-deploy/references/website-deployment.md`, `release-impact.md` | Adapted |
+| `sengi-ai-deploy/references/mcp-deployment.md`, `deploy-verification.md`, `self-service-signup-release.md`, `scripts/check_deploy_log.sh` | Cut (MCP product) |
+| `sengi-ai-deploy/scripts/website-release/` (`site_release.sh`, `matrix.mjs`, `cf_snapshot.py`, `assemble.mjs`) | Deferred: the PAL release scripts live in the PAL repo (P1-WP-10, P1-WP-11); the deploy skill holds a port checklist for them |
+| `sengi-ai-live-verification/references/website-verification.md` | Adapted |
+| Other `sengi-ai-live-verification` references, tests and assets | Cut (MCP product) |
+| `sengi-ai-search-visibility` references (4) | Adapted |
+| `sengi-ai-blog-article-orchestrator` `internal-links.md`, `linkedin-version.md`, `screenshots.md`, `scripts/blur_regions.py` | Adapted (script copied unchanged) |
+| `series-mode.md`, `comparison-articles.md`, `competitor-facts-files.md` | Cut: Sengi product comparisons; add back when the PAL blog needs a series or a comparison |
+
+### Placeholders for later packages
+
+One list in `consulting-pal-website-deploy/references/pal-site-facts.md`; the other skills link to it.
+
+| Filled by | Placeholders |
+|---|---|
+| P1-WP-01 | `<page-addresses>` |
+| P1-WP-04 | `<booking-map>` |
+| P1-WP-05 | `<video-map>` |
+| P1-WP-06 | `<site-dir>`, `<site-checks>` |
+| P1-WP-07 | `<posthog-project>`, `<link-tagging>` |
+| P1-WP-08 | `<third-parties>` |
+| P1-WP-09 | `<seo-files>` |
+| P1-WP-10 | `<cf-account>`, `<worker-stage>`, `<worker-prod>`, `<stage-host>`, `<stage-access>`, `<cf-cli>`, `<cf-token-stage>`, `<cf-token-prod>`, `<dns-baseline>`, `<redirect-map>`, `<release-scripts>` (with P1-WP-11) |
+| P1-WP-11 | `<release-dir>`, `<search-console>` |
+| P1-WP-12 | `<locales>` |
+| P1-WP-14 | `<bing-brave>`, `<ai-answer-check>` |
+| P1-WP-15 | `<blog-paths>` |
+
+P1-WP-10 and P1-WP-11 must meet the port checklist in `consulting-pal-website-deploy/references/website-deployment.md`
+("Port checklist for the PAL release scripts"): no approval-window or key-touch code, written-go and Stage-PASS gates
+kept, no form relay, no Sengi values.
+
+### Leftover report
+
+Grep over the 4 new skills for `sengi`, `Sengi`, `sengi.ai`, `sengi-site`, `SENGI_`, the Sengi PostHog IDs,
+`hedgehog`, the IndexNow key, `~/.config/sengi`, Sengi package IDs, `relay`, `MCP`, `D1`, `longlist`, `recruiter`.
+Every hit is intended and in one of these groups:
+
+1. **Model pointer:** "the model is `sengi-ai-…`", "as on sengi.ai", "proven on sengi.ai" (all 4 skills).
+2. **Exclusion in the description:** "Not for sengi.ai (use `sengi-ai-…`)" (all 4 skills).
+3. **Guard:** "never use a Sengi credential, token, PostHog project…" (deploy `SKILL.md`; facts file; verification
+   step 4; measurement).
+4. **Port checklist:** names the Sengi items the PAL script copy must remove (`SENGI_APPROVAL_*`, `cf_token.sh`,
+   `sengi-site*`, `hedgehog.*`, `~/.config/sengi`, form relay, MCP analytics-link) (`website-deployment.md`).
+5. **Provenance of Viktor's rules** set first for sengi.ai (dates, LinkedIn, links, screenshots, languages).
+6. **Reused Sengi tool:** `ops/search-visibility/search_console_cdp.mjs` and `prompt_check.py` in the Sengi project
+   (indexing, measurement).
+7. **"no form relay"** statements (facts file, deploy, website runbook) and "the PostHog MCP" (the PostHog connector).
+
+---
+
 ## Dependencies
 
 - None to start. Placeholders get filled when P1-WP-01, P1-WP-07 and P1-WP-10 finish.
@@ -99,9 +194,9 @@ Same method for the remaining skills.
 work package file.
 
 **Completion gate:**
-- [ ] Every acceptance criterion above is checked
-- [ ] Placeholders are listed with the package that fills them
-- [ ] All artifacts are durably recorded; authorized commits are complete
+- [x] Every acceptance criterion above is checked
+- [x] Placeholders are listed with the package that fills them
+- [x] All artifacts are durably recorded; authorized commits are complete
 
 ---
 

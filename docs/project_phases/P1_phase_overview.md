@@ -80,7 +80,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 [IMMEDIATE NEXT]
   +-- [P1-WP-01: Plan, cut and final page addresses - Not Started] <- IMMEDIATE NEXT STEP
         Details: Reads Sengi P3, P5, P10, sengi-site and ops/site; details WP-06 to WP-11.
-  +-- [P1-WP-02: PAL website skills from the Sengi skills - Not Started] <- IMMEDIATE NEXT STEP
+  +-- [P1-WP-02: PAL website skills from the Sengi skills - Completed 2026-12-06]
         Details: Founder decision: skills before the build; deploy and live verification skills lead.
   +-- [P1-WP-04: Google Calendar booking pages - Not Started] <- IMMEDIATE NEXT STEP
         Details: Needs only the challenge list, which is final.
@@ -118,7 +118,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | ID | Description | Status |
 |----|-------------|--------|
 | [P1-WP-01](../work_packages/p1_wp_01_plan_cut_and_final_page_addresses_detailed.md) | Plan and cut: read Sengi P3 (Website), P5 (Analytics), P10 (SEO), P3-WP-03, `sengi-site` and `ops/site`; set the final address of every page; write the detailed work packages P1-WP-06 to P1-WP-11 with acceptance criteria and evidence paths | Not Started |
-| [P1-WP-02](../work_packages/p1_wp_02_pal_website_skills_from_sengi_skills_detailed.md) | PAL website skills: copy the Sengi website skills into `consulting-pal-website-*` skills with every Sengi name, domain, path and account swapped for PAL. Deploy (written go, no approval window) and live verification first; search visibility, blog, testimonials and directories after them (final list in the WP) | Not Started |
+| [P1-WP-02](../work_packages/p1_wp_02_pal_website_skills_from_sengi_skills_detailed.md) | PAL website skills: copy the Sengi website skills into `consulting-pal-website-*` skills with every Sengi name, domain, path and account swapped for PAL. Deploy (written go, no approval window) and live verification first; search visibility and blog after them; testimonials and directories skipped by Viktor (final list in the WP) | Completed 2026-12-06 |
 | [P1-WP-03](../work_packages/p1_wp_03_stop_the_old_auto_deploy_detailed.md) | Stop the old auto-deploy: disable `.github/workflows/deploy.yml` so pushes to `main` no longer publish; the last GitHub Pages build stays live until the cutover; drop the old PostHog key and project `104927` from the workflow | Completed 2026-12-06 |
 | [P1-WP-04](../work_packages/p1_wp_04_google_calendar_booking_pages_detailed.md) | Google Calendar booking pages in the practical-ai-leadership workspace: 8 "PAL – Discovery call – <challenge area>", a general discovery page, "PAL – Next steps", "PAL – Working together"; the button-to-page map for P1-WP-06 | Not Started |
 | [P1-WP-05](../work_packages/p1_wp_05_hero_video_files_and_page_map_detailed.md) | Hero video files and page map: MP4 and poster for the 8 challenge films and the home film (from the video session, skill `consulting-pal-website-hero-videos-creation`), size budget, storage place in the repo, and the map of which film plays on each of the 12 video pages; the film count grows if the in-house pages get their own cuts | In Progress |
