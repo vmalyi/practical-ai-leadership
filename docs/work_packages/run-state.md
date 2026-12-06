@@ -22,6 +22,13 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 - 2026-12-06: "whenever the session completes regarding the website, you are free to close it, but pay attention which
   session you close."
 
+- 2026-12-06 ~18:05 local, this tab (goal and production go for release 1): "your goal is to deploy the website
+  end-to-end and make everything available exactly as it's done in Sengi. That's it. New website running on Cloudflare
+  behind the same domain." and "End-to-end analytics. Pages have been submitted. Everything is taken care of."
+  Coordinator reading: this is the written go for the release 1 production deploy, the DNS move to Cloudflare and the
+  search-engine submission, after a Stage PASS. Mail (MX, SPF, DKIM, DMARC) must keep working through the DNS move.
+- 2026-12-06: "check every session every 10 minutes."
+
 ## Roster
 
 | Session | Work package | Worktree | HEAD | Needs Stage/prod | State (2026-12-06 16:50Z) |
@@ -57,3 +64,5 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   .gitignore. main: ahead 0 behind 0 files 0 after this commit is pushed.
 - 2026-12-06: P1-WP-02 DONE (b4a1813, skills 1.0.1), tab closed. WP-01 answers sent (addresses approved under delegation;
   consent browser only, Viktor accepted). Founder away ~1.5 h; build sessions approved.
+- 2026-12-06 ~18:05: Viktor set the goal: release 1 live on Cloudflare on the same domain, analytics and search
+  submission included. Check interval 10 min.
