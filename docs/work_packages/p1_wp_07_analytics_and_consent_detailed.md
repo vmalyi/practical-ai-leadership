@@ -36,9 +36,12 @@ first-party cookie after Accept.
   personless.
 - Public `phc_` tokens and project IDs live in `site/analytics/posthog-projects.json`, the only file the hygiene tests
   allow a token in. Personal API keys never enter the repo.
-- Production project: the PostHog organisation allows 6 projects; "PAL website Stage" took the last slot. Creating
-  "PAL website" waits for Viktor's decision (recommended: he deletes the old agent-experiment project; nothing is
-  deleted by an agent).
+- Production project: the PostHog organisation allows 6 projects; "PAL website Stage" took the last slot. Viktor
+  chose "Delete 230460 (Recommended)" (old agent-experiment project, no website events); it was deleted in the PostHog
+  UI on 2026-12-06 after a fresh check. PostHog keeps a deleted project until its scheduled deletion
+  (2026-12-08 18:51 UTC) and counts it against the limit until then. Viktor chose "Wait until 8 Dec evening
+  (Recommended)" over the paid Boost package (USD 250 per month) and over reusing the old project. Release 1 to
+  production waits for the production token, because the release build refuses production without it.
 - Analytics host: `https://eu.i.posthog.com` for release 1 unless P1-WP-10 sets up a managed proxy on a PAL subdomain
   before the release; the host is a build variable, and the privacy page names the host really used.
 
@@ -171,8 +174,8 @@ Code and tests; Stage proof record.
 - Local evidence (Chrome, local analytics build, PostHog answered locally, no real data sent): request-log consent test
   passes on all 16 pages; Accept survives a reload; event bodies carry only schema properties; the test mark appears
   only in a marked browser.
-- Open: Stage proof (needs the Stage host, Access and release scripts of P1-WP-10); production project (founder
-  decision); withdrawal test runs once the footer button is on the page.
+- Open: Stage proof (needs the Stage host, Access and release scripts of P1-WP-10); production project "PAL
+  website" on 2026-12-08 after 18:51 UTC, with the Stage settings, its token committed before the release SHA is fixed; withdrawal test runs once the footer button is on the page.
 - For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI clicks, demo video openings, and session
   replay with masking.
 
