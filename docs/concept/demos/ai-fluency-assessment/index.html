@@ -151,6 +151,8 @@ body.rec #view{inset:0}
 body.rec #ctl{display:none}
 body.embed #ctl{display:none}
 body.embed #view{inset:0}
+body.embed,html:has(body.embed){background:linear-gradient(160deg,#fff 0%,#F2F5FF 55%,#E6ECFF 100%)}
+body.embed,body.embed #stage,body.embed #stage *{-webkit-user-select:none;user-select:none;cursor:default}
 #emb{display:none}
 body.embed #emb{display:flex;position:fixed;right:14px;bottom:14px;z-index:9;min-width:44px;height:44px;padding:0 14px;align-items:center;justify-content:center;border-radius:22px;border:0;background:rgba(14,21,37,.72);color:#fff;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
 body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}

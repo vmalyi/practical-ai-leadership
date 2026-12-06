@@ -6,6 +6,7 @@
 // the design's layout keeps each pane inside its `.ch-item`. menu.css restyles the selected button. The pane content is server-rendered and passed in, so the video tiles stay server components.
 //   <ChallengeTabs ariaLabel="..." items={[{ label: "...", pane: <>...</> }]} />
 import { useState, type ReactNode } from "react";
+import { TabPaneStateContext } from "../tab-pane-state";
 
 export function ChallengeTabs({
   ariaLabel,
@@ -15,6 +16,8 @@ export function ChallengeTabs({
   items: { label: string; pane: ReactNode }[];
 }) {
   const [selected, setSelected] = useState(0);
+  // false until the visitor picks an item: the first tile is a click-to-start tile, later panes start at once.
+  const [switched, setSwitched] = useState(false);
   return (
     <div className="ch" role="group" aria-label={ariaLabel}>
       {items.map((item, index) => (
@@ -25,7 +28,10 @@ export function ChallengeTabs({
             id={`cht${index}`}
             aria-controls={`chp${index}`}
             aria-expanded={selected === index}
-            onClick={() => setSelected(index)}
+            onClick={() => {
+              if (index !== selected) setSwitched(true);
+              setSelected(index);
+            }}
           >
             <span>{item.label}</span>
           </button>
@@ -36,7 +42,11 @@ export function ChallengeTabs({
             aria-labelledby={`cht${index}`}
             hidden={selected !== index}
           >
-            {item.pane}
+            <TabPaneStateContext.Provider
+              value={{ active: selected === index, switched }}
+            >
+              {item.pane}
+            </TabPaneStateContext.Provider>
           </div>
         </div>
       ))}

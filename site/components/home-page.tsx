@@ -5,6 +5,7 @@
 // 8 demo tiles (`a.ch-demo`, a link to the film that swaps for the iframe on click), `id="main"`.
 // The films come from content/video-map.json (`videos` prop). Fields ending in `Html` are trusted
 // build-time content.
+import { HeroLead } from "./hero-lead";
 import { PageJsonLd } from "@/components/page-json-ld";
 import { BookingLink } from "./booking-link";
 import { AskAi } from "./ask-ai";
@@ -92,10 +93,7 @@ export function HomePageView({
           <div className="container hero-grid">
             <div>
               <h1 id="hero-title">{hero.h1}</h1>
-              <p
-                className="lead"
-                dangerouslySetInnerHTML={html(hero.leadHtml)}
-              />
+              <HeroLead leadHtml={hero.leadHtml} />
               <BookingLink
                 className="button"
                 href={booking.url}

@@ -2,6 +2,7 @@
 // (breadcrumb, h1 and an optional lead). The breadcrumb is Home > <crumb>.
 //   <PageHero crumb="About" h1="Viktor Malyi" leadHtml="..." />
 import Link from "next/link";
+import { HeroLead } from "../hero-lead";
 
 const html = (value: string) => ({ __html: value });
 
@@ -26,9 +27,7 @@ export function PageHero({
           </ol>
         </nav>
         <h1 id="hero-title" dangerouslySetInnerHTML={html(h1)} />
-        {leadHtml != null && (
-          <p className="lead" dangerouslySetInnerHTML={html(leadHtml)} />
-        )}
+        {leadHtml != null && <HeroLead leadHtml={leadHtml} />}
       </div>
     </section>
   );

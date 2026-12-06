@@ -189,7 +189,7 @@ test("the video test covers home and 11 challenge pages", () => {
 
 // The films are HTML animations in an iframe (?embed=1). Same origin, so the test reads the film's own
 // elements: its pause button `#emb` shows "Pause" while it plays, and its time label `#tm` ("12.3 s")
-// counts up. Only a click on a home demo tile announces a play (window event "pal:video-play", once per tile); the hero films send none.
+// counts up. A click on a home demo tile announces a play; a film that autoplays after a tab switch announces none (window event "pal:video-play", once per tile); the hero films send none.
 type Plays = { film: string; page: string }[];
 const filmTime = (frame: Frame) =>
   frame.evaluate(() => ({
@@ -281,7 +281,8 @@ test.describe("home demo tiles", () => {
     expect(tiles).toHaveLength(8);
   });
   for (const tile of tiles) {
-    test(`demo tile ${tile.index + 1} (${tile.film}) opens its film and plays`, async ({
+    // The first item's tile is a click-to-start tile. Every other item starts its film at once when the visitor switches to it.
+    test(`demo tile ${tile.index + 1} (${tile.film}) ${tile.index === 0 ? "opens on a click" : "starts when its item opens"} and plays`, async ({
       page,
     }) => {
       test.setTimeout(120_000);
@@ -297,14 +298,134 @@ test.describe("home demo tiles", () => {
       const link = panel.locator("a.ch-demo");
       await expect(link).toHaveAttribute("href", tile.src);
       await expect(link).toHaveAttribute("data-video", tile.film);
-      if (tile.index > 0) await page.locator(`#cht${tile.index}`).click();
-      await link.scrollIntoViewIfNeeded();
-      await link.click();
       const slot = panel.locator(".ch-demo[data-video]");
+      if (tile.index === 0) {
+        await link.scrollIntoViewIfNeeded();
+        await link.click();
+      } else {
+        await expect(link, "no film before the switch").toBeVisible({
+          visible: false,
+        });
+        await page.locator(`#cht${tile.index}`).click();
+      }
       await expect(slot.locator("iframe")).toHaveAttribute("src", tile.src);
       await expect(slot.locator("a")).toHaveCount(0);
-      await expectFilmPlays(page, slot, tile.film, true);
-      await expect(slot.locator("iframe")).toBeFocused();
+      // A click announces exactly one play; a switch that autoplays announces none.
+      await expectFilmPlays(page, slot, tile.film, tile.index === 0);
+      if (tile.index === 0) await expect(slot.locator("iframe")).toBeFocused();
     });
   }
+  test("after the first switch every item starts its film at once, also the first item again", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await collectPlays(page);
+    await page.goto("/");
+    if (process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN)
+      await page
+        .getByRole("button", { name: "Reject analytics" })
+        .click({ timeout: 15_000 });
+    await expect(
+      page.locator("#chp0 a.ch-demo"),
+      "the first tile waits for a click",
+    ).toBeVisible();
+    await expect(page.locator(".ch-demo.is-film")).toHaveCount(0);
+    await page.locator("#cht1").click();
+    await expect(page.locator("#chp1 .ch-demo.is-film iframe")).toHaveCount(1);
+    await page.locator("#cht0").click();
+    await expect(page.locator("#chp0 .ch-demo.is-film iframe")).toHaveCount(1);
+    await expect(page.locator("#chp0 a.ch-demo")).toHaveCount(0);
+    await page.locator("#cht1").click();
+    const frame = await (await page
+      .locator("#chp1 .ch-demo iframe")
+      .elementHandle())!.contentFrame();
+    await expect
+      .poll(async () => (await filmTime(frame!)).button, { timeout: 15_000 })
+      .toBe("Pause");
+    expect(await plays(page), "switch autoplay sends no event").toHaveLength(0);
+  });
+});
+
+// Feedback round (7 Dec): footer links open the page at its top, hero film size, hero lead paragraphs.
+test.describe("navigation and hero feedback", () => {
+  test("a footer link opens the next page at its top, without a scroll animation", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    if (process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN)
+      await page
+        .getByRole("button", { name: "Reject analytics" })
+        .click({ timeout: 15_000 });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(500);
+    await page
+      .getByRole("navigation", { name: "Footer" })
+      .getByRole("link", { name: "About" })
+      .click();
+    await expect(page).toHaveURL(/\/about\/$/);
+    // Smooth scrolling would still be moving here; the new page must already stand at the top.
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("the hero film is at least 20 percent wider than before (642 px) at 1280 and 1440", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile === true, "desktop widths only");
+    for (const width of [1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const address of ["/", "/challenges/candidate-outreach/"]) {
+        await page.goto(address);
+        const box = await page.locator(".hero-demo.pal-video").boundingBox();
+        expect(box!.width, `${address} at ${width}`).toBeGreaterThanOrEqual(
+          642 * 1.2,
+        );
+        expect(box!.width, `${address} at ${width}`).toBeLessThanOrEqual(
+          642 * 1.3,
+        );
+      }
+    }
+  });
+
+  test("the hero subheader is one paragraph per sentence on home and the 11 challenge pages", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    for (const item of videoPages) {
+      await page.goto(item.address);
+      const texts = await page
+        .locator(".hero .lead-group > p.lead")
+        .allInnerTexts();
+      expect(texts.length, item.address).toBeGreaterThanOrEqual(2);
+      for (const text of texts)
+        expect(text.match(/[.!?]\s+[A-Z]/g) ?? [], text).toHaveLength(0);
+    }
+  });
+
+  test("the film is not selectable and shows a plain cursor", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const frame = await (await page
+      .locator(".hero-demo iframe")
+      .elementHandle())!.contentFrame();
+    const style = await frame!.evaluate(() => {
+      const stage = getComputedStyle(document.getElementById("stage")!);
+      const button = getComputedStyle(document.getElementById("emb")!);
+      return {
+        select: stage.userSelect,
+        cursor: stage.cursor,
+        button: button.cursor,
+      };
+    });
+    expect(style).toEqual({
+      select: "none",
+      cursor: "default",
+      button: "pointer",
+    });
+  });
 });

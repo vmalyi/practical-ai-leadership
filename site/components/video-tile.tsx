@@ -9,7 +9,11 @@
 // the accessible name equal to the visible label (Lighthouse audit label-content-name-mismatch).
 // Analytics seam: the click that opens a tile dispatches the window event "pal:video-play" ({ film, page }) once
 // (the link is gone afterwards). Only the 8 home tiles send it; the hero films send no play event.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+// Inside the home challenge tabs (TabPaneStateContext) the tile of the item open at the start waits for a click.
+// Once the visitor has switched items, the tile of every pane that opens swaps for its film at once, with no
+// click and no focus move, and sends NO "pal:video-play" event (only a visitor click does).
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { TabPaneStateContext } from "./tab-pane-state";
 
 export function VideoTile({
   film,
@@ -25,9 +29,35 @@ export function VideoTile({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const announced = useRef(false);
+  const pane = useContext(TabPaneStateContext);
+  const [byClick, setByClick] = useState(false);
+  // Only a real click announces a play. A switch that starts the film by itself sends no event.
+  const openFilm = (clicked: boolean) => {
+    if (announced.current) return;
+    announced.current = true;
+    if (clicked)
+      window.dispatchEvent(
+        new CustomEvent("pal:video-play", {
+          detail: { film, page: location.pathname },
+        }),
+      );
+    setOpen(true);
+  };
+  const autoStart = pane !== null && pane.active && pane.switched;
+  useEffect(() => {
+    if (autoStart) openFilm(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart]);
   if (open)
     return (
-      <OpenTile film={film} src={src} title={title} className={className} />
+      <OpenTile
+        film={film}
+        src={src}
+        title={title}
+        className={className}
+        focusFrame={byClick}
+      />
     );
   return (
     <a
@@ -36,12 +66,8 @@ export function VideoTile({
       data-video={film}
       onClick={(event) => {
         event.preventDefault();
-        window.dispatchEvent(
-          new CustomEvent("pal:video-play", {
-            detail: { film, page: location.pathname },
-          }),
-        );
-        setOpen(true);
+        setByClick(true);
+        openFilm(true);
       }}
     >
       {children}
@@ -54,16 +80,18 @@ function OpenTile({
   src,
   title,
   className,
+  focusFrame,
 }: {
   film: string;
   src: string;
   title: string;
   className: string;
+  focusFrame: boolean;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
-    frame.current?.focus();
-  }, []);
+    if (focusFrame) frame.current?.focus();
+  }, [focusFrame]);
   return (
     <div className={`${className} is-film`} data-video={film}>
       <iframe

@@ -4,6 +4,7 @@
 // link, the ask prompt with the final URL, the video slot, the mobile menu, `id="main"` on <main> (skip link target).
 // Fields ending in `Html` are trusted build-time content and go in with dangerouslySetInnerHTML on the
 // element the design uses.
+import { HeroLead } from "./hero-lead";
 import { Fragment } from "react";
 import type { ChallengePage, Shared, Step, StackBox } from "../content/types";
 import { AskAi } from "./ask-ai";
@@ -120,10 +121,7 @@ export function ChallengePageView({
                 </ol>
               </nav>
               <h1 id="hero-title">{hero.h1}</h1>
-              <p
-                className="lead"
-                dangerouslySetInnerHTML={html(hero.leadHtml)}
-              />
+              <HeroLead leadHtml={hero.leadHtml} />
               <BookingLink
                 className="button"
                 href={booking.url}

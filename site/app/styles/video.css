@@ -22,3 +22,57 @@
 .ch-demo.is-film iframe {
   height: 100%;
 }
+
+/* Feedback round (7 Dec). */
+/* No dark placeholder behind a loaded film: the dark radial gradient of .demo-ph / .ch-demo bled through the
+   anti-aliased rounded corner as a hairline. The slot is white (the film's own first colour) and the iframe
+   carries the same radius. */
+.pal-video[data-video],
+.ch-demo.is-film {
+  background: #fff;
+}
+.pal-video[data-video] iframe,
+.ch-demo.is-film iframe {
+  border-radius: inherit;
+}
+.ch-demo.is-film {
+  border-radius: 12px;
+}
+/* A soft, even shadow around the whole hero film, on the light hero background. */
+.hero .pal-video[data-video] {
+  box-shadow:
+    0 24px 60px -12px rgba(18, 19, 22, 0.18),
+    0 2px 8px rgba(18, 19, 22, 0.06);
+}
+/* Hero film bigger (feedback: 15 to 30 percent). The hero grid gets a wider container and a wider film column. */
+@media (min-width: 901px) {
+  .hero .hero-grid {
+    width: min(100% - 64px, 1360px) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important;
+    gap: 40px !important;
+  }
+}
+@media (min-width: 1200px) {
+  .hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(64%, 800px)) !important;
+  }
+}
+/* Hero subheader: one paragraph per sentence (components/hero-lead.tsx). */
+.hero .lead-group .lead {
+  margin: 0 !important;
+}
+.hero .lead-group .lead + .lead {
+  margin-top: 12px !important;
+}
+@media (min-width: 901px) {
+  .hero .lead-group {
+    margin: 0 0 28px;
+  }
+}
+@media (max-width: 900px) {
+  /* pal.css gave .hero .lead order 5 on phones; the group keeps that place */
+  .hero .lead-group {
+    order: 5;
+    margin: 0;
+  }
+}
