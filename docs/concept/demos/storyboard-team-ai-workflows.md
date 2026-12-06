@@ -48,7 +48,7 @@ time the team skills saved this month and sees one number.
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "Best work shared as skills" / "Anna's candidate summary, for the whole team"; sidebar chat "Maria Schulz summary"; four chips close above and below: the four summary steps. Readable about 3.5 s | – |
+| 0–6 s | 1 Open | Kinetic title "Candidate summaries as a team skill" / "Anna's candidate summary, for the whole team"; sidebar chat "Maria Schulz summary"; four chips close above and below: the four summary steps. Readable about 3.5 s | – |
 | 6–9 s | Transition | The chips fold into three file tiles in the Claude composer; name tag "Anna K. · Recruiter" appears over the window and lands in the sidebar footer | – |
 | 9–15.6 s | 2 Real task | Typed: "Write Maria Schulz's candidate summary for the Senior Accountant job." No pill (a normal chat). Answer "Here is Maria's summary in your team format:" and card "Candidate summary · Maria Schulz · Senior Accountant" with the four steps | Anna's real inputs |
 | 15.6–23.6 s | 3 Skill | Typed: "Perfect. Turn what we just did into a skill." Pill "Skill: create skill from conversation". Card "Skill · Candidate summary": section "Same every time" (four rows), section "Comes from each job" (one row, highlighted), line "Maria's name and details stay out of the skill." | the good summary |

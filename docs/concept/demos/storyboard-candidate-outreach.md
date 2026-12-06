@@ -48,7 +48,7 @@ with all five drafted; she checks, picks and sends each one herself. Everything 
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "A personal message to each" / "Senior Data Engineer, Hamburg · 5 people on your shortlist"; sidebar chat "5 personal drafts". Four chips close above and below: "Shortlist in your ATS or CRM", "Your past messages", "Their posts, videos and code", "Current job check"; readable about 3.5 s after the last lands | – |
+| 0–6 s | 1 Open | Kinetic title "Personal messages to candidates" / "Senior Data Engineer, Hamburg · 5 people on your shortlist"; sidebar chat "5 candidate messages". Four chips close above and below: "Shortlist in your ATS or CRM", "Your past messages", "Their posts, videos and code", "Current job check"; readable about 3.5 s after the last lands | – |
 | 6 s | Transition | The chips fold down into the Claude composer as the Claude window appears (what Claude will use) | – |
 | 6.6–9.3 s | 2 Ask | Typed (44 characters/s, ends 9.04 s): "Let's write to Nina, Arjun, Clara, Tom and Ines about the Senior Data Engineer role. In my voice, please." (two lines in the composer). Cursor clicks send at 9.3 s | the shortlist she has |
 | 9.3–18 s | 2 Research | Pill "Skill: personal outreach" with a spinner (working state, about 2 s). Claude: "Checked all 5: what each person shares in public and where they work now." Card "Shortlist from your ATS or CRM · Senior Data Engineer" with five rows: name, "Found in public", "Current job". Nina's job turns red and bold: "Changed jobs" | the prompt |

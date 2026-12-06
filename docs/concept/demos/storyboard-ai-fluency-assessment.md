@@ -63,7 +63,7 @@ model selector. No answer has a pseudo link, file button or "Saved to …" line.
 
 | Agency | In-house |
 | --- | --- |
-| Title "Prove candidates' AI fluency" / "Senior Marketing Manager · for a fintech client" | "Who is proficient with AI" / "Senior Marketing Manager · for your marketing team" |
+| Title "Prove candidates' AI fluency" / "Senior Marketing Manager · for a fintech client" | "Which candidates use AI well" / "Senior Marketing Manager · for your marketing team" |
 | File "Client_JD_Senior_Marketing_Manager.pdf" | "JD_Senior_Marketing_Manager.pdf" |
 | "Here's the fintech's JD. What AI fluency should we expect for this role?" | "Here's the JD from our Head of Marketing. What AI fluency should we expect?" |
 | "Looks right. Now build a task from this role's real work." | "Looks right. Now build a task from our team's real work." |

@@ -53,7 +53,7 @@ chat: fresh profile and call note, ready for the next step.
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "Your CRM, ready for Claude" (in-house: "Your ATS, ready for Claude") / "Head of Customer Success · Hamburg B2B software firm"; sidebar chat "4 fits from your CRM" (in-house: "4 fits from your ATS"); the four must-haves as chips close above and below it, readable 3.5 s after the last chip lands | – |
+| 0–6 s | 1 Open | Kinetic title "Find candidates in your CRM" (in-house: "Find candidates in your ATS") / "Head of Customer Success · Hamburg B2B software firm"; sidebar chat "4 fits from your CRM" (in-house: "4 fits from your ATS"); the four must-haves as chips close above and below it, readable 3.5 s after the last chip lands | – |
 | 5.5–6.6 s | Transition | The chips fold into the file tile "Brief_Head_of_Customer_Success.pdf" in the Claude composer as the Claude window appears | – |
 | 6.8–9.1 s | 2 Ask | Typed: "Here's the client's brief. Who in our CRM could fit?" Cursor clicks send | the brief |
 | 9.1–17 s | 2 Search | Pill "Your CRM: searching CVs, notes and past applications". Answer "4 people in your CRM fit. Only one record says "customer success"." Card "From your CRM" with four rows: name, role, "Found in …" and the words in the record. Anna's row: red "Profile from May 2023" | the prompt |
@@ -69,7 +69,7 @@ chat: fresh profile and call note, ready for the next step.
 
 | Agency | In-house |
 | --- | --- |
-| Title "Your CRM, ready for Claude" | "Your ATS, ready for Claude" |
+| Title "Find candidates in your CRM" | "Find candidates in your ATS" |
 | Sidebar chat "4 fits from your CRM" | "4 fits from your ATS" |
 | "Here's the client's brief. Who in our CRM could fit?" | "Here's the hiring manager's brief. Who in our ATS could fit?" |
 | "Your CRM: searching CVs, notes and past applications" | "Your ATS: searching CVs, notes and past applications" |

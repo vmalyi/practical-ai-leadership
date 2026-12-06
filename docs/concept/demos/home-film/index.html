@@ -302,13 +302,13 @@ const CPS = 36;
 /* the home page's own headline for each challenge (no "N of 8" counter) */
 /* short chapter titles in buyer words (Viktor: "make them a bit more concise") */
 const CAPS = [
-  "Find fits you already know",
-  "New people for hard roles",
-  "A personal message for each",
+  "Find candidates you already know",
+  "New candidates for hard roles",
+  "Personal messages to candidates",
   "Keep fake applicants out",
   "Prove candidates' AI fluency",
-  "Your best work in one step",
-  "See the hours skills save",
+  "Client shortlists in one step",
+  "See the hours your team saves",
   "Win more clients"
 ];
 const TILE = (bd, name) => `<div class="ftile"><span class="bd">${bd}</span><span>${esc(name)}</span></div>`;
@@ -316,9 +316,9 @@ const TILE = (bd, name) => `<div class="ftile"><span class="bd">${bd}</span><spa
 const MEET = (name, src) => `<div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>${esc(name)}</span><small>${esc(src)}</small></span></div>`;
 /* one entry per send. ch = chapter. hold = seconds from this send to the next beat (or to the end card) */
 const BEATS = [
-  {ch: 0, hold: 6.8, chat: "Paula's fits we know", files: MEET("Intake call with Paula", "Meeting notes app · transcript") + TILE("PDF", "Brief_Senior_Data_Engineer.pdf"), p: "Our client Paula gave us the mandate for her Senior Data Engineer role! Here's her brief and our intake call. Who in our ATS or CRM fits?"},
-  {ch: 1, hold: 8.0, nc: true, chat: "New people for Paula", p: "Oh, only three people in our ATS or CRM fit Paula's role? That's way too few. Let's build a proper long list with sengi.ai."},
-  {ch: 2, hold: 9.2, nc: true, chat: "Personal messages", p: "Draft first messages to Lukas, Ben, Ana and Ravi from Paula's long list, then to the rest."},
+  {ch: 0, hold: 6.8, chat: "Candidates we know", files: MEET("Intake call with Paula", "Meeting notes app · transcript") + TILE("PDF", "Brief_Senior_Data_Engineer.pdf"), p: "Our client Paula gave us the mandate for her Senior Data Engineer role! Here's her brief and our intake call. Who in our ATS or CRM fits?"},
+  {ch: 1, hold: 8.0, nc: true, chat: "New candidates", p: "Oh, only three people in our ATS or CRM fit Paula's role? That's way too few. Let's build a proper long list with sengi.ai."},
+  {ch: 2, hold: 9.2, nc: true, chat: "Candidate messages", p: "Draft first messages to Lukas, Ben, Ana and Ravi from Paula's long list, then to the rest."},
   {ch: 3, hold: 9.0, nc: true, chat: "Fake applicants out", p: "Okay, now let's deal with the inbound applications. The messages and the job ad brought in 212."},
   {ch: 4, hold: 7.0, nc: true, chat: "Who uses AI well", files: TILE("AI", "Test task chat · Lina Park") + TILE("AI", "Test task chat · Ben Akin") + TILE("+4", "more chats"), p: "Our 6 shortlisted candidates solved Paula's test task with their AI assistant. Here are their chats from it. How well did they use AI?"},
   {ch: 5, hold: 9.0, nc: true, chat: "Paula's shortlist", p: "Good, let's move forward with Lina, Ben and Lukas, the three who met the expectations. Write Paula a short summary of each."},
@@ -342,7 +342,9 @@ const END = +(S[S.length - 1] + BEATS[BEATS.length - 1].hold).toFixed(2), D = +(
 document.querySelectorAll(".bub[data-p]").forEach(el => { el.textContent = BEATS[+el.dataset.p].p; });
 
 /* repeated parts */
-const CHIPS = ["Fits you already know","New people for hard roles","Personal messages","No fake applicants","Proven AI fluency","Best work in one step","Hours saved","More clients"];
+const _splW = {}, _cv = document.createElement("canvas").getContext("2d");
+const splW = (txt) => { if (!(txt in _splW)) { const cs = getComputedStyle(document.getElementById("splt")); _cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; _splW[txt] = _cv.measureText(txt).width * 1.03; } return _splW[txt]; };
+const CHIPS = ["Candidates you know","New candidates for hard roles","Messages to candidates","No fake applicants","Candidates' AI fluency","Shortlists in one step","Hours saved","More clients"];
 const CHIPPOS = [[170,190,-3],[600,150,2],[1060,170,-2],[1460,215,3],[150,640,2],[620,705,-2],[1080,690,2],[1450,630,-3]];
 const chips = CHIPS.map(c => mk(stage, "chip L", esc(c)));
 stage.insertBefore($("title"), chips[0]);
@@ -494,7 +496,9 @@ function render(t) {
   st($("spl"), {o: wash});
   if (sa >= 0) {
     $("splt").textContent = CAPS[kc];
-    const sc0 = lerp(0.6, 1, back(pop)), y = lerp(0, -450, set), sc1 = lerp(sc0, 0.4, set);
+    /* long titles shrink so the big splash stays inside the frame; it still lands at the chapter-line size */
+    const fit = Math.min(1, 1700 / splW(CAPS[kc]));
+    const sc0 = lerp(0.6, 1, back(pop)) * fit, y = lerp(0, -450, set), sc1 = lerp(sc0, 0.4, set);
     st($("splt"), {y, s: sc1, o: eo(pop) * (1 - seg(t, sa + 1.65, sa + 1.75)), b: (1 - eo(pop)) * 12});
   } else st($("splt"), {o: 0});
   st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.08 - wash * 0.03, o: dk, b: (1 - dk) * 8 + wash * 4});
