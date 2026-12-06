@@ -144,3 +144,8 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   stays In Progress for the 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG): PostHog project, Stage
   booking_link_opened failure, iPhone cookie fix. German preview artifact UXBHWVVykx7q5DfpWv72h1 (Sie, review by
   Viktor). Morning questions: test mail to an outside checker; sameAs links on About; German "Sie" and hero texts.
+- 2026-12-06 22:17Z: P1-WP-06 DONE (c858d17 first-screen test). Search and AI discovery DONE (ace93ee, 9123777):
+  Search Console sitemap 16 pages Success, 11 indexing requests (5 left for 7 Dec, Todoist), Bing import + sitemap,
+  16 pages to Brave, Rich Results valid, AI crawlers 200; DataForSEO USD 0.47 + German USD 0.57 of 25 each.
+  Tabs to close in the morning (two safe skips; an empty-title Code window was in front): release, page build,
+  search and AI discovery, mail (after its DKIM re-read). main: ahead 0 behind 0 files 0.
