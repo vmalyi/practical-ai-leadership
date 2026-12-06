@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Recruitment Challenges Your Team Can Solve with AI",
+    "description": "Eight recruitment challenges that in-house TA teams and agencies solve with AI, from fake applicants and hard-to-fill roles to outreach and ATS data."
+  },
+  "hero": {
+    "h1": "The recruitment challenges teams solve with AI",
+    "leadHtml": "Each challenge has its own AI building block. All of them run in the AI assistant your team already uses and connect to the rest of your hiring stack."
+  },
+  "groups": [
+    {
+      "id": "g0",
+      "light": false,
+      "h2": "Finding candidates",
+      "items": [
+        {
+          "h3": "Fill hard-to-fill roles with a ranked long list and proof for each person",
+          "textHtml": "People from your ATS or CRM and the open market, ranked with proof, ready within an hour.",
+          "links": [
+            {
+              "href": "/challenges/hard-to-fill-roles/",
+              "label": "For in-house teams →"
+            },
+            {
+              "href": "/challenges/hard-to-fill-roles-for-agencies/",
+              "label": "For agencies →"
+            }
+          ]
+        },
+        {
+          "h3": "Reach each candidate with a personal message",
+          "textHtml": "Each message is based on the candidate's work and interests and written in your recruiter's own voice, so your team keeps the personal touch while it sends more outreach.",
+          "links": [
+            {
+              "href": "/challenges/candidate-outreach/",
+              "label": "For in-house teams and agencies →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "light": true,
+      "h2": "Assessing candidates",
+      "items": [
+        {
+          "h3": "Let only real applicants who fit the role reach your team",
+          "textHtml": "Fake CVs, bot applications and repeat applicants are taken out, and each result is saved with its reason in your ATS or CRM.",
+          "links": [
+            {
+              "href": "/challenges/ai-application-screening/",
+              "label": "For in-house teams and agencies →"
+            }
+          ]
+        },
+        {
+          "h3": "Find out which candidates are proficient with AI",
+          "textHtml": "Candidates complete a real task in their own AI assistant, and you see how they work with AI against what the role expects.",
+          "links": [
+            {
+              "href": "/challenges/candidate-ai-fluency-assessment/",
+              "label": "For in-house teams →"
+            },
+            {
+              "href": "/challenges/proving-ai-fluency-to-clients/",
+              "label": "For agencies →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "light": false,
+      "h2": "Building your team's AI foundation",
+      "items": [
+        {
+          "h3": "Find the right people in your ATS or CRM by asking in plain words",
+          "textHtml": "Your ATS or CRM becomes the context storage for your AI assistant, so you fill roles from people you already know and see your whole pipeline without a dashboard.",
+          "links": [
+            {
+              "href": "/challenges/ats-integration-with-ai/",
+              "label": "For in-house teams →"
+            },
+            {
+              "href": "/challenges/recruitment-crm-and-ai/",
+              "label": "For agencies →"
+            }
+          ]
+        },
+        {
+          "h3": "Turn your team's best ways of working into shared AI skills",
+          "textHtml": "The whole team builds on one repeatable way of working with AI, and every skill run shows the time it saved.",
+          "links": [
+            {
+              "href": "/challenges/team-ai-workflows/",
+              "label": "For in-house teams and agencies →"
+            }
+          ]
+        },
+        {
+          "h3": "Get every recruiter using AI well in their daily work",
+          "textHtml": "Each recruiter starts with a free AI fluency check, then learns a system for working with AI, step by step, on their own work.",
+          "links": [
+            {
+              "href": "/challenges/ai-training-for-recruiters/",
+              "label": "For in-house teams and agencies →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "light": true,
+      "h2": "Growing your agency",
+      "items": [
+        {
+          "h3": "Get more clients who need your expertise and pay full fees",
+          "textHtml": "Your team sees which companies have a reason to hire now and contacts the person who owns the hire, opening with that reason.",
+          "links": [
+            {
+              "href": "/challenges/win-clients-recruitment-agency/",
+              "label": "For agencies →"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "h2": "Find out which challenge to solve first",
+    "leadHtml": "In a short discovery call, we look at how your team works today and which challenge brings the most value first.",
+    "button": "Make AI work for your recruitment team"
+  }
+}

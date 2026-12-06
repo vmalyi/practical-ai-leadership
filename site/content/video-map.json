@@ -1,0 +1,47 @@
+{
+  "_comment": "Hero film per challenge page (docs/concept/demos/page-map.md). Files are served from public/videos/<film>/<file> once delivered; a poster sits next to it as <file without .mp4>-poster.jpg.",
+  "ai-application-screening": {
+    "film": "application-screening",
+    "file": "application-screening.mp4"
+  },
+  "candidate-ai-fluency-assessment": {
+    "film": "ai-fluency-assessment",
+    "file": "ai-fluency-assessment-in-house.mp4"
+  },
+  "proving-ai-fluency-to-clients": {
+    "film": "ai-fluency-assessment",
+    "file": "ai-fluency-assessment.mp4"
+  },
+  "ats-integration-with-ai": {
+    "film": "ats-and-ai",
+    "file": "ats-and-ai-in-house.mp4"
+  },
+  "recruitment-crm-and-ai": {
+    "film": "ats-and-ai",
+    "file": "ats-and-ai.mp4"
+  },
+  "candidate-outreach": {
+    "film": "candidate-outreach",
+    "file": "candidate-outreach.mp4"
+  },
+  "hard-to-fill-roles": {
+    "film": "hard-to-fill-roles",
+    "file": "hard-to-fill-roles-in-house.mp4"
+  },
+  "hard-to-fill-roles-for-agencies": {
+    "film": "hard-to-fill-roles",
+    "file": "hard-to-fill-roles.mp4"
+  },
+  "team-ai-workflows": {
+    "film": "team-ai-workflows",
+    "file": "team-ai-workflows.mp4"
+  },
+  "win-clients-recruitment-agency": {
+    "film": "winning-clients",
+    "file": "winning-clients.mp4"
+  },
+  "ai-training-for-recruiters": {
+    "film": "ai-upskilling",
+    "file": "ai-upskilling.mp4"
+  }
+}

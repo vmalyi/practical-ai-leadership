@@ -1,0 +1,83 @@
+{
+  "_comment": "Booking link per page. Challenge pages are keyed by their address slug (the id in content/challenges/<id>.json); pageId is the id in content/pages.json. Source: docs/concept/2026-12-07_booking-links.md.",
+  "home": {
+    "area": "discovery",
+    "url": "https://calendar.app.google/UTkWQ9PTNfo4yAY28",
+    "pageId": "home"
+  },
+  "challenges": {
+    "area": "discovery",
+    "url": "https://calendar.app.google/UTkWQ9PTNfo4yAY28",
+    "pageId": "challenges"
+  },
+  "about": {
+    "area": "discovery",
+    "url": "https://calendar.app.google/UTkWQ9PTNfo4yAY28",
+    "pageId": "about"
+  },
+  "imprint": {
+    "area": "discovery",
+    "url": "https://calendar.app.google/UTkWQ9PTNfo4yAY28",
+    "pageId": "imprint"
+  },
+  "privacy": {
+    "area": "discovery",
+    "url": "https://calendar.app.google/UTkWQ9PTNfo4yAY28",
+    "pageId": "privacy"
+  },
+  "ai-application-screening": {
+    "area": "application-screening",
+    "url": "https://calendar.app.google/hyauhWrCPcW2UPGE7",
+    "pageId": "application-screening"
+  },
+  "candidate-ai-fluency-assessment": {
+    "area": "candidate-ai-fluency",
+    "url": "https://calendar.app.google/vnFTJRmWVYGitJV46",
+    "pageId": "candidate-ai-fluency-in-house"
+  },
+  "proving-ai-fluency-to-clients": {
+    "area": "candidate-ai-fluency",
+    "url": "https://calendar.app.google/vnFTJRmWVYGitJV46",
+    "pageId": "proving-ai-fluency-agencies"
+  },
+  "ats-integration-with-ai": {
+    "area": "ats-crm-and-ai",
+    "url": "https://calendar.app.google/oRPkL61UcTNHoMZ47",
+    "pageId": "ats-integration-in-house"
+  },
+  "recruitment-crm-and-ai": {
+    "area": "ats-crm-and-ai",
+    "url": "https://calendar.app.google/oRPkL61UcTNHoMZ47",
+    "pageId": "recruitment-crm-agencies"
+  },
+  "candidate-outreach": {
+    "area": "candidate-outreach",
+    "url": "https://calendar.app.google/sH1nHZX9BHQXML9t7",
+    "pageId": "candidate-outreach"
+  },
+  "hard-to-fill-roles": {
+    "area": "hard-to-fill-roles",
+    "url": "https://calendar.app.google/AP8nUiWHnvgcEiAC9",
+    "pageId": "hard-to-fill-roles-in-house"
+  },
+  "hard-to-fill-roles-for-agencies": {
+    "area": "hard-to-fill-roles",
+    "url": "https://calendar.app.google/AP8nUiWHnvgcEiAC9",
+    "pageId": "hard-to-fill-roles-agencies"
+  },
+  "team-ai-workflows": {
+    "area": "team-ai-workflows",
+    "url": "https://calendar.app.google/mabMkKvLnQkstrU1A",
+    "pageId": "team-ai-workflows"
+  },
+  "win-clients-recruitment-agency": {
+    "area": "winning-clients",
+    "url": "https://calendar.app.google/eKjWWtbf9Ete5waz5",
+    "pageId": "win-clients-agencies"
+  },
+  "ai-training-for-recruiters": {
+    "area": "ai-upskilling",
+    "url": "https://calendar.app.google/7bEXAc6Nu3LAKDg36",
+    "pageId": "ai-upskilling-recruiters"
+  }
+}

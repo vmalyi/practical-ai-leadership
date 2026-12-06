@@ -1,0 +1,305 @@
+{
+  "id": "ats-integration-with-ai",
+  "sourceFile": "03-ats-and-ai-in-house.html",
+  "finalAddress": "/challenges/ats-integration-with-ai/",
+  "meta": {
+    "title": "ATS Integration with Claude or ChatGPT for In-House Teams",
+    "description": "Connect your ATS to Claude or ChatGPT. Your recruiters find past applicants in plain words, and you ask about your pipeline without a dashboard."
+  },
+  "headerButton": "Make your ATS work with AI",
+  "hero": {
+    "crumbLabel": "ATS integration with AI",
+    "h1": "Turn your ATS into the context storage for your AI assistant.",
+    "leadHtml": "We connect your ATS to your team's AI assistant, so your recruiters can ask in plain words and find past applicants who fit a new role, and their call notes go straight back into the ATS without copy and paste. You ask the same assistant about your pipeline, such as where your hires come from, what each recruiter adds or what strong candidates have in common, and you get the answer without a dashboard or another platform.",
+    "button": "Make your ATS work with your AI and get its full value",
+    "audience": "For in-house recruiting teams whose ATS has not kept up with the times and needs a lot of manual work.",
+    "videoAriaLabel": "Play the demo video: ATS Integration with Claude or ChatGPT for In-House Teams"
+  },
+  "problem": {
+    "h2": "Strong candidates applied to you before, and now they sit in an ATS nobody searches",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "MT",
+        "name": "Mariana T.",
+        "role": "Senior Talent Acquisition Partner",
+        "text": "…Too often, talented finalists disappear into an ATS, never to hear from the company again, while recruiters start sourcing the same profiles from scratch months later.",
+        "url": "https://www.linkedin.com/posts/feliumariana_most-companies-say-they-have-a-talent-pool-activity-7478588422664941568-HVZi"
+      },
+      {
+        "initials": "HS",
+        "name": "Harshit S.",
+        "role": "Ex TA Leader",
+        "text": "…Those candidates were already in our ATS, marked rejected.",
+        "url": "https://www.linkedin.com/posts/harshitsri88_ats-rejected-him-in-four-minutes-twice-activity-7523934626286088192-Q4RV"
+      },
+      {
+        "initials": "LV",
+        "name": "Luc V.",
+        "role": "Talent Acquisition",
+        "text": "…As Talent professionals, we spend so much time chasing new applicants that we forget about the incredible people who already raised their hands.",
+        "url": "https://www.linkedin.com/posts/vangrootel_one-of-the-biggest-misses-i-see-in-recruiting-activity-7434644817315364864-SpeQ"
+      },
+      {
+        "initials": "UA",
+        "name": "Uri A.",
+        "role": "Head of Talent Acquisition",
+        "text": "…It’s that the ATS was never designed to help recruiters think. It was designed to track activity.",
+        "url": "https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg"
+      },
+      {
+        "initials": "OM",
+        "name": "Omar M.",
+        "role": "Talent Acquisition Manager (Volume / Professional / Executive)",
+        "text": "…if they don't really match, the team will work around the system ant the ATS becomes a graveyard to candidates.",
+        "url": "https://www.linkedin.com/posts/iciomar_if-your-ats-isnt-helping-you-hire-faster-activity-7404854655375224832-XYSC"
+      },
+      {
+        "initials": "EP",
+        "name": "Erica P.",
+        "role": "Talent Acquisition Partner @ Capstone Logistics",
+        "text": "…recruiters are sourcing candidates, coordinating schedules, negotiating compensation, coaching candidates, chasing hiring-manager feedback, updating the ATS, managing expectations, and putting out fires, all before the next meeting.",
+        "url": "https://www.linkedin.com/posts/ericaprescottrecruiter_thehiringculture-recruiterlife-talentacquisition-activity-7508153903096573953-mAfq"
+      },
+      {
+        "initials": "SV",
+        "name": "Sonny V.",
+        "role": "Director Talent Acquisition (EMEA/APAC) at EdgeConneX",
+        "text": "…But the biggest time losses usually happen in admin work that nobody sees.",
+        "url": "https://www.linkedin.com/posts/sonnyverbeet_talentacquisition-aiinrecruiting-recruitment-activity-7513878102419226624-GrbG"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Your recruiters lose time working around an ATS that hides the people already in it",
+    "leadHtml": "Every update in the ATS is manual work, so recruiters avoid it and the system falls behind on the call notes your AI assistant needs. A clear view of the pipeline takes a separate reporting platform and dashboards that someone has to build and keep up to date.",
+    "steps": [
+      {
+        "h3": "The ATS search needs the exact words",
+        "html": "When a CV describes the same experience in other words, the search misses the person."
+      },
+      {
+        "h3": "Each new pipeline question needs a new report",
+        "html": "The dashboards answer the questions someone planned for, and a new question waits until someone builds another report."
+      },
+      {
+        "h3": "Recruiters copy and paste between tabs",
+        "html": "A profile goes into an AI chat in another tab, and the answer comes back into the ATS by hand."
+      },
+      {
+        "h3": "Traditional ATS were not built for AI",
+        "html": "They connect poorly to an AI assistant or not at all, and a move to a new system feels scary."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From an outdated ATS your team avoids to a talent pool it checks first for each new role",
+    "rows": [
+      {
+        "before": "Recruiters update the ATS by hand, or not at all.",
+        "afterHtml": "Your AI assistant saves call notes and updates into the ATS."
+      },
+      {
+        "before": "The ATS search needs the exact words.",
+        "afterHtml": "Recruiters ask in plain words, and the AI assistant searches CVs, notes and past applications."
+      },
+      {
+        "before": "Old profiles are out of date.",
+        "afterHtml": "When a person fits a role you work on, the AI assistant refreshes their profile."
+      },
+      {
+        "before": "You see your pipeline only in dashboards someone has to build.",
+        "afterHtml": "You ask your AI assistant about sources, recruiters and candidates, and the answer comes in the same chat."
+      },
+      {
+        "before": "When a recruiter leaves, what they knew about candidates leaves too.",
+        "afterHtml": "Their call notes stay in the ATS, where the next recruiter finds them."
+      }
+    ]
+  },
+  "works": {
+    "h2": "A talent pool your AI assistant can search and a pipeline it can explain",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Select",
+        "html": "We check whether your ATS can connect to an AI assistant. If it cannot, we help you choose one that can from a few systems we know well."
+      },
+      {
+        "h3": "Migrate",
+        "html": "If you choose a new ATS, we move your candidates, applications and notes to it and set it up the way your team works."
+      },
+      {
+        "h3": "Connect",
+        "html": "We link your ATS to your team's AI assistant and add AI skills, saved instructions that handle your team's ATS work, such as a search in plain words or a report on your pipeline."
+      },
+      {
+        "h3": "Enrich",
+        "html": "Call notes flow back into the ATS, and when a person fits a role you work on, the AI assistant refreshes their old profile."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your team finds candidates, updates them and reads the pipeline from the AI assistant it already uses",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "ATS",
+        "subtitle": "Candidates, applications, notes",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "ATS connection to your AI assistant",
+          "AI skills for your ATS work",
+          "Profile refresh when you need it",
+          "Pipeline reports on request",
+          "ATS selection and move"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "ATS",
+        "subtitle": "Call notes and fresh profiles",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around the way it already keeps its records",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your ATS, your open roles, and the way your recruiters search and take notes, and find where the AI assistant saves them the most time."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We build the connection and the AI skills for your team and tune them to your roles, your markets and your rules for notes and records. We test them on past searches in your ATS and compare the results with the people your recruiters chose."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your recruiters how to search, save notes and refresh profiles from the AI assistant. What they keep or change helps us tune the skills, and we keep the skills up to date."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Every candidate's full story and your whole pipeline sit in one place, ready for any question",
+    "leadHtml": "The same ATS also feeds <a href=\"/challenges/hard-to-fill-roles/\">sourcing for hard-to-fill roles</a>. Once the ATS holds every candidate, role and past call, your AI assistant can answer questions about all of them: where your hires come from, what each recruiter contributes and what successful candidates have in common. Your team's other <a href=\"/challenges/team-ai-workflows/\">AI skills</a> can draw on them too.",
+    "steps": [
+      {
+        "h3": "Your recruiters",
+        "html": "Ask in plain words and find people who applied before."
+      },
+      {
+        "h3": "You, as Head of TA",
+        "html": "Fill roles sooner from past applicants and see your whole pipeline without a dashboard."
+      },
+      {
+        "h3": "A recruiter who joins your team",
+        "html": "Sees the earlier calls and notes on every candidate."
+      },
+      {
+        "h3": "Your hiring managers",
+        "html": "Work with recruiters who know each candidate's history."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many in-house recruiting teams, I saw that their ATS had not kept up with what AI can now do. Recruiters avoided updating it because every change was manual work, so it never held what their AI assistant needed to know, and strong candidates who had applied before stayed out of sight.",
+      "That is why I built the connection and the AI skills that make your ATS the place where your AI assistant finds the full history of every past applicant and answers your questions about the pipeline."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before they fill roles from their own talent pool",
+    "items": [
+      {
+        "q": "Does it work with our ATS?",
+        "aHtml": "If your ATS can connect to an AI assistant, through a connector or an open API, yes. We check yours first. If it cannot connect, we tell you, help you choose a system that can and move your records to it for you."
+      },
+      {
+        "q": "Our ATS is full of duplicates and old records. Do we have to clean it up first?",
+        "aHtml": "No. We refresh a profile only when the person fits a role you work on, and the AI assistant checks whether the person is already in your ATS before it adds anyone, so the update goes into the record you already have."
+      },
+      {
+        "q": "Our ATS already has AI built in. Why add this?",
+        "aHtml": "Use it where it works well. ATS vendors build their AI for the average team, and it sees only what is inside their own system. In your AI assistant, the same question can draw on your ATS, your inbox and the open market, in the way your team works."
+      },
+      {
+        "q": "Do we still need a reporting tool and dashboards?",
+        "aHtml": "Not for the questions your team asks from day to day. You ask your AI assistant, it reads the data in your ATS and answers in the same chat, and you can ask a follow-up question right away."
+      },
+      {
+        "q": "What happens to what a recruiter knows when they leave?",
+        "aHtml": "Their call notes and updates stay in the ATS. The AI assistant saves them there while recruiters work, so the next recruiter finds them in one place."
+      },
+      {
+        "q": "Can our candidate data go into Claude or ChatGPT?",
+        "aHtml": "On a business plan, yes, such as Claude Team or Enterprise, ChatGPT Business or Microsoft Copilot, where your data does not train the models. Before we start, we check the plan's data processing agreement and where your data is stored, and every recruiter works on a company account instead of a private one."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Source like the best agencies",
+        "textHtml": "Search the whole market for hard-to-fill roles, without the agency fee.",
+        "links": [
+          {
+            "href": "/challenges/hard-to-fill-roles/",
+            "label": "For in-house teams →"
+          }
+        ]
+      },
+      {
+        "h3": "Keep fake applications out",
+        "textHtml": "Only real applicants who fit the role get to your TA team.",
+        "links": [
+          {
+            "href": "/challenges/ai-application-screening/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how you use your ATS and how it works with AI, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/ats-and-ai",
+    "prompt": "Read {{PAGE_URL}}. It describes connecting our ATS to our AI assistant, so recruiters search, save notes and refresh profiles from the assistant. First, gather everything you can access about how we use our ATS and how it works with AI today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Begin every search with the candidates who applied to you before",
+    "leadHtml": "In a short discovery call, we look at the ATS you use and how your team works with it. Together we find out whether it can connect to your AI assistant and what your team would gain.",
+    "button": "Make your ATS work with your AI and get its full value"
+  }
+}

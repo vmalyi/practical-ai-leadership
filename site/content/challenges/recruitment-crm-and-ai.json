@@ -1,0 +1,298 @@
+{
+  "id": "recruitment-crm-and-ai",
+  "sourceFile": "03-ats-and-ai.html",
+  "finalAddress": "/challenges/recruitment-crm-and-ai/",
+  "meta": {
+    "title": "Recruitment CRM and AI: Connect It to Claude or ChatGPT",
+    "description": "Connect your recruitment CRM to Claude or ChatGPT. Find the candidates and clients your team knows, and read your pipeline without a dashboard."
+  },
+  "headerButton": "Make your CRM work with AI",
+  "hero": {
+    "crumbLabel": "Recruitment CRM and AI",
+    "h1": "Turn your CRM into the context storage for your AI assistant.",
+    "leadHtml": "We connect your CRM to your team's AI assistant. Your recruiters find the people and companies they already know by asking in plain words, and their notes go straight back into the CRM. You ask the same assistant about your agency's pipeline and get the answer without a dashboard.",
+    "button": "Make your CRM work with your AI and get its full value",
+    "audience": "For recruitment agencies whose CRM has not kept up with the times and needs a lot of manual work.",
+    "videoAriaLabel": "Play the demo video: Recruitment CRM and AI"
+  },
+  "problem": {
+    "h2": "The CRM becomes a graveyard that recruiters fill by hand and nobody searches",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "CF",
+        "name": "Carlos F.",
+        "role": "Sr Recruiter",
+        "text": "…You interview great candidates… and then they just sit there. Months later, a new role opens and we go back to LinkedIn like we have nothing.",
+        "url": "https://www.linkedin.com/posts/carlosforerolozano_talent-recruiting-sourcing-activity-7477709079285485568-i9zW"
+      },
+      {
+        "initials": "MF",
+        "name": "Matt F.",
+        "role": "I help Recruitment Business Owners Sell & Exit, Grow, Scale or Improve",
+        "text": "…Like having THOUSANDS of candidates in a CRM system, but a team who take new jobs and go straight to Job Boards, LinkedIn and paid ads on Indeed without even searching the database first.",
+        "url": "https://www.linkedin.com/posts/matt-fox-50b10311_profitleaks-recruitment-activity-7422907691863293954-WaZj"
+      },
+      {
+        "initials": "AL",
+        "name": "Adam L.",
+        "role": "CEO",
+        "text": "…Automation is aggressively taking over the parts we hate anyway - the endless ATS data entry, scheduling nightmares, and basic keyword matching.",
+        "url": "https://www.linkedin.com/posts/adamlyko_adam-arent-you-afraid-your-recruiter-activity-7477309284851126272-Zbm_"
+      },
+      {
+        "initials": "JA",
+        "name": "James A.",
+        "role": "Recruiter & Talent Engineer",
+        "text": "…Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.",
+        "url": "https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE"
+      },
+      {
+        "initials": "LT",
+        "name": "Lyall T.",
+        "role": "Search @ NVIDIA",
+        "text": "…The ATS search is essentially lexical. Boolean logic, keyword proximity, field matching. Fast and deterministic, but brittle. If a candidate wrote “brand lift measurement” and your search string says “ad effectiveness,” you’re probably missing them.",
+        "url": "https://www.linkedin.com/posts/lyalltimmons_last-week-i-connected-claude-to-the-gmail-activity-7434956813189607424-Agxp"
+      },
+      {
+        "initials": "OM",
+        "name": "Omar M.",
+        "role": "Talent Acquisition Manager (Volume / Professional / Executive)",
+        "text": "…if they don't really match, the team will work around the system ant the ATS becomes a graveyard to candidates.",
+        "url": "https://www.linkedin.com/posts/iciomar_if-your-ats-isnt-helping-you-hire-faster-activity-7404854655375224832-XYSC"
+      }
+    ]
+  },
+  "why": {
+    "h2": "The candidates and clients your team already knows sit in the CRM, and nobody finds them",
+    "leadHtml": "Every update in the CRM is manual work, so recruiters avoid it and the system falls behind on the call notes your AI assistant needs. Once your team works with AI, the CRM has to hold the full story of every candidate and every client, because your agency's work lives between the two. A clear view of the pipeline takes a separate reporting platform and dashboards that someone has to build and keep up to date.",
+    "steps": [
+      {
+        "h3": "The CRM search needs the exact words",
+        "html": "When a CV describes the same experience in other words, the search misses the person."
+      },
+      {
+        "h3": "Each new pipeline question needs a new report",
+        "html": "The dashboards answer the questions someone planned for, and a new question waits until someone builds another report."
+      },
+      {
+        "h3": "Recruiters copy and paste between tabs",
+        "html": "A profile goes into an AI chat in another tab, and the answer comes back into the CRM by hand."
+      },
+      {
+        "h3": "Traditional recruitment CRMs were not built for AI",
+        "html": "They connect poorly to an AI assistant or not at all, and a move to a new system feels scary."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From an outdated CRM that nobody updates to one place that holds every candidate and every client",
+    "rows": [
+      {
+        "before": "Recruiters update the CRM by hand, or not at all.",
+        "afterHtml": "Your AI assistant saves call notes and updates into the CRM."
+      },
+      {
+        "before": "The CRM search needs the exact words.",
+        "afterHtml": "Recruiters ask in plain words, and the AI assistant searches CVs, notes and past applications."
+      },
+      {
+        "before": "Client history sits in inboxes and in recruiters' heads.",
+        "afterHtml": "Every client call and note sits next to the candidates in the CRM."
+      },
+      {
+        "before": "You see your pipeline only in dashboards someone has to build.",
+        "afterHtml": "You ask your AI assistant about clients, sources and recruiters, and the answer comes in the same chat."
+      },
+      {
+        "before": "Old profiles are out of date.",
+        "afterHtml": "When a person fits a role you work on, the AI assistant refreshes their profile."
+      }
+    ]
+  },
+  "works": {
+    "h2": "One CRM for candidates and clients that your AI assistant can search and explain",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Select",
+        "html": "We check whether your CRM can connect to an AI assistant. If it cannot, we help you choose one that can from a few systems we know well."
+      },
+      {
+        "h3": "Migrate",
+        "html": "If you choose a new CRM, we move your candidates, clients and notes to it and set it up the way your team works."
+      },
+      {
+        "h3": "Connect",
+        "html": "We link your CRM to your team's AI assistant and add AI skills, saved instructions that handle your team's CRM work, such as a search in plain words or a report on your pipeline."
+      },
+      {
+        "h3": "Enrich",
+        "html": "Call notes and client notes flow back into the CRM, and when a person fits a role you work on, the AI assistant refreshes their old profile."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your team finds and updates candidates and clients, and reads the pipeline, from the AI assistant it already uses",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "CRM",
+        "subtitle": "Candidates, clients, notes",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "CRM connection to your AI assistant",
+          "AI skills for your CRM work",
+          "Profile refresh when you need it",
+          "Pipeline reports on request",
+          "CRM selection and move"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "CRM",
+        "subtitle": "Call notes and fresh profiles",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around the way it already keeps its records",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your CRM, your open roles, and the way your recruiters search and take notes, and find where the AI assistant saves them the most time."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We build the connection and the AI skills for your team and tune them to your roles, your markets and your rules for notes and records. We test them on past searches in your CRM and compare the results with the people your recruiters chose."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your recruiters how to search, save notes and refresh profiles from the AI assistant. What they keep or change helps us tune the skills, and we keep the skills up to date."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Your recruitment CRM holds the full story of your agency's work",
+    "leadHtml": "The same CRM also feeds <a href=\"/challenges/hard-to-fill-roles-for-agencies/\">sourcing for hard-to-fill roles</a>. Once the CRM holds every candidate, every client and every past call in one place, your AI assistant sees the full picture of your agency's work and can answer questions about it: which clients bring placements, which sources work and what each recruiter contributes. Your team's other <a href=\"/challenges/team-ai-workflows/\">AI skills</a> can draw on it too. It also shows which past clients have a reason to hire again, the starting point for <a href=\"/challenges/win-clients-recruitment-agency/\">winning new clients</a>.",
+    "steps": [
+      {
+        "h3": "Your recruiters",
+        "html": "Ask in plain words and find people they already know."
+      },
+      {
+        "h3": "You, as agency owner",
+        "html": "Fill roles from your own database and see your whole pipeline without a dashboard."
+      },
+      {
+        "h3": "A recruiter who takes over a client",
+        "html": "Sees the earlier calls and notes about the client and its candidates."
+      },
+      {
+        "h3": "Your clients",
+        "html": "Talk to recruiters who remember their earlier calls."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruitment agencies, I saw that their CRM had not kept up with what AI can now do. Recruiters avoided updating it because every change was manual work, so it never held what their AI assistant needed to know about candidates or clients, and candidates the team had met before stayed out of sight.",
+      "That is why I built the connection and the AI skills that make your CRM the one place where your AI assistant finds the full history of every candidate and every client and answers your questions about the pipeline."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What agency owners ask before they turn their CRM into the context storage for their AI assistant",
+    "items": [
+      {
+        "q": "Does it work with our CRM?",
+        "aHtml": "If your CRM can connect to an AI assistant, through a connector or an open API, yes. We check yours first. If it cannot connect, we tell you, help you choose a system that can and move your records to it for you."
+      },
+      {
+        "q": "Our CRM is full of duplicates and old records. Do we have to clean it up first?",
+        "aHtml": "No. We refresh a profile only when the person fits a role you work on, and the AI assistant checks whether the person is already in your CRM before it adds anyone, so the update goes into the record you already have."
+      },
+      {
+        "q": "Our CRM already has AI built in. Why add this?",
+        "aHtml": "Use it where it works well. CRM vendors build their AI for the average team, and it sees only what is inside their own system. In your AI assistant, the same question can draw on your CRM, your inbox and the open market, in the way your team works."
+      },
+      {
+        "q": "Do we still need a reporting tool and dashboards?",
+        "aHtml": "Not for the questions your team asks from day to day. You ask your AI assistant, it reads the data in your CRM and answers in the same chat, and you can ask a follow-up question right away."
+      },
+      {
+        "q": "Do you sell a CRM?",
+        "aHtml": "No. We help you choose from a few systems we know well, and we are not affiliated with any CRM vendor."
+      },
+      {
+        "q": "Can our candidate data go into Claude or ChatGPT?",
+        "aHtml": "On a business plan, yes, such as Claude Team or Enterprise, ChatGPT Business or Microsoft Copilot, where your data does not train the models. Before we start, we check the plan's data processing agreement and where your data is stored, and every recruiter works on a company account instead of a private one."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Candidates your client has not seen",
+        "textHtml": "People other tools miss, with proof, and a first shortlist within an hour.",
+        "links": [
+          {
+            "href": "/challenges/hard-to-fill-roles-for-agencies/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Win clients who pay full fees",
+        "textHtml": "New mandates from the companies and people you already placed.",
+        "links": [
+          {
+            "href": "/challenges/win-clients-recruitment-agency/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your agency",
+    "textHtml": "Your AI assistant most likely already knows your agency. It collects what it can find about how you use your CRM and how it works with AI, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/recruitment-crm-and-ai",
+    "prompt": "Read {{PAGE_URL}}. It describes connecting our CRM to our AI assistant, so recruiters search, save notes and refresh profiles from the assistant. First, gather everything you can access about how we use our CRM and how it works with AI today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Begin every search with the candidates your team knows",
+    "leadHtml": "In a short discovery call, we look at the CRM you use and how your team works with it. Together we find out whether it can connect to your AI assistant and what your team would gain.",
+    "button": "Make your CRM work with your AI and get its full value"
+  }
+}

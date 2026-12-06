@@ -1,0 +1,326 @@
+{
+  "id": "ai-application-screening",
+  "sourceFile": "01-application-screening.html",
+  "finalAddress": "/challenges/ai-application-screening/",
+  "meta": {
+    "title": "Keep Fake Applicants Out: AI Candidate Screening",
+    "description": "Our checks take out fake applicants, bot applications and repeat applicants before your team looks. Unclear cases go to a recruiter with the reason."
+  },
+  "headerButton": "Keep fake applicants out",
+  "hero": {
+    "crumbLabel": "Inbound application screening",
+    "h1": "Let only real applicants who fit the role reach your team.",
+    "leadHtml": "Our checks take out fake CVs, bot applications and people who apply again with another CV before your team looks at the list. When a case is unclear, it goes to a recruiter together with the reason.",
+    "button": "Keep fake applicants away from your team",
+    "audience": "For in-house recruiting teams and recruitment agencies that get many applications to their job ads.",
+    "videoAriaLabel": "Play the demo video: application screening"
+  },
+  "problem": {
+    "h2": "AI-written CVs and mass applications now flood every recruiting team",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "AP",
+        "name": "Abbey P.",
+        "role": "",
+        "text": "…In this age of AI, identity spoofing, and resume inflation, the real candidate pool is being drowned out by people who aren’t who they say they are.",
+        "url": "https://www.linkedin.com/posts/abbey-rose-phillips_i-really-hate-to-keep-beating-this-drumbut-activity-7427054975203069955-gLQ9"
+      },
+      {
+        "initials": "KP",
+        "name": "Kate P.",
+        "role": "VP Human Resources",
+        "text": "…This is unbelievably frustrating. I'm spending hours trying to figure out who's even real. It's dystopian—my grandmother would never believe that robots are applying to my jobs.",
+        "url": "https://www.linkedin.com/posts/kpicciano_we-recently-recruited-for-a-data-analyst-activity-7463227166646824960-bb5s"
+      },
+      {
+        "initials": "TC",
+        "name": "Tiffany C.",
+        "role": "Talent @ Anrok",
+        "text": "…I don't blame anyone. The tools are just really good. But now I'm stuck trying to figure out who's actually qualified.",
+        "url": "https://www.linkedin.com/posts/tiffanytranchen_i-dont-think-job-postings-will-be-around-activity-7533938192438169605-Ojkf"
+      },
+      {
+        "initials": "PR",
+        "name": "Paul R.",
+        "role": "Principal Global Technical/GTM Recruiter and Sourcer",
+        "text": "…I get so many fake applications nowadays I have to play detective to figure out if the person i am talking to is an actual person, it's really kinda crazy.",
+        "url": "https://www.linkedin.com/posts/paul-ruggero_morning-thought-of-the-day-please-folks-activity-7534281434807746560-7uJL"
+      },
+      {
+        "initials": "CM",
+        "name": "Clara M.",
+        "role": "Global Head of Talent @ Vitesse",
+        "text": "…I personally have found I am x10 busier and hiring less - AI is writing CVs and perfecting applications so everyone looks perfect for the role.",
+        "url": "https://www.linkedin.com/posts/clara-moretti-parker-926104a9_yesterday-i-spent-the-day-with-45-talent-activity-7534195652302667778-MlxI"
+      },
+      {
+        "initials": "AR",
+        "name": "Anton R.",
+        "role": "I solve problems by creating Talent Solutions",
+        "text": "…AI hasn’t eased the workload. In many cases, it has multiplied it.",
+        "url": "https://www.linkedin.com/posts/talentsolutions_real-life-footage-of-recruiters-in-2026-trying-activity-7436878493508009984-QJIB"
+      },
+      {
+        "initials": "KT",
+        "name": "Kristjana T.",
+        "role": "Talent Director at Tribe.xyz",
+        "text": "…The flood of AI assisted, one click applications has completely broken the top of the funnel.",
+        "url": "https://www.linkedin.com/posts/kristjana-thorarinsdottir-290112113_can-we-stop-treating-application-volume-like-activity-7470740925242138624-1xuy"
+      },
+      {
+        "initials": "NL",
+        "name": "Nicole L.",
+        "role": "Technology Recruiting",
+        "text": "…I've recently noticed an increasing number of applicants whose email addresses in the ATS don't match the email addresses listed on their resumes.",
+        "url": "https://www.linkedin.com/posts/lnicoleleonard_talentacquisition-recruiting-airecruiting-activity-7518324293169176576-KMX9"
+      },
+      {
+        "initials": "GK",
+        "name": "Geri K.",
+        "role": "SVP, Global Talent Acquisition and Internal Mobility at Warner Music Group",
+        "text": "…Now, one person can apply to hundreds of jobs before lunchtime. Recruiters are drowning in resumes, and job seekers feel like their applications vanish into a black hole.",
+        "url": "https://www.linkedin.com/posts/gerikalinsky_talentacquisition-recruiting-candidateexperience-activity-7528468845284581376-t8Jq"
+      }
+    ]
+  },
+  "why": {
+    "h2": "The flood of fake and AI-written applications leaves your team no time for people who fit the role",
+    "leadHtml": "Your recruiters spend hours reading fake applications, which leaves little time to call the strongest applicants and give each of them a personal touch.",
+    "steps": [
+      {
+        "h3": "The ATS filter lets fakes through",
+        "html": "Bots and made-up CVs still land on the list, and someone on your team has to read each one."
+      },
+      {
+        "h3": "People who fit get thrown out",
+        "html": "A keyword filter skips good applicants whose CV is written or structured in an unusual way."
+      },
+      {
+        "h3": "ChatGPT gives a different answer each time you ask",
+        "html": "Paste the same CVs twice and you get two different lists."
+      },
+      {
+        "h3": "Your ATS does not check if the CV is true",
+        "html": "A made-up job history looks as convincing on paper as a real one, and so does a second CV from the same person."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From digging through AI-generated application noise to talking with the right people",
+    "rows": [
+      {
+        "before": "Recruiters read hundreds of applications by hand.",
+        "afterHtml": "Recruiters see real applicants who fit the role, plus a few unclear cases to review."
+      },
+      {
+        "before": "A made-up CV looks as good as a real one.",
+        "afterHtml": "Every CV is compared with what the person's public profiles show."
+      },
+      {
+        "before": "The same person applies again and again with new CVs.",
+        "afterHtml": "Repeat applications from the same person are flagged, even when they come with a different CV."
+      },
+      {
+        "before": "The filter throws out people who fit but have odd CVs.",
+        "afterHtml": "People who fit stay in, even with unusual CVs, and only fakes and clear misfits are set aside."
+      },
+      {
+        "before": "Nobody knows why someone was left out.",
+        "afterHtml": "Each result and its reason are saved in your <a href=\"/challenges/ats-integration-with-ai/\">ATS</a> or <a href=\"/challenges/recruitment-crm-and-ai/\">CRM</a>."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Every application is checked before your team reads it",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Collect",
+        "html": "Your AI assistant pulls new applications from your ATS, together with the job each person applied for."
+      },
+      {
+        "h3": "Check",
+        "html": "The checks compare each application with the person's public profiles, earlier applications and look-alikes, then with the must-haves of the job."
+      },
+      {
+        "h3": "Sort",
+        "html": "People who fit go straight to your team, while fakes and clear misfits are set aside and unclear cases go to a recruiter."
+      },
+      {
+        "h3": "Save",
+        "html": "Each result and its reason go back into your <a href=\"/challenges/ats-integration-with-ai/\">ATS</a> or <a href=\"/challenges/recruitment-crm-and-ai/\">CRM</a>, so your recruiters know more about each real applicant before the first call."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your recruiters get the real applicants inside the tools they already use",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "ATS",
+        "subtitle": "New applications",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "Fake CV check",
+          "Repeat applicant check",
+          "Look-alike application check",
+          "Clear misfit filter"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "ATS or CRM",
+        "subtitle": "Results and reasons",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around the way it already hires",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your open jobs, your ATS, your own rules for who fits, and the fake applications you have already seen, and find where checks save your recruiters the most time."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We build checks for your team, tune them to your jobs, markets and rules, and test them on your past applications until they decide the way your recruiters do."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your recruiters how to review the unclear cases, and their decisions help us tune the checks further. We keep the checks up to date as new kinds of fakes appear."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Your team stops wasting time on people with made-up CVs and experience",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Your recruiters",
+        "html": "Spend their day with real candidates."
+      },
+      {
+        "h3": "Your hiring managers",
+        "html": "Meet far fewer fake candidates."
+      },
+      {
+        "h3": "You, as Head of TA or agency owner",
+        "html": "Handle the flood of fake and AI-written applications with the team you have."
+      },
+      {
+        "h3": "Your works council and lawyers",
+        "html": "Can trace every decision back to its reason."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruiting teams, I saw that every job they posted brought a flood of applications, many of them made-up CVs or sent by bots, and their ATS filters caught too few of the fakes while they set aside good people whose CVs looked unusual. Asking ChatGPT by hand gave a different answer each time, so recruiters still sorted the list themselves and lost time on people who did not exist.",
+      "That is why I built this first screening. It compares each application with the person's public profiles and earlier applications, checks it against the must-haves of the role, and sends every unclear case to a recruiter, so only real applicants who fit the role take up your team's time."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before they filter out fake applications",
+    "items": [
+      {
+        "q": "Our ATS already screens applicants. What does this add?",
+        "aHtml": "Most ATS filters check keywords and hard criteria such as location. These checks also compare each CV with what the person's public profiles show and catch people who apply again with another CV, and every applicant who stays on the list comes with the reason."
+      },
+      {
+        "q": "Will it throw out people who fit but have odd CVs?",
+        "aHtml": "The checks are built to keep them. Only fakes and clear misfits, such as someone who lives too far from an on-site job, are set aside, and anything unclear goes to a recruiter."
+      },
+      {
+        "q": "Can a fake applicant still get through?",
+        "aHtml": "A fake with a clean public record can pass the checks, so the interview remains your final check, and every unclear case reaches a recruiter with the reason attached."
+      },
+      {
+        "q": "Does it reject applicants on its own?",
+        "aHtml": "No. The checks set fakes and clear misfits aside, and a recruiter sees every unclear case with the reason. The EU AI Act classes AI that selects job candidates as high risk, so a person can always review a result, and we set it up so records are kept and candidates are told."
+      },
+      {
+        "q": "Can we change the rules ourselves?",
+        "aHtml": "Yes. The must-haves and what counts as unclear are written in plain words, so your team can change them for each role, and we test each change on applications your team has already decided on."
+      },
+      {
+        "q": "Can our candidate data go into Claude or ChatGPT?",
+        "aHtml": "On a business plan, yes, such as Claude Team or Enterprise, ChatGPT Business or Microsoft Copilot, where your data does not train the models. Before we start, we check the plan's data processing agreement and where your data is stored, and every recruiter works on a company account instead of a private one."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Hire people who are proficient with AI",
+        "textHtml": "Find out how each candidate works with AI, with proof from real work.",
+        "links": [
+          {
+            "href": "/challenges/candidate-ai-fluency-assessment/",
+            "label": "For in-house teams →"
+          },
+          {
+            "href": "/challenges/proving-ai-fluency-to-clients/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Your ATS or CRM as the context storage for your AI",
+        "textHtml": "Your AI assistant reads and updates your ATS or CRM.",
+        "links": [
+          {
+            "href": "/challenges/ats-integration-with-ai/",
+            "label": "For in-house teams →"
+          },
+          {
+            "href": "/challenges/recruitment-crm-and-ai/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how you screen job applications, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/application-screening",
+    "prompt": "Read {{PAGE_URL}}. It describes AI checks that set aside fake applications and clear misfits before recruiters read them. First, gather everything you can access about how we screen job applications today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Spend your team's time on real candidates",
+    "leadHtml": "In a short discovery call, we look at how many applications your jobs receive and how your team handles them now. Together we decide whether filtering out fake applications fits your team and how it would work with your ATS.",
+    "button": "Keep fake applicants away from your team"
+  }
+}

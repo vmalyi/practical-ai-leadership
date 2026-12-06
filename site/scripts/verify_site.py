@@ -17,6 +17,13 @@ ALLOWED_EXTERNAL_HOSTS = [
     "chatgpt.com",
     "calendar.google.com",
     "calendar.app.google",
+    "sengi.ai",
+    # Source links in the approved copy (home "why" section, privacy page supervisory authority).
+    "www.manpowergroup.com",
+    "recruitwithatlas.com",
+    "www.anthropic.com",
+    "fortune.com",
+    "www.ldi.nrw.de",
 ]
 URL_PATTERN = re.compile(r"""(?:href|src|action|poster|content)=["'](https?://[^"']+)["']""", re.I)
 # Hosts that appear as plain data (not requests) in every Next.js document: the XML namespace of inline SVG and the

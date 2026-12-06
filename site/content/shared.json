@@ -1,0 +1,73 @@
+{
+  "constants": {
+    "stylesheets": [
+      ["stylesheet", "chunks/site.css"],
+      ["stylesheet", "chunks/site2.css"],
+      ["stylesheet", "css/pal.css"]
+    ],
+    "otherMeta": [
+      {
+        "charset": "utf-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width,initial-scale=1"
+      }
+    ],
+    "inlineScripts": [
+      "{const go=u=>window.open(u,\"_blank\",\"noopener\");document.querySelectorAll(\".ask-claude\").forEach(a=>a.addEventListener(\"click\",e=>{e.preventDefault();let left=false;const b=()=>{left=true};window.addEventListener(\"blur\",b,{once:true});document.addEventListener(\"visibilitychange\",b,{once:true});location.href=a.dataset.app;setTimeout(()=>{if(!left)go(a.href)},1500)}));document.querySelectorAll(\".ask-copy\").forEach(b=>b.addEventListener(\"click\",()=>{const t=b.dataset.prompt,done=()=>{const o=b.textContent;b.textContent=\"Copied\";setTimeout(()=>b.textContent=o,1800)};const fb=()=>{const a=document.createElement(\"textarea\");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand(\"copy\")}catch(e){}a.remove();done()};navigator.clipboard?navigator.clipboard.writeText(t).then(done,fb):fb()}))}",
+      "{const car=document.getElementById('car');const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};\ndocument.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));\ndocument.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));\ncar.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});}",
+      "{const top=document.querySelector('.top'),hb=document.querySelector('.hero .button');\nnew IntersectionObserver(([e])=>top.classList.toggle('scrolled',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(hb);}"
+    ],
+    "crumbPrefix": [
+      ["Home", "/"],
+      ["Recruitment challenges", "/challenges/"]
+    ],
+    "videoPlayLabel": "Watch the demo",
+    "carouselPrevText": "←",
+    "carouselNextText": "→",
+    "carouselPrevAriaLabel": "Previous posts",
+    "carouselNextAriaLabel": "Next posts",
+    "linkedinBadgeText": "in",
+    "postSourceLabel": "Source",
+    "baHeadBefore": "Before",
+    "baHeadAfter": "After",
+    "stackArrowText": "→",
+    "askClaudeLabel": "Ask Claude →",
+    "askChatgptLabel": "Ask ChatGPT →",
+    "askCopyLabel": "Copy the prompt"
+  },
+  "headerTemplateHtml": "<header class=\"site-header\"><div class=\"container header-inner\">\n<a class=\"pal-logo\" href=\"/\"><svg width=\"28\" height=\"28\" viewbox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"#fff\"><rect width=\"62\" height=\"7\"></rect><rect width=\"7\" height=\"62\"></rect></g><g fill=\"#2F5BFF\"><rect x=\"38\" y=\"93\" width=\"62\" height=\"7\"></rect><rect x=\"93\" y=\"38\" width=\"7\" height=\"62\"></rect></g></svg><span>Viktor Malyi<small>PRACTICAL AI LEADERSHIP</small></span></a>\n<nav class=\"pal-nav\" aria-label=\"Main\"><a href=\"/challenges/\">Recruitment challenges</a><a href=\"#\">Resources</a><a href=\"/about/\">About</a></nav>\n<a class=\"button header-button\" href=\"#\">{{HEADER_BUTTON_LABEL}}</a><button class=\"menu-btn\" type=\"button\">Menu</button>\n</div></header>",
+  "footerHtml": "<footer class=\"site-footer ink\"><div class=\"container footer-inner\"><div class=\"footer-top\"><div class=\"footer-brand\"><a class=\"pal-logo\" href=\"/\"><span>Viktor Malyi<small>PRACTICAL AI LEADERSHIP</small></span></a></div>\n<nav aria-label=\"Footer\"><ul class=\"foot-links\"><li><a class=\"fl\" href=\"/challenges/\">Recruitment challenges</a></li><li><a class=\"fl\" href=\"#\">Resources</a></li><li><a class=\"fl\" href=\"/about/\">About</a></li><li><a class=\"fl\" href=\"/imprint/\">Imprint</a></li><li><a class=\"fl\" href=\"/privacy/\">Privacy</a></li></ul></nav></div>\n<div class=\"footer-bottom\"><span>© 2026 Viktor Malyi. All rights reserved.</span></div></div></footer>",
+  "addressTable": {
+    "index.html": "/",
+    "challenges.html": "/challenges/",
+    "about.html": "/about/",
+    "imprint.html": "/imprint/",
+    "privacy.html": "/privacy/",
+    "01-application-screening.html": "/challenges/ai-application-screening/",
+    "02-candidate-ai-fluency-in-house.html": "/challenges/candidate-ai-fluency-assessment/",
+    "02-candidate-ai-fluency-assessment.html": "/challenges/proving-ai-fluency-to-clients/",
+    "03-ats-and-ai-in-house.html": "/challenges/ats-integration-with-ai/",
+    "03-ats-and-ai.html": "/challenges/recruitment-crm-and-ai/",
+    "04-candidate-outreach.html": "/challenges/candidate-outreach/",
+    "05-candidate-sourcing-in-house.html": "/challenges/hard-to-fill-roles/",
+    "05-candidate-sourcing.html": "/challenges/hard-to-fill-roles-for-agencies/",
+    "06-team-ai-workflows.html": "/challenges/team-ai-workflows/",
+    "07-winning-clients-for-agencies.html": "/challenges/win-clients-recruitment-agency/",
+    "08-ai-upskilling-for-recruiters.html": "/challenges/ai-training-for-recruiters/"
+  },
+  "nav": [
+    ["Recruitment challenges", "/challenges/"],
+    ["Resources", "#"],
+    ["About", "/about/"]
+  ],
+  "footerLinks": [
+    ["Recruitment challenges", "/challenges/"],
+    ["Resources", "#"],
+    ["About", "/about/"],
+    ["Imprint", "/imprint/"],
+    ["Privacy", "/privacy/"]
+  ],
+  "footerCopyright": "© 2026 Viktor Malyi. All rights reserved."
+}

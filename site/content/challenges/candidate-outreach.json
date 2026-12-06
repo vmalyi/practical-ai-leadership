@@ -1,0 +1,333 @@
+{
+  "id": "candidate-outreach",
+  "sourceFile": "04-candidate-outreach.html",
+  "finalAddress": "/challenges/candidate-outreach/",
+  "meta": {
+    "title": "Candidate Outreach with AI in Each Recruiter's Own Voice",
+    "description": "Personal candidate outreach in Claude or ChatGPT: each message is based on the candidate's work and interests and written in your recruiter's own voice."
+  },
+  "headerButton": "Write personal messages faster",
+  "hero": {
+    "crumbLabel": "Candidate outreach",
+    "h1": "Reach each candidate with a personal message, in your recruiter's own voice.",
+    "leadHtml": "We build an outreach setup calibrated to the way each recruiter writes. It reads what each candidate shares in public, confirms their current job and drafts the message, ready to send. Every change your recruiter makes improves the next one.",
+    "button": "Send each candidate a personal message, in less time",
+    "audience": "For in-house recruiting teams and recruitment agencies that value a personal touch and want to keep it while they send more outreach.",
+    "videoAriaLabel": "Play the demo video: candidate outreach"
+  },
+  "problem": {
+    "h2": "Candidates now ignore recruiter messages that sound like AI or get their facts wrong",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "EK",
+        "name": "Emily K.",
+        "role": "Founder & CEO, The Talent Boom™",
+        "text": "…Candidates aren't ignoring recruiters. They're ignoring what looks and sounds like AI.",
+        "url": "https://www.linkedin.com/posts/emilykeyes_this-candidate-told-me-to-get-lost-instant-activity-7489311568329859072-qZcL"
+      },
+      {
+        "initials": "RF",
+        "name": "Rebecca F.",
+        "role": "TA Leadership & RPO",
+        "text": "…Cold sourcing response rates continue to plummet because top-tier candidates can immediately spot a robotic, copy-and-pasted message.",
+        "url": "https://www.linkedin.com/posts/rebecca-ferguson-mba_sourcing-talentacquisition-recruitingtech-activity-7512548985505738752-bym7"
+      },
+      {
+        "initials": "MZ",
+        "name": "Michael Z.",
+        "role": "Team Architect",
+        "text": "…Recruiters will spend days or weeks mapping a market… Identifying the exact right people… And then send the same generic message they’ve used for every other role.",
+        "url": "https://www.linkedin.com/posts/michael-elespuru-zeibak-3071b7234_anyone-else-tired-of-the-same-copypasted-activity-7429900583936880640-eTFT"
+      },
+      {
+        "initials": "LC",
+        "name": "Luiza C.",
+        "role": "Automation & Integration Engineer",
+        "text": "…I've been getting recruiter messages for roles like \"backend developer, strong knowledge of Java.\" I am an automation engineer, low code developer. I have never touched Java IN MY LIFE. Not once.",
+        "url": "https://www.linkedin.com/posts/luizapcampos_we-need-to-talk-sorry-folks-it-sounds-activity-7438559155893993472-Fd5q"
+      },
+      {
+        "initials": "AD",
+        "name": "Abuzar D.",
+        "role": "Strategic Talent Acquisition",
+        "text": "…AI made volume cheap, so teams scaled volume. Candidates learned to filter all of it. Not just the bad messages. All of it.",
+        "url": "https://www.linkedin.com/posts/abuzard_talentacquisition-candidateexperience-recruiteroutreach-activity-7470122845801631745-qh7j"
+      },
+      {
+        "initials": "LG",
+        "name": "Luis G.",
+        "role": "Board Chair & Independent Director",
+        "text": "…At the bottom of the message, still there, were the instructions he'd given his AI: \"Above is his response — acknowledge it and let him know that I am an independent recruiter.\" He forgot to delete the prompt.",
+        "url": "https://www.linkedin.com/posts/luisgarma_ai-leadership-technology-activity-7511020973870170112-GFIy"
+      },
+      {
+        "initials": "IS",
+        "name": "Irina S.",
+        "role": "Attorney Headhunter @ Douglas Scott Global Recruitment",
+        "text": "…If your recruitment message could be sent to 100 people, don't be surprised when nobody replies.",
+        "url": "https://www.linkedin.com/posts/irinastelmaka_recruitment-recruitmentlife-candidateexperience-activity-7493675975675777024-8UGO"
+      },
+      {
+        "initials": "LB",
+        "name": "Lorenz B.",
+        "role": "AlBab Group",
+        "text": "…My LinkedIn inbox keeps filling up with recruitment messages for positions that have absolutely nothing to do with my professional profile. The irony? My profile clearly states my current employment, professional background, experience, languages and areas of expertise.",
+        "url": "https://www.linkedin.com/posts/lorenzreuae_recruitment-hr-professionalism-activity-7521518335742689282-sTAC"
+      }
+    ]
+  },
+  "why": {
+    "h2": "The same message for everyone costs you replies from people who fit",
+    "leadHtml": "With a long list of people to reach each week, most candidates end up with the same text, and many who fit never reply.",
+    "steps": [
+      {
+        "h3": "AI messages sound like AI",
+        "html": "Candidates recognize the AI tone in the first line and stop reading."
+      },
+      {
+        "h3": "Nobody has time to look into each person",
+        "html": "The result is a message that says nothing about the person who reads it."
+      },
+      {
+        "h3": "Old or wrong facts ruin the message",
+        "html": "A message that mentions a job the person has already left ends the conversation before it starts."
+      },
+      {
+        "h3": "Writing each message by hand takes too long",
+        "html": "Under that time pressure, recruiters fall back on one template."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From the same message for everyone to a personal message for each candidate",
+    "rows": [
+      {
+        "before": "Every candidate gets the same message.",
+        "afterHtml": "Each message ties the candidate's work, interests and recent events, such as a talk or a job change, to the role."
+      },
+      {
+        "before": "AI drafts sound like AI.",
+        "afterHtml": "Each draft sounds like the recruiter who sends it."
+      },
+      {
+        "before": "Nobody has time to read each person's posts.",
+        "afterHtml": "Each draft draws on what the person shares in public and shows its sources."
+      },
+      {
+        "before": "A message names a job the person already left.",
+        "afterHtml": "The solution confirms the person's current job before it writes the draft."
+      },
+      {
+        "before": "Recruiters fix the same things in every draft.",
+        "afterHtml": "A recruiter fixes a point once, and the next drafts already include it."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Each draft joins your recruiter's voice with the candidate's own work",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Learn the voice",
+        "html": "We study the messages each recruiter has sent before to capture how they write."
+      },
+      {
+        "h3": "Research the person",
+        "html": "The solution reads what each candidate shares in public, such as posts, videos and open-source code, and confirms where they work now."
+      },
+      {
+        "h3": "Draft",
+        "html": "Your recruiter gets two drafts in their own voice, each with its sources, and picks the one that fits."
+      },
+      {
+        "h3": "Learn from changes",
+        "html": "When your recruiter changes a message, the change brings the next messages closer to how they write."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your recruiters get personal drafts inside the tools they already use",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "Candidate's social media footprint",
+            "subtitle": "Posts, videos and projects",
+            "main": false
+          },
+          {
+            "title": "ATS or CRM",
+            "subtitle": "Your shortlist",
+            "main": false
+          },
+          {
+            "title": "Recruiter's past messages",
+            "subtitle": "Their voice",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "Each recruiter's own voice",
+          "Research on the person, with a current job check",
+          "Ready-to-send messages with sources",
+          "Learns from changes"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Your recruiter",
+        "subtitle": "A message ready to send, with sources",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around the way each recruiter writes",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at messages your recruiters sent before, your open jobs and your ATS or <a href=\"/challenges/recruitment-crm-and-ai/\">CRM</a>, and learn how each recruiter writes."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We build a custom outreach solution calibrated to each recruiter's voice, tune it to your jobs, markets and rules, and test it on your past messages until the drafts sound like your recruiters."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show each recruiter how to check the messages before they send them, and the solution learns from their changes. We keep it up to date."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Candidate outreach with a personal touch, without spending a ton of time on it",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Your recruiters",
+        "html": "Send personal messages without writing each one from zero."
+      },
+      {
+        "h3": "Your candidates",
+        "html": "Get a relevant message based on their work and interests, in the voice of a real recruiter."
+      },
+      {
+        "h3": "You, as Head of TA or agency owner",
+        "html": "Lift the quality of every message your team sends, with the team you have."
+      },
+      {
+        "h3": "Each recruiter on your team",
+        "html": "Keeps their own voice in every message."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruiting teams, I saw that writing a personal message to each candidate took recruiters too long, and when they let AI write it, the message sounded like AI or named a job the person had already left. In the end, most candidates got the same message, whatever their own work was.",
+      "That is why I built this outreach solution. It learns how each recruiter writes from the messages they sent before, reads what each candidate shares in public and confirms where the person works now, so your recruiters send messages with a personal touch without spending a lot of time on each one."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before they send personal messages to candidates",
+    "items": [
+      {
+        "q": "Will the messages still sound like AI?",
+        "aHtml": "We tune the drafts to each recruiter's voice, based on the messages they have sent before, and your recruiters check every message before sending it."
+      },
+      {
+        "q": "Does the AI send messages on its own?",
+        "aHtml": "No. It drafts each message, and your recruiter checks, edits and sends it. Every change your recruiter makes improves the next draft."
+      },
+      {
+        "q": "What if a candidate has changed jobs?",
+        "aHtml": "The solution confirms each person's current job before it writes the draft, so the message names where they work now."
+      },
+      {
+        "q": "What if a candidate has almost nothing online?",
+        "aHtml": "The draft stays short and sticks to the facts in their profile, and your recruiter adds the rest."
+      },
+      {
+        "q": "May we use candidates' public posts, and may we write by email?",
+        "aHtml": "That depends on your data terms, your AI assistant's plan and the rules in your country. Candidates in some markets, such as Germany and Switzerland, react badly to cold email, so we check the rules and choose the channel with you before we start."
+      },
+      {
+        "q": "We are an agency. Can we use this to reach clients too?",
+        "aHtml": "Yes. The same voice setup helps your team reach hiring managers at companies that need your expertise, as part of <a href=\"/challenges/win-clients-recruitment-agency/\">winning clients for agencies</a>."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Source like the best agencies",
+        "textHtml": "Find the people who fit, with proof.",
+        "links": [
+          {
+            "href": "/challenges/hard-to-fill-roles/",
+            "label": "For in-house teams →"
+          },
+          {
+            "href": "/challenges/hard-to-fill-roles-for-agencies/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Your ATS or CRM as the context storage for your AI",
+        "textHtml": "Your AI assistant reads and updates your ATS or CRM.",
+        "links": [
+          {
+            "href": "/challenges/ats-integration-with-ai/",
+            "label": "For in-house teams →"
+          },
+          {
+            "href": "/challenges/recruitment-crm-and-ai/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how you write outreach messages to candidates, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-outreach",
+    "prompt": "Read {{PAGE_URL}}. It describes personal outreach messages written in each recruiter's own voice, based on what each candidate shares in public, ready to send. First, gather everything you can access about how we write outreach messages to candidates today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Let each recruiter reach candidates in their own voice",
+    "leadHtml": "In a short discovery call, we look at how your team reaches candidates now. Together we decide whether personal outreach in each recruiter's own voice fits your team and how it would work.",
+    "button": "Send each candidate a personal message, in less time"
+  }
+}

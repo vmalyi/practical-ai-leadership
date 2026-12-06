@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Viktor Malyi: AI Consultant for Recruitment Teams",
+    "description": "Viktor Malyi is an AI engineer with 18 years in tech and an independent AI consultant who helps in-house TA teams and recruitment agencies adopt AI."
+  },
+  "hero": {
+    "h1": "Viktor Malyi",
+    "leadHtml": "Independent AI consultant for recruitment teams"
+  },
+  "founder": {
+    "ariaLabel": "About Viktor Malyi",
+    "alt": "Viktor Malyi",
+    "paragraphsHtml": [
+      "I am a hands-on AI engineer and business owner with 18 years in tech, 8 of them building AI systems. At a learning company with a million monthly users, I founded the AI team and led it to 5 live systems that raised revenue and cut costs. Apple featured my fitness app, built on my own machine learning models, during WWDC.",
+      "I prefer to build AI hands-on, and I chose recruitment because I see it as the hardest work to get right with AI. I have spent a lot of time with recruitment teams, and that time showed me challenges that are unique to their work. I believe that everything a recruitment team uses can connect around the AI assistant it already works in. That is the future, and it is what I focus on when I help recruitment teams as an independent AI consultant."
+    ]
+  },
+  "help": {
+    "h2": "How I help recruitment teams",
+    "paragraphsHtml": [
+      "Your recruitment team already tries AI tools for sourcing, screening, outreach and winning new clients.",
+      "Many of them give weak results, or they do not connect to the rest of your recruiting stack. So your recruiters still move work from one tool to the next by hand, and the time you hoped to save never shows up.",
+      "I work with Heads of Talent Acquisition and their in-house teams, and with owners and partners of recruitment agencies and search firms. Together we make sure you finally get ROI on the effort of bringing AI into your processes and upskilling your teams to use it effectively in their everyday work.",
+      "The right way to get there is your own set of tools, made for your recruitment team and run inside the AI assistant it most likely already uses every day.",
+      "I help your teams achieve this by studying each step of their work. Then I connect the tools you already pay for, or build new ones where something is missing. Finally, I train your teams to use them and to build their own.",
+      "sengi.ai is one example: every recruitment team I worked with first asked me for AI that finds candidates, so I turned it into a separate product. You can see all the <a href=\"/challenges/\">recruitment challenges I help teams solve</a>."
+    ]
+  },
+  "final": {
+    "h2": "Find where AI brings your team the most value first",
+    "leadHtml": "In a short discovery call, we look at how your team works today. Together we decide where AI brings the most value first and how it would work.",
+    "button": "See what AI can do for your team"
+  }
+}

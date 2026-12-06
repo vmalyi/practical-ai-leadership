@@ -1,0 +1,301 @@
+{
+  "id": "hard-to-fill-roles",
+  "sourceFile": "05-candidate-sourcing-in-house.html",
+  "finalAddress": "/challenges/hard-to-fill-roles/",
+  "meta": {
+    "title": "Source Hard-to-Fill Roles In-House, Without Agency Fees",
+    "description": "Source hard-to-fill roles with your own team. People from your ATS and the open market, ranked with proof, and a first shortlist within an hour."
+  },
+  "headerButton": "Fill hard-to-fill roles yourself",
+  "hero": {
+    "crumbLabel": "Hard-to-fill roles",
+    "h1": "Source hard-to-fill roles like the best agencies, without paying their fee.",
+    "leadHtml": "We set up <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">sengi.ai</a>, the sourcing tool we built, in your team's AI assistant and connect it to your ATS. It ranks the people who applied to you before with the same proof checks it runs on the open market, so a strong past applicant stands on the list next to new names. It sizes the market before the search starts, and your first shortlist is ready within an hour.",
+    "button": "Fill hard-to-fill roles with your own team",
+    "audience": "For in-house recruiting teams that fill hard-to-fill roles.",
+    "videoAriaLabel": "Play the demo video: candidate sourcing"
+  },
+  "problem": {
+    "h2": "Hard-to-fill roles stay open for months, and in-house teams still hear that only agencies can fill them",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "RB",
+        "name": "Roberto B.",
+        "role": "Head of Talent Acquisition, Americas",
+        "text": "…Everyone's AI sourcing tool is finding the same 200 people.",
+        "url": "https://www.linkedin.com/posts/robertobonito_talentacquisition-recruiting-aiinhr-activity-7530641570690412545-qnEb"
+      },
+      {
+        "initials": "AP",
+        "name": "Alicia P.",
+        "role": "Senior Technical Recruiter",
+        "text": "…It’s not enough for me to tell a hiring manager that a role is hard to fill. I want to be able to show them why.",
+        "url": "https://www.linkedin.com/posts/aliciahamilton_recruiting-technicalrecruiting-talentacquisition-activity-7494803463567028224-f6Za"
+      },
+      {
+        "initials": "MW",
+        "name": "Mostafa W.",
+        "role": "Talent Acquisition at Castrol",
+        "text": "…4 weeks later the hiring manager says, \"these candidates aren't quite right.\"",
+        "url": "https://www.linkedin.com/posts/mostafawahdan_every-time-my-dad-asked-me-to-get-something-activity-7458097551532044288-plJO"
+      },
+      {
+        "initials": "SM",
+        "name": "Stuart M.",
+        "role": "Associate Director EMEA Talent Acquisition",
+        "text": "…I've seen many posts saying \"it's all well and good having an internal team, and by all means, let them fill your low hanging fruit roles, but only agencies can fill your niche roles\".",
+        "url": "https://www.linkedin.com/posts/stuartnormington_internalta-verizon-talentacquisition-activity-7422292543561830401-pDvE"
+      },
+      {
+        "initials": "AK",
+        "name": "Anneta K.",
+        "role": "Head of Talent Acquisition I Audi Revolut F1 Team",
+        "text": "…Under the FIA Cost Cap, cutting external agency fees is a clear win.",
+        "url": "https://www.linkedin.com/posts/karavia_f1-motorsport-leadership-activity-7517622286552649728-NbnI"
+      },
+      {
+        "initials": "SM",
+        "name": "Sanja M.",
+        "role": "People & Talent Partner",
+        "text": "…The changing requirements. The impossible salary range. The lack of feedback. The candidate who disappears after three interviews. The role that's been open for months.",
+        "url": "https://www.linkedin.com/posts/sanja-martinovi%C4%87_i-recently-heard-someone-say-recruitment-activity-7508596661707980800-XSt3"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Weeks go into searches that bring back the names your hiring managers already know",
+    "leadHtml": "On a hard role, every search turns up a handful of familiar profiles, and the team often promises the hiring manager a list before it knows whether such people exist.",
+    "steps": [
+      {
+        "h3": "Everyone finds the same profiles",
+        "html": "Every team draws from the same LinkedIn pool, so one search looks much like the next."
+      },
+      {
+        "h3": "No proof",
+        "html": "A profile shows a job title, yet it cannot show whether the person meets each must-have."
+      },
+      {
+        "h3": "No market check first",
+        "html": "The search starts before anyone knows how many people in the market fit the role."
+      },
+      {
+        "h3": "The ATS and the open market are searched apart",
+        "html": "Past applicants and new names end up in two separate lists."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From the same few names to people your hiring managers have not seen",
+    "rows": [
+      {
+        "before": "The brief is written before the position is agreed with the hiring manager.",
+        "afterHtml": "You agree the position with the hiring manager first, and the brief follows from it."
+      },
+      {
+        "before": "When a hiring manager asks for a person who may not exist, you have only your view against theirs.",
+        "afterHtml": "You push back with market numbers that show how many people match each must-have that can be checked online."
+      },
+      {
+        "before": "Your hiring manager has seen most names on the list before.",
+        "afterHtml": "The list combines past applicants from your ATS with people from the open market who never applied to you."
+      },
+      {
+        "before": "The list does not show why a person fits.",
+        "afterHtml": "Every name on the list comes with proof of why the person fits."
+      },
+      {
+        "before": "The first shortlist takes weeks.",
+        "afterHtml": "The first shortlist is ready within an hour."
+      }
+    ]
+  },
+  "works": {
+    "h2": "A first shortlist within an hour",
+    "layout": "three",
+    "steps": [
+      {
+        "h3": "Agree the position",
+        "html": "Before anyone writes the brief, you and your hiring manager agree on the position, and the brief marks every must-have that cannot be proven online."
+      },
+      {
+        "h3": "Map the market",
+        "html": "The market map shows how many people match each must-have that can be checked online, so you and your hiring manager can add, drop or soften one before the search starts."
+      },
+      {
+        "h3": "Build the long list",
+        "html": "sengi.ai searches <a href=\"/challenges/ats-integration-with-ai/\">your ATS</a> and the open market together, so past applicants come back into view next to people who never applied to you, each one with proof."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your recruiters get one long list from your ATS and the open market, in the AI assistant they already use",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "ATS",
+            "subtitle": "People who applied before",
+            "main": false
+          },
+          {
+            "title": "Open market",
+            "subtitle": "Professional networks, open web",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant with sengi.ai",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "sengi.ai in your AI assistant",
+          "Connection to your ATS",
+          "Skill to agree the position"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Long list",
+        "subtitle": "People with proof why they fit",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "We set up sengi.ai in your hiring stack, inside any AI assistant your team uses",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your open roles, your ATS and the must-haves your hiring managers ask for, and find where sourcing takes your team the most time."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We set up sengi.ai in any AI assistant your team uses and connect it to your ATS, so sourcing becomes part of your hiring stack. We also add an <a href=\"/challenges/team-ai-workflows/\">AI skill</a>, saved instructions the whole team shares, that helps you agree the position with a hiring manager. Our consulting clients get sengi.ai on special terms."
+      },
+      {
+        "h3": "We support your team",
+        "html": "Your recruiters run searches on their own, from the AI assistant they already work in, and we help when questions come up."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Your hiring managers receive people they have not seen, with proof",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "You, as Head of TA",
+        "html": "Fill hard-to-fill roles in-house, without an agency fee"
+      },
+      {
+        "h3": "Your recruiters",
+        "html": "Start each hard search knowing how many people fit"
+      },
+      {
+        "h3": "Your hiring managers",
+        "html": "Review the first candidates the same day"
+      },
+      {
+        "h3": "A hiring manager with a long wish list",
+        "html": "Sees the market numbers before the search starts"
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many in-house recruiting teams, I saw that on every hard role their recruiters kept finding the same few profiles that everyone else on LinkedIn had already seen, and teams promised their hiring managers a list before they knew whether those people existed. The first shortlist took weeks, and every recruiting team I advised asked me for a better way to source with AI.",
+      "That is why I built sengi.ai as a sourcing product of its own. We set it up in your team's AI assistant, where it shows the size of the market before the search starts, searches your ATS and the open market together and backs every person with proof, so your hiring managers see new people the same day."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<span><a href=\"/about/\">About Viktor</a> · <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">See sengi.ai</a></span>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before their team sources hard-to-fill roles itself",
+    "items": [
+      {
+        "q": "Is this one more tool that finds the same LinkedIn profiles?",
+        "aHtml": "sengi.ai searches your ATS together with professional networks and the open web, and it shows the proof behind every person, so you can see why each one fits."
+      },
+      {
+        "q": "Can our in-house team source like the best agencies?",
+        "aHtml": "Your team starts with a market map, searches the whole market and headhunts people who are not looking for a job, with <a href=\"/challenges/candidate-outreach/\">personal outreach</a> in each recruiter's voice. The long list draws on your ATS and the open market, while the calls, the interviews and the hiring decision stay with your team."
+      },
+      {
+        "q": "Where does the candidate data come from, and is it current?",
+        "aHtml": "sengi.ai combines your ATS with several data providers and the open web, such as company team pages, conference talks and association lists. For searches in Europe it uses providers that work under GDPR, and it shows the source behind every piece of proof, so you can judge how current it is."
+      },
+      {
+        "q": "What if our hiring manager's must-haves are not realistic?",
+        "aHtml": "Before the search starts, the market map gives you a count for each must-have that can be checked online. With those numbers in hand, you and your hiring manager decide together whether to add, drop or soften any of them."
+      },
+      {
+        "q": "Some must-haves cannot be checked online. What then?",
+        "aHtml": "The brief marks them at the start, so your team knows which questions to ask in the interview. If AI fluency is one of them, a task-based <a href=\"/challenges/candidate-ai-fluency-assessment/\">AI fluency check</a> proves it before the interview."
+      },
+      {
+        "q": "What is the difference between sengi.ai and your consulting?",
+        "aHtml": "sengi.ai is the sourcing tool. Anyone can try it on <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">its own website</a>, and it charges per search, with no subscription. When we work with your team, we set it up in your AI assistant, link it to your ATS, and add the skill to agree the position."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Your ATS as the context storage for your AI",
+        "textHtml": "Fill your next role from people who already applied to you.",
+        "links": [
+          {
+            "href": "/challenges/ats-integration-with-ai/",
+            "label": "For in-house teams →"
+          }
+        ]
+      },
+      {
+        "h3": "Personal candidate outreach",
+        "textHtml": "A personal message to each candidate, in your recruiter's own voice.",
+        "links": [
+          {
+            "href": "/challenges/candidate-outreach/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how you source candidates for hard-to-fill roles, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-sourcing",
+    "prompt": "Read {{PAGE_URL}}. It describes sengi.ai, set up in our AI assistant and connected to our ATS, to source hard-to-fill roles with a ranked long list and proof for each person. First, gather everything you can access about how we source candidates for hard-to-fill roles today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Know who is out there before you promise your hiring manager a list",
+    "leadHtml": "In a short discovery call, we look at a hard role your team is working on and how you search for it now. Together we decide whether this way of sourcing fits your team and how it would work for that role.",
+    "button": "Fill hard-to-fill roles with your own team"
+  }
+}

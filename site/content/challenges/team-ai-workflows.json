@@ -1,0 +1,301 @@
+{
+  "id": "team-ai-workflows",
+  "sourceFile": "06-team-ai-workflows.html",
+  "finalAddress": "/challenges/team-ai-workflows/",
+  "meta": {
+    "title": "How to Use AI in Recruitment as a Team: Shared AI Skills",
+    "description": "How to use AI in recruitment as a team: turn your best ways of working into shared AI skills, and see the time each skill saves and what it returns."
+  },
+  "headerButton": "Turn your team's best work into shared AI skills",
+  "hero": {
+    "crumbLabel": "How your team works with AI",
+    "h1": "Turn your team's best ways of working into shared AI skills, and see what each one returns.",
+    "leadHtml": "When a recruiter finds a good way to do a task, we turn it into an AI skill the whole team uses and keeps improving. Each skill keeps the steps that must stay the same and leaves room for each job, and every run shows the time it saved.",
+    "button": "Turn your team's best work into shared AI skills",
+    "audience": "For in-house recruiting teams and recruitment agencies that want one repeatable way of working with AI and want to see what it returns.",
+    "videoAriaLabel": "Play the demo video: how your team works with AI"
+  },
+  "problem": {
+    "h2": "Leaders push for AI, and each recruiter is left to figure it out alone",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "LK",
+        "name": "Lina K.",
+        "role": "Organisational Architect",
+        "text": "…they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.",
+        "url": "https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon"
+      },
+      {
+        "initials": "LG",
+        "name": "Luci G.",
+        "role": "Global Talent Executive",
+        "text": "…I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.",
+        "url": "https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O"
+      },
+      {
+        "initials": "JE",
+        "name": "Jeroen E.",
+        "role": "Founder @ Talent Business Partners",
+        "text": "…But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.",
+        "url": "https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe"
+      },
+      {
+        "initials": "BF",
+        "name": "Brian F.",
+        "role": "Global Technology Recruiter",
+        "text": "…Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.",
+        "url": "https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP"
+      },
+      {
+        "initials": "DM",
+        "name": "Dhiraj M.",
+        "role": "Global TA Manager",
+        "text": "…A recruiter on a team I once worked with quietly stopped using the AI screening tool the company had rolled out. Not because it didn't work.",
+        "url": "https://www.linkedin.com/posts/dhiraj-mishra-_talentacquisition-recruitment-aiadoption-activity-7508044711765504000-XlvM"
+      },
+      {
+        "initials": "CC",
+        "name": "Chris C.",
+        "role": "Global Talent Acquisition Architect",
+        "text": "…They say nothing about whether a new Talent Partner can produce a strong brief, shortlist or candidate summary in their first month without help from the one colleague who knows the trick.",
+        "url": "https://www.linkedin.com/posts/cfriendta_most-ai-adoption-plans-measure-tool-usage-activity-7513504720829968384-YQcz"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Your team solves the same tasks again and again, and nobody can show what AI returns",
+    "leadHtml": "One recruiter finds a good way to do a task, and the others keep working it out from the start.",
+    "steps": [
+      {
+        "h3": "Good ways of working stay with one person",
+        "html": "The best prompt sits in one recruiter's chat history, where it goes out of date and the rest of the team never sees it."
+      },
+      {
+        "h3": "General AI tools do not know your process",
+        "html": "ChatGPT has never seen your process or your report format, so each recruiter explains both again in every new chat."
+      },
+      {
+        "h3": "Fixed templates break on unusual jobs",
+        "html": "A rigid template does not fit the first unusual role, so recruiters go back to their own way of working."
+      },
+      {
+        "h3": "Nobody can show what AI returns",
+        "html": "There are no numbers on which tasks AI handles or how much time it saves, so the AI budget is hard to defend."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From everyone's own prompts to shared skills that show what they return",
+    "rows": [
+      {
+        "before": "Each recruiter writes their own prompts.",
+        "afterHtml": "Every recruiter works from the same tested AI skills and adapts them to each job."
+      },
+      {
+        "before": "A good way of working stays in one recruiter's head.",
+        "afterHtml": "Any recruiter can turn a good way of working into a skill, and the team improves it together."
+      },
+      {
+        "before": "New ideas wait for one person to build them.",
+        "afterHtml": "Several recruiters build and improve skills at the same time."
+      },
+      {
+        "before": "Nobody knows what AI brings the team.",
+        "afterHtml": "Each skill run records the time it saved, so you see the return on every skill."
+      },
+      {
+        "before": "Repeated tasks are done by hand, every time.",
+        "afterHtml": "AI agents take over some repeated tasks, and your recruiters judge the results."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Shared AI skills that your whole team builds on",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Find",
+        "html": "We find the tasks your team repeats and the recruiters who already do them best."
+      },
+      {
+        "h3": "Build",
+        "html": "We turn their way of working into shared AI skills, with fixed steps and room for each job, and test them on your real tasks."
+      },
+      {
+        "h3": "Measure",
+        "html": "We set a value for each skill, such as the minutes it saves, so every run adds to the return you can show."
+      },
+      {
+        "h3": "Grow",
+        "html": "Your recruiters suggest and build new skills in parallel, and we test them and add them for the whole team. Skills can grow into a full setup, such as <a href=\"/challenges/candidate-outreach/\">personal outreach</a> in each recruiter's voice."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your team's shared skills and what they return live in the AI assistant it already uses",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Your team's know-how",
+        "subtitle": "Chats, calls and documents",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "Shared, tested AI skills",
+          "A way for every recruiter to add skills",
+          "Return on each skill run",
+          "Team training on your own tasks"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Shared skills",
+        "subtitle": "And the return of each run",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around the way it already works",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We spend time with your recruiters, look at examples of their best work, and find the tasks they repeat most."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We build shared AI skills tuned to your jobs, markets and rules, give every recruiter a simple way to add and improve skills, and record what each skill run returns."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your recruiters how to use the skills every day, judge each result and add new skills. You see which skills run most and what they return, and we keep the skills up to date."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Your team works in one repeatable way, and you see what each AI skill returns",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Your recruiters",
+        "html": "Use the team's best way of working and adapt it to each job."
+      },
+      {
+        "h3": "A recruiter with a good idea",
+        "html": "Turns it into a skill the whole team uses."
+      },
+      {
+        "h3": "You, as Head of TA or agency owner",
+        "html": "See the time each skill saves and the return on your AI investment."
+      },
+      {
+        "h3": "A recruiter who covers for a colleague",
+        "html": "Takes over the work with the same skills."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruiting teams, I saw that most recruiters had an AI assistant, yet each one used it in their own way. When one recruiter found a good way to do a task, it stayed in their chats, and nobody could say what AI brought the team.",
+      "That is why I built shared AI skills with recruiting teams. Every recruiter can add to them, each skill keeps fixed steps and leaves room for the job at hand, and each run shows what it saved, so you can see the return on your team's work with AI."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before they give their whole team one way of working with AI",
+    "items": [
+      {
+        "q": "Our recruiters already use ChatGPT. Why do we need this?",
+        "aHtml": "Each recruiter uses ChatGPT in their own way, often on a private account, and the best prompts stay in one person's chats. Shared skills give every recruiter the same tested steps for each task, on company accounts, and you see what each one returns."
+      },
+      {
+        "q": "How does a skill one recruiter builds reach the rest of the team?",
+        "aHtml": "We set up one shared place for skills in your AI assistant. When a recruiter improves a skill, the whole team gets the new version, so nobody waits weeks to try a colleague's idea."
+      },
+      {
+        "q": "Will shared skills make every recruiter work the same rigid way?",
+        "aHtml": "Each skill fixes only the steps that must stay the same, such as your report format. The recruiter still adapts the rest to the job and judges each result."
+      },
+      {
+        "q": "How do you measure the ROI of an AI skill?",
+        "aHtml": "Together we set a value for each skill, such as the minutes it saves against doing the task by hand. Every run counts, and you see the total per skill, per recruiter and per month."
+      },
+      {
+        "q": "Our team is not good with AI yet. Do we have to change everything at once?",
+        "aHtml": "No. We start with one area of your work and the recruiters who use AI most, add more once that area works, and <a href=\"/challenges/ai-training-for-recruiters/\">train the rest of the team</a> on its own tasks."
+      },
+      {
+        "q": "Who owns the skills when the project ends?",
+        "aHtml": "Your team does. The skills live in your AI assistant, and we show a few of your recruiters how to improve them and build new ones."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Keep fake applications out",
+        "textHtml": "Only real applicants who fit the role get to your TA team.",
+        "links": [
+          {
+            "href": "/challenges/ai-application-screening/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Your ATS or CRM as the context storage for your AI",
+        "textHtml": "Your AI assistant reads and updates your ATS or CRM.",
+        "links": [
+          {
+            "href": "/challenges/ats-integration-with-ai/",
+            "label": "For in-house teams →"
+          },
+          {
+            "href": "/challenges/recruitment-crm-and-ai/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "AI upskilling for your recruiters",
+        "textHtml": "Each recruiter learns to use AI on their own tasks, and a few build skills for the team.",
+        "links": [
+          {
+            "href": "/challenges/ai-training-for-recruiters/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how your team uses AI in its daily work, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/team-ai-workflows",
+    "prompt": "Read {{PAGE_URL}}. It describes shared AI skills that turn the team's best ways of working into repeatable steps, with a record of what each run returns. First, gather everything you can access about how our team uses AI in its daily work today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Turn your team's best ways of working into AI skills that show what they return",
+    "leadHtml": "In a short discovery call, we look at the work your team repeats most. Together we decide whether shared AI skills fit your team and how they would work in your AI assistant.",
+    "button": "Turn your team's best work into shared AI skills"
+  }
+}

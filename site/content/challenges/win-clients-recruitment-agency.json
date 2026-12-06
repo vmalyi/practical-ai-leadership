@@ -1,0 +1,321 @@
+{
+  "id": "win-clients-recruitment-agency",
+  "sourceFile": "07-winning-clients-for-agencies.html",
+  "finalAddress": "/challenges/win-clients-recruitment-agency/",
+  "meta": {
+    "title": "How to Get Clients for a Recruitment Agency with AI",
+    "description": "How to get clients for a recruitment agency: see which companies have a reason to hire now, and contact the person who owns the hire in your own voice."
+  },
+  "headerButton": "Win new mandates",
+  "hero": {
+    "crumbLabel": "Winning new clients for recruitment agencies",
+    "h1": "Get more clients who need your expertise and pay full fees.",
+    "leadHtml": "We set up a signal watch that shows which companies have a reason to hire now, starting with the candidates you have already placed. Your team then contacts the person who owns each hire and opens with that reason, in your own voice, built on our personal outreach setup. When a company has an open role, your first message brings a market map for the role, with ideas for its hardest requirements and a long list of names if they want one.",
+    "button": "Win mandates from companies that need your expertise",
+    "audience": "For owners of recruitment agencies who want to win new clients and keep regular contact with the clients they already have.",
+    "videoAriaLabel": "Play the demo video: winning new clients"
+  },
+  "problem": {
+    "h2": "Hiring managers ignore the outreach, every agency chases the same roles, and fees go down",
+    "carouselAriaLabel": "Posts from recruitment agency leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "FM",
+        "name": "Feroze M.",
+        "role": "Building Medtech teams",
+        "text": "…No reply. Not once.",
+        "url": "https://www.linkedin.com/posts/feroze-malik-a5b367b6_for-years-id-been-in-touch-with-a-hiring-activity-7533492435629326336-6AGd"
+      },
+      {
+        "initials": "JM",
+        "name": "James M.",
+        "role": "President of Hire with Jarvis",
+        "text": "…They’ll accept a job with no exclusivity, no commitment and lots of other agencies working the same role.",
+        "url": "https://www.linkedin.com/posts/james-mcdonagh_recruitment-staffing-executivesearch-activity-7518316001327820800-RKE8"
+      },
+      {
+        "initials": "DG",
+        "name": "Danica G.",
+        "role": "Director of Operations & Acting Regional Director at Salt North America",
+        "text": "…Around this time every year, agency owners panic. Twelve weeks left, so everyone picks up the phone and chases strangers.",
+        "url": "https://www.linkedin.com/posts/danicagrobbelaar_stop-cold-calling-new-clients-in-october-activity-7512906025071493120-8Rn_"
+      },
+      {
+        "initials": "FG",
+        "name": "Ford G.",
+        "role": "Chief Executive Officer",
+        "text": "…There’s more competition, pressure, and more narrative around “clients pushing the rates down.”",
+        "url": "https://www.linkedin.com/posts/fordgarrard_fee-compression-is-usually-blamed-on-market-activity-7470067238637846528-6oMN"
+      },
+      {
+        "initials": "SK",
+        "name": "Shan K.",
+        "role": "Founder and Business Head - Ally eXecutive & RoleSense",
+        "text": "…Lower pricing is becoming the industry norm, impacting overall delivery quality.",
+        "url": "https://www.linkedin.com/posts/shan-kaul-0352121b5_do-you-agree-or-disagree-the-silent-margin-activity-7465255342600314881-gggB"
+      },
+      {
+        "initials": "SD",
+        "name": "Sarah D.",
+        "role": "Search-led Rec2Rec for recruitment & executive search firms",
+        "text": "…\"UAE is becoming like a fish market… we are all killing each other. The enemy is not outside… the enemy is in the room.\"",
+        "url": "https://www.linkedin.com/posts/sarahtdixon_uae-is-becoming-like-a-fish-market-we-are-activity-7435172287999418368-MdDz"
+      },
+      {
+        "initials": "TM",
+        "name": "Tim M.",
+        "role": "Founder / Director at enable recruitment",
+        "text": "…The amount of recruiters I speak to every day who couldn’t describe a cold call… let alone actually do one… is wild.",
+        "url": "https://www.linkedin.com/posts/tim-macmillan-03641377_recruitment-agency-owners-put-the-sales-activity-7454803815133765632-hChE"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Companies that need your expertise hire someone else, because your agency has no system for finding them and reaching out",
+    "leadHtml": "Business development always comes after delivery, and when there is finally time for it, it goes to the same few companies every other agency contacts.",
+    "steps": [
+      {
+        "h3": "No time next to delivery",
+        "html": "Open roles come first, so outreach waits for a quiet week that rarely comes."
+      },
+      {
+        "h3": "Your own history sits unused",
+        "html": "Candidates you placed who now hire and client contacts who changed jobs stay in old records."
+      },
+      {
+        "h3": "News feeds are the same for every agency",
+        "html": "General alert services send the same funding rounds and leadership changes to all your competitors at once."
+      },
+      {
+        "h3": "Outreach with no reason to get in touch",
+        "html": "A message that only says \"we can help\" lands in the same crowded inboxes as everyone else's."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From chasing the same companies as everyone else to talking with clients who need your expertise",
+    "rows": [
+      {
+        "before": "Outreach waits until delivery slows down.",
+        "afterHtml": "Whenever your team makes time for it, the signal watch shows who to contact and why."
+      },
+      {
+        "before": "Your team sees only the companies every agency sees.",
+        "afterHtml": "Your team sees candidates you placed who now hire, the whole market in your niche and look-alikes of companies where you already filled the same kind of role."
+      },
+      {
+        "before": "A role that stays open gets the same \"we can help\" message from every agency.",
+        "afterHtml": "Your message brings a market map for the role, with ideas for its hardest requirements and a long list of names if the client wants one."
+      },
+      {
+        "before": "Messages say \"we can help\" and go to whoever is easy to find.",
+        "afterHtml": "The person who owns the hire gets a message with a reason to talk, such as new funding or a new leader, in your voice, through the <a href=\"/challenges/candidate-outreach/\">personal outreach setup</a>."
+      },
+      {
+        "before": "Your LinkedIn posts say what every agency says.",
+        "afterHtml": "Your team's posts share what it learned on real searches, anonymized, so companies in your niche see your expertise."
+      }
+    ]
+  },
+  "works": {
+    "h2": "More conversations with companies that need your expertise",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Start from your own book",
+        "html": "Candidates you placed who now hire, contacts who moved, and look-alikes of companies where you already filled a role."
+      },
+      {
+        "h3": "Catch signals at your own pace",
+        "html": "Your team watches its niche for new funding, new leaders, contract wins and roles that stay open."
+      },
+      {
+        "h3": "Reach the person who owns the hire",
+        "html": "Each message gives a reason to talk, in your voice through <a href=\"/challenges/candidate-outreach/\">personal outreach</a>. For an open role, it brings a <a href=\"/challenges/hard-to-fill-roles-for-agencies/\">market map</a>."
+      },
+      {
+        "h3": "Share what your team knows",
+        "html": "<a href=\"/challenges/team-ai-workflows/\">Team skills</a> turn anonymized insights from your work into LinkedIn posts, and the people who react become new signals."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your team finds its next clients inside the tools it already uses",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "Your CRM",
+            "subtitle": "Past placements and client contacts",
+            "main": false
+          },
+          {
+            "title": "Market signals",
+            "subtitle": "Funding, new leaders, contract wins, open roles",
+            "main": false
+          },
+          {
+            "title": "Your team's LinkedIn",
+            "subtitle": "Posts from your own hiring insights, and the people who react",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "Signal watch for your niche",
+          "Look-alikes of companies you already served",
+          "Outreach with a reason to get in touch, in your voice",
+          "Market maps for open roles",
+          "LinkedIn posts from your own hiring insights",
+          "Team skills you run at your own pace",
+          "A CRM that works well with AI, if you need one"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Your CRM",
+        "subtitle": "Who to contact, why, and a message ready to send",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around your niche and your voice",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your CRM, your niche and the way you write to clients, and find the companies and signals that matter for your agency."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We build a signal watch for your niche, outreach skills based on our personal outreach setup, and a skill for anonymized LinkedIn posts. If needed, we also set up <a href=\"/challenges/recruitment-crm-and-ai/\">a CRM that works well with AI</a>."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your team how to use the signal watch and the outreach skills. Your team chooses who to contact and when. Its choices help us sharpen the skills over time, and we keep them up to date."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Business development keeps going, even in busy delivery weeks",
+    "leadHtml": "Because your CRM keeps every exchange, each new message starts from what your team already knows about that company.",
+    "steps": [
+      {
+        "h3": "You, as agency owner",
+        "html": "See which companies have a reason to hire whenever you check"
+      },
+      {
+        "h3": "Companies in your niche",
+        "html": "See your team's expertise in its LinkedIn posts and come to you"
+      },
+      {
+        "h3": "Candidates you placed and past clients",
+        "html": "Hear from you when they move or start to hire"
+      },
+      {
+        "h3": "New clients",
+        "html": "Get a market map for their open role in your first message"
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "The agency owners I worked with told me that good clients were harder to find than good candidates. Their teams contacted the same small part of the market that every other agency targets, without a reason to get in touch, and in busy delivery weeks business development stopped while their own placements and past clients went unused.",
+      "That is why I built this setup. It lets your team watch your own book and your niche for signals that a company may need your expertise, finds look-alike companies with roles like the ones you have already filled, and has team skills draft the first message in your voice with the personal outreach setup, so you win more clients who need your expertise and pay full fees."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What agency owners ask before they use AI to win new clients",
+    "items": [
+      {
+        "q": "Will AI talk to our clients for us?",
+        "aHtml": "No. AI finds the companies and drafts the first message, but you and your team decide who to contact, make the call and win the mandate."
+      },
+      {
+        "q": "We already get news alerts about companies. What is different?",
+        "aHtml": "General feeds send the same news to every agency. We start from your own placements and client contacts and give your team a system to watch the companies in your niche and the look-alikes of your past clients, so each signal arrives with the name of the person who owns the hire and a reason to get in touch."
+      },
+      {
+        "q": "What does the market map add?",
+        "aHtml": "For an open role, it shows how many people in the market fit each requirement and finds them, so your first message already shows the client how the role can be filled. Consulting clients get special pricing on the search tool behind it."
+      },
+      {
+        "q": "Will the messages sound like us?",
+        "aHtml": "Yes. The <a href=\"/challenges/candidate-outreach/\">personal outreach</a> setup first learns from examples of how you already write, and the client messages build on it. You and your team decide what goes out."
+      },
+      {
+        "q": "Can we send these messages by email in Germany?",
+        "aHtml": "Sales email in Germany needs care, so we choose the channel with you for each contact, for example a phone call or a message where the rules allow it. Please check the rules for your own case with your lawyer."
+      },
+      {
+        "q": "Do we need a new CRM?",
+        "aHtml": "No. The signal watch works with the CRM you have. If yours does not work well with AI, we can set up <a href=\"/challenges/recruitment-crm-and-ai/\">a CRM that works well with AI</a> as an option."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Candidates your client has not seen",
+        "textHtml": "Find people other tools miss, with proof, and get a first shortlist within an hour.",
+        "links": [
+          {
+            "href": "/challenges/hard-to-fill-roles-for-agencies/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Placements from your own database",
+        "textHtml": "Fill roles from the people already in your CRM.",
+        "links": [
+          {
+            "href": "/challenges/recruitment-crm-and-ai/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Personal candidate outreach",
+        "textHtml": "Send each candidate a personal message in your recruiter's own voice.",
+        "links": [
+          {
+            "href": "/challenges/candidate-outreach/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your agency",
+    "textHtml": "Your AI assistant most likely already knows your agency. It collects what it can find about how you win new clients and keep in touch with existing ones, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/winning-clients-for-agencies",
+    "prompt": "Read {{PAGE_URL}}. It describes a signal watch and outreach skills that help a recruitment agency win new clients, in its own voice. First, gather everything you can access about how we win new clients and keep in touch with existing ones today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Spend your business development time on companies with a reason to hire",
+    "leadHtml": "In a short discovery call, we look at your niche and how your agency wins clients now. Together we decide whether this approach fits your agency and how it would use the placements and client contacts you already have.",
+    "button": "Win mandates from companies that need your expertise"
+  }
+}

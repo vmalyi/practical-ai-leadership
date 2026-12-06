@@ -1,0 +1,322 @@
+{
+  "id": "hard-to-fill-roles-for-agencies",
+  "sourceFile": "05-candidate-sourcing.html",
+  "finalAddress": "/challenges/hard-to-fill-roles-for-agencies/",
+  "meta": {
+    "title": "New Candidates for Your Clients' Hard-to-Fill Roles",
+    "description": "Size the talent market before you promise a list, then bring clients new people for hard-to-fill roles, ranked with proof, within an hour."
+  },
+  "headerButton": "Find new people for hard-to-fill roles",
+  "hero": {
+    "crumbLabel": "Hard-to-fill roles",
+    "h1": "Bring your client people they have not seen, with proof, and a first shortlist within an hour.",
+    "leadHtml": "We set up <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">sengi.ai</a>, the sourcing tool we built, in your team's AI assistant and connect it to your CRM. It ranks the people you already know with the same proof checks it runs on the open market, and it sizes the market before the search starts.",
+    "button": "Show your clients new people for hard-to-fill roles",
+    "audience": "For recruitment agencies that fill hard-to-fill roles for their clients.",
+    "videoAriaLabel": "Play the demo video: candidate sourcing"
+  },
+  "problem": {
+    "h2": "For hard-to-fill roles, every recruiter now finds the same few people",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "KD",
+        "name": "Keva D.",
+        "role": "Founder & CEO",
+        "text": "…You've got a list of 27 requirements, and I promise you at least four of them are shrinking your talent pool to about 2%.",
+        "url": "https://www.linkedin.com/posts/kevadine_your-unrealistic-job-description-is-why-activity-7458176787903053824-VVXW"
+      },
+      {
+        "initials": "NM",
+        "name": "Nivedita M.",
+        "role": "Head People and Culture at Robotto.ai",
+        "text": "…Or are you mostly finding the same people you would eventually find on LinkedIn anyway?",
+        "url": "https://www.linkedin.com/posts/mishranivedita_ta-partners-sourcers-recruiters-and-ta-activity-7499882457115209728-tGaa"
+      },
+      {
+        "initials": "DK",
+        "name": "David K.",
+        "role": "Matching Technical Talent with Top-Tier Startups",
+        "text": "…And guess what? We're all finding the same damn people.",
+        "url": "https://www.linkedin.com/posts/david-kimball_theres-a-lot-of-great-tools-that-make-finding-activity-7522773658520408064-7VW3"
+      },
+      {
+        "initials": "BT",
+        "name": "Blair T.",
+        "role": "Partner, Head of Search @ Asymmetric Talent Solutions",
+        "text": "…The people those filters miss are the ones you actually need.",
+        "url": "https://www.linkedin.com/posts/blairdturner_i-was-up-north-this-week-watching-a-countertop-activity-7488937958939713537-3M1g"
+      },
+      {
+        "initials": "MQ",
+        "name": "Marcus Q.",
+        "role": "Legal Recruiter",
+        "text": "…But here's the problem. Everyone can find the same people now.",
+        "url": "https://www.linkedin.com/posts/marcus-quigley-a7146ba1_marcus-what-can-you-do-that-we-cant-activity-7508601398566117377-F4q6"
+      },
+      {
+        "initials": "AM",
+        "name": "Arnold M.",
+        "role": "Helping South Florida Accounting & Finance Leaders Build High-Performing Teams",
+        "text": "…Every recruiter in the pool reaches those same people within the first week or two. Then the active market dries up and they go silent.",
+        "url": "https://www.linkedin.com/posts/arnoldmolina_arnoldishiring-hirelogicsearch-activity-7504157836298366976-3KSt"
+      },
+      {
+        "initials": "AL",
+        "name": "Ai-Mei L.",
+        "role": "SaaSy Fractional Talent Leader",
+        "text": "…When a hiring team builds a wish list that doesn't exist in the market, the search stalls. Candidates get passed on. Months go by.",
+        "url": "https://www.linkedin.com/posts/aimei_sometimes-the-most-valuable-thing-i-can-do-activity-7476360593948737536-syxl"
+      },
+      {
+        "initials": "HM",
+        "name": "Helena M.",
+        "role": "Talent Acquisition Specialist, Lead & Senior Recruiter 360",
+        "text": "…That means separating the must-haves from the wish list early, before weeks are lost chasing a profile that doesn't exist.",
+        "url": "https://www.linkedin.com/posts/helena-moellmann-8a912630_i-came-across-an-article-recently-that-resonated-activity-7460322923086536704-Mg7j"
+      },
+      {
+        "initials": "NF",
+        "name": "Nanette F.",
+        "role": "Headhunter for the Power Industry",
+        "text": "…for a job spec that, let’s face it, reads like a wish list for three different people.",
+        "url": "https://www.linkedin.com/posts/nanetteault_i-am-a-recruiter-not-a-magician-i-know-activity-7529239558534717440-2ibB"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Weeks go into searches that bring back the names your client already knows",
+    "leadHtml": "On a hard role, every search turns up a handful of familiar profiles, and the team often promises the client a list before it knows whether such people exist.",
+    "steps": [
+      {
+        "h3": "Everyone finds the same profiles",
+        "html": "Every recruiter draws from the same LinkedIn pool, so one search looks much like the next."
+      },
+      {
+        "h3": "No proof",
+        "html": "A profile shows a job title, yet it cannot show whether the person meets each must-have."
+      },
+      {
+        "h3": "No market check first",
+        "html": "The search starts before anyone knows how many people in the market fit the role."
+      },
+      {
+        "h3": "The CRM and the open market are searched apart",
+        "html": "People you already know and new names end up in two separate lists."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From the same few names to new people for your client",
+    "rows": [
+      {
+        "before": "The brief is written before the position is agreed with the client.",
+        "afterHtml": "You agree the position with the client first, and the brief follows from it."
+      },
+      {
+        "before": "You promise a list before you know whether the people exist.",
+        "afterHtml": "Before the search starts, you know how many people match each must-have that can be checked online."
+      },
+      {
+        "before": "Your client has seen most names on the list before.",
+        "afterHtml": "The list brings your client fresh names from your CRM and the open market."
+      },
+      {
+        "before": "Nobody can show why a person fits.",
+        "afterHtml": "Every name on the list comes with proof of why the person fits."
+      },
+      {
+        "before": "The first shortlist takes weeks.",
+        "afterHtml": "The first shortlist is ready within an hour."
+      }
+    ]
+  },
+  "works": {
+    "h2": "A first shortlist within an hour",
+    "layout": "three",
+    "steps": [
+      {
+        "h3": "Agree the position",
+        "html": "Before anyone writes the brief, you and your client agree on the position, and the brief marks every must-have that cannot be proven online."
+      },
+      {
+        "h3": "Map the market",
+        "html": "The market map shows how many people match each must-have that can be checked online, so you and your client can add, drop or soften one before the search starts."
+      },
+      {
+        "h3": "Build the long list",
+        "html": "sengi.ai searches <a href=\"/challenges/recruitment-crm-and-ai/\">your CRM</a> and the open market together, so the long list also holds people your client has never seen, each one with proof. Your recruiters then reach each person with <a href=\"/challenges/candidate-outreach/\">personal outreach</a> in their own voice."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your recruiters get one long list from your CRM and the open market, in the AI assistant they already use",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "CRM",
+            "subtitle": "People you already know",
+            "main": false
+          },
+          {
+            "title": "Open market",
+            "subtitle": "Professional networks, open web",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant with sengi.ai",
+        "subtitle": "Any one your team uses",
+        "bullets": [
+          "sengi.ai in your AI assistant",
+          "Connection to your CRM",
+          "Skill to agree the position"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Long list",
+        "subtitle": "People with proof why they fit",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "We set up sengi.ai in your hiring stack, inside any AI assistant your team uses",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your open roles, your CRM and the must-haves your clients ask for, and find where sourcing takes your team the most time."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We set up sengi.ai in any AI assistant your team uses and connect it to your CRM, so sourcing becomes part of your hiring stack. We also add an <a href=\"/challenges/team-ai-workflows/\">AI skill</a>, saved instructions the whole team shares, that helps you agree the position with a client. Our consulting clients get sengi.ai on special terms."
+      },
+      {
+        "h3": "We support your team",
+        "html": "Your recruiters run searches on their own, from the AI assistant they already work in, and we help when questions come up."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Your clients receive new candidates and see why each one fits",
+    "leadHtml": "When a client's wish list finds almost nobody, the market numbers show your client why.",
+    "steps": [
+      {
+        "h3": "You, as agency owner",
+        "html": "Know whether the people exist before you promise a list"
+      },
+      {
+        "h3": "Your recruiters",
+        "html": "Start each hard search with the market numbers in hand"
+      },
+      {
+        "h3": "Your clients",
+        "html": "Discover people they have not seen before, backed by proof"
+      },
+      {
+        "h3": "Your clients' hiring managers",
+        "html": "Review the first candidates the same day"
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruitment agencies, I saw that on every hard role their recruiters kept finding the same few profiles that every other agency had already sent, and agencies promised their clients a list before they knew whether those people existed. The first shortlist took weeks, and every agency I advised asked me for a better way to source with AI.",
+      "That is why I built sengi.ai as a sourcing product of its own. We set it up in your team's AI assistant, where it shows the size of the market before the search starts, searches your CRM and the open market together and backs every person with proof, so your clients receive people they have not seen the same day."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<span><a href=\"/about/\">About Viktor</a> · <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">See sengi.ai</a></span>"
+    }
+  },
+  "faq": {
+    "h2": "What agency owners ask before they change how their team sources hard-to-fill roles",
+    "items": [
+      {
+        "q": "Is this one more tool that finds the same LinkedIn profiles?",
+        "aHtml": "sengi.ai searches your CRM together with professional networks and the open web, and it shows the proof behind every person, so you can see why each one fits."
+      },
+      {
+        "q": "Where does the candidate data come from, and is it current?",
+        "aHtml": "sengi.ai combines your CRM with several data providers and the open web, such as company team pages, conference talks and association lists. For searches in Europe it uses providers that work under GDPR, and it shows the source behind every piece of proof, so you can judge how current it is."
+      },
+      {
+        "q": "Can this get our recruiters' LinkedIn accounts banned?",
+        "aHtml": "No. sengi.ai never uses your recruiters' LinkedIn accounts, so a search cannot put them at risk."
+      },
+      {
+        "q": "What if our client's must-haves are not realistic?",
+        "aHtml": "Before the search starts, the market map gives you a count for each must-have that can be checked online. With those numbers in hand, you and your client decide together whether to add, drop or soften any of them."
+      },
+      {
+        "q": "Some must-haves cannot be checked online. What then?",
+        "aHtml": "The brief marks them at the start, so your team knows which questions to ask in the interview. If AI fluency is one of them, a task-based <a href=\"/challenges/proving-ai-fluency-to-clients/\">AI fluency check</a> proves it before the interview."
+      },
+      {
+        "q": "What is the difference between sengi.ai and your consulting?",
+        "aHtml": "sengi.ai is the sourcing tool. Anyone can try it on <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">its own website</a>, and it charges per search, with no subscription. When we work with your team, we set it up in your AI assistant, link it to your CRM, and add the skill to agree the position."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Placements from your own database",
+        "textHtml": "Fill roles with people your team already knows.",
+        "links": [
+          {
+            "href": "/challenges/recruitment-crm-and-ai/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Personal candidate outreach",
+        "textHtml": "A personal message to each candidate, in your recruiter's own voice.",
+        "links": [
+          {
+            "href": "/challenges/candidate-outreach/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your agency",
+    "textHtml": "Your AI assistant most likely already knows your agency. It collects what it can find about how you source candidates for your clients' hard-to-fill roles, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-sourcing-for-agencies",
+    "prompt": "Read {{PAGE_URL}}. It describes sengi.ai, set up in our AI assistant and connected to our CRM, to find new people for hard-to-fill roles with proof for each person. First, gather everything you can access about how we source candidates for our clients' hard-to-fill roles today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Know who is out there before you promise your client a list",
+    "leadHtml": "In a short discovery call, we look at a hard role you are working on and how your team searches for it now. Together we decide whether this way of sourcing fits your agency and how it would work for that role.",
+    "button": "Show your clients new people for hard-to-fill roles"
+  }
+}

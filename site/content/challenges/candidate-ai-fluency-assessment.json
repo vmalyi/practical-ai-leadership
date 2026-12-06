@@ -1,0 +1,289 @@
+{
+  "id": "candidate-ai-fluency-assessment",
+  "sourceFile": "02-candidate-ai-fluency-in-house.html",
+  "finalAddress": "/challenges/candidate-ai-fluency-assessment/",
+  "meta": {
+    "title": "AI Fluency Assessment: Hire Candidates Proficient with AI",
+    "description": "Each candidate completes a task from your team's work in their own AI assistant. You get proof of their AI fluency for the role before you hire."
+  },
+  "headerButton": "Hire people who are proficient with AI",
+  "hero": {
+    "crumbLabel": "Candidate AI fluency assessment",
+    "h1": "Find out which of your candidates are proficient with AI.",
+    "leadHtml": "Each candidate completes a task from your team's work in their own AI assistant and shares the session with your team. We calibrate what every role should expect, and our check reviews each session against it. You get proof of how each person works, and the confidence to hire the right one.",
+    "button": "Hire people who are proficient with AI",
+    "audience": "For in-house recruiting teams that hire for roles where AI is now part of the job.",
+    "videoAriaLabel": "Play the demo video: candidate AI fluency check"
+  },
+  "problem": {
+    "h2": "Every CV now mentions AI, and an interview cannot show who uses it well",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "VD",
+        "name": "Varun D.",
+        "role": "Head of Talent Acquisition",
+        "text": "…“Do you use AI?” The most useless signal. Everyone says yes.",
+        "url": "https://www.linkedin.com/posts/varundadlani_do-you-use-ai-is-the-most-useless-interview-activity-7521122368245895168-Hx39"
+      },
+      {
+        "initials": "MP",
+        "name": "Melissa P.",
+        "role": "Director of AI & Data Solutions at ESG (Customer Success as a Service®)",
+        "text": "…One of my goals is to tell the difference between a candidate who can use AI and one who can only talk about AI?",
+        "url": "https://www.linkedin.com/posts/melissa-langworthy_customersuccess-artificialintelligence-hiring-activity-7526321077044629504--hjr"
+      },
+      {
+        "initials": "KN",
+        "name": "Kamini N.",
+        "role": "Talent Acquisition Leader",
+        "text": "…Hiring managers now expect candidates to have “AI exposure” — which is fair. The challenge? Almost every resume today mentions AI in some form.",
+        "url": "https://www.linkedin.com/posts/kamini-verma-nagpal-she-her-84020817_talentacquisition-hiring-aiinrecruitment-activity-7455858995019505664-AoUs"
+      },
+      {
+        "initials": "MP",
+        "name": "Martin P.",
+        "role": "Recruiter, Partner at Four Nines",
+        "text": "…Everyone's CV says AI now, so I've stopped taking it as evidence of much.",
+        "url": "https://www.linkedin.com/posts/martin-petoe_what-ai-skills-to-look-for-activity-7533439801270665216-Hd_X"
+      },
+      {
+        "initials": "RB",
+        "name": "Roberto B.",
+        "role": "Head of Talent Acquisition, Americas",
+        "text": "…The problem is almost nobody I talk to can tell me what it means for that specific job. Or how the interview checks for it. So in practice it turns into a keyword.",
+        "url": "https://www.linkedin.com/posts/robertobonito_talentacquisition-ai-futureofwork-activity-7534625523986210816-c2-Q"
+      },
+      {
+        "initials": "JR",
+        "name": "Jeff R.",
+        "role": "CEO of Qbiz, Data and AI Thought Leader",
+        "text": "…How do you distinguish someone who deeply understands the technology and uses AI well from someone who uses AI to look like they understand it? Our offline technical test increasingly can't answer that.",
+        "url": "https://www.linkedin.com/posts/jeffprosen_the-last-five-candidates-who-took-our-technical-activity-7510422725644009472-mHdw"
+      }
+    ]
+  },
+  "why": {
+    "h2": "A CV and a job history cannot show whether someone is fluent with AI",
+    "leadHtml": "More roles now call for AI fluency, yet there is no common way to judge it. The only reliable way is to look at how a candidate works with AI and which techniques they use. We look at many of them, for example whether the person gives the AI context before the first question, states the goal and the limits, connects the right tools (MCPs) for the task, checks the data, challenges the AI's answers, asks for a second review and saves the steps for next time.",
+    "steps": [
+      {
+        "h3": "CV keywords say nothing",
+        "html": "Almost every CV now lists AI, whether the person uses it every day or tried it once."
+      },
+      {
+        "h3": "The interview only hears talk",
+        "html": "A candidate can speak well about AI without using it well, and an interview never shows the work itself."
+      },
+      {
+        "h3": "Standard tests miss your work",
+        "html": "A standard test checks general knowledge. It cannot show how someone handles a task from your team."
+      },
+      {
+        "h3": "Every hiring manager judges differently",
+        "html": "Each hiring manager has a private idea of good AI use, so two interviews with the same person can end with two different answers."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From candidates who say they use AI to proof of how they use it",
+    "rows": [
+      {
+        "before": "Every candidate says they are good with AI.",
+        "afterHtml": "You see how each candidate works with AI on a real task from your team."
+      },
+      {
+        "before": "The interview asks \"Do you use AI?\"",
+        "afterHtml": "You see whether they follow industry-wide best practices for working with AI, from context engineering to the right tools for the role."
+      },
+      {
+        "before": "Each hiring manager has their own idea of \"good with AI\".",
+        "afterHtml": "Every hiring manager sees the same proof for every candidate, measured against what the role expects."
+      }
+    ]
+  },
+  "works": {
+    "h2": "A clear verdict on each candidate's AI fluency for the role",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Set the AI fluency expectations",
+        "html": "Our tools help you define them for each role from the real job description, based on the tools and connectors the role uses."
+      },
+      {
+        "h3": "Build the task",
+        "html": "Our tools also help you turn real work from your team into a task. Only a candidate who follows good practice, from giving context to saving the steps, can solve it well."
+      },
+      {
+        "h3": "The candidate completes the task in their own AI assistant",
+        "html": "They use Claude or ChatGPT, as they would on the job, and share the session with your team."
+      },
+      {
+        "h3": "Proof for each candidate",
+        "html": "Your AI assistant, running our check, reviews the session against industry-wide practices for working with AI, from context engineering and onboarding the AI to the task to the right tools for the role. It shows which practices the candidate followed and which they missed, why each one matters for this role, and whether the candidate meets the expectations you set."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your hiring managers get proof of AI fluency for the role before they decide",
+    "modifier": "main-last",
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Your role",
+        "subtitle": "AI fluency expectations and task, set with our tools",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Candidate's own AI assistant",
+        "subtitle": "Claude or ChatGPT; the session is shared with your team",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant with our check",
+        "subtitle": "Reviews each shared session and shows which practices the candidate followed or missed, and why each one matters for the role",
+        "bullets": [
+          "Tools to set AI fluency expectations per role",
+          "Tools to build a task from your work",
+          "Review of the shared session",
+          "Automatic check, connected to your ATS"
+        ],
+        "main": true
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around the roles you hire for",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your open roles and real examples of your team's work. With our tools, you then set the AI fluency expectations for each role and build the task."
+      },
+      {
+        "h3": "We provide the tools and the check",
+        "html": "We provide a check that runs in your AI assistant and connects to your <a href=\"/challenges/ats-integration-with-ai/\">ATS</a>. It reviews every incoming session automatically against the practices the role calls for, and we tune it to your roles, your markets and your rules."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your recruiters how to invite candidates and share the results with hiring managers. We help you refine the expectations over time, based on their hiring decisions."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Find the few candidates who are proficient with AI, with one standard for every hire",
+    "leadHtml": "Every check starts from your real job description and the tools and connectors the role needs.",
+    "steps": [
+      {
+        "h3": "Your hiring managers",
+        "html": "Stop guessing who is proficient with AI."
+      },
+      {
+        "h3": "Your recruiters",
+        "html": "See the same clear proof for every candidate in a role."
+      },
+      {
+        "h3": "You, as Head of TA",
+        "html": "Apply one standard to every hire, across all hiring managers."
+      },
+      {
+        "h3": "Strong candidates",
+        "html": "Show what they can do with AI through real work."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many in-house recruiting teams, I saw that every CV mentioned AI, yet hiring managers had no way to tell the candidates who used it well from those who only knew the right words, and every interview judged it in a different way.",
+      "That is why I built this check. It reviews how each candidate works with AI on a real task from your team, measures that against the expectations you set for the role, and gives your hiring managers proof they can rely on before they decide."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before they judge candidates' AI fluency",
+    "items": [
+      {
+        "q": "Candidates say they build with AI. How do you tell real skill from buzzwords?",
+        "aHtml": "We look at how they work, not at what they claim. The candidate does a real task from your team's work for the role in their own AI assistant, and the check reviews how they gave the AI context, challenged its answers and checked the result. The expectations you set for each role decide how strict the verdict is."
+      },
+      {
+        "q": "Will candidates agree to share their AI session?",
+        "aHtml": "Each candidate agrees before the task starts and shares only the session for this task, never their own chat history. A candidate who does not want to share can say no, and we handle every shared session with care."
+      },
+      {
+        "q": "Can a candidate just let the AI do the whole task?",
+        "aHtml": "They can try, but the check looks at how they worked with the AI: whether they gave it context, challenged its answers and asked for a second review. The end result is only one part of the verdict."
+      },
+      {
+        "q": "What does the task look like?",
+        "aHtml": "It is a real task from your team's work for the role, built with our tools. The candidate completes it in their own AI assistant and shares the session with your team."
+      },
+      {
+        "q": "What if only a few candidates are strong with AI?",
+        "aHtml": "That is expected. Strong AI fluency is still rare, and the method exists to find exactly them."
+      },
+      {
+        "q": "Can we use the check for our own recruiters too?",
+        "aHtml": "Yes. The same check gives each of your recruiters a baseline, and our <a href=\"/challenges/ai-training-for-recruiters/\">AI upskilling for recruiters</a> starts from it."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "Keep fake applications out",
+        "textHtml": "Only real applicants who fit the role get to your TA team.",
+        "links": [
+          {
+            "href": "/challenges/ai-application-screening/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "AI upskilling for your recruiters",
+        "textHtml": "Each recruiter learns to use AI on their own tasks, and a few build skills for the team.",
+        "links": [
+          {
+            "href": "/challenges/ai-training-for-recruiters/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how you assess candidates' AI fluency, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-ai-fluency",
+    "prompt": "Read {{PAGE_URL}}. It describes a check that shows how each candidate works with AI, with proof from a real task for the role. First, gather everything you can access about how we assess candidates' AI fluency today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Know which of your next candidates are proficient with AI",
+    "leadHtml": "In a short discovery call, we look at what you need from an AI fluency check. Together we decide whether this approach fits your team and how it would work with your ATS.",
+    "button": "Hire people who are proficient with AI"
+  }
+}

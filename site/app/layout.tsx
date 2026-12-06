@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./styles/site.css";
 import "./styles/site2.css";
 import "./styles/pal.css";
+import "./styles/menu.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://practical-ai-leadership.com"),

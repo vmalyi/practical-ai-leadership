@@ -1,0 +1,30 @@
+/* Mobile menu panel (components/mobile-menu.tsx). Only the button shows above 900px (pal.css), so the panel never shows there. */
+.menu-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0 20px;
+}
+.menu-panel nav {
+  display: flex;
+  flex-direction: column;
+}
+.menu-panel nav a {
+  color: var(--pal-ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-panel .button {
+  display: inline-block;
+  margin-top: 16px;
+}
+@media (min-width: 901px) {
+  .menu-panel {
+    display: none !important;
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "id": "ai-training-for-recruiters",
+  "sourceFile": "08-ai-upskilling-for-recruiters.html",
+  "finalAddress": "/challenges/ai-training-for-recruiters/",
+  "meta": {
+    "title": "AI Training for Recruiters: Upskilling on Their Own Work",
+    "description": "AI training for recruiters on their own tasks: a free AI fluency check for each recruiter, a system for working with AI, and step-by-step teaching."
+  },
+  "headerButton": "Use AI on your own work",
+  "hero": {
+    "crumbLabel": "AI upskilling for your recruiters",
+    "h1": "Get every recruiter using AI well in their daily work.",
+    "leadHtml": "We give your team a complete system for working with AI: AI projects, task structure and AI skills for repeated work. Each recruiter starts with our free AI fluency check, which finds their gaps. Then we teach each recruiter step by step, on their own work, until the system is part of every day.",
+    "button": "Help each recruiter use AI on their own work every day",
+    "audience": "For in-house TA teams and recruitment agencies that want every recruiter to use AI on their daily tasks.",
+    "videoAriaLabel": "Play the demo video: AI upskilling for recruiters"
+  },
+  "problem": {
+    "h2": "Recruiters are expected to use AI, and most are still figuring out where to start",
+    "carouselAriaLabel": "Posts from recruiters and TA leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "VS",
+        "name": "Vikrant S.",
+        "role": "Senior Manager, Talent Acquisition at Publicis Sapient",
+        "text": "…Most recruiters (and, honestly, most teams) are still figuring out AI tools, and that’s perfectly okay.",
+        "url": "https://www.linkedin.com/posts/vikrantsingh0_ai-tools-matter-the-advantage-lies-elsewhere-activity-7408753759117279232-Nlog"
+      },
+      {
+        "initials": "IM",
+        "name": "Indu M.",
+        "role": "HR Manager",
+        "text": "…Recruiters are expected to adopt AI, but many are still figuring out: • Where to start • Which tasks are actually worth automating • How to get useful results from AI…",
+        "url": "https://www.linkedin.com/posts/indu-mamoria-82394512b_aiinrecruitment-recruitment-hr-activity-7496097469668368384-1K-Q"
+      },
+      {
+        "initials": "RP",
+        "name": "Renu P.",
+        "role": "IT Recruitment Consultant - Onsite & Offshore",
+        "text": "…The real skill isn't knowing every AI tool. It's knowing where to use it — and where not to. And I'm still figuring that out.",
+        "url": "https://www.linkedin.com/posts/renu-pandey-a40443a_aiinrecruitment-recruitment-talentacquisition-activity-7508791928503750657-RO1w"
+      },
+      {
+        "initials": "JA",
+        "name": "Jan A.",
+        "role": "Talent Acquisition Strategy",
+        "text": "…Still figuring this out as I go. Curious how others are handling it.",
+        "url": "https://www.linkedin.com/posts/jan-michael-adamos-b2409098_ive-been-thinking-a-lot-about-ai-and-how-activity-7449260103335120896-6jQU"
+      },
+      {
+        "initials": "MW",
+        "name": "Mike W.",
+        "role": "Talent Strategy & AI Recruiting Innovation",
+        "text": "…I can see the potential, but I’m still figuring out where to start and what’s realistic to automate without losing the human side of recruiting.",
+        "url": "https://www.linkedin.com/posts/mike-willcox_ive-been-following-my-youtube-feed-and-now-activity-7429916287038025728-C5z0"
+      },
+      {
+        "initials": "MR",
+        "name": "Matthew R.",
+        "role": "Talent Acquisition & Human Resources Leader",
+        "text": "…Most recruiters are using AI like a faster Google search.",
+        "url": "https://www.linkedin.com/posts/msena90_taai-futureofwork-artificialintelligence-activity-7472313144057430016-bP2N"
+      },
+      {
+        "initials": "SH",
+        "name": "Spencer H.",
+        "role": "Senior Technical Recruiter @ onX",
+        "text": "…We’re still figuring out what the right structure looks like for us, and I’d love to hear how other talent teams are approaching this.",
+        "url": "https://www.linkedin.com/posts/spencer-houskeeper_talentacquisition-recruitingoperations-aiinrecruiting-activity-7478531274454835200-xXPu"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Your recruiters try AI now and then, and still do most tasks by hand",
+    "leadHtml": "Most training teaches AI in general terms, so afterwards your recruiters go back to the way they worked before.",
+    "steps": [
+      {
+        "h3": "General AI courses do not show recruiting work",
+        "html": "Their examples come from other fields, so your recruiters never see their own jobs, candidates or daily tasks in them."
+      },
+      {
+        "h3": "One day of training, then nothing",
+        "html": "When a question comes up a week later, nobody is there to answer it."
+      },
+      {
+        "h3": "Recruiters only learn to type questions into AI",
+        "html": "Nobody shows them how to turn a task they repeat every week into an AI skill."
+      },
+      {
+        "h3": "Each recruiter is at a different level of AI fluency",
+        "html": "Some recruiters use AI every day while others have hardly tried it, and nobody has a clear picture of who stands where, so one training for the whole group fits only a few of them."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From trying AI now and then to using it on their own tasks every day",
+    "rows": [
+      {
+        "before": "Recruiters use AI for an occasional task and do the rest themselves.",
+        "afterHtml": "Each recruiter uses AI every day, on their own tasks."
+      },
+      {
+        "before": "Nobody knows where each recruiter stands with AI.",
+        "afterHtml": "Each recruiter gets our AI fluency check for free. It shows, without judging, where that person stands against what your work needs, and the training starts from there."
+      },
+      {
+        "before": "Training uses examples from other kinds of work.",
+        "afterHtml": "Recruiters learn on their own jobs, candidates and tasks."
+      },
+      {
+        "before": "After one training day, nobody is left to ask.",
+        "afterHtml": "Support continues for weeks while the team practices."
+      },
+      {
+        "before": "Recruiters use AI, but nobody builds with it.",
+        "afterHtml": "A few recruiters build and improve AI skills for the whole team."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Each recruiter using AI on their own tasks",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Check",
+        "html": "Each recruiter gets our <a href=\"/challenges/candidate-ai-fluency-assessment/\">AI fluency check</a> for free: a clear picture, fitted to your work, that becomes the baseline for the training."
+      },
+      {
+        "h3": "Learn",
+        "html": "In workshops that start from each baseline, your recruiters practice on your team's own jobs, candidates and daily tasks."
+      },
+      {
+        "h3": "Build",
+        "html": "Guided by the system, your recruiters build and improve AI skills for their own tasks, and a few go on to build and test skills for the whole team."
+      },
+      {
+        "h3": "Support",
+        "html": "Over weeks, we answer your recruiters' questions and help them improve their skills as they use them."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Your recruiters use AI on their own tasks in the assistant your team already uses",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Your team's work",
+        "subtitle": "Tasks, searches and the ATS or CRM",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant",
+        "subtitle": "Any one your team uses, with your team's AI skills",
+        "bullets": [
+          "Free AI fluency check per recruiter",
+          "A system for working with AI",
+          "Workshops on your own work",
+          "Training to build AI skills",
+          "Support over weeks"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Each recruiter's day",
+        "subtitle": "AI used on real tasks",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Your recruiters learn AI on the work they do every week",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "Each recruiter takes the free AI fluency check. We look at the results, the jobs your recruiters work on, and the tasks and searches they repeat every week."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We bring a complete system for working with AI, from project setup and task structure to creating AI skills, and run workshops based on each recruiter's fluency check. We tune both to your jobs, markets and rules and use your team's past work as the examples."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "Your recruiters use AI in their daily work, and their questions tell us which tasks to train next. We support the team over weeks."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Each recruiter gets real value from AI in daily work",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Your recruiters",
+        "html": "Use AI on their own tasks every day"
+      },
+      {
+        "h3": "Recruiters who want to go further",
+        "html": "Build AI skills the whole team can use"
+      },
+      {
+        "h3": "You, as Head of TA or agency owner",
+        "html": "See each recruiter's baseline from the free AI fluency check"
+      },
+      {
+        "h3": "Your whole team",
+        "html": "Has someone to ask over weeks of practice"
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruiting teams, I saw that AI literacy in most of them was low, and the training they got was a generic course with general examples, given on one day with nothing after it. Recruiters learned to click through a few tools, yet few used AI on their own tasks, and nobody learned to build anything for the team.",
+      "That is why I built this system and the training for it. Each recruiter first gets our free AI fluency check, so the training meets each person where they stand. Your recruiters then practice on your team's own work in workshops, learn to build and improve AI skills for their tasks, and get support over weeks, so each one gets value from AI in daily work and a few build skills for the whole team."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What recruiting leaders ask before they train every recruiter to use AI every day",
+    "items": [
+      {
+        "q": "Our recruiters already took an AI course. Why do more?",
+        "aHtml": "Many courses show the tools once, with general examples. We train your recruiters on your team's own work and stay with you over weeks, so the practice continues in their daily work."
+      },
+      {
+        "q": "Our recruiters have no time to learn AI. How does this fit their week?",
+        "aHtml": "They learn on their own daily work, so practice replaces part of the work they do anyway instead of adding extra course days, and we stay with the team over several weeks."
+      },
+      {
+        "q": "Does every recruiter have to build AI skills for the whole team?",
+        "aHtml": "No. Every recruiter learns to use AI and to build small skills for their own tasks, and only a few go on to build skills for the whole team."
+      },
+      {
+        "q": "Our recruiters are at different levels with AI. Does that work?",
+        "aHtml": "Yes. Each recruiter first gets our AI fluency check for free (see it for <a href=\"/challenges/candidate-ai-fluency-assessment/\">in-house teams</a> or <a href=\"/challenges/proving-ai-fluency-to-clients/\">agencies</a>). It judges nobody; it shows where each person stands against what your work needs, so each one starts from their own baseline."
+      },
+      {
+        "q": "What is left for our recruiters when AI does more of the work?",
+        "aHtml": "The judgment: deciding who fits, talking with candidates and hiring managers and earning their trust. AI takes over the repeated searching and typing, and your recruiters check its results."
+      },
+      {
+        "q": "Does this help with the AI literacy duty in the EU AI Act?",
+        "aHtml": "It can be one part of your answer to that duty, because your recruiters train on their own work and you get a record of who learned what. We cannot promise that this alone meets the law, so please check the details with your lawyer."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other recruitment challenges teams solve with AI",
+    "cards": [
+      {
+        "h3": "How your team works with AI",
+        "textHtml": "Your team's best ways of working, saved as shared AI skills that show what they return.",
+        "links": [
+          {
+            "href": "/challenges/team-ai-workflows/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Personal candidate outreach",
+        "textHtml": "A personal message to each candidate, in your recruiter's own voice.",
+        "links": [
+          {
+            "href": "/challenges/candidate-outreach/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Keep fake applications out",
+        "textHtml": "Only real applicants who fit the role get to your TA team.",
+        "links": [
+          {
+            "href": "/challenges/ai-application-screening/",
+            "label": "For in-house teams and agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how your recruiters use AI today and how you train them, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/ai-upskilling-for-recruiters",
+    "prompt": "Read {{PAGE_URL}}. It describes a free AI fluency check for each recruiter, then a system and workshops that teach each recruiter to use AI on their own work. First, gather everything you can access about how our recruiters use AI today and how we train them today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Make AI part of every recruiter's day",
+    "leadHtml": "In a short discovery call, we look at your team and how it uses AI now. Together we decide whether training on your own work fits your team, and each recruiter then gets our free AI fluency check as the first step.",
+    "button": "Help each recruiter use AI on their own work every day"
+  }
+}

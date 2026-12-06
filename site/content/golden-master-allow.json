@@ -1,0 +1,19 @@
+{
+  "_doc": "Allow list for scripts/golden_master.py. The script compares the body words of each designed page (docs/concept/design/<designFile>) with the built page (out/<address>/index.html). Every difference must match one entry here. Entry fields: page = a page id from content/pages.json, a list of ids, or \"*\" for all pages; op = delete (words only in the design), insert (words only in the build) or replace; removed = the exact design words (white space normalised); added = the exact built words; reason = why the difference is allowed; owner = the work package that makes it; optional = true if the entry may stay unused (otherwise an unused entry fails the run as stale). One entry matches every difference of the same page, op and text. Each work package adds its own entries; remove an entry when its change goes away.",
+  "entries": [
+    {
+      "page": "*",
+      "op": "delete",
+      "removed": "Resources",
+      "reason": "Phase decision: the Resources link is removed from the header navigation and the footer on every page (twice per page).",
+      "owner": "P1-WP-06"
+    },
+    {
+      "page": "*",
+      "op": "insert",
+      "added": "Skip to main content",
+      "reason": "The layout adds a skip link as the first element of the body (app/layout.tsx); the designed pages have none.",
+      "owner": "P1-WP-06"
+    }
+  ]
+}

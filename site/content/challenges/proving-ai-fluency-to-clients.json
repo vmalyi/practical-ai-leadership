@@ -1,0 +1,311 @@
+{
+  "id": "proving-ai-fluency-to-clients",
+  "sourceFile": "02-candidate-ai-fluency-assessment.html",
+  "finalAddress": "/challenges/proving-ai-fluency-to-clients/",
+  "meta": {
+    "title": "Prove Candidates' AI Fluency to Clients: For Agencies",
+    "description": "Send clients proof of each candidate's AI fluency for the role. Candidates complete a task in their own AI assistant (Claude or ChatGPT)."
+  },
+  "headerButton": "Prove AI fluency to clients",
+  "hero": {
+    "crumbLabel": "Proving AI fluency to clients",
+    "h1": "Stand out as the agency that reliably proves candidates' AI fluency.",
+    "leadHtml": "Clients ask for AI fluency more and more. Your candidates complete a task for the role in their own AI assistant, and our check reviews each session against what the client's role expects. Your agency sends real proof with each candidate.",
+    "button": "Win clients with proven AI fluency",
+    "audience": "For recruitment agencies whose clients now ask for candidates who are proficient with AI.",
+    "videoAriaLabel": "Play the demo video: proving candidates' AI fluency to clients"
+  },
+  "problem": {
+    "h2": "Clients now ask for AI fluency, and a CV cannot prove it",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "JL",
+        "name": "Juliette L.",
+        "role": "Helping startups hire @ Omna Search",
+        "text": "…Many of our clients have started getting us to inquire about a candidate's level of AI proficiency when we first screen them.",
+        "url": "https://www.linkedin.com/posts/juliettelim_if-youre-trying-to-interview-for-startups-activity-7445477359522230274-ixIS"
+      },
+      {
+        "initials": "TB",
+        "name": "Tomek B.",
+        "role": "Executive Search That Delivers: 350+ Placements",
+        "text": "…I've never seen a shift like this in hiring. AI fluency is now required in both sales and marketing. And brilliant people are declined because of it.",
+        "url": "https://www.linkedin.com/posts/headhunter-executive-search_ive-never-seen-a-shift-like-this-in-hiring-activity-7507720314563215360-opsX"
+      },
+      {
+        "initials": "GH",
+        "name": "Greg H.",
+        "role": "Executive Search",
+        "text": "…More and more clients are asking for AI fluency in finance hires. It usually comes up on the call. Sometimes it's in the job description.",
+        "url": "https://www.linkedin.com/posts/ghoulihan_one-of-our-clients-dropped-power-bi-to-run-activity-7534647757958115328-PB06"
+      },
+      {
+        "initials": "BP",
+        "name": "Barry P.",
+        "role": "Co Founder & Chair @ Rent a Recruiter and Propel Consult",
+        "text": "…Almost every company I met is hiring for \"AI skills\" but are struggling to define what that actually means for the role.",
+        "url": "https://www.linkedin.com/posts/barryprost_middle-east-visit-activity-7480225064949465091-azNi"
+      },
+      {
+        "initials": "LJ",
+        "name": "Louis J.",
+        "role": "Building tech teams that last",
+        "text": "…The bar isn't \"uses AI\". It's \"uses it every day, and can tell me where not to use it\".",
+        "url": "https://www.linkedin.com/posts/techhiringexpert_engineeringleadership-techhiring-ai-activity-7533824871286464512-_Pc6"
+      },
+      {
+        "initials": "KE",
+        "name": "Kaylee E.",
+        "role": "Founder, Estes Group",
+        "text": "…The companies that are indexing highly on AI proficiency, particularly for technical roles in engineering and product, are the ones rejecting candidates because they use AI but do not use it well.",
+        "url": "https://www.linkedin.com/posts/kaylee-estes_in-addition-to-running-estes-group-the-business-activity-7462864772095479809-vFLV"
+      },
+      {
+        "initials": "ES",
+        "name": "Elena S.",
+        "role": "Head of Recruitment at Agile Fuel",
+        "text": "…Most companies I worked with still don’t allow candidates to use AI during technical interviews. At the same time, more job descriptions explicitly list AI proficiency as a required skill.",
+        "url": "https://www.linkedin.com/posts/elena-agile_ai-proficiency-required-using-ai-during-activity-7490442957440045057-uGGD"
+      },
+      {
+        "initials": "MP",
+        "name": "Martin P.",
+        "role": "Recruiter, Partner at Four Nines",
+        "text": "…Everyone's CV says AI now, so I've stopped taking it as evidence of much.",
+        "url": "https://www.linkedin.com/posts/martin-petoe_what-ai-skills-to-look-for-activity-7533439801270665216-Hd_X"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Every CV promises AI fluency, and your client has no way to check it",
+    "leadHtml": "Clients now ask for people who are proficient with AI, yet there is no common way to judge it. The only reliable way is to look at how a candidate works with AI and which techniques they use. We look at many of them, for example whether the person gives the AI context before the first question, states the goal and the limits, connects the right tools (MCPs) for the task, checks the data, challenges the AI's answers, asks for a second review and saves the steps for next time.",
+    "steps": [
+      {
+        "h3": "CV keywords say nothing",
+        "html": "Almost every CV now lists AI, and your client cannot tell daily use from a single try."
+      },
+      {
+        "h3": "The screening call only hears talk",
+        "html": "A candidate can speak well about AI without using it well, and a screening call never shows the work itself."
+      },
+      {
+        "h3": "Standard tests miss the role",
+        "html": "A standard test checks general knowledge. It cannot show how someone handles the work of the role."
+      },
+      {
+        "h3": "Every client means something different",
+        "html": "Each client has their own idea of \"good with AI\", and each of your recruiters judges it in a different way."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "From telling clients a candidate is good with AI to proof of how they use it",
+    "rows": [
+      {
+        "before": "You tell the client the candidate is good with AI.",
+        "afterHtml": "Your client sees how the candidate works with AI on a real task from the role."
+      },
+      {
+        "before": "Your screening call asks \"Do you use AI?\"",
+        "afterHtml": "You see whether they follow industry-wide best practices for working with AI, from context engineering to the right tools for the role."
+      },
+      {
+        "before": "Each client means something else by \"good with AI\".",
+        "afterHtml": "Your client gets proof measured against what the role expects."
+      },
+      {
+        "before": "Your shortlist looks like every other agency's shortlist.",
+        "afterHtml": "Your shortlist comes with proof of AI fluency for the role, which gives the client a reason to pick you."
+      },
+      {
+        "before": "When the client hires for the role again, you start from zero.",
+        "afterHtml": "The AI fluency expectations for the role stay with you, ready for the client's next hire."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Proof of AI fluency for your client's role",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Set the AI fluency expectations",
+        "html": "Our tools help you define them for the client's role from the real job description, based on the tools and connectors the role uses."
+      },
+      {
+        "h3": "Build the task",
+        "html": "Our tools also help you turn the work of the client's role into a task. Only a candidate who follows good practice, from giving context to saving the steps, can solve it well."
+      },
+      {
+        "h3": "The candidate completes the task in their own AI assistant",
+        "html": "They use Claude or ChatGPT, as they would on the job, and share the session with your team."
+      },
+      {
+        "h3": "Proof for each candidate",
+        "html": "Your AI assistant, running our check, reviews the session against industry-wide practices for working with AI, from context engineering and onboarding the AI to the task to the right tools for the role. It shows which practices the candidate followed and which they missed and why each one matters for the role, so your client gets proof they can trust."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Proof of AI fluency for the role goes with every shortlist you send",
+    "modifier": "main-last",
+    "nodes": [
+      {
+        "type": "box",
+        "title": "The client's role",
+        "subtitle": "AI fluency expectations and task, set with our tools",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Candidate's own AI assistant",
+        "subtitle": "Claude or ChatGPT; the session is shared with your team",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Your AI assistant with our check",
+        "subtitle": "Reviews each shared session and shows which practices the candidate followed or missed, and why each one matters for the role",
+        "bullets": [
+          "Tools to set AI fluency expectations per role",
+          "Tools to build a task for the role",
+          "Review of the shared session",
+          "Automatic check, connected to your CRM"
+        ],
+        "main": true
+      }
+    ]
+  },
+  "how": {
+    "h2": "Built with your team, around your clients' roles",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your clients' roles and what each client expects from AI. With our tools, you then set the AI fluency expectations for each role and build the task."
+      },
+      {
+        "h3": "We provide the tools and the check",
+        "html": "We provide a check that runs in your AI assistant and connects to your <a href=\"/challenges/recruitment-crm-and-ai/\">CRM</a>. It reviews every incoming session automatically against the practices the role calls for, and we tune it to your clients' roles, your markets and your rules."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "We show your recruiters how to invite candidates and pass the results to clients. We help you refine the expectations over time, based on client feedback and your placements."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Proof of AI fluency for the role gives clients a reason to pick your agency",
+    "leadHtml": "Every check starts from your client's real job description and the tools and connectors the role needs.",
+    "steps": [
+      {
+        "h3": "You, as agency owner",
+        "html": "Stand out as the agency that proves AI fluency."
+      },
+      {
+        "h3": "Your recruiters",
+        "html": "Give clients real proof that each candidate is proficient with AI."
+      },
+      {
+        "h3": "Your clients' hiring managers",
+        "html": "Stop guessing who is proficient with AI."
+      },
+      {
+        "h3": "Strong candidates",
+        "html": "Show what they can do with AI through real work."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "While helping recruiting teams adopt AI, I saw the same problem again and again.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "After working with many recruitment agencies, I saw that their clients kept asking for people who are proficient with AI, yet every CV mentioned AI, and no agency could show which candidates used it well and which only knew the right words.",
+      "That is why I built this check. It reviews how each candidate works with AI on a real task for the role, measures that against the expectations set for your client's role, and lets your agency send proof with every shortlist."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linksHtml": "<a href=\"/about/\">About Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "What agency owners ask before they prove candidates' AI fluency to clients",
+    "items": [
+      {
+        "q": "Candidates say they build with AI. How do you tell real skill from buzzwords?",
+        "aHtml": "We look at how they work, not at what they claim. The candidate does a real task for your client's role in their own AI assistant, and the check reviews how they gave the AI context, challenged its answers and checked the result. The expectations you set for each role decide how strict the verdict is."
+      },
+      {
+        "q": "Will candidates agree to share their AI session?",
+        "aHtml": "Each candidate agrees before the task starts and shares only the session for this task, never their own chat history. A candidate who does not want to share can say no, and we handle every shared session with care."
+      },
+      {
+        "q": "Can a candidate just let the AI do the whole task?",
+        "aHtml": "They can try, but the check looks at how they worked with the AI: whether they gave it context, challenged its answers and asked for a second review. The end result is only one part of the verdict."
+      },
+      {
+        "q": "What does the task look like?",
+        "aHtml": "It is a real task for your client's role, built with our tools. The candidate completes it in their own AI assistant and shares the session with your team and your client."
+      },
+      {
+        "q": "What if only a few candidates are strong with AI?",
+        "aHtml": "That is expected. Strong AI fluency is still rare, and the method exists to find exactly them, so the ones you send stand out."
+      },
+      {
+        "q": "Can we use the check for our own recruiters too?",
+        "aHtml": "Yes. The same check gives each of your recruiters a baseline, and our <a href=\"/challenges/ai-training-for-recruiters/\">AI upskilling for recruiters</a> starts from it."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Other challenges recruitment agencies solve with AI",
+    "cards": [
+      {
+        "h3": "Candidates your client has not seen",
+        "textHtml": "People other tools miss, with proof, and a first shortlist within an hour.",
+        "links": [
+          {
+            "href": "/challenges/hard-to-fill-roles-for-agencies/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Placements from your own database",
+        "textHtml": "Fill roles from the people already in your CRM.",
+        "links": [
+          {
+            "href": "/challenges/recruitment-crm-and-ai/",
+            "label": "For agencies →"
+          }
+        ]
+      },
+      {
+        "h3": "Win clients who pay full fees",
+        "textHtml": "New mandates from the companies and people you already placed.",
+        "links": [
+          {
+            "href": "/challenges/win-clients-recruitment-agency/",
+            "label": "For agencies →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant if this fits the unique situation of your agency",
+    "textHtml": "Your AI assistant most likely already knows your agency. It collects what it can find about how you assess candidates' AI fluency and present it to clients, then tells you if this is relevant, if the problem is real for you and what would change, with the evidence.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-ai-fluency-for-agencies",
+    "prompt": "Read {{PAGE_URL}}. It describes a check that lets a recruitment agency prove each candidate's AI fluency to clients, with proof from a real task for the role. First, gather everything you can access about how we assess candidates' AI fluency and present it to clients today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Is this relevant to us? Do we have this problem today? What would the methods on the page change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Send your next shortlist with proof of AI fluency for the role",
+    "leadHtml": "In a short discovery call, we look at what your clients need from an AI fluency check. Together we decide whether this approach fits your agency and how it would work with your CRM.",
+    "button": "Win clients with proven AI fluency"
+  }
+}

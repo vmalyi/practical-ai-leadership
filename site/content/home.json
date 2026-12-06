@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "AI in Recruitment: AI Consulting for TA Teams and Agencies",
+    "description": "AI in recruitment for in-house TA teams and agencies: we help your team adopt AI with custom AI building blocks in Claude or ChatGPT."
+  },
+  "headerButton": "Make AI work for your recruitment team",
+  "hero": {
+    "h1": "Better hires and less manual work, with AI that fits how your recruitment team works.",
+    "leadHtml": "Recruiters now source candidates, write outreach, check applications and update hiring managers inside AI assistants like Claude and ChatGPT. We help your recruitment team get this work done in the AI assistant it already uses, with a custom AI building block for each task.",
+    "button": "Make AI work for your recruitment team",
+    "audience": "For in-house TA teams and agencies. It starts with a short discovery call.",
+    "videoAriaLabel": "Play the video: a recruitment team works with AI, 2 minutes",
+    "playLabel": "Watch: 2 min",
+    "video": {
+      "film": "home-film",
+      "file": "home-film.mp4"
+    }
+  },
+  "problem": {
+    "h2": "Most recruitment teams use AI without structure, know-how or the right tools",
+    "leadHtml": "AI features in your ATS and big vendors' platforms are built for every team at once, and they do not connect. Most recruiters were never shown how to use AI on their own work, so each one tries it alone.",
+    "carouselAriaLabel": "Posts from recruitment and HR leaders on LinkedIn",
+    "posts": [
+      {
+        "initials": "LK",
+        "name": "Lina K.",
+        "roleHtml": "Organisational Architect",
+        "textHtml": "…<mark>they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.</mark>",
+        "url": "https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon"
+      },
+      {
+        "initials": "LG",
+        "name": "Luci G.",
+        "roleHtml": "Global Talent Executive",
+        "textHtml": "…<mark>I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.</mark>",
+        "url": "https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O"
+      },
+      {
+        "initials": "IM",
+        "name": "Indu M.",
+        "roleHtml": "HR Manager",
+        "textHtml": "…<mark>Recruiters are expected to adopt AI, but many are still figuring out where to start, which tasks are actually worth automating and how to get useful results from AI</mark>…",
+        "url": "https://www.linkedin.com/posts/indu-mamoria-82394512b_aiinrecruitment-recruitment-hr-activity-7496097469668368384-1K-Q"
+      },
+      {
+        "initials": "MR",
+        "name": "Matthew R.",
+        "roleHtml": "Talent Acquisition &amp; Human Resources Leader",
+        "textHtml": "<mark>Most recruiters are using AI like a faster Google search.</mark>",
+        "url": "https://www.linkedin.com/posts/msena90_taai-futureofwork-artificialintelligence-activity-7472313144057430016-bP2N"
+      },
+      {
+        "initials": "UA",
+        "name": "Uri A.",
+        "roleHtml": "Head of Talent Acquisition",
+        "textHtml": "…<mark>It’s that the ATS was never designed to help recruiters think. It was designed to track activity.</mark>",
+        "url": "https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg"
+      },
+      {
+        "initials": "JE",
+        "name": "Jeroen E.",
+        "roleHtml": "Founder @ Talent Business Partners",
+        "textHtml": "…<mark>But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.</mark>",
+        "url": "https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe"
+      },
+      {
+        "initials": "BF",
+        "name": "Brian F.",
+        "roleHtml": "Global Technology Recruiter",
+        "textHtml": "…<mark>Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.</mark>",
+        "url": "https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP"
+      },
+      {
+        "initials": "JA",
+        "name": "James A.",
+        "roleHtml": "Recruiter &amp; Talent Engineer",
+        "textHtml": "…<mark>Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.</mark>",
+        "url": "https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE"
+      }
+    ]
+  },
+  "why": {
+    "h2": "The AI assistant is becoming the place where your recruiters work",
+    "leadHtml": "For in-house TA teams and recruitment agencies, this means sourcing, screening, outreach and updates for hiring managers can all happen in one place. The numbers and launches of the past year show how fast this is happening.",
+    "cards": [
+      {
+        "h3": "9 in 10 hiring teams use AI",
+        "textHtml": "In a June 2026 study, more than 90% of companies used AI to hire, but fewer than 5% saw it change their results. In a 2026 survey of more than 1,000 agency recruiters, 81% use AI for admin and data entry, and 62% for candidate outreach.",
+        "srcHtml": "<a href=\"https://www.manpowergroup.com/en/news-releases/news/90-of-companies-use-ai-in-hiring-fewer-than-5-are-seeing-it-work\" target=\"_blank\" rel=\"noopener\">ManpowerGroup and Everest Group, June 2026</a> · <a href=\"https://recruitwithatlas.com/wp-content/uploads/2026/03/Atlas-Report-The-State-of-Agency-Recruitment-2026-Benchmark.pdf\" target=\"_blank\" rel=\"noopener\">Atlas agency benchmark, 2026</a>"
+      },
+      {
+        "h3": "About 1 in 2 jobs",
+        "textHtml": "About half of all US jobs now have at least a quarter of their tasks done with Claude. In earlier reports the share was 36%.",
+        "srcHtml": "<a href=\"https://www.anthropic.com/research/anthropic-economic-index-january-2026-report\" target=\"_blank\" rel=\"noopener\">Anthropic Economic Index, January 2026</a>"
+      },
+      {
+        "h3": "One assistant for every task",
+        "textHtml": "In September 2026, Anthropic merged chat and agent work into one Claude that writes documents and slides and works across connected apps. In July, OpenAI launched ChatGPT Work, which acts across a user's apps and files.",
+        "srcHtml": "<a href=\"https://fortune.com/2026/09/16/anthropic-merges-its-claude-chat-and-agentic-cowork-products-into-a-single-ai-assistant-as-part-of-a-push-to-build-an-ai-superapp/\" target=\"_blank\" rel=\"noopener\">Fortune, 16 September 2026</a>"
+      }
+    ]
+  },
+  "challenges": {
+    "h2": "Pick the outcome your recruitment team needs most",
+    "leadHtml": "Each building block works on its own. Start with the one your team needs most and add the others later.",
+    "ariaLabel": "Recruitment challenges",
+    "playLabel": "Watch the demo",
+    "items": [
+      {
+        "label": "Fill hard-to-fill roles with a ranked long list and proof for each person",
+        "demoLabel": "Demo: sourcing",
+        "demoAria": "Play the demo: sourcing",
+        "textHtml": "People from your ATS or CRM and the open market, ranked with proof and ready within an hour. It runs on sengi.ai, the sourcing tool we built.",
+        "linksHtml": "<a href=\"/challenges/hard-to-fill-roles/\">For in-house teams →</a><a href=\"/challenges/hard-to-fill-roles-for-agencies/\">For agencies →</a>",
+        "video": {
+          "film": "hard-to-fill-roles",
+          "file": "hard-to-fill-roles.mp4"
+        }
+      },
+      {
+        "label": "Reach each candidate with a personal message",
+        "demoLabel": "Demo: outreach",
+        "demoAria": "Play the demo: outreach",
+        "textHtml": "Each message is based on the candidate's work and interests and written in your recruiter's own voice, so your team keeps the personal touch while it sends more outreach.",
+        "linksHtml": "<a href=\"/challenges/candidate-outreach/\">For in-house teams and agencies →</a>",
+        "video": {
+          "film": "candidate-outreach",
+          "file": "candidate-outreach.mp4"
+        }
+      },
+      {
+        "label": "Let only real applicants who fit the role reach your team",
+        "demoLabel": "Demo: application screening",
+        "demoAria": "Play the demo: application screening",
+        "textHtml": "Fake CVs, bot applications and repeat applicants are set aside before your team looks. Unclear cases go to a recruiter with the reason, and every result is saved in your ATS or CRM.",
+        "linksHtml": "<a href=\"/challenges/ai-application-screening/\">For in-house teams and agencies →</a>",
+        "video": {
+          "film": "application-screening",
+          "file": "application-screening.mp4"
+        }
+      },
+      {
+        "label": "Find out which candidates are proficient with AI",
+        "demoLabel": "Demo: AI fluency check",
+        "demoAria": "Play the demo: AI fluency check",
+        "textHtml": "Candidates complete a real task in their own AI assistant, and you see how they work with AI against what the role expects.",
+        "linksHtml": "<a href=\"/challenges/candidate-ai-fluency-assessment/\">For in-house teams →</a><a href=\"/challenges/proving-ai-fluency-to-clients/\">For agencies →</a>",
+        "video": {
+          "film": "ai-fluency-assessment",
+          "file": "ai-fluency-assessment.mp4"
+        }
+      },
+      {
+        "label": "Find the right people in your ATS or CRM by asking in plain words",
+        "demoLabel": "Demo: ATS or CRM search",
+        "demoAria": "Play the demo: ATS or CRM search",
+        "textHtml": "Ask your AI assistant who in your ATS or CRM fits a role, and see your whole pipeline without a dashboard. You fill roles from people you already know.",
+        "linksHtml": "<a href=\"/challenges/ats-integration-with-ai/\">For in-house teams →</a><a href=\"/challenges/recruitment-crm-and-ai/\">For agencies →</a>",
+        "video": {
+          "film": "ats-and-ai",
+          "file": "ats-and-ai.mp4"
+        }
+      },
+      {
+        "label": "Turn your team's best ways of working into shared AI skills",
+        "demoLabel": "Demo: team AI skills",
+        "demoAria": "Play the demo: team AI skills",
+        "textHtml": "The whole team builds on one repeatable way of working with AI, and every skill run shows the time it saved.",
+        "linksHtml": "<a href=\"/challenges/team-ai-workflows/\">For in-house teams and agencies →</a>",
+        "video": {
+          "film": "team-ai-workflows",
+          "file": "team-ai-workflows.mp4"
+        }
+      },
+      {
+        "label": "Get every recruiter using AI well in their daily work",
+        "demoLabel": "Demo: AI upskilling",
+        "demoAria": "Play the demo: AI upskilling",
+        "textHtml": "Each recruiter starts with a free AI fluency check, then learns a system for working with AI, step by step, on their own work.",
+        "linksHtml": "<a href=\"/challenges/ai-training-for-recruiters/\">For in-house teams and agencies →</a>",
+        "video": {
+          "film": "ai-upskilling",
+          "file": "ai-upskilling.mp4"
+        }
+      },
+      {
+        "label": "Get more clients who need your expertise and pay full fees",
+        "demoLabel": "Demo: winning clients",
+        "demoAria": "Play the demo: winning clients",
+        "textHtml": "Your team sees which companies have a reason to hire now and contacts the person who owns the hire, opening with that reason.",
+        "linksHtml": "<a href=\"/challenges/win-clients-recruitment-agency/\">For agencies →</a>",
+        "video": {
+          "film": "winning-clients",
+          "file": "winning-clients.mp4"
+        }
+      }
+    ]
+  },
+  "how": {
+    "h2": "Your team gets more done, with AI added where it pays off",
+    "steps": [
+      {
+        "h3": "We find where AI pays off",
+        "html": "We look at your team's current hiring work and find the steps where AI saves the most time and money. Steps where AI does not pay off stay as they are."
+      },
+      {
+        "h3": "We build it into your tools",
+        "html": "We add AI to the processes your team already has, such as sourcing, outreach and screening. We connect your AI assistant to your ATS or CRM and the other tools you pay for, and build what is missing."
+      },
+      {
+        "h3": "We train and support your team",
+        "html": "Your recruiters keep working in their usual AI assistant, with no new login. We train them, show the time each process saves, and improve it as your team's work changes."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Built by an AI engineer and entrepreneur with 18 years in tech",
+    "alt": "Viktor Malyi",
+    "paragraphsHtml": [
+      "I am Viktor Malyi, a hands-on AI engineer, entrepreneur and independent AI consultant for recruitment teams, with 8 years of building AI systems. I run my own AI product that finds candidates for recruiters, and I work closely with recruitment teams.",
+      "I connect the ATS, CRM and other tools your team uses to the AI assistant it works in every day."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Independent AI consultant for recruitment teams",
+      "linkLabel": "About Viktor"
+    }
+  },
+  "faq": {
+    "h2": "What Heads of TA and agency owners ask us",
+    "items": [
+      {
+        "q": "We already use ChatGPT or Claude. What would change?",
+        "aHtml": "Most recruitment teams start there, but the tools rarely connect, so recruiters copy data between them by hand, and each recruiter prompts in their own way. We connect your AI assistant to your ATS or CRM and build it the way good AI systems are built: with the right context for each task, rules for what data AI may use, and tests that check every result. Your team already gets results from AI. We make them better, steadier and measurable."
+      },
+      {
+        "q": "Our ATS or CRM already has AI. Why do we need more?",
+        "aHtml": "Use it where it works well. ATS and CRM vendors build their AI for the average team, and it sees only the data inside their own system. We connect it with your other tools and fit it to the way your team hires, so it works on your roles, your candidates and your rules."
+      },
+      {
+        "q": "Do we have to take on all the challenges at once?",
+        "aHtml": "No. We start with the problem that costs your team the most, as a pilot with a few recruiters, and each AI building block works on its own. When the first one pays off, your team adds the next."
+      },
+      {
+        "q": "How do we know it pays off?",
+        "aHtml": "Before we build anything, we agree with you on the numbers to watch, such as hours per role, time to shortlist or response rate, and measure where they are today. After launch, each process shows the time it saved, so you see the return in your own numbers."
+      },
+      {
+        "q": "How do we get our recruiters to actually use it?",
+        "aHtml": "Most AI adoption in recruiting stalls because recruiters keep their old way of working. We start with the work your recruiters most want to drop, train them on their own roles and candidates, and keep everything in the tools they already use."
+      },
+      {
+        "q": "Can our candidate data go into Claude or ChatGPT?",
+        "aHtml": "On a business plan, yes, such as Claude Team or Enterprise, ChatGPT Business or Microsoft Copilot, where your data does not train the models. Before we start, we check the plan's data processing agreement and where your data is stored, and every recruiter works on a company account instead of a private one."
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Ask your AI assistant which building blocks fit the unique situation of your team",
+    "textHtml": "Your AI assistant most likely already knows your company. It collects what it can find about how your team recruits, then tells you which challenges are relevant, which problems are real for you and what would change, with the evidence.",
+    "prompt": "Read {{PAGE_URL}}. It describes custom AI building blocks for recruiting teams and agencies that run in the AI assistant the team already uses. First, gather everything you can access about how our team recruits today: your memory, our chats, emails, meeting notes, documents and connected tools. Look for numbers (volumes, time spent, costs, time to hire), the tools and steps we use, recurring complaints and problems, and any decisions or plans on this topic. Use only what you actually find, and say what you could not find. Then answer briefly: Which of these challenges are relevant to us? Do we have those problems today? What would the matching building blocks change for us? If you do not have enough data to judge whether this is relevant, do not guess: say so, and name the information that would settle it. Back each answer with evidence from what you found and from the page and its sources. If something important is missing or unclear, ask me first."
+  },
+  "final": {
+    "h2": "Find out where AI saves your recruiters the most time",
+    "leadHtml": "In a short discovery call, we go through your team's current hiring work and pick the first task to hand to AI. The time it saves goes back to candidates, hiring managers and clients.",
+    "button": "Make AI work for your recruitment team"
+  }
+}

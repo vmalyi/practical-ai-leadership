@@ -37,10 +37,16 @@ verify:
 route-check:
     python3 scripts/verify_routes.py
 
+golden-master:
+    python3 scripts/golden_master.py
+
+page-check:
+    python3 scripts/check_pages.py
+
 check-fast: fmt-check lint typecheck
 
 # build runs before test: the tests and the checks read out/ (the checks read out/, so a fresh worktree needs the build first).
-check: check-fast build test seo-copy audit verify route-check lighthouse
+check: check-fast build test seo-copy audit verify route-check golden-master page-check lighthouse
 
 browser-check:
     npm run browser-check
