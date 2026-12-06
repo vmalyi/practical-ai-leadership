@@ -21,6 +21,13 @@ Decision of 2026-12-06 (PAL session coordinator, under Viktor's rule "consent as
 in the visitor's browser. Sengi stores it through its form-relay Worker; PAL release 1 has no forms, so it has no relay.
 Viktor can reverse this.
 
+**Open conflict (asked 2026-12-06, must be settled before Step 07.2):** the approved privacy page
+([`docs/concept/design/privacy.html`](../concept/design/privacy.html)) says "PostHog sets no cookie and stores nothing on
+your device", and no designed page has a banner or an "Analytics settings" control. This follows the site concept of
+2 Dec ("PostHog stays cookie-free (memory only), so no cookie banner"). The phase decision of 6 Dec says consent "as on
+sengi.ai" (opt-in banner; the choice is stored in the browser). The PAL session coordinator decides which one this
+package builds; the acceptance criteria below assume the 6 Dec decision.
+
 **Objective:** On Stage, a real browser that accepts analytics sends a page view and a booking-button click to the PAL
 Stage PostHog project, marked as internal test traffic; with no choice or after Reject, no request goes to PostHog.
 

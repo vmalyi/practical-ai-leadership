@@ -14,8 +14,11 @@ None currently.
 
 The SEO pass ([`2026-12-06_seo-pass.md`](../concept/2026-12-06_seo-pass.md)) set titles, descriptions and one primary
 term per page, and Viktor approved it. sengi.ai launched without a favicon, with a wrong canonical on some pages and
-without structured data on others, and fixed this later (Sengi P10-WP-04). PAL ships these in release 1. The designed
-pages carry no structured data yet; FAQ markup is new (Sengi has none).
+without structured data on others, and fixed this later (Sengi P10-WP-04). PAL ships these in release 1. The SEO pass
+already wrote structured data into the approved wireframe pages in [`docs/concept/pages/site/`](../concept/pages/site/)
+(13 pages with JSON-LD: `FAQPage`, `BreadcrumbList`, `ProfessionalService`, `Person`, `Organization`); the designed
+pages in `docs/concept/design/` do not carry it. The build copies that markup and generates it from the page data;
+Sengi has no FAQ markup to copy.
 
 **Objective:** Every page has its approved title and description, a canonical URL, a social card and an entry in the
 sitemap; home and the 11 challenge pages carry FAQ structured data; every page except home carries breadcrumb
@@ -47,7 +50,8 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       its own title, description and card image.
 - [ ] `sitemap.xml` lists exactly the 16 addresses; `robots.txt` names the sitemap and copies the sengi.ai bot rules;
       `llms.txt` describes PAL and lists the pages.
-- [ ] Home and the 11 challenge pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
+- [ ] The JSON-LD of the wireframe pages in `docs/concept/pages/site/` is the starting point; home and the 11 challenge
+      pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
       carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; challenge pages carry `VideoObject` for their
       film; a test compares markup and visible text.
 - [ ] The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors

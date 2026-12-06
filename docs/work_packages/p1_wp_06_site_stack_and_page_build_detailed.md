@@ -47,7 +47,9 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 - [ ] Each of the 16 pages is built at its address from the address list; `just route-check` asserts 200 for all 16 and
       a real 404 page for an unknown path.
 - [ ] A golden-master test compares the visible text of each built page with its designed page in
-      `docs/concept/design/` and passes; the only allowed differences are the 8 prompt addresses below.
+      `docs/concept/design/` and passes. The only allowed differences are listed in the test: the 8 prompt addresses below, the closing `/` on the other
+      3 prompt addresses, the hidden Resources link, and the consent banner, footer "Analytics settings" button and
+      privacy-page changes that P1-WP-07 and P1-WP-08 add (each of those packages adds its entries to the list).
 - [ ] The build replaces the 8 draft addresses in the ask-your-AI prompts (address list, section "Changes to the
       designed pages"); a test asserts that each prompt names its own page's final address.
 - [ ] No page links to `#`; a test asserts it over all 16 pages. The "Analytics settings" control is a `<button>`.

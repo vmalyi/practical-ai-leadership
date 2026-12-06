@@ -41,14 +41,16 @@ post-launch SEO (deferred packages).
 
 - [x] `docs/concept/2026-12-07_page-addresses.md` lists the final address of each of the 16 pages and the 301 target of
       each of the 4 old addresses (`/en/`, `/de/`, `/en/imprint/`, `/de/imprint/`); `/` is the home page; addresses
-      match the breadcrumbs on the designed pages.
+      match the breadcrumbs on the designed pages. (Done: the path follows the breadcrumb hierarchy; 3 slugs use the
+      search term of the keyword research instead of the breadcrumb words, see the address list.)
 - [x] `docs/concept/2026-12-07_sengi-reuse-map.md` names, for each of P1-WP-06 to P1-WP-11, the Sengi files, scripts,
       tests and work packages it copies, and what changes for PAL (names, domain, PostHog project, Cloudflare names, no
       approval window).
 - [x] Detailed files exist for P1-WP-06 to P1-WP-11, each with acceptance criteria, evidence paths and dependencies, and
       each phase success metric maps to one of them.
 - [x] The phase overview table and roadmap link the new files, and the roadmap validator passes.
-- [x] Viktor approved the address list (it decides every public URL).
+- [x] Viktor approved the address list (it decides every public URL). (Done by delegation: Viktor answered "Use the
+      best SEO practices."; the PAL session coordinator approved the list under that delegation.)
 
 ---
 

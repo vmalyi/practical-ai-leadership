@@ -47,6 +47,9 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 - [ ] `<dns-baseline>`: every DNS record of the domain is exported before the move and stored outside the public repo
       (path recorded); the mail records (MX, SPF, DKIM, DMARC, site-verification TXT) are listed by name.
+- [ ] Before the nameserver change: the registrar shows whether a DS record (DNSSEC) exists, and the plan handles it
+      as the Cloudflare nameserver docs say; the imported GitHub Pages and mail records are set to DNS only (not
+      proxied), checked against the Cloudflare and GitHub Pages docs.
 - [ ] The zone is on Cloudflare after Viktor's nameserver change at the registrar (founder step, asked through the PAL
       session coordinator). A before/after diff shows every record unchanged, including the GitHub Pages records.
 - [ ] Mail check after the move: a test mail to and from viktor@practical-ai-leadership.com arrives; the result is in the

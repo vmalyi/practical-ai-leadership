@@ -20,6 +20,10 @@ before a choice" by hand and has no repeatable network-log check; PAL adds one.
 Decision of 2026-12-06 (PAL session coordinator): consent stays in the browser (P1-WP-07). Only the section "Browser
 storage and cookies" is rewritten for that; the rest keeps the legal minimum.
 
+The approved privacy text describes cookie-free PostHog with nothing stored on the device and names Attio (used for
+forms). The consent decision in P1-WP-07 (open conflict, see there) and the network log decide which sentences change;
+every change to approved text is shown old → new to the PAL session coordinator.
+
 **Objective:** Every third-party host that any of the 16 pages contacts is named on the privacy page (and on the imprint
 where the law asks), proven by a repeatable network-log test.
 
