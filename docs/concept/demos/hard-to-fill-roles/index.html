@@ -321,9 +321,10 @@ const mres = PEOPLE.slice(0, 4).map((p, i) => mk(res, "mr L", `<div class="cb"><
 
 /* ribbons */
 const rib = $("rib");
-const RIB = [[610,160,480,330,30],[640,160,650,330,20],[670,160,820,330,12],[1310,160,1440,330,30],[1280,160,1270,330,20],[1250,160,1100,330,12]];
+/* all six lines share one style: same width, same blue (Viktor, 6 Dec) */
+const RIB = [[610,160,480,330,14],[640,160,650,330,14],[670,160,820,330,14],[1310,160,1440,330,14],[1280,160,1270,330,14],[1250,160,1100,330,14]];
 rib.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5BFF" stop-opacity=".85"/><stop offset="1" stop-color="#2F5BFF" stop-opacity=".25"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".9"/><stop offset="1" stop-color="#8FA8FF" stop-opacity=".3"/></linearGradient></defs>` +
-  RIB.map((r, i) => `<path d="M${r[0]} ${r[1]} C ${r[0]} ${r[1] + 90}, ${r[2]} ${r[3] - 90}, ${r[2]} ${r[3]}" fill="none" stroke="url(#${i < 3 ? "ga" : "gb"})" stroke-width="${r[4]}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join("");
+  RIB.map((r, i) => `<path d="M${r[0]} ${r[1]} C ${r[0]} ${r[1] + 90}, ${r[2]} ${r[3] - 90}, ${r[2]} ${r[3]}" fill="none" stroke="url(#ga)" stroke-width="${r[4]}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join("");
 const paths = [...rib.querySelectorAll("path")];
 
 function applyVariant(k) {
