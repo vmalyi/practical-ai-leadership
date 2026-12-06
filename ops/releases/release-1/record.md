@@ -8,7 +8,7 @@ Evidence files sit in `ops/releases/release-1/`. They hold no tokens and no pers
 
 Viktor, verbatim: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement."
 
-The Cloudflare Access application for the Stage host is deleted by the release session (`ops/scripts/stage_access.sh remove`). The service token `pal-site-stage-checks` is kept unused. Stage checks run without the service token. Stage stays out of search engines: `X-Robots-Tag: noindex, nofollow` on every answer and a `robots.txt` that disallows all. The old Stage PASS manifest check `stage-access-login` is obsolete and is not part of later Stage PASS manifests.
+The Cloudflare Access application for the Stage host is deleted by the release session (`ops/scripts/stage_access.sh remove`). The service token `pal-site-stage-checks` is kept unused. Stage checks run without the service token. Stage stays out of search engines: `X-Robots-Tag: noindex, nofollow` on every answer, nothing else (coordinator correction, 2026-12-06: a disallow would hide the noindex header from crawlers, and a per-environment robots file could leak to production). Production gate: `robots.txt` allows crawling and names `https://practical-ai-leadership.com/sitemap.xml` (command check `indexing-header`). The old Stage PASS manifest check `stage-access-login` is obsolete and is not part of later Stage PASS manifests.
 
 ## Release plan (PAL session coordinator, 2026-12-06)
 

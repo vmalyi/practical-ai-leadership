@@ -38,8 +38,8 @@ delivery.
 ## 3. No login on the Stage host
 
 Stage has no Cloudflare Access login. Viktor decided this on 2026-12-06. Stage stays out of search engines through
-`X-Robots-Tag: noindex, nofollow` on every answer and a `robots.txt` that disallows all (written by
-`site/scripts/prepare_environment_headers.mjs`). `ops/scripts/stage_access.sh remove` deletes the Access application
+`X-Robots-Tag: noindex, nofollow` on every answer (written by `site/scripts/prepare_environment_headers.mjs`); its
+robots.txt is the same file as on production (it allows crawling and names the sitemap): a disallow would hide the noindex header from crawlers, and a per-environment file could leak to production. `ops/scripts/stage_access.sh remove` deletes the Access application
 and its policies. The service token `pal-site-stage-checks` is kept unused.
 
 ## 4. Preflight, deploy, post-deploy snapshot, identity
@@ -63,7 +63,7 @@ node ops/scripts/record_cloudflare_identity.mjs "$ATTEMPT" "$POST" \
 
 ```sh
 # The command verifier: all 16 pages, 8 redirects, 404, no "#" links, canonical and sitemap, SEO files, structured
-# data, noindex, Stage robots.txt disallows all, server: cloudflare + cf-ray. No login and no secrets are needed. It writes a
+# data, noindex, robots.txt allows crawling and names the sitemap, server: cloudflare + cf-ray. No login and no secrets are needed. It writes a
 # draft under ops/releases/staging-verification/ and stops at AWAITING_MANUAL_EVIDENCE (exit 0); FAIL exits 1.
 # An Access login in place of the site is BLOCKED (exit 3).
 sh ops/scripts/verify_environment.sh staging "$ATTEMPT" | tee "$SCRATCH/verify-staging.json"

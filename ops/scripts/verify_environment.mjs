@@ -251,11 +251,13 @@ export async function runChecks({ environment, facts, fetchPath, ldHtml }) {
 
   await check("indexing-header", async () => {
     const problems = [];
-    // robots.txt: Stage disallows everything for every crawler; production must not.
+    // robots.txt is one file for both environments (a per-environment file could leak to production): it must allow
+    // crawling and name the production sitemap. Stage stays out of search through the noindex header only.
     const robots = await fetchPath("/robots.txt");
-    const disallowsAll = robotsDisallowsAll(robots.body);
-    if (environment === "staging" && !disallowsAll) problems.push(`/robots.txt: Stage does not disallow all (status ${robots.status})`);
-    if (environment === "production" && disallowsAll) problems.push("/robots.txt: production disallows all");
+    if (robots.status !== 200) problems.push(`/robots.txt: status ${robots.status}`);
+    if (robotsDisallowsAll(robots.body)) problems.push("/robots.txt: disallows all");
+    if (!/^sitemap:\s*https:\/\/practical-ai-leadership\.com\/sitemap\.xml\s*$/im.test(robots.body))
+      problems.push("/robots.txt: no Sitemap line for https://practical-ai-leadership.com/sitemap.xml");
     for (const page of pages) {
       const tag = got.get(page.address).headers["x-robots-tag"] ?? "";
       const noindex = /noindex/i.test(tag);
@@ -264,8 +266,8 @@ export async function runChecks({ environment, facts, fetchPath, ldHtml }) {
     }
     return verdictOf("indexing-header", problems, [
       environment === "staging"
-        ? `noindex on all ${pages.length} pages; robots.txt disallows all`
-        : `no noindex on any of ${pages.length} pages; robots.txt does not disallow all`,
+        ? `noindex on all ${pages.length} pages; robots.txt allows crawling and names the sitemap`
+        : `no noindex on any of ${pages.length} pages; robots.txt allows crawling and names the sitemap`,
     ]);
   });
 

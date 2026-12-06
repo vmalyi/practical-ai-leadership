@@ -33,7 +33,7 @@ ${crumb ? script(crumb) : ""}${faq.length ? script(faqPage(page.id, faq, data)) 
 </body></html>`;
 }
 
-// options.mutate(path, response) may change {status, headers, body} of any answer. options.environment: staging adds noindex and a robots.txt that disallows all.
+// options.mutate(path, response) may change {status, headers, body} of any answer. options.environment: staging adds noindex; robots.txt is the same file on both (it allows crawling and names the sitemap).
 export async function startSite({ environment = "staging", mutate = () => {} } = {}) {
   const seen = [];
   const answers = new Map();
@@ -42,7 +42,7 @@ export async function startSite({ environment = "staging", mutate = () => {} } =
   answers.set("/robots.txt", {
     status: 200,
     type: "text/plain",
-    body: environment === "staging" ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+    body: `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`,
   });
   answers.set("/llms.txt", { status: 200, type: "text/plain", body: "# Practical AI Leadership\n" });
   answers.set(`/${indexNowKey}.txt`, { status: 200, type: "text/plain", body: indexNowKey });

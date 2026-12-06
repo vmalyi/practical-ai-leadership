@@ -68,7 +68,8 @@ const DEFECTS = [
   ["seo-files-200", "llms.txt is missing", (path, a) => (path === "/llms.txt" ? { ...a, status: 404 } : a)],
   ["structured-data", "FAQ markup differs from the visible text", (path, a) => (path === "/" ? { ...a, body: a.body.replace("An <strong>answer</strong>", "Another <strong>answer</strong>") } : a)],
   ["indexing-header", "Stage lacks noindex", (path, a) => ({ ...a, headers: { "x-robots-tag": "all" } })],
-  ["indexing-header", "Stage robots.txt allows crawling", (path, a) => (path === "/robots.txt" ? { ...a, body: "User-agent: *\nAllow: /\n" } : a)],
+  ["indexing-header", "Stage robots.txt disallows all", (path, a) => (path === "/robots.txt" ? { ...a, body: "User-agent: *\nDisallow: /\n" } : a)],
+  ["indexing-header", "robots.txt without the Sitemap line", (path, a) => (path === "/robots.txt" ? { ...a, body: "User-agent: *\nAllow: /\n" } : a)],
   ["cloudflare-headers", "no cf-ray", (path, a) => ({ ...a, headers: { "cf-ray": "" } })],
   ["cloudflare-headers", "another server", (path, a) => ({ ...a, headers: { server: "GitHub.com" } })],
 ];

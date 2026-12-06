@@ -205,8 +205,8 @@ test("prepare_environment_headers: staging adds noindex once, production removes
   assert.ok(readFileSync(headersFile, "utf8").startsWith(base.trimEnd()));
   assert.equal(
     readFileSync(robotsFile, "utf8"),
-    "User-agent: *\nDisallow: /\n",
-    "staging robots.txt disallows everything",
+    builtRobots,
+    "staging leaves the built robots.txt byte-identical (noindex header only, as on the reference Stage)",
   );
   writeFileSync(robotsFile, builtRobots);
   assert.equal(run("production").status, 0);

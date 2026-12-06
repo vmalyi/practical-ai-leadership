@@ -37,7 +37,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 | Sub-problem | Established method | Source | Why it fits |
 |-------------|--------------------|--------|-------------|
 | DNS move | Zone migration with a full record inventory and before/after diff | Cloudflare docs, "Change your nameservers (full setup)"; Sengi P3-WP-03 cutover | Mail and the old site keep working during the move |
-| Stage protection | Originally an Access policy plus service token; removed 2026-12-06 by Viktor. Now `noindex` header plus a `robots.txt` that disallows all | Sengi Stage is public with `noindex` | Stage answers without a login and stays out of search engines |
+| Stage protection | Originally an Access policy plus service token; removed 2026-12-06 by Viktor. Now the `noindex` header only; robots.txt equals production's | Sengi Stage is public with `noindex` | Stage answers without a login and stays out of search engines |
 | Redirects | Static `_redirects` 301 rules; zone redirect rule www → apex | Cloudflare Workers static assets docs; sengi.ai `public/_redirects` | Same format Sengi tests locally |
 | Release guards | Port of Sengi's guard chain (attempt record, preflight, identity record, Stage PASS manifest with SHA-256, gate texts) | sengi `ops/site/scripts/`; PAL deploy skill port checklist | Proven chain; only the approval part goes |
 
@@ -59,7 +59,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 - [x] A Stage Worker (`<worker-stage>`) serves the `site/` build on `<stage-host>` (proposed
       `staging.practical-ai-leadership.com`); `workersDev` and preview URLs are off.
 - [x] (Changed 2026-12-06) `<stage-host>` has no Access login. Every answer carries `X-Robots-Tag: noindex, nofollow` and
-      `robots.txt` disallows all. History: Access first protected the host (`<stage-access>`); Viktor removed it.
+      `robots.txt` equals production's (allows crawling, names the sitemap). History: Access first protected the host (`<stage-access>`); Viktor removed it.
 - [x] The release scripts are ported to `ops/scripts/`; their tests run through real git in a linked worktree, as the
       monorepo rule asks. Each item of the port checklist in
       `consulting-pal-website-deploy/references/website-deployment.md` is checked on its own:
@@ -143,7 +143,7 @@ DNS export saved before any zone change. Founder step confirmed by the PAL sessi
 ### Verification Checkpoints
 - Record diff before/after the move: no change.
 - Mail check passes within 1 hour of the move.
-- Stage: answers without a login; `noindex` header and a disallow-all `robots.txt`; 4 redirects answer 301.
+- Stage: answers without a login; `noindex` header (robots.txt equals production's); 4 redirects answer 301.
 
 ### Iteration Protocol
 N/A — binary pass/fail verification.
@@ -237,7 +237,7 @@ Workspace mailbox, default sender viktor@sengi.ai, so it stayed inside Google). 
 was not seen before this package closed; the MX record is byte-identical. Decision by the PAL session coordinator: no
 question to Viktor; P1-WP-11 confirms one outside inbound mail in Gmail before the production cutover (Step 11.3).
 
-**Stage Access (`<stage-access>`). Update 2026-12-06: Viktor removed the Stage login (his words: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement."). Stage now has no Access application; it stays out of search engines through `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows all. The service token `pal-site-stage-checks` is kept unused. History:** Zero Trust team domain `silent-sun-bc84.cloudflareaccess.com`; login method "Sign
+**Stage Access (`<stage-access>`). Update 2026-12-06: Viktor removed the Stage login (his words: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement."). Stage now has no Access application; it stays out of search engines through `X-Robots-Tag: noindex, nofollow` only; robots.txt is the same file as on production (it allows crawling and names the sitemap): a disallow would hide the noindex header from crawlers, and a per-environment file could leak to production. The service token `pal-site-stage-checks` is kept unused. History:** Zero Trust team domain `silent-sun-bc84.cloudflareaccess.com`; login method "Sign
 in with Cloudflare" (no one-time PIN configured). Service token `pal-site-stage-checks`
 (`09429be3-316b-4a69-be07-97d4fbf857f1`, created 19:49 Berlin, 3 minutes before its declared time; the PAL session
 coordinator informed the Sengi coordinator). Access application `pal-site-staging`

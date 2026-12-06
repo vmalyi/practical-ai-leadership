@@ -74,7 +74,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
   |
   v
 [CURRENT STATE]
-  +-- Phase 1 is defined; the 16 designed pages are approved; Stage runs without a login (noindex, disallow-all robots.txt); legal pages are final.
+  +-- Phase 1 is defined; the 16 designed pages are approved; Stage runs without a login (noindex header only, as on the reference Stage); legal pages are final.
   |
   v
 [IMMEDIATE NEXT]
@@ -144,7 +144,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
   draft addresses in the ask-your-AI prompts.
 - 2026-12-06 (P1-WP-01): consent choice stays in the visitor's browser (PAL session coordinator decision; release 1 has
   no forms, so no relay Worker). Deferred: stored consent record = add with the first form (P1-WP-13).
-- 2026-12-06 (release 1): Viktor removed the Cloudflare Access login from Stage. His words: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement." Stage stays out of search engines with `X-Robots-Tag: noindex, nofollow` and a `robots.txt` that disallows all; Stage checks run without the service token (kept unused).
+- 2026-12-06 (release 1): Viktor removed the Cloudflare Access login from Stage. His words: "By the way, I absolutely don't understand why I need to log in with Cloudflare to the staging version of the site. We don't need any login there. Just remove it. Sangi staging doesn't have such a requirement." Stage stays out of search engines with the `X-Robots-Tag: noindex, nofollow` header only, as on the reference Stage; robots.txt is the same file as on production (it allows crawling and names the sitemap): a disallow would hide the noindex header from crawlers, and a per-environment file could leak to production (PAL session coordinator, 2026-12-06).
 - 2026-12-06 (P1-WP-01): the zone must be on Cloudflare before Stage (Access, Stage host, analytics proxy), so the
   nameserver move is the first step of P1-WP-10; the GitHub Pages records stay until the cutover in P1-WP-11.
 ---
