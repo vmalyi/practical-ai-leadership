@@ -256,6 +256,37 @@ Agencies"), 2026-12-06 ~20:20 Berlin.
 Stage PASS manifest `ops/releases/stage-pass-manifest.json`, SHA-256
 `20b5c76753157809c996af903211aee05ff4809a0f65206fea10e192d03c7fd0`.
 
+### Follow-up 2026-12-06: SPF and DKIM (session "pal - website - mail SPF and DKIM")
+
+Viktor's request: "please, can we do the domain switch and everything else related to it, like SPF and DKIM?" This
+closes the "no SPF, no DKIM" finding above.
+
+**Senders.** Only Google Workspace sends mail as practical-ai-leadership.com. The PAL docs and the site name no other
+mail service, and the booking pages send from Google. sengi.ai, in the same Workspace, uses the same SPF value.
+
+**DKIM key.** Google Admin console > Apps > Google Workspace > Gmail > Authenticate email, domain
+practical-ai-leadership.com: no key existed. A new key was generated: 2048 bit, selector `google`. Admin asked for
+Viktor's security key and password once; Viktor signed in himself.
+
+**DNS write.** Declared to the Sengi session coordinator for 21:55Z and made at 21:55:04Z with the production token,
+after the release session reported the cutover read-back PASS (21:53Z). Two new TXT records, DNS only, TTL auto:
+
+| Name | Type | Value | Cloudflare record id |
+|---|---|---|---|
+| apex | TXT | `v=spf1 include:_spf.google.com ~all` | `dc3d1bdbd092a6320f2ce266dd022127` |
+| `google._domainkey` | TXT | `v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwT+…QIDAQAB` (the key Google Admin shows) | `58a616fbdc39cff1d727a94467fe4126` |
+
+No other record changed: MX, the Google site-verification TXT and `_dmarc` (`v=DMARC1; p=none;`) are as before, and
+`www` was not touched. DMARC stays at `p=none`.
+
+**Start authentication.** Pressed after the write; Google Admin shows "STATUS: Authenticating email with DKIM."
+
+**Read-back.** SPF answered on 1.1.1.1 and 8.8.8.8 right after the write. At 22:27Z both resolvers return the SPF record and a DKIM record identical to the Google Admin value (408 characters without spaces), with MX `1 smtp.google.com` and `_dmarc` unchanged. The first DKIM read at 21:55Z came before the record was served and left a 30-minute negative cache on the resolvers, so the DKIM read-back waited for it.
+
+**Not done tonight.** The end-to-end test mail (headers with spf=pass, dkim=pass, dmarc=pass). A mail inside the
+same Workspace gets no real check, and a mail to an outside checker is an external message. Decision by the PAL session
+coordinator: one morning question to Viktor (public checker or his private Gmail).
+
 ---
 
 ## Estimated Complexity
