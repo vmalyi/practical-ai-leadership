@@ -45,47 +45,49 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 ## Acceptance Criteria
 
-- [ ] `<dns-baseline>`: every DNS record of the domain is exported before the move and stored outside the public repo
+- [x] `<dns-baseline>`: every DNS record of the domain is exported before the move and stored outside the public repo
       (path recorded); the mail records (MX, SPF, DKIM, DMARC, site-verification TXT) are listed by name.
-- [ ] Before the nameserver change: the registrar shows whether a DS record (DNSSEC) exists, and the plan handles it
+- [x] Before the nameserver change: the registrar shows whether a DS record (DNSSEC) exists, and the plan handles it
       as the Cloudflare nameserver docs say; the imported GitHub Pages and mail records are set to DNS only (not
       proxied), checked against the Cloudflare and GitHub Pages docs.
-- [ ] The zone is on Cloudflare after Viktor's nameserver change at the registrar (founder step, asked through the PAL
+- [x] The zone is on Cloudflare after Viktor's nameserver change at the registrar (founder step, asked through the PAL
       session coordinator). A before/after diff shows every record unchanged, including the GitHub Pages records.
 - [ ] Mail check after the move: a test mail to and from viktor@practical-ai-leadership.com arrives; the result is in the
       execution record.
-- [ ] Cloudflare managed `robots.txt` and bot-preference settings are checked so they do not add rules the site did not
+- [x] Cloudflare managed `robots.txt` and bot-preference settings are checked so they do not add rules the site did not
       write.
-- [ ] A Stage Worker (`<worker-stage>`) serves the `site/` build on `<stage-host>` (proposed
+- [x] A Stage Worker (`<worker-stage>`) serves the `site/` build on `<stage-host>` (proposed
       `staging.practical-ai-leadership.com`); `workersDev` and preview URLs are off.
 - [ ] Cloudflare Access protects `<stage-host>`: an unauthenticated request gets the Access login; Viktor's account and a
       service token pass. Test tools send the token headers only to the Stage origin (`<stage-access>`).
-- [ ] The release scripts are ported to `ops/scripts/`; their tests run through real git in a linked worktree, as the
+- [x] The release scripts are ported to `ops/scripts/`; their tests run through real git in a linked worktree, as the
       monorepo rule asks. Each item of the port checklist in
       `consulting-pal-website-deploy/references/website-deployment.md` is checked on its own:
-  - [ ] no approval window, no key touch, no approval Worker, no 1Password or Touch ID path;
-  - [ ] production refuses to run without the written-go gate text and the Stage PASS manifest;
-  - [ ] no `SENGI_*` variable, Sengi Worker name, Sengi host, proxy, PostHog ID or `~/.config/sengi` path is left;
-  - [ ] the form relay, the MCP analytics-link prerequisite, the tutorial-voice check and the form-email step are
+  - [x] no approval window, no key touch, no approval Worker, no 1Password or Touch ID path;
+  - [x] production refuses to run without the written-go gate text and the Stage PASS manifest;
+  - [x] no `SENGI_*` variable, Sengi Worker name, Sengi host, proxy, PostHog ID or `~/.config/sengi` path is left;
+  - [x] the form relay, the MCP analytics-link prerequisite, the tutorial-voice check and the form-email step are
         removed, not stubbed;
-  - [ ] production refuses the Stage token and Stage refuses the production token;
-  - [ ] the PostHog release-settings freshness guard reads the PAL settings file, or is removed with a written reason;
-  - [ ] the site version pin is kept and covered by `just check`, or removed with a written reason;
-  - [ ] the DNS guard accepts only the exact GitHub Pages records from `<dns-baseline>` as replaceable;
-  - [ ] the release checks cover the phase success metrics.
-- [ ] The evidence chain is kept: each Stage deploy writes an attempt record, a Cloudflare preflight, a Cloudflare
+  - [x] production refuses the Stage token and Stage refuses the production token;
+  - [x] the PostHog release-settings freshness guard reads the PAL settings file, or is removed with a written reason;
+  - [ ] the site version pin is kept and covered by `just check`, or removed with a written reason; (open: handed to
+        P1-WP-06/P1-WP-11, see `ops/README.md`)
+  - [x] the DNS guard accepts only the exact GitHub Pages records from `<dns-baseline>` as replaceable;
+  - [ ] the release checks cover the phase success metrics. (open: P1-WP-11 sets the release check list; Stage PASS
+        manifest of 443b711 covers redirects, headers, Access and page status)
+- [x] The evidence chain is kept: each Stage deploy writes an attempt record, a Cloudflare preflight, a Cloudflare
       identity record and, after the checks, a PASS manifest with its SHA-256; gate texts live in
       `ops/releases/gates-<env>/` (`<release-dir>` is `ops/releases/`, set in P1-WP-01).
-- [ ] Each environment has its own Cloudflare token; the production run refuses the Stage token and the Stage run
+- [x] Each environment has its own Cloudflare token; the production run refuses the Stage token and the Stage run
       refuses the production token (`<cf-token-stage>`, `<cf-token-prod>`, `<cf-cli>`).
-- [ ] `site/public/_redirects` holds the 4 old addresses with and without the closing `/` (`<redirect-map>`, from the
+- [x] `site/public/_redirects` holds the 4 old addresses with and without the closing `/` (`<redirect-map>`, from the
       address list); a Playwright redirect test covers all 8 forms and `/` (200); it passes on Stage and runs again on
       production in P1-WP-11.
-- [ ] Stage responses come from Cloudflare (response headers checked and saved).
-- [ ] The www host decision is recorded (`<www-host>`: zone redirect rule www → apex, keeping path and query, as on
+- [x] Stage responses come from Cloudflare (response headers checked and saved).
+- [x] The www host decision is recorded (`<www-host>`: zone redirect rule www → apex, keeping path and query, as on
       sengi.ai) and the rule is prepared for the cutover.
-- [ ] The production Worker (`<worker-prod>`) config exists; it is not attached to the apex before P1-WP-11.
-- [ ] The PAL skill placeholders `<www-host>`, `<cf-account>`, `<worker-stage>`, `<worker-prod>`, `<stage-host>`,
+- [x] The production Worker (`<worker-prod>`) config exists; it is not attached to the apex before P1-WP-11.
+- [x] The PAL skill placeholders `<www-host>`, `<cf-account>`, `<worker-stage>`, `<worker-prod>`, `<stage-host>`,
       `<stage-access>`, `<cf-cli>`, `<cf-token-stage>`, `<cf-token-prod>`, `<dns-baseline>`, `<redirect-map>` and
       `<release-scripts>` are filled and the skill version is bumped.
 
@@ -95,11 +97,11 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Zone on Cloudflare | Nameserver move with record diff and mail check | Pending |
-| 2 | Stage | Stage Worker, host and Access with service token | Pending |
-| 3 | Release scripts | Ported guard chain, CLI wrapper, tokens per environment, tests | Pending |
-| 4 | Redirects | `_redirects`, www rule prepared | Pending |
-| 5 | Skill facts | Placeholders above filled | Pending |
+| 1 | Zone on Cloudflare | Nameserver move with record diff and mail check | Done; outside inbound mail still to be seen |
+| 2 | Stage | Stage Worker, host and Access with service token | Done (443b711, PASS manifest) |
+| 3 | Release scripts | Ported guard chain, CLI wrapper, tokens per environment, tests | Done (2 checklist items open for P1-WP-11) |
+| 4 | Redirects | `_redirects`, www rule prepared | Done |
+| 5 | Skill facts | Placeholders above filled | Done (skill 1.1.1) |
 
 ---
 
@@ -153,8 +155,8 @@ grants.
 
 ### Completion Gate
 - [ ] Every acceptance criterion above is checked
-- [ ] No mail record changed (diff saved)
-- [ ] All artifacts are committed; any authorized push is complete
+- [x] No mail record changed (diff saved)
+- [x] All artifacts are committed; any authorized push is complete
 
 ### Escalation Protocol
 - A record differs after the move, or mail fails: stop, restore the record from the export, tell the PAL session
