@@ -32,11 +32,11 @@ Not applicable: a configuration change with no design choice (remove the push tr
 
 ## Acceptance Criteria
 
-- [ ] `deploy.yml` is removed, or has no `push` trigger and no `workflow_dispatch`; the old PostHog key and project id
+- [x] `deploy.yml` is removed, or has no `push` trigger and no `workflow_dispatch`; the old PostHog key and project id
       are gone from the repo's workflows.
-- [ ] After the change is pushed, `gh run list --workflow deploy.yml` shows no new run for that push.
-- [ ] practical-ai-leadership.com still answers 200 with the old site after the push (curl of `/en/`).
-- [ ] The change is pushed on Viktor's word (it is the first push of this phase's work).
+- [x] After the change is pushed, `gh run list --workflow deploy.yml` shows no new run for that push.
+- [x] practical-ai-leadership.com still answers 200 with the old site after the push (curl of `/en/`).
+- [x] The change is pushed on Viktor's word (it is the first push of this phase's work).
 
 ---
 
@@ -46,6 +46,17 @@ Not applicable: a configuration change with no design choice (remove the push tr
 |---|-------------|-------------|--------|
 | 1 | Workflow change | `deploy.yml` removed or disarmed | Pending |
 | 2 | Evidence | `gh run list` and curl output in this file | Pending |
+
+---
+
+## Evidence (2026-12-06)
+
+- Commit 9aacb7c removes `.github/workflows/deploy.yml` (the only workflow; it held the old PostHog key and project 104927).
+- Pushed `2152d71..a617b98` to main on Viktor's word ("Push now", 2026-12-06).
+- `gh run list` after the push: newest run is still 47649243171 (2026-12-06 12:26, before the change); no run for a617b98.
+- `curl https://practical-ai-leadership.com/en/` → 200 (old site still live).
+
+**Status:** Completed 2026-12-06.
 
 ---
 
@@ -62,9 +73,9 @@ Not applicable: a configuration change with no design choice (remove the push tr
 **Commit:** one commit `chore(P1-WP-03): stop the old GitHub Pages auto-deploy`; push after Viktor's word.
 
 **Completion gate:**
-- [ ] Every acceptance criterion above is checked
-- [ ] Evidence is pasted into this file
-- [ ] All artifacts are durably recorded; authorized commits are complete
+- [x] Every acceptance criterion above is checked
+- [x] Evidence is pasted into this file
+- [x] All artifacts are durably recorded; authorized commits are complete
 
 ---
 
