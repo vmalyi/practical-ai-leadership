@@ -238,6 +238,9 @@ main section:not(.hero):not(.final):not(.home-faq) h2{max-width:34ch!important}
 @media (max-width:900px){.ba-row{grid-template-columns:1fr;gap:4px}.ba-head{display:none}.ba-row span:first-child{text-decoration:line-through;text-decoration-color:#9aa3b5}
 .others .olinks{justify-content:center}.stack{grid-template-columns:1fr;gap:8px}.stack-arrow{transform:rotate(90deg);justify-self:center}.steps{grid-template-columns:1fr!important}}
 
+/* page 01 round 1: other-challenge links on one line (subgrid, desktop) */
+@media (min-width:901px){.others .steps.three{row-gap:0}.others .steps.three article{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.others .olinks{align-self:end;margin-top:0!important}}
+
 /* footer links in one row */
 .site-footer .pal-logo{text-decoration:none!important}.footer-bottom,.footer-bottom span{color:#ffffffcc!important}.footer-bottom{border-color:#ffffff40!important}
 .foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
