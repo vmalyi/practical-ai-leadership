@@ -283,12 +283,12 @@ h2+.prose{margin-top:20px}
 @media (min-width:901px){.footer-top{grid-template-columns:minmax(200px,1fr) auto!important;align-items:start}.footer-top>:last-child{justify-self:end}}
 
 /* breadcrumbs above the H1: small, quiet, clickable */
-.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;line-height:1.4;color:var(--pal-grey)}
+.crumbs ol{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;line-height:1.4;color:var(--pal-grey)}
 .crumbs li{display:flex;align-items:center;gap:6px}
 .crumbs li+li:before{content:"›";color:var(--pal-grey)}
 .crumbs [aria-current]{color:var(--pal-grey)}
-.crumbs+h1{margin-top:8px!important}
-@media (min-width:901px){.hero:has(.crumbs){padding-top:14px!important}}
+.crumbs+h1{margin-top:20px!important}
+@media (min-width:901px){.hero:has(.crumbs){padding-top:32px!important}}
 @media (max-width:900px){.crumbs ol{justify-content:center}}
 
 /* ask your AI assistant (demo: section before the end band, or a line in the end band) */
