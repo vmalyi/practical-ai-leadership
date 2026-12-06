@@ -60,9 +60,12 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   project "PAL website" needs a slot. Options: A (recommended) Viktor deletes 230460 "PAL - For Recruiting" (old agent
   data, last event 21 Sep 2026; cannot be undone); B delete the old-site project 104927 after the cutover; C buy a higher
   limit. Blocks only P1-WP-11.
-- QUEUED: (1) sign in once to Namecheap in the 9333 Chrome (agent then changes the nameservers); (2) card for Zero
-  Trust Free only if Cloudflare asks. Account question closed: coordinator chose path A (second account "PAL website" in
+- QUEUED: (1) sign in once to Namecheap in the 9333 Chrome (agent then sets imani/johnathan.ns.cloudflare.com); (2) Zero
+  Trust Free checkout (billing address, payment method, Terms; $0) in the 9333 tab
+  dash.cloudflare.com/abfdbd6b13e6169830b74261d0cdb6e9/zero-trust/checkout/payment. Without it Stage has no Access. Account question closed: coordinator chose path A (second account "PAL website" in
   the same Cloudflare login; free, can be undone; Viktor: "The same for Cloudflare").
+- FOR VIKTOR (note): page 01 says "clear misfits" in 4 places; the film says "Fake AI Bot Applications Filter".
+- FOR VIKTOR (note): booking daily limit is per page; 9 discovery pages can still book up to 9 calls on one day.
 - FOLLOW-UP for Viktor: the domain has no SPF and no DKIM record (mail unauthenticated today); not part of the move.
 
 - Film approval for recording (P1-WP-05): asked by the animated-demos tab in its own tab (his own approval rule).
@@ -93,3 +96,9 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   zone and tokens now.
 - 2026-12-06 17:14Z: check. P1-WP-04 landed (3fe6bda, 8408525; booking map on main), DONE line awaited. WP-07 pushed
   eb0c816, 1d41798. main: ahead 0 behind 0 files 0. (Earlier log times corrected to date -u.)
+- 2026-12-06 ~17:17Z: my tab closed by my own Cmd+W while closing the booking tab (exit 137); the Sengi coordinator reopened
+  it at ~17:30Z. Cron recreated. Close procedure fixed (one osascript call).
+- 2026-12-06 17:35Z: P1-WP-04 DONE (2756c44), tab closed. P1-WP-05 handed over as HTML embeds (c19393b; Viktor: "Please
+  stop the research and do HTML animation."); no VideoObject in release 1. P1-WP-10: account "PAL website" + zone
+  (pending) + 3 tokens; guard chain 7e9ab4e; waits on the 2 founder steps. P1-WP-09 step A pushed (8c064e9, f5f2c99).
+  P1-WP-08 started. main: ahead 0 behind 0 files 0.
