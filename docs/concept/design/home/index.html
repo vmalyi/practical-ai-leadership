@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI in Recruitment: AI Consulting for TA Teams and Agencies</title>
+<meta name="description" content="AI in recruitment for in-house TA teams and agencies: we help your team adopt AI with custom AI building blocks in Claude or ChatGPT.">
+<link rel="stylesheet" href="chunks/site.css"><link rel="stylesheet" href="chunks/site2.css">
+<style>
+/* Sengi pins some section heights to its own copy; PAL copy needs natural heights. */
+.hero,.problem,.method,.longlist,.founder,.final{height:auto!important}
+.site-header{color:#fff;background:var(--pal-ink)}
+.header-inner{flex-direction:row!important;align-items:center!important}
+.pal-logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;line-height:1.1;letter-spacing:-.01em}
+.pal-logo small{display:block;font-weight:600;font-size:10px;letter-spacing:.18em;color:var(--pal-grey-2);margin-top:4px}
+.pal-nav{display:flex;gap:32px;font-size:15px;margin-left:auto;margin-right:32px}
+.pal-nav a{color:#fff;text-decoration:none;opacity:.86}.pal-nav a:hover{opacity:1}
+.header-button{min-height:44px;font-size:15px}
+/* Video frame, same frame as the Sengi hero demo */
+.pal-video{display:block;text-decoration:none;color:#fff}
+.pal-video .scene-bg{position:absolute;inset:0;background:radial-gradient(at 30% 20%,#3b4256 0,#23262e 60%,#1a1c22 100%)}
+.pal-video .menu{position:absolute;inset:0 0 auto;height:24px;display:flex;align-items:center;gap:17px;padding:0 14px;background:#ffffff14;font-size:12px}
+.pal-video .menu b{font-weight:700}
+.pal-video .menu span:last-child{margin-left:auto}
+.pal-video .win{position:absolute;left:10%;right:10%;top:15%;bottom:9%;background:#fafaf8;border-radius:10px;overflow:hidden;color:var(--pal-ink)}
+.pal-video .bar{height:24px;display:flex;align-items:center;gap:7px;padding:0 11px;background:#f3f3f0;border-bottom:1px solid #ecece8}
+.pal-video .bar i{width:10px;height:10px;border-radius:50%}
+.pal-video .msg{margin:6% 8% 0 auto;width:62%;background:#ecece8;border-radius:10px;padding:2% 3%;font-size:1.8cqw;line-height:1.4}
+.pal-video .ans{margin:3% 8%;font-size:1.8cqw;line-height:1.5;color:#3a3c42}
+.pal-video .ans strong{color:var(--pal-ink)}
+.pal-video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;background:var(--pal-ink);color:#fff;border-radius:99px;padding:8px 20px 8px 8px;font-weight:600;font-size:15px;box-shadow:0 10px 30px #0006}
+.pal-video .play:before{content:"";width:40px;height:40px;border-radius:50%;background:var(--pal-signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M16 12v16l13-8z' fill='white'/%3E%3C/svg%3E") center/100% no-repeat}
+/* Posts in the problem grid */
+.problem .section-head{grid-template-columns:1fr!important}
+.problem h2{max-width:24ch}
+.post-who{display:flex;gap:12px;align-items:center;margin-top:20px}
+.post-who .av{width:40px;height:40px;border-radius:50%;background:#e8edff;color:var(--pal-signal-ink);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.post-who b{display:block;font-size:15px}.post-who small{color:var(--pal-grey);font-size:14px}
+.problem-grid article>a{display:inline-block;margin-top:14px;color:var(--pal-signal-ink);font-weight:600;font-size:15px}
+/* Facts and steps */
+.method .section-head{grid-template-columns:1fr!important}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps .src{font-size:14px!important;margin-top:14px!important}
+.steps .src a{color:var(--pal-signal-ink)}
+.closing{max-width:62ch;margin:40px 0 0;font-size:1.188rem;color:var(--pal-ink-soft)}
+/* Challenges */
+.challenges .eyebrow.cat{color:var(--pal-signal-ink);margin-bottom:12px}
+.challenges .problem-grid a{display:inline-block;margin:16px 20px 0 0;color:var(--pal-signal-ink);font-weight:600;font-size:15px}
+.how .steps article>.button{align-self:flex-start}
+.cta-row{margin-top:48px}
+
+/* PAL hero: longer headline than Sengi, so a bit smaller and a wider text column */
+@media (min-width:901px){.hero{padding:52px 0 64px!important}.hero-grid{grid-template-columns:1fr 1.08fr!important;gap:56px!important}.hero h1{font-size:46px!important;margin:0 0 20px!important}.hero .lead{font-size:17.5px!important;margin:0 0 28px!important}.hero .audience{margin-top:16px!important}
+.section-head.split{grid-template-columns:1.1fr 1fr!important;align-items:end!important}.section-head.split .lead{margin:0!important}}
+.pal-video .menu{font-size:max(9px,1.7cqw);height:max(20px,3.4cqw)}
+.pal-video .play{top:72%}
+.pal-video .msg{margin-top:5%}
+.menu-btn{display:none;border:1px solid #ffffff3d;background:none;color:#fff;border-radius:6px;min-height:40px;padding:0 14px;font:600 15px Archivo,sans-serif;margin-left:auto}
+@media (max-width:900px){.menu-btn{display:inline-block}.pal-video .menu span:nth-child(n+4):not(:last-child){display:none}
+.hero-grid>div:first-child{display:contents}.hero-grid{display:flex!important;flex-direction:column;gap:0!important}
+.hero{padding:24px 0 48px!important}.hero h1{order:1;font-size:31px!important;margin:0 0 16px!important}.hero .pal-video{order:2;margin:4px 0 22px}.hero .button{order:3}.hero .audience{order:4;margin-bottom:20px}.hero .lead{order:5;margin:0!important}
+.hero .pal-video .play{font-size:13px;padding:5px 14px 5px 5px}.hero .pal-video .play:before{width:30px;height:30px}}
+@media (max-width:900px){.pal-nav{display:none}.steps.three{grid-template-columns:1fr}.header-button{display:none}}
+
+/* Clean blue colours on the Sengi layout */
+:root{--pb:#2F5BFF;--pb-press:#2348E6;--tint:#F2F5FF;--grey-bg:#F6F7F9;--line:#E3E6EE}
+.top,.site-header{background:var(--tint)!important;color:var(--pal-ink)!important;border-bottom:1px solid #DCE3FA!important}
+.pal-logo{color:var(--pal-ink)!important}.pal-logo small{color:#6B6F78!important}
+.pal-logo svg g:first-child{fill:#121316}
+.pal-nav a{color:#3A3C42!important;opacity:1!important}.pal-nav a:hover{color:var(--pb)!important}
+.menu-btn{color:var(--pal-ink)!important;border-color:#CBD3EE!important}
+.hero.ink{background:var(--tint)!important;color:var(--pal-ink)!important}
+.hero .lead{color:#3A3C42!important}.hero .audience{color:#6B6F78!important}
+.light{background:var(--grey-bg)!important;border-top:0!important}
+.final.ink{background:var(--pb)!important;color:#fff!important}
+.final .lead{color:#fff!important;opacity:.92}
+.final .button{background:#fff!important;color:var(--pb-press)!important}.final .button:hover{background:#E8EDFF!important}
+.site-footer.ink{background:var(--pb)!important;color:#fff!important;border-top:1px solid #ffffff33}
+.site-footer .pal-logo,.site-footer .pal-logo small,.site-footer p,.site-footer a{color:#fff!important}
+.site-footer .pal-logo svg g{fill:#fff}
+/* header: three links centred */
+.header-inner{display:grid!important;grid-template-columns:1fr auto 1fr!important}
+.pal-nav{margin:0!important;justify-content:center}
+.header-inner .header-button,.header-inner .menu-btn{justify-self:end}
+/* no blue rule under steps; more air around the dividers */
+.steps:after{display:none!important}
+.steps{margin-top:80px!important}
+.steps article{padding-top:32px!important;border-top-color:var(--line)!important}
+.closing{margin-top:64px!important}
+/* LinkedIn-style post carousel */
+.carhead{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.carhead .lead{color:var(--pal-ink-soft)}
+.carnav{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.carnav button{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:18px;cursor:pointer;color:var(--pal-ink)}
+.carnav button:hover{border-color:var(--pb);color:var(--pb)}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:8px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.post{scroll-snap-align:start;background:#fff;border:1px solid #DCDFE4;border-radius:8px;display:flex;flex-direction:column;font-size:14px;line-height:1.45;color:#191919;box-shadow:0 1px 2px #0000000d}
+.li-head{display:flex;gap:10px;align-items:center;padding:14px 16px 0}
+.li-head .av{width:48px;height:48px;border-radius:50%;background:#E8EDFF;color:var(--pb-press);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.li-head b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.li-head small{display:block;font-size:12px;color:#666;line-height:1.35}
+.li-head .li-in{margin-left:auto;align-self:flex-start;width:20px;height:20px;border-radius:3px;background:#0A66C2;color:#fff;font:700 12px/20px Arial,sans-serif;text-align:center}
+.ptext{padding:12px 16px 14px;margin:0;flex:1}
+.ptext mark{background:#C9D6FF;color:#0C0D10;font-weight:inherit;padding:1px 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.li-foot{border-top:1px solid #E8E8E8;margin:0 16px;padding:10px 0 12px;font-size:14px}
+.li-foot a{color:#666;font-weight:600;text-decoration:none}.li-foot a:hover{color:#0A66C2;text-decoration:underline}
+/* FAQ fold */
+.home-faq-list details{border-bottom:1px solid var(--line)}
+.home-faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
+.home-faq-list summary::-webkit-details-marker{display:none}
+.home-faq-list summary:after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:#E8EDFF;color:var(--pb-press);display:grid;place-items:center;font-size:20px;font-weight:600}
+.home-faq-list details[open] summary:after{content:"–"}
+.home-faq-list details p{margin:0 0 24px!important;max-width:68ch;color:var(--pal-ink-soft)}
+.home-faq-list{border-top:1px solid var(--line)!important}
+
+/* sticky header; its button shows only after the hero button scrolls away */
+.top{position:sticky;top:0;z-index:20}
+.header-inner .header-button{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.top.scrolled .header-button{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+
+/* tighter vertical rhythm between sections */
+main>section:not(.hero){padding:64px 0!important}
+main>section.final{padding:64px 0 0!important}.final-inner{padding-bottom:64px!important}
+.section-head{margin-bottom:36px!important}
+.car{margin-top:32px!important}
+.steps{margin-top:56px!important}
+.closing{margin-top:48px!important}
+.cta-row{margin-top:40px!important}
+.steps.facts{row-gap:0}.steps.facts article{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.steps.facts .src{align-self:start;margin-top:16px!important}
+/* stacked heads: headline, then the sub-line under it */
+.section-head.split{grid-template-columns:1fr!important;gap:0!important}
+.section-head.split h2{max-width:24ch}
+.section-head.split .lead{margin-top:20px!important;max-width:62ch}
+.carhead{grid-template-columns:1fr auto!important;gap:32px!important;align-items:end!important}
+.carhead h2{max-width:24ch}.carhead .lead{margin-top:20px;max-width:62ch}
+.carnav{margin-top:0!important}
+/* challenges: list on the left, demo of the chosen one on the right */
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start}
+.ch-item{display:contents}
+.ch-btn{grid-column:1;text-align:left;font:600 18px/1.35 Archivo,sans-serif;letter-spacing:-.01em;color:#3A3C42;background:none;border:0;border-top:1px solid var(--line);padding:18px 40px 18px 0;cursor:pointer;position:relative}
+.ch-btn:after{content:"→";position:absolute;right:8px;top:18px;color:#A3A8B3;transition:transform .15s}
+.ch-btn:hover{color:var(--pal-ink)}
+.ch-btn[aria-selected=true]{color:var(--pb-press)}
+.ch-btn[aria-selected=true]:after{color:var(--pb);transform:translateX(4px)}
+.ch-item:last-child .ch-btn{border-bottom:1px solid var(--line)}
+.ch-pane{grid-column:2;grid-row:1 / span 8}
+.ch-demo{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:radial-gradient(at 30% 20%,#3b4256 0,#23262e 60%,#1a1c22 100%);text-decoration:none}
+.ch-demo-bar{position:absolute;inset:0 0 auto;height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#ffffff14;color:#fff;font-size:12px}
+.ch-demo-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff55}.ch-demo-bar span{margin-left:6px}
+.ch-demo-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;background:var(--pal-ink);color:#fff;border-radius:99px;padding:8px 20px 8px 8px;font-weight:600;font-size:15px;box-shadow:0 10px 30px #0006;white-space:nowrap}
+.ch-demo-play:before{content:"";width:36px;height:36px;border-radius:50%;background:var(--pb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M16 12v16l13-8z' fill='white'/%3E%3C/svg%3E") center/100% no-repeat}
+.ch-pane>p{margin:20px 0 0;font-size:17px;line-height:1.6;color:var(--pal-ink-soft);max-width:60ch}
+.ch-links a{display:inline-block;margin:14px 24px 0 0;color:var(--pal-signal-ink);font-weight:600;font-size:15px}
+@media (max-width:900px){.ch{display:block}.ch-item{display:block}.ch-btn{width:100%}.ch-pane{padding:4px 0 24px}}
+/* condensed vertical rhythm (round 2) */
+main>section:not(.hero){padding:56px 0!important}
+main>section.final{padding:56px 0 0!important}.final-inner{padding-bottom:56px!important}
+.section-head,.section-head.split{margin-bottom:28px!important}
+.section-head.split .lead,.carhead .lead{margin-top:14px!important}
+.car{margin-top:24px!important}
+.steps,.steps.facts{margin-top:28px!important}
+.steps article{padding-top:20px!important}
+.steps h3{margin-top:0!important}
+.steps article>p:last-of-type{margin-top:8px!important}
+.steps.facts .src{margin-top:10px!important}
+.cta-row{margin-top:28px!important}
+.founder-grid{align-items:center;gap:48px!important}
+.founder h2{margin:0!important}.founder h2+p{margin-top:16px!important}.founder h2+p+p{margin-top:12px!important}
+.signature{margin-top:20px!important;padding-top:16px!important}
+.home-faq-list{margin-top:20px!important}
+.home-faq-list summary{padding:16px 0!important}
+.home-faq-list details p{margin:0 0 16px!important}
+.final .lead{margin-top:12px!important}.final .button{margin-top:22px!important}
+.ch-pane>p{margin-top:14px!important}
+.ch-btn{padding-top:14px!important;padding-bottom:14px!important}.ch-btn:after{top:14px!important}
+/* every text link looks like a link */
+main a:not(.button):not(.ch-demo):not(.pal-video):not(.pal-logo):not(.fl){color:var(--pb-press)!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:.2em;font-weight:600}
+main a:not(.button):not(.ch-demo):not(.pal-video):not(.pal-logo):not(.fl):hover{color:var(--pb)!important;text-decoration-thickness:2px}
+.site-footer .foot-links a{color:#fff!important;text-decoration:underline!important;text-underline-offset:.2em}
+.signature a{display:inline-block;margin-top:6px}
+/* FAQ centred */
+.home-faq h2{text-align:center}
+.home-faq-list{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
+/* footer: one divider width, white links */
+.site-footer.ink{border-top:0!important}
+.site-footer .footer-inner{border-top:1px solid #ffffff40}
+main .site-footer .foot-links a,main .site-footer .foot-links a:hover{color:#fff!important}
+/* section transitions halved (comment round 3) */
+main>section:not(.hero){padding:28px 0!important}
+main>section.final{padding:28px 0 0!important}.final-inner{padding-bottom:28px!important}
+@media (min-width:901px){.hero{padding:26px 0 32px!important}}
+@media (max-width:900px){.hero{padding:12px 0 24px!important}}
+/* comment round 3 */
+.ptext{padding:10px 16px 12px!important}
+.li-foot{border-top:0!important;padding:0 0 10px!important;font-size:12px!important}
+main .li-foot a{color:#8A8F98!important;font-weight:400!important;text-decoration:underline!important}
+@media (min-width:901px){.founder-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}}
+.founder-photo{display:flex;width:100%!important;height:auto!important;border-radius:12px!important;place-self:stretch!important}
+.founder-photo img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:340px;object-fit:cover;object-position:center 30%;border-radius:12px!important}
+.site-footer.ink{border-top:1px solid #ffffff40!important}
+.site-footer .footer-inner{border-top:0!important}
+@media (min-width:901px){.hero-grid{align-items:stretch!important}.hero .hero-demo{aspect-ratio:auto!important;height:100%;min-height:400px;max-width:none}}
+/* round 4: photos + more section space */
+.li-head .av{overflow:hidden}.li-head .av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+main>section:not(.hero){padding:44px 0!important}
+main>section.final{padding:44px 0 0!important}.final-inner{padding-bottom:44px!important}
+@media (min-width:901px){.hero{padding:40px 0 48px!important}}
+@media (max-width:900px){.hero{padding:18px 0 36px!important}}
+/* round 5 */
+@media (min-width:901px){.hero-grid{grid-template-columns:1fr 1.3fr!important;align-items:center!important;gap:48px!important}.hero .hero-demo{aspect-ratio:16/9!important;height:auto!important;min-height:0!important}}
+.ptext mark{background:none!important;padding:0!important;color:inherit!important}
+.founder-grid{align-items:center!important}
+.founder-photo{width:220px!important;height:220px!important;border-radius:50%!important;place-self:center!important;overflow:hidden}
+.founder-photo img{min-height:0!important;border-radius:50%!important}
+.footer-bottom{border-top:0!important;padding-top:4px!important}
+/* round 6: one big headline only */
+main section:not(.hero) h2{font-size:32px!important;line-height:1.15!important;letter-spacing:-.02em!important}
+@media (max-width:900px){main section:not(.hero) h2{font-size:25px!important}}
+main section:not(.hero):not(.final):not(.home-faq) h2{max-width:34ch!important}
+/* review fixes */
+@media (max-width:900px){.founder-grid{grid-template-columns:1fr!important;justify-items:center;text-align:center}.founder-photo{width:180px!important;height:180px!important}
+.carhead{grid-template-columns:1fr!important;display:block!important}.carhead .carnav{margin-top:14px;justify-content:flex-start}}
+.footer-bottom,.footer-bottom span{color:#fff!important}
+/* footer links in one row */
+.site-footer .pal-logo{text-decoration:none!important}.footer-bottom,.footer-bottom span{color:#ffffffcc!important}.footer-bottom{border-color:#ffffff40!important}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
+.foot-links a{text-decoration:none;font-weight:500}.foot-links a:hover{text-decoration:underline}
+@media (max-width:900px){.carhead{grid-template-columns:1fr;gap:16px}.carnav{justify-content:flex-start}.header-inner{grid-template-columns:1fr auto!important}}
+</style></head><body>
+<div class="top"><header class="site-header"><div class="container header-inner">
+<a class="pal-logo" href="#"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff"><rect width="62" height="7"/><rect width="7" height="62"/></g><g fill="#2F5BFF"><rect x="38" y="93" width="62" height="7"/><rect x="93" y="38" width="7" height="62"/></g></svg><span>Viktor Malyi<small>PRACTICAL AI LEADERSHIP</small></span></a>
+<nav class="pal-nav" aria-label="Main"><a href="#">Recruitment challenges</a><a href="#">Resources</a><a href="#">About</a></nav>
+<a class="button header-button" href="#">Make AI work for your recruitment team</a><button class="menu-btn" type="button">Menu</button>
+</div></header></div>
+<main>
+<section class="hero ink" aria-labelledby="hero-title"><div class="container hero-grid"><div>
+<h1 id="hero-title">Better hires and less manual work, with AI that fits how your recruitment team works.</h1>
+<p class="lead">Recruiters now source candidates, write outreach, check applications and update hiring managers inside AI assistants like Claude and ChatGPT. I help your recruitment team get this work done in the AI assistant it already uses, with a custom AI building block for each task.</p>
+<a class="button" href="#">Make AI work for your recruitment team</a>
+<p class="audience">For in-house TA teams and agencies. It starts with a short discovery call.</p>
+</div>
+<a class="hero-demo pal-video" href="#" aria-label="Play the video: a recruitment team works with AI, 2 minutes"><span class="scene-bg"></span><span class="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span>Tue 9:41</span></span>
+<span class="win"><span class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+<span class="msg" style="display:block">Screen the 212 new applications for the Senior Data Engineer role and update the ATS.</span>
+<span class="ans" style="display:block"><strong>212 checked.</strong> 31 fit the must-haves. 9 duplicates and 14 likely fake CVs are flagged for your review. Each reason is saved in your ATS.</span></span>
+<span class="play">Watch: 2 min</span></a>
+</div></section>
+
+<section class="problem" aria-labelledby="problem-title"><div class="container">
+<div class="carhead"><div><h2 id="problem-title">Most recruitment teams use AI without structure, know-how or the right tools</h2><p class="lead">AI features in your ATS and big vendors' platforms are built for every team at once, and they do not connect. Most recruiters were never shown how to use AI on their own work, so each one tries it alone.</p></div>
+<div class="carnav"><button type="button" id="cprev" aria-label="Previous posts">←</button><button type="button" id="cnext" aria-label="Next posts">→</button></div></div>
+<div class="car" id="car" tabindex="0" aria-label="Posts from recruitment and HR leaders on LinkedIn">
+<article class="post"><div class="li-head"><span class="av">LK</span><div><b>Lina K.</b><small>Organisational Architect</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">LG</span><div><b>Luci G.</b><small>Global Talent Executive</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">IM</span><div><b>Indu M.</b><small>HR Manager</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>Recruiters are expected to adopt AI, but many are still figuring out where to start, which tasks are actually worth automating and how to get useful results from AI</mark>…</p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/indu-mamoria-82394512b_aiinrecruitment-recruitment-hr-activity-7496097469668368384-1K-Q" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">MR</span><div><b>Matthew R.</b><small>Talent Acquisition &amp; Human Resources Leader</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext"><mark>Most recruiters are using AI like a faster Google search.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/msena90_taai-futureofwork-artificialintelligence-activity-7472313144057430016-bP2N" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">UA</span><div><b>Uri A.</b><small>Head of Talent Acquisition</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>It’s that the ATS was never designed to help recruiters think. It was designed to track activity.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">JE</span><div><b>Jeroen E.</b><small>Founder @ Talent Business Partners</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">BF</span><div><b>Brian F.</b><small>Global Technology Recruiter</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP" target="_blank" rel="noopener">Source</a></div></article>
+<article class="post"><div class="li-head"><span class="av">JA</span><div><b>James A.</b><small>Recruiter &amp; Talent Engineer</small></div><span class="li-in" aria-hidden="true">in</span></div>
+<p class="ptext">…<mark>Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.</mark></p>
+<div class="li-foot"><a href="https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE" target="_blank" rel="noopener">Source</a></div></article>
+</div></div></section>
+
+<section class="method light" aria-labelledby="why-title"><div class="container">
+<div class="section-head split"><div>
+<h2 id="why-title">The AI assistant is becoming the place where your recruiters work</h2></div><div><p class="lead">For in-house TA teams and recruitment agencies, this means sourcing, screening, outreach and updates for hiring managers can all happen in one place. The numbers and launches of the past year show how fast this is happening.</p></div></div>
+<div class="steps three facts">
+<article><h3>9 in 10 hiring teams use AI</h3><p>In a June 2026 study, more than 90% of companies used AI to hire, but fewer than 5% saw it change their results. In a 2026 survey of more than 1,000 agency recruiters, 81% use AI for admin and data entry, and 62% for candidate outreach.</p><p class="src"><a href="#">ManpowerGroup and Everest Group, June 2026</a> · <a href="#">Atlas agency benchmark, 2026</a></p></article>
+<article><h3>About 1 in 2 jobs</h3><p>About half of all US jobs now have at least a quarter of their tasks done with Claude. In earlier reports the share was 36%.</p><p class="src"><a href="#">Anthropic Economic Index, January 2026</a></p></article>
+<article><h3>One assistant for every task</h3><p>In September 2026, Anthropic merged chat and agent work into one Claude that writes documents and slides and works across connected apps. In July, OpenAI launched ChatGPT Work, which acts across a user's apps and files.</p><p class="src"><a href="#">Fortune, 16 September 2026</a></p></article>
+</div>
+</div></section>
+
+<section class="problem challenges" aria-labelledby="ch-title"><div class="container">
+<div class="section-head split"><div>
+<h2 id="ch-title">Pick the outcome your recruitment team needs most</h2></div><div><p class="lead">Each building block works on its own. Start with the one your team needs most and add the others later.</p></div></div>
+<div class="ch" role="tablist" aria-orientation="vertical" aria-label="Recruitment challenges">
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht0" aria-controls="chp0" aria-selected="true"><span>Fill hard-to-fill roles with a ranked long list and proof for each person</span></button>
+<div class="ch-pane" role="tabpanel" id="chp0" aria-labelledby="cht0"><a class="ch-demo" href="#" aria-label="Play the demo: sourcing"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: sourcing</span></span><span class="ch-demo-play">Watch the demo</span></a><p>People from your ATS or CRM and the open market, ranked with proof and ready within an hour. It runs on sengi.ai, the sourcing tool I built.</p><div class="ch-links"><a href="#">For in-house teams →</a><a href="#">For agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht1" aria-controls="chp1" aria-selected="false"><span>Reach each candidate with a personal message</span></button>
+<div class="ch-pane" role="tabpanel" id="chp1" aria-labelledby="cht1" hidden><a class="ch-demo" href="#" aria-label="Play the demo: outreach"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: outreach</span></span><span class="ch-demo-play">Watch the demo</span></a><p>Each message is based on the candidate's work and interests and written in your recruiter's own voice, so your team keeps the personal touch while it sends more outreach.</p><div class="ch-links"><a href="#">For in-house teams and agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht2" aria-controls="chp2" aria-selected="false"><span>Let only real applicants who fit the role reach your team</span></button>
+<div class="ch-pane" role="tabpanel" id="chp2" aria-labelledby="cht2" hidden><a class="ch-demo" href="#" aria-label="Play the demo: application screening"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: application screening</span></span><span class="ch-demo-play">Watch the demo</span></a><p>Fake CVs, bot applications and repeat applicants are flagged with a reason, and your recruiter decides on each one. Every decision is saved in your ATS or CRM.</p><div class="ch-links"><a href="#">For in-house teams and agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht3" aria-controls="chp3" aria-selected="false"><span>Find out which candidates are proficient with AI</span></button>
+<div class="ch-pane" role="tabpanel" id="chp3" aria-labelledby="cht3" hidden><a class="ch-demo" href="#" aria-label="Play the demo: AI fluency check"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: AI fluency check</span></span><span class="ch-demo-play">Watch the demo</span></a><p>Candidates complete a real task in their own AI assistant, and you see how they work with AI against what the role expects.</p><div class="ch-links"><a href="#">For in-house teams →</a><a href="#">For agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht4" aria-controls="chp4" aria-selected="false"><span>Find the right people in your ATS or CRM by asking in plain words</span></button>
+<div class="ch-pane" role="tabpanel" id="chp4" aria-labelledby="cht4" hidden><a class="ch-demo" href="#" aria-label="Play the demo: ATS or CRM search"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: ATS or CRM search</span></span><span class="ch-demo-play">Watch the demo</span></a><p>Ask your AI assistant who in your ATS or CRM fits a role, and see your whole pipeline without a dashboard. You fill roles from people you already know.</p><div class="ch-links"><a href="#">For in-house teams →</a><a href="#">For agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht5" aria-controls="chp5" aria-selected="false"><span>Turn your team's best ways of working into shared AI skills</span></button>
+<div class="ch-pane" role="tabpanel" id="chp5" aria-labelledby="cht5" hidden><a class="ch-demo" href="#" aria-label="Play the demo: team AI skills"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: team AI skills</span></span><span class="ch-demo-play">Watch the demo</span></a><p>The whole team builds on one repeatable way of working with AI, and every skill run shows the time it saved.</p><div class="ch-links"><a href="#">For in-house teams and agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht6" aria-controls="chp6" aria-selected="false"><span>Get every recruiter using AI well in their daily work</span></button>
+<div class="ch-pane" role="tabpanel" id="chp6" aria-labelledby="cht6" hidden><a class="ch-demo" href="#" aria-label="Play the demo: AI upskilling"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: AI upskilling</span></span><span class="ch-demo-play">Watch the demo</span></a><p>Each recruiter starts with a free AI fluency check, then learns a system for working with AI, step by step, on their own work.</p><div class="ch-links"><a href="#">For in-house teams and agencies →</a></div></div></div>
+<div class="ch-item"><button class="ch-btn" type="button" role="tab" id="cht7" aria-controls="chp7" aria-selected="false"><span>Get more clients who need your expertise and pay full fees</span></button>
+<div class="ch-pane" role="tabpanel" id="chp7" aria-labelledby="cht7" hidden><a class="ch-demo" href="#" aria-label="Play the demo: winning clients"><span class="ch-demo-bar"><i></i><i></i><i></i><span>Demo: winning clients</span></span><span class="ch-demo-play">Watch the demo</span></a><p>Your team sees which companies have a reason to hire now and contacts the person who owns the hire, opening with that reason.</p><div class="ch-links"><a href="#">For agencies →</a></div></div></div>
+</div></div></section>
+
+<section class="method light how" aria-labelledby="how-title"><div class="container">
+<div class="section-head"><div>
+<h2 id="how-title">Your team gets more done, with AI added where it pays off</h2></div></div>
+<div class="steps three">
+<article><h3>I find where AI pays off</h3><p>I look at your team's current hiring work and find the steps where AI saves the most time and money. Steps where AI does not pay off stay as they are.</p></article>
+<article><h3>I build it into your tools</h3><p>I add AI to the processes your team already has, such as sourcing, outreach and screening. I connect your AI assistant to your ATS or CRM and the other tools you pay for, and build what is missing.</p></article>
+<article><h3>I train and support your team</h3><p>Your recruiters keep working in their usual AI assistant, with no new login. I train them, show the time each process saves, and improve it as your team's work changes.</p></article>
+</div>
+</div></section>
+
+<section class="founder" aria-labelledby="founder-title"><div class="container founder-grid">
+<div class="founder-photo"><img alt="Viktor Malyi" width="400" height="400" src="images/viktor-malyi.webp"></div>
+<div>
+<h2 id="founder-title">Built by an AI engineer and entrepreneur with 18 years in tech</h2>
+<p>I am Viktor Malyi, a hands-on AI engineer, entrepreneur and independent AI consultant for recruitment teams, with 8 years of building AI systems. I run my own AI product that finds candidates for recruiters, and I work closely with recruitment teams.</p>
+<p>I connect the ATS, CRM and other tools your team uses to the AI assistant it works in every day.</p>
+<div class="signature"><strong>Viktor Malyi</strong><span>Independent AI consultant for recruitment teams</span><a href="#">About Viktor</a></div>
+</div></div></section>
+
+<section class="home-faq light" aria-labelledby="faq-title"><div class="container">
+<h2 id="faq-title">What Heads of TA and agency owners ask</h2>
+<div class="home-faq-list">
+<details><summary>We already use AI. What would change?</summary><p>Most recruitment teams do, but the tools rarely connect, so recruiters copy data between them by hand. Even connected tools are seldom built the way good AI systems are: with the right context for each task, rules for what data AI may use, and tests that check every result. Your team already gets results from AI. I make them better, steadier and measurable.</p></details>
+<details><summary>Our ATS or CRM already has AI. Why do we need more?</summary><p>Use it where it works well. ATS and CRM vendors build their AI for the average team, and it sees only the data inside their own system. I connect it with your other tools and fit it to the way your team hires, so it works on your roles, your candidates and your rules.</p></details>
+<details><summary>Do we have to take on all the challenges at once?</summary><p>No. I start with the problem that costs your team the most, and each AI building block works on its own. When the first one pays off, your team adds the next.</p></details>
+<details><summary>How do we know it pays off?</summary><p>Before I build anything, we agree on the numbers to watch, such as hours per role, time to shortlist or response rate, and measure where they are today. After launch, each process shows the time it saved, so you see the return in your own numbers.</p></details>
+<details><summary>How do we get our recruiters to actually use it?</summary><p>Most AI adoption in recruiting stalls because recruiters keep their old way of working. I start with the work your recruiters most want to drop, train them on their own roles and candidates, and keep everything in the tools they already use.</p></details>
+<details><summary>Is this for in-house teams or for agencies?</summary><p>For both. The details differ, for example hiring managers for in-house teams and clients for agencies, but the way to make AI work for a recruitment team is the same.</p></details>
+</div></div></section>
+
+<section class="final ink" aria-labelledby="final-title"><div class="container final-inner">
+<h2 id="final-title">Find out where AI saves your recruiters the most time</h2>
+<p class="lead">In a short discovery call, we go through your team's current hiring work and pick the first task to hand to AI. The time it saves goes back to candidates, hiring managers and clients.</p>
+<a class="button" href="#">Make AI work for your recruitment team</a>
+</div>
+<footer class="site-footer ink"><div class="container footer-inner"><div class="footer-top"><div class="footer-brand"><a class="pal-logo" href="#"><span>Viktor Malyi<small>PRACTICAL AI LEADERSHIP</small></span></a></div>
+<nav aria-label="Footer"><ul class="foot-links"><li><a class="fl" href="#">Recruitment challenges</a></li><li><a class="fl" href="#">Resources</a></li><li><a class="fl" href="#">About</a></li><li><a class="fl" href="#">Imprint</a></li><li><a class="fl" href="#">Privacy</a></li></ul></nav></div>
+<div class="footer-bottom"><span>© 2026 Viktor Malyi. All rights reserved.</span></div></div></footer>
+</section>
+</main><script>{const car=document.getElementById('car');const step=()=>{const c=car.querySelector('.post');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('cprev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('cnext').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){car.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){car.scrollBy({left:-step()});e.preventDefault()}});}</script><script>{const top=document.querySelector('.top'),hb=document.querySelector('.hero .button');
+new IntersectionObserver(([e])=>top.classList.toggle('scrolled',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(hb);}</script><script>{const btns=[...document.querySelectorAll('.ch-btn')];
+btns.forEach((b,i)=>b.addEventListener('click',()=>{btns.forEach((x,j)=>{const on=j===i;x.setAttribute('aria-selected',on);document.getElementById('chp'+j).hidden=!on})}));}</script></body></html>
