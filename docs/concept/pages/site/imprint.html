@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imprint</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#0c0c0c);--page:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#a5a5a5);--line:light-dark(#cfcfcf,#3a3a3a);--fill:light-dark(#f1f1f1,#202020);--fill2:light-dark(#e3e3e3,#2a2a2a);--tag:light-dark(#111,#eee);--tagt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0}.top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px}.sw button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.frame{max-width:1240px;margin:8px auto 48px;background:var(--page);border:1px solid var(--line);transition:max-width .25s}
+.frame.phone{max-width:390px}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+.sec{position:relative;padding:48px 56px;border-top:1px dashed var(--line)}
+.sec.tint{background:var(--fill)}
+.phone .sec{padding:36px 16px}
+.n{position:absolute;top:10px;left:10px;background:var(--tag);color:var(--tagt);font-size:12px;font-weight:700;padding:2px 7px}
+.lab{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;margin:4px 8px 4px 0}
+.btn.solid{background:var(--ink);color:var(--page)}
+.box{border:1px solid var(--line);background:var(--page);padding:16px}
+.ph{background:var(--fill2);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.g2a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.cards2>div{padding:18px;border:0 solid var(--line)}.cards2>div:nth-child(odd){border-right-width:1px}.cards2>div:nth-child(-n+2){border-bottom-width:1px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:0 24px;border-left:1px solid var(--line)}.cols3>div:first-child{border-left:0;padding-left:0}
+.eyebrow{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.phone .g2,.phone .g2a,.phone .g3,.phone .g4,.phone .cards2,.phone .cols3{grid-template-columns:minmax(0,1fr);gap:16px}
+.phone .cards2>div{border-right-width:0;border-bottom-width:1px}.phone .cards2>div:last-child{border-bottom-width:0}
+.phone .cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sec{padding:36px 16px}.g2,.g2a,.g3,.g4,.cards2,.cols3{grid-template-columns:minmax(0,1fr);gap:16px}.cards2>div{border-right-width:0!important;border-bottom-width:1px}.cols3>div{border-left:0;padding:0 0 14px;border-bottom:1px solid var(--line)}.nav .links{display:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.nav .links{display:flex;gap:18px;color:var(--mute)}.phone .nav .links{display:none}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero h2{font-size:44px;line-height:1.05}.phone .hero h2{font-size:32px}
+.chat{border:1px solid var(--line);background:var(--page);font-size:13px}
+.chat .bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.chat .msg{margin:12px;padding:10px;background:var(--fill)}
+.chat .step{margin:0 12px;padding:6px 10px;border:1px solid var(--line);border-top:0;display:flex;justify-content:space-between}.chat .step:first-of-type{border-top:1px solid var(--line)}
+.chat .row{margin:10px 12px;padding:10px;border:1px solid var(--line)}
+.chat .row b{display:block}
+.q{font-size:16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--fill)}
+.steps{counter-reset:s}.steps>div{counter-increment:s}
+.steps>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:700;margin-bottom:10px}
+.stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stack .node{border:1.5px solid var(--ink);padding:14px 18px;background:var(--page)}
+.stack .mid{padding:22px 28px;border-width:2.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chip{border:1px dashed var(--ink);padding:6px 12px;font-size:14px}
+.strip{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 16px}
+.dashed{border:1.5px dashed var(--line);opacity:.75}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.cta{text-align:center;max-width:620px;margin:0 auto}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fill2);border:1px solid var(--line);margin:0 auto 12px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.foot{padding:28px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.blank{display:inline-block;min-width:40px;border-bottom:1.5px solid var(--ink)}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.carnav{display:flex;gap:8px}.carnav button{font:inherit;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.post{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ph-head{display:flex;gap:10px;align-items:flex-start}.ph-head>div{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ptext{font-size:14px;color:var(--mute);margin:0;flex:1}
+mark{background:#ffe95c;color:#111;padding:0 2px}
+.pfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.pfoot a{color:var(--ink)}
+</style>
+<script>/*keep-place*/(function(){
+var K='pal-place';function get(){try{return localStorage.getItem(K)}catch(e){}try{return sessionStorage.getItem(K)}catch(e){}return (window.name||'').indexOf(K+'=')==0?window.name.slice(K.length+1):null}
+function set(v){try{localStorage.setItem(K,v);return}catch(e){}try{sessionStorage.setItem(K,v);return}catch(e){}window.name=K+'='+v}
+var page=location.pathname.split('/').pop()||'index.html';
+function panes(){return Array.prototype.slice.call(document.querySelectorAll('.pane'))}
+function save(){var y=panes().length?panes().map(function(p){return p.scrollTop}).join(','):String(window.scrollY);set(JSON.stringify({p:page,y:y,t:Date.now()}))}
+var st=null;try{st=JSON.parse(get()||'null')}catch(e){}
+if(page==='index.html'){
+  var home=false;try{home=sessionStorage.getItem('pal-home')==='1';sessionStorage.removeItem('pal-home')}catch(e){}
+  if(!home&&st&&st.p&&st.p!=='index.html'&&st.p!=='compare.html'){location.replace(st.p);return}
+}else if(st&&st.p===page){
+  addEventListener('load',function(){var y=String(st.y).split(',');var ps=panes();
+    if(ps.length)ps.forEach(function(p,i){p.scrollTop=+y[i]||0});else scrollTo(0,+y[0]||0)});
+}
+addEventListener('load',function(){save();var tm;function q(){clearTimeout(tm);tm=setTimeout(save,200)}
+  addEventListener('scroll',q,{passive:true});panes().forEach(function(p){p.addEventListener('scroll',q,{passive:true})})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="index.html"]');if(a){try{sessionStorage.setItem('pal-home','1')}catch(x){}set(JSON.stringify({p:'index.html',y:'0'}))}},true);
+})();</script>
+</head>
+<body>
+<nav class="pagenav" aria-label="Challenge pages"><a href="index.html">All pages</a><a href="home.html">Home</a><a href="challenges.html">Challenges list</a><a href="about.html">About</a><a href="imprint.html" aria-current="page">Imprint</a><a href="privacy.html">Privacy</a><a href="compare-2.html">Compare side by side</a><span class="ng">In-house:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-in-house.html">Hire people who are proficient with AI</a><a href="03-ats-and-ai-in-house.html">Your ATS as the context storage for your AI</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing-in-house.html">Source like the best agencies</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a><span class="ng">Agencies:</span><a href="01-inbound-application-screening.html">Keep fake applications out</a><a href="02-candidate-ai-fluency-assessment.html">Prove candidates' AI fluency to clients</a><a href="03-ats-and-ai.html">Placements from your own database</a><a href="04-candidate-outreach.html">Personal candidate outreach</a><a href="05-candidate-sourcing.html">Candidates your client has not seen</a><a href="06-team-ai-workflows.html">How your team works with AI</a><a href="07-winning-clients-for-agencies.html">Win clients who pay full fees</a><a href="08-ai-upskilling-for-recruiters.html">AI upskilling for your recruiters</a></nav>
+<style>.pagenav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:light-dark(#111,#eee);font:13px/1.3 system-ui,sans-serif;align-items:center}.pagenav a{flex:none;color:light-dark(#eee,#111);text-decoration:none;padding:6px 10px;border:1px solid transparent;min-height:32px;display:inline-flex;align-items:center}.pagenav a[aria-current=page]{border-color:currentColor;font-weight:700}.pagenav .ng{flex:none;color:light-dark(#aaa,#555);padding:0 4px 0 12px;font-weight:700}</style>
+<style>.legal{max-width:760px}.legal h2{font-size:22px;margin:32px 0 8px}.legal p{margin:0 0 12px}.todo{background:#fff3a0;color:#111;padding:0 4px}</style>
+<div class="top">
+<div><h1>Imprint, no design system</h1><p>Same structure as the sengi.ai imprint, with the PAL email. Replaces the old live imprint, which still names § 5 TMG, § 55 RStV and the closed EU dispute platform.</p></div>
+<div class="sw"><button id="bd" aria-pressed="true">Desktop</button><button id="bp" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="nav"><a href="home.html" style="color:inherit;text-decoration:none"><b>Practical AI Leadership</b></a><span class="links"><a href="challenges.html" style="color:inherit">Recruitment challenges</a><span>Resources</span><a href="about.html" style="color:inherit">About</a></span><span class="btn solid" style="margin:0">Use AI on your own work</span></div>
+<section class="sec"><div class="legal">
+<h1 style="font-size:36px;margin:0 0 24px">Imprint</h1>
+<h2>Information under § 5 DDG</h2>
+<p>Viktor Malyi<br>Wolbecker Str. 95<br>48155 Münster<br>Germany</p>
+<h2>Contact</h2>
+<p>Email: viktor@practical-ai-leadership.com</p>
+<h2>Business identification number (W-IdNr.)</h2>
+<p>DE457838750</p>
+<h2>Content responsibility</h2>
+<p>Responsible for content under § 18 (2) MStV:<br>Viktor Malyi<br>Wolbecker Str. 95<br>48155 Münster<br>Germany</p>
+<h2>Consumer dispute resolution</h2>
+<p>We are not willing or obliged to take part in dispute-resolution proceedings before a consumer arbitration board.</p>
+<h2>Copyright</h2>
+<p>The content and works created by the site operator on these pages are subject to German copyright law. Reproduction, editing, distribution, or other use outside the limits of copyright law requires the written consent of the author or creator.</p>
+<p class="mute">© 2026 Viktor Malyi. All rights reserved.</p>
+</div></section>
+
+<div class="foot"><span>Practical AI Leadership · Viktor Malyi</span><span>Recruitment challenges · Resources · About · <a href="imprint.html" style="color:inherit">Imprint</a> · <a href="privacy.html" style="color:inherit">Privacy</a></span></div>
+</div>
+
+<script>{
+const f=document.getElementById('frame'),bd=document.getElementById('bd'),bp=document.getElementById('bp');
+function set(p){f.classList.toggle('phone',p);bd.setAttribute('aria-pressed',String(!p));bp.setAttribute('aria-pressed',String(p))}
+bd.addEventListener('click',()=>set(false));bp.addEventListener('click',()=>set(true));
+}</script>
+</body>
+</html>
