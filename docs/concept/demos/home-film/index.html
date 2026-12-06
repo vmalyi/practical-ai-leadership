@@ -370,9 +370,9 @@ const FLU = [
 const r6 = FLU.map((f, i) => mk($("c6"), "row L", `<div class="nm" style="top:11px">${esc(f[0])}</div><div class="tag ${f[2]}" style="left:330px;top:10px">${f[1]}</div><div class="src" style="left:680px;top:14px;font-size:21px;color:var(--ink)">${f[3]}</div>`, `top:${62 + i * 48}px;height:48px`));
 /* Paula's summary: one short paragraph per person, proof only from what the film already showed */
 const SUM = [
-  ["Lina Park", "applied to your job ad and passed our first screening. In her AI session she met the expectations, with 4 of 5 practices followed."],
-  ["Ben Akin", "built streaming data for 2 million users at a lending app. In his AI session he met the expectations, with 5 of 5 practices followed."],
-  ["Lukas Brenner", "gave a conference talk on streaming data in Berlin. In his AI session he met the expectations, with 4 of 5 practices followed."]
+  ["Lina Park", "runs the event pipeline at a ride-sharing app and cut data delays from hours to minutes. In her AI session she checked each number the AI gave her against the raw data."],
+  ["Ben Akin", "built streaming data for 2 million users at a lending app and led its move to the cloud. In his AI session he set clear limits first and saved his steps for the next report."],
+  ["Lukas Brenner", "spoke on streaming data at a Berlin data conference and coaches two junior engineers. In his AI session he connected the analytics tool and asked the AI to check its own answer."]
 ];
 const r7 = SUM.map((p, i) => mk($("c7"), "para L", `<b class="n">${esc(p[0])}</b> ${esc(p[1])}`, `top:${66 + i * 86}px`));
 const STEPS = ["Read the client's brief and the screening results in your ATS or CRM","Check each candidate's AI session against what the role expects","Keep the people who meet the expectations","Write the client one short paragraph per person, with the proof"];
