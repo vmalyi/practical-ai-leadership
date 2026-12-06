@@ -1,0 +1,84 @@
+{
+  "pages": {
+    "home": {
+      "title": "AI in Recruitment: AI Consulting for TA Teams and Agencies",
+      "description": "AI in recruitment for in-house TA teams and agencies: we help your team adopt AI with custom AI building blocks in Claude or ChatGPT.",
+      "source": "seo-pass"
+    },
+    "challenges": {
+      "title": "Recruitment Challenges Your Team Can Solve with AI",
+      "description": "Eight recruitment challenges that in-house TA teams and agencies solve with AI, from fake applicants and hard-to-fill roles to outreach and ATS data.",
+      "source": "seo-pass"
+    },
+    "about": {
+      "title": "Viktor Malyi: AI Consultant for Recruitment Teams",
+      "description": "Viktor Malyi is an AI engineer with 18 years in tech and an independent AI consultant who helps in-house TA teams and recruitment agencies adopt AI.",
+      "source": "seo-pass"
+    },
+    "application-screening": {
+      "title": "Keep Fake Applicants Out: AI Candidate Screening",
+      "description": "Our checks take out fake applicants, bot applications and repeat applicants before your team looks. Unclear cases go to a recruiter with the reason.",
+      "source": "seo-pass"
+    },
+    "candidate-ai-fluency-in-house": {
+      "title": "AI Fluency Assessment: Hire Candidates Proficient with AI",
+      "description": "Each candidate completes a task from your team's work in their own AI assistant. You get proof of their AI fluency for the role before you hire.",
+      "source": "seo-pass"
+    },
+    "proving-ai-fluency-agencies": {
+      "title": "Prove Candidates' AI Fluency to Clients: For Agencies",
+      "description": "Send clients proof of each candidate's AI fluency for the role. Candidates complete a task in their own AI assistant (Claude or ChatGPT).",
+      "source": "seo-pass"
+    },
+    "ats-integration-in-house": {
+      "title": "ATS Integration with Claude or ChatGPT for In-House Teams",
+      "description": "Connect your ATS to Claude or ChatGPT. Your recruiters find past applicants in plain words, and you ask about your pipeline without a dashboard.",
+      "source": "seo-pass"
+    },
+    "recruitment-crm-agencies": {
+      "title": "Recruitment CRM and AI: Connect It to Claude or ChatGPT",
+      "description": "Connect your recruitment CRM to Claude or ChatGPT. Find the candidates and clients your team knows, and read your pipeline without a dashboard.",
+      "source": "seo-pass"
+    },
+    "candidate-outreach": {
+      "title": "Candidate Outreach with AI in Each Recruiter's Own Voice",
+      "description": "Personal candidate outreach in Claude or ChatGPT: each message is based on the candidate's work and interests and written in your recruiter's own voice.",
+      "source": "seo-pass"
+    },
+    "hard-to-fill-roles-in-house": {
+      "title": "Source Hard-to-Fill Roles In-House, Without Agency Fees",
+      "description": "Source hard-to-fill roles with your own team. People from your ATS and the open market, ranked with proof, and a first shortlist within an hour.",
+      "source": "seo-pass"
+    },
+    "hard-to-fill-roles-agencies": {
+      "title": "New Candidates for Your Clients' Hard-to-Fill Roles",
+      "description": "Size the talent market before you promise a list, then bring clients new people for hard-to-fill roles, ranked with proof, within an hour.",
+      "source": "seo-pass"
+    },
+    "team-ai-workflows": {
+      "title": "How to Use AI in Recruitment as a Team: Shared AI Skills",
+      "description": "How to use AI in recruitment as a team: turn your best ways of working into shared AI skills, and see the time each skill saves and what it returns.",
+      "source": "seo-pass"
+    },
+    "win-clients-agencies": {
+      "title": "How to Get Clients for a Recruitment Agency with AI",
+      "description": "How to get clients for a recruitment agency: see which companies have a reason to hire now, and contact the person who owns the hire in your own voice.",
+      "source": "seo-pass"
+    },
+    "ai-upskilling-recruiters": {
+      "title": "AI Training for Recruiters: Upskilling on Their Own Work",
+      "description": "AI training for recruiters on their own tasks: a free AI fluency check for each recruiter, a system for working with AI, and step-by-step teaching.",
+      "source": "seo-pass"
+    },
+    "imprint": {
+      "title": "Imprint",
+      "description": "Legal notice for Practical AI Leadership: Viktor Malyi, contact details and responsible person.",
+      "source": "coordinator-default"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Practical AI Leadership handles personal data on this website: analytics, consent, booking links and your rights.",
+      "source": "coordinator-default"
+    }
+  }
+}

@@ -27,6 +27,10 @@ audit:
 build:
     npm run build
 
+# The page titles and descriptions equal the approved SEO pass (reads the project docs, so it lives in ops/).
+seo-copy:
+    node --test ../ops/scripts/seo-copy.test.mjs
+
 verify:
     python3 scripts/verify_site.py
 
@@ -36,7 +40,7 @@ route-check:
 check-fast: fmt-check lint typecheck
 
 # build runs before test: the tests and the checks read out/ (the checks read out/, so a fresh worktree needs the build first).
-check: check-fast build test audit verify route-check lighthouse
+check: check-fast build test seo-copy audit verify route-check lighthouse
 
 browser-check:
     npm run browser-check
@@ -46,3 +50,8 @@ lighthouse:
 
 serve:
     python3 scripts/serve_static.py
+
+# After a production release: tell IndexNow which pages changed.
+# No paths pings every sitemap page.
+indexnow *paths:
+    node scripts/indexnow.mjs {{paths}}

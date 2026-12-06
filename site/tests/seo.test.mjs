@@ -1,0 +1,155 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { INDEXNOW_KEY, indexNowBody, sitemapUrls } from "../lib/indexnow.ts";
+
+const ORIGIN = "https://practical-ai-leadership.com";
+const read = (relative) =>
+  readFileSync(new URL(relative, import.meta.url), "utf8");
+const pages = JSON.parse(read("../content/pages.json")).pages;
+const seo = JSON.parse(read("../content/seo.json")).pages;
+
+test("seo.json has one entry per page id, imprint and privacy marked as defaults", () => {
+  assert.equal(Object.keys(seo).length, 16);
+  assert.deepEqual(
+    Object.keys(seo).sort(),
+    pages.map((page) => page.id).sort(),
+  );
+  for (const id of ["imprint", "privacy"])
+    assert.equal(seo[id].source, "coordinator-default", id);
+});
+
+test("titles are at most 60 characters, descriptions at most 155, all unique", () => {
+  for (const [id, entry] of Object.entries(seo)) {
+    assert.ok(entry.title.length <= 60, `${id} title ${entry.title.length}`);
+    assert.ok(
+      entry.description.length <= 155,
+      `${id} description ${entry.description.length}`,
+    );
+  }
+  const titles = Object.values(seo).map((entry) => entry.title);
+  const descriptions = Object.values(seo).map((entry) => entry.description);
+  assert.equal(new Set(titles).size, 16);
+  assert.equal(new Set(descriptions).size, 16);
+});
+
+test("built sitemap.xml lists exactly the 16 page addresses", () => {
+  const urls = sitemapUrls(
+    readFileSync(new URL("../out/sitemap.xml", import.meta.url), "utf8"),
+  );
+  assert.equal(urls.length, 16);
+  assert.deepEqual(
+    [...urls].sort(),
+    pages.map((page) => `${ORIGIN}${page.address}`).sort(),
+  );
+});
+
+test("built robots.txt carries the Content Signal and the sitemap line", () => {
+  const robots = readFileSync(
+    new URL("../out/robots.txt", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    robots,
+    /Content-Signal: search=yes, ai-input=yes, ai-train=yes/,
+  );
+  assert.match(
+    robots,
+    /^Sitemap: https:\/\/practical-ai-leadership\.com\/sitemap\.xml$/m,
+  );
+});
+
+test("built llms.txt lists all 16 page URLs and is served as text", () => {
+  const llms = readFileSync(
+    new URL("../out/llms.txt", import.meta.url),
+    "utf8",
+  );
+  assert.match(llms, /^# Practical AI Leadership$/m);
+  for (const page of pages)
+    assert.ok(llms.includes(`](${ORIGIN}${page.address}):`), page.address);
+  const headers = readFileSync(
+    new URL("../public/_headers", import.meta.url),
+    "utf8",
+  );
+  assert.equal(
+    headers.trim(),
+    "/llms.txt\n  Content-Type: text/plain; charset=utf-8",
+  );
+});
+
+test("the IndexNow key file holds only the 32-hex key", () => {
+  assert.match(INDEXNOW_KEY, /^[0-9a-f]{32}$/);
+  assert.equal(read(`../public/${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+  const keyFiles = readdirSync(new URL("../public/", import.meta.url)).filter(
+    (name) => /^[0-9a-f]{32}\.txt$/.test(name),
+  );
+  assert.deepEqual(keyFiles, [`${INDEXNOW_KEY}.txt`]);
+});
+
+test("IndexNow body: host, key location, and sitemap-only URLs", () => {
+  const xml = `<urlset>${pages
+    .map((page) => `<url><loc>${ORIGIN}${page.address}</loc></url>`)
+    .join("")}</urlset>`;
+  const all = indexNowBody(xml);
+  assert.equal(all.host, "practical-ai-leadership.com");
+  assert.equal(all.keyLocation, `${ORIGIN}/${INDEXNOW_KEY}.txt`);
+  assert.equal(all.urlList.length, 16);
+  const some = indexNowBody(xml, ["/about/", "/about/"]);
+  assert.deepEqual(some.urlList, [`${ORIGIN}/about/`]);
+  assert.throws(() => indexNowBody(xml, ["/missing/"]), /not in the sitemap/);
+  assert.throws(() => indexNowBody("<urlset></urlset>"), /1 to 10,000/);
+});
+
+test("prepare_environment_headers: staging adds noindex once, production removes it", () => {
+  const root = mkdtempSync(join(tmpdir(), "pal-headers-"));
+  mkdirSync(join(root, "scripts"));
+  mkdirSync(join(root, "out"));
+  copyFileSync(
+    fileURLToPath(
+      new URL("../scripts/prepare_environment_headers.mjs", import.meta.url),
+    ),
+    join(root, "scripts", "prepare_environment_headers.mjs"),
+  );
+  const headersFile = join(root, "out", "_headers");
+  const base = "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n";
+  writeFileSync(headersFile, base);
+  const run = (argument) =>
+    spawnSync(
+      process.execPath,
+      [
+        join(root, "scripts", "prepare_environment_headers.mjs"),
+        ...(argument ? [argument] : []),
+      ],
+      { encoding: "utf8" },
+    );
+  const noindex = "X-Robots-Tag: noindex, nofollow";
+  const count = () =>
+    readFileSync(headersFile, "utf8").split(noindex).length - 1;
+
+  assert.equal(run("staging").status, 0);
+  assert.equal(count(), 1);
+  assert.equal(run("staging").status, 0);
+  assert.equal(count(), 1, "staging twice adds the header once");
+  assert.ok(readFileSync(headersFile, "utf8").startsWith(base.trimEnd()));
+  assert.equal(run("production").status, 0);
+  assert.equal(count(), 0);
+  assert.equal(run("production").status, 0);
+  assert.equal(
+    readFileSync(headersFile, "utf8"),
+    base,
+    "production restores the original",
+  );
+  assert.equal(run("preview").status, 2);
+  assert.equal(run().status, 2);
+});

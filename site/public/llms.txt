@@ -1,0 +1,38 @@
+# Practical AI Leadership
+
+> Practical AI Leadership is an independent AI consultancy for recruitment teams, run by Viktor Malyi. It helps in-house talent acquisition teams and recruitment agencies get their recruiting work done in the AI assistant they already use, such as Claude or ChatGPT, with a custom AI building block for each task.
+
+## What Practical AI Leadership does
+
+- Finds where AI pays off in your team's current hiring work and leaves steps where it does not pay off as they are.
+- Builds AI into the processes your team already has, such as sourcing, outreach and screening, and connects your AI assistant to your ATS or CRM and the other tools you pay for.
+- Trains your recruiters in their usual AI assistant, shows the time each process saves, and improves it as your team's work changes.
+- Starts with a short discovery call, in which you and Viktor Malyi decide where AI brings your team the most value first.
+
+## Who it is for
+
+- In-house talent acquisition teams and their Heads of Talent Acquisition.
+- Recruitment agencies and search firms, through their owners and partners.
+
+## Who runs it
+
+- Viktor Malyi, an AI engineer and independent AI consultant for recruitment teams, with 18 years in tech, 8 of them building AI systems.
+
+## Pages
+
+- [AI in Recruitment: AI Consulting for TA Teams and Agencies](https://practical-ai-leadership.com/): AI in recruitment for in-house TA teams and agencies: we help your team adopt AI with custom AI building blocks in Claude or ChatGPT.
+- [Recruitment Challenges Your Team Can Solve with AI](https://practical-ai-leadership.com/challenges/): Eight recruitment challenges that in-house TA teams and agencies solve with AI, from fake applicants and hard-to-fill roles to outreach and ATS data.
+- [Viktor Malyi: AI Consultant for Recruitment Teams](https://practical-ai-leadership.com/about/): Viktor Malyi is an AI engineer with 18 years in tech and an independent AI consultant who helps in-house TA teams and recruitment agencies adopt AI.
+- [Imprint](https://practical-ai-leadership.com/imprint/): Legal notice for Practical AI Leadership: Viktor Malyi, contact details and responsible person.
+- [Privacy Policy](https://practical-ai-leadership.com/privacy/): How Practical AI Leadership handles personal data on this website: analytics, consent, booking links and your rights.
+- [Keep Fake Applicants Out: AI Candidate Screening](https://practical-ai-leadership.com/challenges/ai-application-screening/): Our checks take out fake applicants, bot applications and repeat applicants before your team looks. Unclear cases go to a recruiter with the reason.
+- [AI Fluency Assessment: Hire Candidates Proficient with AI](https://practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/): Each candidate completes a task from your team's work in their own AI assistant. You get proof of their AI fluency for the role before you hire.
+- [Prove Candidates' AI Fluency to Clients: For Agencies](https://practical-ai-leadership.com/challenges/proving-ai-fluency-to-clients/): Send clients proof of each candidate's AI fluency for the role. Candidates complete a task in their own AI assistant (Claude or ChatGPT).
+- [ATS Integration with Claude or ChatGPT for In-House Teams](https://practical-ai-leadership.com/challenges/ats-integration-with-ai/): Connect your ATS to Claude or ChatGPT. Your recruiters find past applicants in plain words, and you ask about your pipeline without a dashboard.
+- [Recruitment CRM and AI: Connect It to Claude or ChatGPT](https://practical-ai-leadership.com/challenges/recruitment-crm-and-ai/): Connect your recruitment CRM to Claude or ChatGPT. Find the candidates and clients your team knows, and read your pipeline without a dashboard.
+- [Candidate Outreach with AI in Each Recruiter's Own Voice](https://practical-ai-leadership.com/challenges/candidate-outreach/): Personal candidate outreach in Claude or ChatGPT: each message is based on the candidate's work and interests and written in your recruiter's own voice.
+- [Source Hard-to-Fill Roles In-House, Without Agency Fees](https://practical-ai-leadership.com/challenges/hard-to-fill-roles/): Source hard-to-fill roles with your own team. People from your ATS and the open market, ranked with proof, and a first shortlist within an hour.
+- [New Candidates for Your Clients' Hard-to-Fill Roles](https://practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/): Size the talent market before you promise a list, then bring clients new people for hard-to-fill roles, ranked with proof, within an hour.
+- [How to Use AI in Recruitment as a Team: Shared AI Skills](https://practical-ai-leadership.com/challenges/team-ai-workflows/): How to use AI in recruitment as a team: turn your best ways of working into shared AI skills, and see the time each skill saves and what it returns.
+- [How to Get Clients for a Recruitment Agency with AI](https://practical-ai-leadership.com/challenges/win-clients-recruitment-agency/): How to get clients for a recruitment agency: see which companies have a reason to hire now, and contact the person who owns the hire in your own voice.
+- [AI Training for Recruiters: Upskilling on Their Own Work](https://practical-ai-leadership.com/challenges/ai-training-for-recruiters/): AI training for recruiters on their own tasks: a free AI fluency check for each recruiter, a system for working with AI, and step-by-step teaching.
