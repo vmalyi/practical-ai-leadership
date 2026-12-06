@@ -82,7 +82,11 @@ export function freshEnvironment({
   git(clone, "remote", "add", "origin", bare);
   cpSync(OPS, join(clone, "ops"), {
     recursive: true,
-    filter: (path) => !path.includes("node_modules") && !path.includes(`${OPS}/tests`),
+    // Release records (gate texts, ledgers, evidence) of the real worktree never enter a fixture.
+    filter: (path) =>
+      !path.includes("node_modules") &&
+      !path.includes(`${OPS}/tests`) &&
+      !(path.startsWith(`${OPS}/releases/`) && path !== `${OPS}/releases/README.md`),
   });
   const ids = join(clone, "ops/resource-identifiers.env");
   if (identifiers) {

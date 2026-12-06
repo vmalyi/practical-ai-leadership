@@ -53,3 +53,35 @@ export function requirePlatform() {
 
 export const isFullSha = (value) => /^[0-9a-f]{40}$/.test(value ?? "");
 export const isDigest = (value) => /^[0-9a-f]{64}$/.test(value ?? "");
+
+// ---- Release evidence: the closed check lists (verify_environment.mjs, release-evidence.mjs) ----
+// A draft, a manual file or a final manifest must carry exactly these IDs. A missing ID is a failure, never a pass.
+export const PRODUCTION_ORIGIN = `https://${DOMAIN}`;
+export const COMMAND_CHECK_IDS = [
+  "pages-200-html",
+  "missing-path-404",
+  "redirects-301",
+  "home-200-new-h1",
+  "no-hash-links",
+  "canonical-and-sitemap",
+  "seo-files-200",
+  "structured-data",
+  "indexing-header",
+  "cloudflare-headers",
+];
+export const BROWSER_CHECK_IDS = [
+  "hero-video-play",
+  "booking-buttons",
+  "third-party-hosts",
+  "responsive-no-overflow",
+  "keyboard-and-structure",
+];
+export const analyticsCheckIds = (environment) => [
+  "consent-before-choice",
+  "consent-reject",
+  "consent-accept-events",
+  "consent-withdraw",
+  "posthog-readback",
+  ...(environment === "production" ? ["search-console-sitemap", "indexnow-ping"] : []),
+];
+export const VERDICTS = ["PASS", "AWAITING_MANUAL_EVIDENCE", "BLOCKED", "FAIL"];

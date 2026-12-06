@@ -76,32 +76,43 @@ Now run the Access verification from step 3.
 ## 5. Live checks and the Stage PASS manifest
 
 ```sh
-# Redirect test against Stage (the Access headers are sent only to the Stage host).
+# The command verifier: all 16 pages, 8 redirects, 404, no "#" links, canonical and sitemap, SEO files, structured
+# data, noindex, server: cloudflare + cf-ray. The Access headers go only to the Stage host. It writes a draft under
+# ops/releases/staging-verification/ and stops at AWAITING_MANUAL_EVIDENCE (exit 0); FAIL exits 1, an Access login
+# in place of the site is BLOCKED (exit 3).
 set -a; . ~/.config/pal-website/stage-access.env; set +a
-( cd site && PAL_SITE_URL=https://staging.practical-ai-leadership.com \
-    npx playwright test --project=chrome tests/browser/redirects.spec.ts ) | tee "$SCRATCH/redirect-test.txt"
-
-# Response headers: server: cloudflare and a cf-ray.
-curl -sI -H "CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" -H "CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
-  https://staging.practical-ai-leadership.com/ > "$SCRATCH/response-headers.txt"
-grep -i '^server: cloudflare' "$SCRATCH/response-headers.txt" && grep -i '^cf-ray' "$SCRATCH/response-headers.txt"
+sh ops/scripts/verify_environment.sh staging "$ATTEMPT" | tee "$SCRATCH/verify-staging.json"
+DRAFT=$(node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).draft' < "$SCRATCH/verify-staging.json")
 set +a
 
 # Unauthenticated request is sent to the Access login.
 curl -sI https://staging.practical-ai-leadership.com/ > "$SCRATCH/access-unauthenticated.txt"
 grep -i 'cloudflareaccess.com' "$SCRATCH/access-unauthenticated.txt"
+```
 
+Then do the browser and analytics checks by hand and write the manual files, take a fresh post-deploy snapshot, and finalize
+(schemas in `ops/releases/EVIDENCE-SCHEMAS.md`):
+
+```sh
+POST=$(ops/cf-cli/cf_env.sh read node ops/scripts/cloudflare-snapshot.mjs post-deploy staging "$SCRATCH")
+node ops/scripts/release-evidence.mjs finalize --draft "$DRAFT" --browser "$SCRATCH/browser.json" \
+  --analytics "$SCRATCH/analytics.json" --first-error "$SCRATCH/first-error.json" \
+  --cloudflare-snapshot "$POST" --out ops/releases/staging-evidence.json
+node ops/scripts/release-evidence.mjs validate --manifest ops/releases/staging-evidence.json \
+  --environment staging --commit "$(git rev-parse HEAD)"
+
+# The Stage PASS manifest lists the validated evidence. Write PASS only after validate printed PASS.
 cat > "$SCRATCH/checks.json" <<JSON
 [
-  {"id": "stage-redirects", "status": "PASS", "evidence": "$SCRATCH/redirect-test.txt"},
-  {"id": "stage-cloudflare-headers", "status": "PASS", "evidence": "$SCRATCH/response-headers.txt"},
+  {"id": "stage-release-evidence", "status": "PASS", "evidence": "ops/releases/staging-evidence.json"},
   {"id": "stage-access-login", "status": "PASS", "evidence": "$SCRATCH/access-unauthenticated.txt"}
 ]
 JSON
-# Write PASS only after reading each evidence file. P1-WP-11 decides the full check list.
-
 node ops/scripts/stage-pass-manifest.mjs create "$ATTEMPT" "$SCRATCH/checks.json" ops/releases/stage-pass-manifest.json
 # prints the manifest SHA-256; production needs it as PAL_STAGE_PASS_SHA256
 ```
+
+Production repeats the same with `sh ops/scripts/verify_environment.sh production "$ATTEMPT" --stage-pass <manifest> <sha256>`
+(no Access headers) and `finalize` after the founder gate texts exist.
 
 Then commit `ops/releases/` (evidence, ledgers, attempt folder, manifest) in the worktree.

@@ -14,6 +14,8 @@ Step 10.3). Nothing here pushes, and nothing calls Cloudflare unless a token fil
 | `scripts/release-state.mjs` | Attempt record and append-only attempt ledger |
 | `scripts/record_cloudflare_identity.mjs` | Identity record from a post-deploy snapshot |
 | `scripts/cloudflare-snapshot.mjs`, `cloudflare-api.mjs` | Writes the preflight and post-deploy snapshots from the Cloudflare API (read token, GET only); the shapes come from the builders in `cloudflare-evidence.mjs` |
+| `scripts/verify_environment.mjs`, `verify_environment.sh` | Live command verifier: `staging` or `production`, an attempt record, optional `--stage-pass`; writes a closed draft and stops at `AWAITING_MANUAL_EVIDENCE` |
+| `scripts/release-evidence.mjs` | `finalize` merges the draft with the manual, gate-text, first-error and Cloudflare evidence; `validate` re-checks the manifest. Schemas: `releases/EVIDENCE-SCHEMAS.md` |
 | `scripts/stage_access.sh` | `plan`, `read`, `apply`: Cloudflare Access for the Stage host (service token, application, two policies); secrets only in `~/.config/pal-website/stage-access.env` |
 | `STAGE-FIRST-DEPLOY.md` | Copy-paste command sequence for the first Stage deploy |
 | `scripts/stage-pass-manifest.mjs` | Create and validate the Stage PASS manifest |
@@ -39,7 +41,7 @@ Step 10.3). Nothing here pushes, and nothing calls Cloudflare unless a token fil
 4. In the worktree: `PAL_BUILD_COMMIT=<full sha> PAL_CLOUDFLARE_PREFLIGHT=<preflight.json> sh ops/scripts/deploy_environment.sh staging`
    (or `just deploy-staging` in `site/`).
 5. Write the post-deploy snapshot (`... cloudflare-snapshot.mjs post-deploy staging <out-dir>`), then `node ops/scripts/record_cloudflare_identity.mjs <attempt record> <snapshot> ops/releases/staging-cloudflare-identities.jsonl ops/releases/staging-deployment-attempts.jsonl`.
-6. Run the live checks, list them in `checks.json`, then `node ops/scripts/stage-pass-manifest.mjs create <attempt record> <checks.json> <manifest>`. It prints the manifest SHA-256.
+6. Run `sh ops/scripts/verify_environment.sh staging <attempt record>`, do the manual checks, `release-evidence.mjs finalize` and `validate` (see `STAGE-FIRST-DEPLOY.md` step 5), list the evidence in `checks.json`, then `node ops/scripts/stage-pass-manifest.mjs create <attempt record> <checks.json> <manifest>`. It prints the manifest SHA-256.
 
 ## Run a production release
 
@@ -102,6 +104,6 @@ written go and the Stage PASS manifest only (decision of 2026-12-06), and releas
 - [x] DNS guard accepts only the four GitHub Pages records (`tests/dns-guard.test.mjs`).
 - [ ] Release checks cover the Phase 1 success metrics: P1-WP-11 defines the checks. The manifest tool refuses an empty list but does not choose it.
 
-Also open: a `verify_environment.sh` equivalent (Stage procedure, P1-WP-11; the command sequence is in `STAGE-FIRST-DEPLOY.md`); imprint and privacy gate texts (P1-WP-08 adds their gate ids to
+Also open: not ported from the reference verifier: Lighthouse and asset budgets, local mode, live email confirmation. Imprint and privacy gate texts (P1-WP-08 adds their gate ids to
 `PRODUCTION_GATES` in `scripts/release-contract.mjs`); `site/tsconfig.json`, `site/eslint.config.mjs` and `site/.prettierignore` should
 exclude `cloudflare-deploy` (then delete `site/cloudflare-deploy/modules.d.ts`).

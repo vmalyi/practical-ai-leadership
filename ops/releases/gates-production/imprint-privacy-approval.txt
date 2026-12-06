@@ -1,0 +1,6 @@
+Gate: imprint and privacy pages for release 1 of practical-ai-leadership.com
+Basis (relayed by the PAL session coordinator, 2026-12-06):
+- Viktor approved the designed imprint and privacy pages in the design artifact review.
+- The privacy changes since that review follow his consent decisions, quoted: "Same as sengi.ai" and "Accept browser only (Recommended)".
+- His written production go (written-go.txt in this folder) covers the release.
+Evidence: the old-to-new privacy page diff from the legal pages work package (P1-WP-08), path recorded in ops/releases/release-1/record.md.

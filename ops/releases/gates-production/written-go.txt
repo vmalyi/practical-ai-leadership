@@ -1,0 +1,8 @@
+Gate: production written go for release 1 (English) of practical-ai-leadership.com
+Given by: Viktor Malyi, 2026-12-06, in writing; relayed by the PAL session coordinator.
+
+"your goal is to deploy the website end-to-end and make everything available exactly as it's done in Sengi. That's it. New website running on Cloudflare behind the same domain."
+
+"End-to-end analytics. Pages have been submitted. Everything is taken care of."
+
+Coordinator confirmation for the exact release SHA: pending (recorded in ops/releases/release-1/record.md before the upload).
