@@ -29,6 +29,8 @@ where the law asks), proven by a repeatable network-log test.
 
 **Out of Scope:** business terms; a stored consent record; German legal pages (P1-WP-12).
 
+**Deferred:** Stored consent record: add with the first form (P1-WP-13).
+
 Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reuse-map.md), section P1-WP-08.
 
 ---
@@ -110,3 +112,77 @@ legal-minimum style. Show the old and new text to the PAL session coordinator be
 ## Estimated Complexity
 - Step 08.1: Medium
 - Step 08.2: Low (one section plus provider lines)
+
+---
+
+## Execution Record (2026-12-06)
+
+Session "pal - website - legal pages and privacy". Commits: claim checker a94f3c6; network-log test and privacy
+text listed in the DONE line to the PAL session coordinator.
+
+### Network log (Step 08.1)
+Test: `site/tests/browser/network-hosts.spec.ts`. It loads each of the 16 pages in four states (no choice, Reject,
+Accept, Accept then withdrawal through "Analytics settings"). It records request hosts, local-storage keys and cookie
+names in `site/test-results/network-hosts/<page>--<state>.json`. Run: local build with analytics on
+(`NEXT_PUBLIC_PAL_DEPLOYMENT=local`, Stage project token, `eu.i.posthog.com`), Chrome, the webdriver flag hidden
+(posthog-js sends nothing from an automated browser), events answered locally, so no data reached PostHog.
+Result 2026-12-06: 64 of 64 pass. The same set on all 16 pages:
+
+| State | Hosts | Local storage | Cookies |
+|---|---|---|---|
+| No choice | site host | none | none |
+| Reject | site host | `pal-analytics-consent` | none |
+| Accept | site host, `eu.i.posthog.com` (`/e/`, `/s/`), `eu-assets.i.posthog.com` (`/array/<token>/config`, JSON) | `pal-analytics-consent`, `ph_<token>_posthog`, `__ph_opt_in_out_<token>` | `ph_<token>_posthog` |
+| Accept, then withdraw | as Accept (requests before the withdrawal) | `pal-analytics-consent`, `ph_<token>_posthog` | `ph_<token>_posthog` |
+
+No Google host on page load in any state; fonts and hero films are self-hosted. Hosts that Cloudflare adds on Stage
+and production are not visible locally: the Stage run stays open for P1-WP-11 (the spec runs there with the shared
+live-target fixture). After a withdrawal the PostHog cookie and entry stay (a fresh identifier, no requests);
+reported to P1-WP-07 as an optional clean-up.
+
+### Text (Step 08.2): old -> new
+Shown to the PAL session coordinator; the coordinator shows it to Viktor (legal, public text).
+- "Website analytics" OLD: "We use PostHog to count page visits and button clicks ... PostHog sets no cookie and stores
+  nothing on your device ... our legitimate interest ... under Article 6(1)(f) GDPR. We delete the data when we no
+  longer need it for this purpose." NEW: opt-in ("stay off unless you select Accept analytics"), PostHog (EU cloud),
+  what is sent (pages, buttons and links, demo videos opened, referring website and link tag, browser and device type,
+  performance), masked replay without console logs or network data, no IP and no location, consent under Art. 6(1)(a)
+  GDPR and Section 25 TDDDG, events up to 7 years, replays up to 30 days.
+- NEW section "Browser storage and cookies": choice in local storage under `pal-analytics-consent` for up to 180 days;
+  nothing else before a choice or after Reject; PostHog cookie and local-storage entries after Accept; change through
+  "Analytics settings" in the footer; "Analytics then stop. Data already sent stays with PostHog for the periods
+  above."
+- "Discovery calls and emails": new first sentence, booking buttons open Google Calendar pages; Google is contacted
+  only on a click.
+- Unchanged: Who is responsible, Website hosting (Cloudflare), Service providers, Your rights. Imprint text unchanged.
+- On purpose unlike sengi.ai: no consent cookie, no stored consent record, no deletion promise on withdrawal (no relay:
+  withdrawal is opt-out and a local reset; visitors can still ask under "Your rights").
+
+### Settings read-back (Stage project 385883, PostHog MCP, 2026-12-06)
+`anonymize_ips` true; `session_recording_retention_period` 30d; `capture_console_log_opt_in` false. The GeoIP
+transformation is enabled in the project, and every event leaves the sanitizer with `$geoip_disable` true (claim
+`no-location`); PostHog docs: "To skip it for a single event, set the `$geoip_disable` property to `true`". No event was
+stored in the project at the time of the read (0 events in 2 days), so the stored-event proof (no `$geoip_*`, no `$ip`)
+belongs to the Stage run in P1-WP-11.
+
+**For P1-WP-11:** the production project "PAL website" (created after 8 Dec) must have the same settings: discard IP
+on, GeoIP skipped per event (or the transformation off), replay retention 30 days, console logs off. The release
+session re-reads both projects and the claims check (`node scripts/check-privacy-claims.mjs`) before the production
+go; the claims read `projects.0` of `site/analytics/posthog-release-settings.json` (Stage today).
+
+### Acceptance criteria
+- Network-log test: done locally (64/64); Stage run open (P1-WP-11).
+- Privacy page names every host: Cloudflare, PostHog EU (`eu.i.posthog.com`, `eu-assets.i.posthog.com` as "PostHog
+  (EU cloud)"), Google (Calendar on a click; Workspace); Attio (customer records). Search Console: not named. Viktor,
+  6 Dec: "There is absolutely no need to go into each and every tiny detail."; the legal-pages skill lists Search
+  Console under "Leave out"; the PAL session coordinator decided to leave it out; it loads nothing on the pages.
+- "Browser storage and cookies": done; no consent cookie or stored record mentioned (claim `opt-in` forbids them).
+- Deferred note: in this file and in the phase overview (Key Learnings, P1-WP-01 entry).
+- Retention equals the release settings: claims `event-retention`, `replay-retention` (Stage project).
+- Claim registry: `site/legal/privacy-claims.json`, 14 claims, `node scripts/check-privacy-claims.mjs` green. Imprint:
+  § 5 DDG and § 18 (2) MStV kept; the sengi.ai imprint has no small-business line, so "small-business wording as on
+  sengi.ai" means no VAT ID (§ 19 UStG), as now. Contact data masked: `class="ph-mask"` on 4 imprint blocks and the
+  privacy controller block (claims `imprint-mask`, `privacy-mask`); no other page shows contact data.
+- Advisor reviewed the text before implementation.
+- Skill: `<third-parties>` filled in consulting-pal-website-deploy; legal-pages.md updated in
+  consulting-pal-website-development.
