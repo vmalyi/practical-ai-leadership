@@ -149,3 +149,6 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   16 pages to Brave, Rich Results valid, AI crawlers 200; DataForSEO USD 0.47 + German USD 0.57 of 25 each.
   Tabs to close in the morning (two safe skips; an empty-title Code window was in front): release, page build,
   search and AI discovery, mail (after its DKIM re-read). main: ahead 0 behind 0 files 0.
+- 2026-12-06 22:30Z: mail DONE (11f27ee): SPF + DKIM read back on 1.1.1.1 and 8.8.8.8 at 22:27Z. Night run finished.
+  Open for Viktor: end-to-end test mail (outside checker or private Gmail); sameAs links on About; German preview
+  review (Sie, hero texts, 7 SEO ideas); close finished tabs. 8 Dec: analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
