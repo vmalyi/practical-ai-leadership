@@ -86,7 +86,8 @@ Deploy the release SHA to Stage with `consulting-pal-website-deploy`; verify wit
 Send the Stage result to the PAL session coordinator; wait for Viktor's written go, relayed with his words.
 
 ### Step 11.3: Production and cutover
-Deploy the same SHA; attach the apex (on error 100117 remove only the exact blocking record, recorded with its
+Before the cutover (handover from P1-WP-10): confirm one outside inbound mail to viktor@practical-ai-leadership.com after
+18:53Z on 2026-12-06 (the nameserver move) in Gmail, and record it. Then deploy the same SHA; attach the apex (on error 100117 remove only the exact blocking record, recorded with its
 rollback); read back; then remove the other GitHub Pages records and switch Pages off.
 
 ### Step 11.4: Proof

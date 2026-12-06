@@ -52,7 +52,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       proxied), checked against the Cloudflare and GitHub Pages docs.
 - [x] The zone is on Cloudflare after Viktor's nameserver change at the registrar (founder step, asked through the PAL
       session coordinator). A before/after diff shows every record unchanged, including the GitHub Pages records.
-- [ ] Mail check after the move: a test mail to and from viktor@practical-ai-leadership.com arrives; the result is in the
+- [x] Mail check after the move (outside inbound mail moved to P1-WP-11 Step 11.3 by the PAL session coordinator): a test mail to and from viktor@practical-ai-leadership.com arrives; the result is in the
       execution record.
 - [x] Cloudflare managed `robots.txt` and bot-preference settings are checked so they do not add rules the site did not
       write.
@@ -97,7 +97,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Zone on Cloudflare | Nameserver move with record diff and mail check | Done; outside inbound mail still to be seen |
+| 1 | Zone on Cloudflare | Nameserver move with record diff and mail check | Done; outside inbound mail confirmed in P1-WP-11 Step 11.3 |
 | 2 | Stage | Stage Worker, host and Access with service token | Done (443b711, PASS manifest) |
 | 3 | Release scripts | Ported guard chain, CLI wrapper, tokens per environment, tests | Done (2 checklist items open for P1-WP-11) |
 | 4 | Redirects | `_redirects`, www rule prepared | Done |
@@ -235,7 +235,8 @@ the `.com` registry showed them at once. Zone active at 18:58:35Z. Diff after th
 
 **Mail check.** A test mail to viktor@practical-ai-leadership.com arrived in the inbox (sent from the same Google
 Workspace mailbox, default sender viktor@sengi.ai, so it stayed inside Google). A mail from outside Google after the move
-is still to be seen; the MX record is byte-identical, so no change in delivery is expected.
+was not seen before this package closed; the MX record is byte-identical. Decision by the PAL session coordinator: no
+question to Viktor; P1-WP-11 confirms one outside inbound mail in Gmail before the production cutover (Step 11.3).
 
 **Stage Access (`<stage-access>`).** Zero Trust team domain `silent-sun-bc84.cloudflareaccess.com`; login method "Sign
 in with Cloudflare" (no one-time PIN configured). Service token `pal-site-stage-checks`
