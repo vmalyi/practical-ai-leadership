@@ -24,6 +24,13 @@ function faqOf(file: string): FaqItem[] | undefined {
   return Array.isArray(items) && items.length > 0 ? items : undefined;
 }
 
+// The id in content/pages.json for a page address, e.g. "/challenges/ai-training-for-recruiters/".
+export function pageIdForAddress(address: string): string {
+  const page = pagesData.pages.find((entry) => entry.address === address);
+  if (!page) throw new Error(`no page in content/pages.json at ${address}`);
+  return page.id;
+}
+
 export function loadSiteData(): SiteData {
   const pages = pagesData.pages;
   const faq: SiteData["faq"] = { home: faqOf("content/home.json") };
@@ -31,8 +38,19 @@ export function loadSiteData(): SiteData {
     if (
       page.address.startsWith("/challenges/") &&
       page.address !== "/challenges/"
-    )
-      faq[page.id] = faqOf(`content/challenges/${page.id}.json`);
+    ) {
+      // The content file is named after the last address segment, not the
+      // pages.json id. Its own `id` field is that same segment; a mismatch
+      // (a renamed file or address) stops the build instead of dropping markup.
+      const slug = page.address.split("/").filter(Boolean).pop() as string;
+      const file = `content/challenges/${slug}.json`;
+      const json = readJson(file) as { id?: string } | undefined;
+      if (!json || json.id !== slug)
+        throw new Error(
+          `${file}: missing, or its id is not "${slug}" (pages.json id "${page.id}", address ${page.address})`,
+        );
+      faq[page.id] = faqOf(file);
+    }
   }
   return { origin: ORIGIN, pages, faq };
 }

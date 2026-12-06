@@ -32,8 +32,7 @@ function metaContent(html, attribute, name) {
   return undefined;
 }
 
-// enable when P1-WP-06 pages call pageMetadata
-test.skip("every built page declares its approved title, description, canonical, Open Graph and X tags", () => {
+test("every built page declares its approved title, description, canonical, Open Graph and X tags", () => {
   assert.equal(pages.length, 16);
   for (const page of pages) {
     const file = builtFile(page.address);

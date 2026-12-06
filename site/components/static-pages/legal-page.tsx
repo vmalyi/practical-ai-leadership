@@ -1,6 +1,7 @@
 // LegalPage: imprint and privacy. The inner HTML of `section.legal-sec > .container` comes
 // verbatim from content/<name>.html (read at build time). The footer sits after the legal
 // section, directly inside <main>, as in the design.
+import type { ReactNode } from "react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SiteFooter } from "../site-footer";
@@ -13,11 +14,13 @@ export function LegalPage({
   crumb,
   h1,
   booking,
+  children,
 }: {
   name: "imprint" | "privacy";
   crumb: string;
   h1: string;
   booking: { area: string; url: string };
+  children?: ReactNode;
 }) {
   const body = readFileSync(
     join(process.cwd(), "content", `${name}.html`),
@@ -39,6 +42,7 @@ export function LegalPage({
           />
         </section>
         <SiteFooter />
+        {children}
       </main>
       <HeroScroll />
     </>

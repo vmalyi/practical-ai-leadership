@@ -19,8 +19,7 @@ const htmlPath = (page) =>
     ? join(out, "index.html")
     : join(out, page.address, "index.html");
 
-// enable when P1-WP-06 pages render PageJsonLd
-test.skip("built pages: FAQPage on home and the 11 challenge pages, BreadcrumbList on all but home, both equal the visible text", () => {
+test("built pages: FAQPage on home and the 11 challenge pages, BreadcrumbList on all but home, both equal the visible text", () => {
   assert.equal(pages.length, 16);
   let faqPages = 0;
   let crumbPages = 0;

@@ -1,8 +1,9 @@
 // One route for the 11 challenge pages: content/challenges/<slug>.json.
-// P1-WP-09 changes the title and description (they come from `meta` in the JSON for now).
 import type { Metadata } from "next";
 import { ChallengePageView } from "../../../components/challenge-page";
 import { challengeSlugs, loadChallenge, shared } from "../../../lib/challenges";
+import { pageMetadata } from "@/lib/seo";
+import { pageIdForAddress } from "@/lib/structured-data-site";
 
 export const dynamicParams = false;
 
@@ -17,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const { page } = loadChallenge(slug);
-  return { title: page.meta.title, description: page.meta.description };
+  return pageMetadata(pageIdForAddress(page.finalAddress));
 }
 
 export default async function Page({

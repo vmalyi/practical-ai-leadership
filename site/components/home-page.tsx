@@ -5,6 +5,7 @@
 // The demo tiles (`a.ch-demo`) use VideoSlot with className="ch-demo": linked MP4 when the file is
 // delivered, a non-link span with `data-video` until then. Fields ending in `Html` are trusted
 // build-time content.
+import { PageJsonLd } from "@/components/page-json-ld";
 import { BookingLink } from "./booking-link";
 import { AskAi } from "./ask-ai";
 import { ChallengeTabs } from "./home/challenge-tabs";
@@ -306,6 +307,7 @@ export function HomePageView({
           </div>
           <SiteFooter />
         </section>
+        <PageJsonLd id="home" />
       </main>
     </>
   );

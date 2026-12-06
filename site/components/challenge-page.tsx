@@ -8,6 +8,8 @@ import { Fragment } from "react";
 import type { ChallengePage, Shared, Step, StackBox } from "../content/types";
 import { AskAi } from "./ask-ai";
 import { BookingLink } from "./booking-link";
+import { PageJsonLd } from "@/components/page-json-ld";
+import { pageIdForAddress } from "@/lib/structured-data-site";
 import { PostCarousel } from "./post-carousel";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -320,6 +322,7 @@ export function ChallengePageView({
           </div>
           <SiteFooter />
         </section>
+        <PageJsonLd id={pageIdForAddress(page.finalAddress)} />
       </main>
     </>
   );

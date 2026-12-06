@@ -1,6 +1,5 @@
 // Recruitment challenges list. Text lives in content/challenges-list.json.
 import { Fragment } from "react";
-import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BookingLink } from "../../components/booking-link";
@@ -8,6 +7,8 @@ import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
 import { HeroScroll } from "../../components/static-pages/hero-scroll";
 import { PageHero } from "../../components/static-pages/page-hero";
+import { pageMetadata } from "@/lib/seo";
+import { PageJsonLd } from "@/components/page-json-ld";
 import { pageBooking } from "../../lib/page-booking";
 
 interface Item {
@@ -26,10 +27,7 @@ const data = JSON.parse(
 ) as List;
 const html = (value: string) => ({ __html: value });
 
-export const metadata: Metadata = {
-  title: data.meta.title,
-  description: data.meta.description,
-};
+export const metadata = pageMetadata("challenges");
 
 export default function Page() {
   const booking = pageBooking("challenges");
@@ -92,6 +90,7 @@ export default function Page() {
           </div>
           <SiteFooter />
         </section>
+        <PageJsonLd id="challenges" />
       </main>
       <HeroScroll />
     </>
