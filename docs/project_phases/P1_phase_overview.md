@@ -69,6 +69,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 ```text
 [HISTORY]
   +-- [P1-WP-03: Stop the old auto-deploy - Completed]
+  +-- [P1-WP-02: PAL website skills from the Sengi skills - Completed 2026-12-06]
   |
   v
 [CURRENT STATE]
@@ -80,8 +81,6 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 [IMMEDIATE NEXT]
   +-- [P1-WP-01: Plan, cut and final page addresses - Not Started] <- IMMEDIATE NEXT STEP
         Details: Reads Sengi P3, P5, P10, sengi-site and ops/site; details WP-06 to WP-11.
-  +-- [P1-WP-02: PAL website skills from the Sengi skills - Completed 2026-12-06]
-        Details: Founder decision: skills before the build; deploy and live verification skills lead.
   +-- [P1-WP-04: Google Calendar booking pages - Not Started] <- IMMEDIATE NEXT STEP
         Details: Needs only the challenge list, which is final.
   |

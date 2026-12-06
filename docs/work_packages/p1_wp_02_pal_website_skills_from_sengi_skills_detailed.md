@@ -88,10 +88,15 @@ Same method for the remaining skills.
 ## Results (2026-12-06)
 
 **Status:** Completed 2026-12-06. Skills repo `vmalyi/agent-skills-private`: verbatim copy `c5761756`, adapted
-skills `c3f9e55f` (pushed to main, installed with `setup.sh`). Validation: frontmatter parse and name match, every
+skills 1.0.0 `c3f9e55f`, fixes 1.0.1 `aa4d8d8f` (pushed to main, installed with `setup.sh`). Validation: frontmatter parse and name match, every
 relative link resolves, `blur_regions.py --help` runs, leftover grep below, and one independent dry read of the deploy
-skill (16 findings; all fixed before the push: script copy list, token separation, gate-text location, new Stage round
-after a new SHA, preflight after a partial upload, DNS guard allowlist, mail byte check, no Stage founder gate).
+skill (16 findings; fixed in 1.0.0 and 1.0.1: script copy list, token separation, gate-text location, new Stage round
+after a new SHA, preflight after a partial upload, DNS guard allowlist, mail byte check, no Stage founder gate,
+placeholder owners). A self-review of the other three skills fixed the title-suffix rule (the PAL SEO pass uses none),
+the `robots.txt` claim, the coordinator lane rule and the local-gate order.
+
+**Open for P1-WP-15:** `personal-brand-article-writing/references/answer-pages.md`, which the blog skill uses for
+drafting, still names sengi.ai paths and Sengi brand rules. The blog skill says to use it for the method only.
 Growth skills: search visibility and blog only; directories and testimonials were skipped by Viktor.
 
 ### Final skill list
@@ -151,7 +156,7 @@ One list in `consulting-pal-website-deploy/references/pal-site-facts.md`; the ot
 | P1-WP-07 | `<posthog-project>`, `<link-tagging>` |
 | P1-WP-08 | `<third-parties>` |
 | P1-WP-09 | `<seo-files>` |
-| P1-WP-10 | `<cf-account>`, `<worker-stage>`, `<worker-prod>`, `<stage-host>`, `<stage-access>`, `<cf-cli>`, `<cf-token-stage>`, `<cf-token-prod>`, `<dns-baseline>`, `<redirect-map>`, `<release-scripts>` (with P1-WP-11) |
+| P1-WP-10 | `<www-host>`, `<cf-account>`, `<worker-stage>`, `<worker-prod>`, `<stage-host>`, `<stage-access>`, `<cf-cli>`, `<cf-token-stage>`, `<cf-token-prod>`, `<dns-baseline>`, `<redirect-map>`, `<release-scripts>` (with P1-WP-11) |
 | P1-WP-11 | `<release-dir>`, `<search-console>` |
 | P1-WP-12 | `<locales>` |
 | P1-WP-14 | `<bing-brave>`, `<ai-answer-check>` |
@@ -159,7 +164,9 @@ One list in `consulting-pal-website-deploy/references/pal-site-facts.md`; the ot
 
 P1-WP-10 and P1-WP-11 must meet the port checklist in `consulting-pal-website-deploy/references/website-deployment.md`
 ("Port checklist for the PAL release scripts"): no approval-window or key-touch code, written-go and Stage-PASS gates
-kept, no form relay, no Sengi values.
+kept, no form relay, no Sengi values. The skills also assume the PAL copy keeps Sengi's evidence chain: attempt
+record, preflight, Cloudflare identity record, Stage `PASS` manifest with its SHA-256, and gate texts in
+`<release-dir>/gates-<env>/<gate id>.txt`.
 
 ### Leftover report
 
@@ -171,8 +178,10 @@ Every hit is intended and in one of these groups:
 2. **Exclusion in the description:** "Not for sengi.ai (use `sengi-ai-…`)" (all 4 skills).
 3. **Guard:** "never use a Sengi credential, token, PostHog project…" (deploy `SKILL.md`; facts file; verification
    step 4; measurement).
-4. **Port checklist:** names the Sengi items the PAL script copy must remove (`SENGI_APPROVAL_*`, `cf_token.sh`,
-   `sengi-site*`, `hedgehog.*`, `~/.config/sengi`, form relay, MCP analytics-link) (`website-deployment.md`).
+4. **Port checklist:** names the Sengi tooling to copy (`ops/site/scripts/`, the Sengi skill's `scripts/website-release/`)
+   and the Sengi items the copy must remove or re-point (`SENGI_APPROVAL_*`, `cf_token.sh`, `sengi-site*`, `hedgehog.*`,
+   `~/.config/sengi`, form relay, MCP analytics-link, the 24-hour settings guard, `verify_config.py` version pin)
+   (`website-deployment.md`).
 5. **Provenance of Viktor's rules** set first for sengi.ai (dates, LinkedIn, links, screenshots, languages).
 6. **Reused Sengi tool:** `ops/search-visibility/search_console_cdp.mjs` and `prompt_check.py` in the Sengi project
    (indexing, measurement).
