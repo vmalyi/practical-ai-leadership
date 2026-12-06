@@ -1,18 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import pagesData from "@/content/pages.json";
-import seoData from "@/content/seo.json";
 import { ORIGIN } from "@/lib/seo";
 import {
   pageGraph,
   type FaqItem,
   type JsonLd,
   type SiteData,
-  type VideoEntry,
 } from "@/lib/structured-data";
 
 // Loads the content files at build time (next build runs in site/). A missing
-// file means no FAQ or no film for that page, never an error.
+// file means no FAQ for that page, never an error.
 const siteRoot = process.cwd();
 
 function readJson(relative: string): unknown {
@@ -36,20 +34,7 @@ export function loadSiteData(): SiteData {
     )
       faq[page.id] = faqOf(`content/challenges/${page.id}.json`);
   }
-  const raw = (readJson("content/video-map.json") ?? {}) as {
-    pages?: Record<string, VideoEntry | undefined>;
-  } & Record<string, VideoEntry | undefined>;
-  // Accept both { id: entry } and { pages: { id: entry } }.
-  const map = (raw.pages ?? raw) as Record<string, VideoEntry | undefined>;
-  const videos: SiteData["videos"] = {};
-  for (const [id, entry] of Object.entries(map)) {
-    if (!entry?.file) continue;
-    if (existsSync(join(siteRoot, "public", entry.file))) videos[id] = entry;
-  }
-  const descriptions: SiteData["descriptions"] = {};
-  for (const [id, entry] of Object.entries(seoData.pages))
-    descriptions[id] = entry.description;
-  return { origin: ORIGIN, pages, faq, videos, descriptions };
+  return { origin: ORIGIN, pages, faq };
 }
 
 export function sitePageGraph(id: string): JsonLd[] {

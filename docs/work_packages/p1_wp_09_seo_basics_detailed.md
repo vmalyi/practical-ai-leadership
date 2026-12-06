@@ -52,8 +52,8 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       `llms.txt` describes PAL and lists the pages.
 - [ ] The JSON-LD of the wireframe pages in `docs/concept/pages/site/` is the starting point; home and the 11 challenge
       pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
-      carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; challenge pages carry `VideoObject` for their
-      film; a test compares markup and visible text.
+      carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; a test compares markup and visible text.
+      VideoObject deferred, films are HTML animations (P1-WP-05, c19393b; PAL coordinator, 2026-12-06).
 - [ ] The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors
       for home and 2 challenge pages; the result is saved in the execution record. P1-WP-11 repeats it by URL on
       production.
@@ -75,6 +75,14 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 | 5 | Skill facts | `<seo-files>` filled | Pending |
 
 ---
+
+## Decisions (PAL coordinator, 2026-12-06)
+
+- Imprint and privacy: titles "Imprint" and "Privacy Policy" (the designed titles) with short descriptions; marked
+  `coordinator-default` in `site/content/seo.json`.
+- Social cards: one card per page (16), rendered by `site/scripts/render-og-image.mjs`.
+- Breadcrumb structured data on all 15 pages except home.
+- VideoObject deferred, films are HTML animations: release 1 has no video file to mark up.
 
 ## Steps
 

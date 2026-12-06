@@ -7,7 +7,6 @@ import {
   htmlToText,
   pageGraph,
   serializeJsonLd,
-  videoObject,
 } from "../lib/structured-data.ts";
 
 const ORIGIN = "https://practical-ai-leadership.com";
@@ -24,18 +23,10 @@ const FAQ_ITEMS = [
   { q: "What if a candidate has changed jobs?", aHtml: "We check first." },
   { q: "Can agencies use this?", aHtml: "Yes, 5 &lt; 10 &#8212; &#x2713;." },
 ];
-const FILM = {
-  film: "candidate-outreach",
-  file: "/videos/candidate-outreach/film.mp4",
-  poster: "/videos/candidate-outreach/poster.jpg",
-  uploadDate: "2026-12-06",
-};
 const data = (extra = {}) => ({
   origin: ORIGIN,
   pages,
   faq: { "candidate-outreach": FAQ_ITEMS, home: FAQ_ITEMS },
-  videos: {},
-  descriptions: { "candidate-outreach": "Outreach that sounds like you." },
   ...extra,
 });
 const types = (graph) => graph.map((entry) => entry["@type"]);
@@ -119,26 +110,14 @@ test("pageGraph for imprint, privacy and the list page: breadcrumb only", () => 
     assert.deepEqual(types(pageGraph(id, data())), ["BreadcrumbList"], id);
 });
 
-test("pageGraph for a challenge page: breadcrumb and FAQ; film only when present", () => {
+test("pageGraph for a challenge page: breadcrumb and FAQ, no VideoObject", () => {
   assert.deepEqual(types(pageGraph("candidate-outreach", data())), [
     "BreadcrumbList",
     "FAQPage",
   ]);
-  const withFilm = pageGraph(
-    "candidate-outreach",
-    data({ videos: { "candidate-outreach": FILM } }),
-  );
-  assert.deepEqual(types(withFilm), [
-    "BreadcrumbList",
-    "FAQPage",
-    "VideoObject",
-  ]);
-  assert.equal(withFilm[2].contentUrl, `${ORIGIN}${FILM.file}`);
-  assert.deepEqual(withFilm[2].thumbnailUrl, [`${ORIGIN}${FILM.poster}`]);
-  assert.equal(withFilm[2].description, "Outreach that sounds like you.");
 });
 
-test("a challenge page without FAQ items or film gets the breadcrumb only", () => {
+test("a challenge page without FAQ items gets the breadcrumb only", () => {
   assert.deepEqual(types(pageGraph("candidate-outreach", data({ faq: {} }))), [
     "BreadcrumbList",
   ]);
@@ -151,12 +130,6 @@ test("a challenge page without FAQ items or film gets the breadcrumb only", () =
     ),
     ["BreadcrumbList"],
   );
-});
-
-test("a film without uploadDate gives no VideoObject", () => {
-  const { uploadDate, ...rest } = FILM;
-  assert.equal(uploadDate, "2026-12-06");
-  assert.equal(videoObject("candidate-outreach", rest, data()), null);
 });
 
 test("an unknown page id throws", () => {

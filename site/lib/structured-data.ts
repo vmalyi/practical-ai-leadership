@@ -15,26 +15,12 @@ export type PageInfo = {
 // only <a href>, <strong> and <em>.
 export type FaqItem = { q: string; aHtml: string };
 
-// One film as stored in content/video-map.json. name, description and
-// uploadDate fall back to the page's own values; uploadDate has none, so a
-// film without one is left out (Google requires it).
-export type VideoEntry = {
-  film: string;
-  file: string;
-  poster: string;
-  name?: string;
-  description?: string;
-  uploadDate?: string;
-};
-
 // Everything a page graph needs. The loader fills it from the content files;
-// tests pass fixtures. Films listed here must already exist on disk.
+// tests pass fixtures.
 export type SiteData = {
   origin: string;
   pages: PageInfo[];
   faq: Record<string, FaqItem[] | undefined>;
-  videos: Record<string, VideoEntry | undefined>;
-  descriptions: Record<string, string | undefined>;
 };
 
 export const SITE_NAME = "Practical AI Leadership";
@@ -137,28 +123,6 @@ export function faqPage(
   };
 }
 
-export function videoObject(
-  id: string,
-  entry: VideoEntry,
-  data: SiteData,
-): JsonLd | null {
-  if (!entry.uploadDate) return null;
-  const page = findPage(data, id);
-  const url = (path: string) => `${data.origin}${path}`;
-  return {
-    "@context": CONTEXT,
-    "@type": "VideoObject",
-    "@id": `${data.origin}${page.address}#video`,
-    name: entry.name ?? page.name,
-    description:
-      entry.description ?? data.descriptions[id] ?? entry.name ?? page.name,
-    thumbnailUrl: [url(entry.poster)],
-    contentUrl: url(entry.file),
-    uploadDate: entry.uploadDate,
-    publisher: { "@id": idOrganization(data.origin) },
-  };
-}
-
 export function homeGraph(data: SiteData): JsonLd[] {
   const { origin } = data;
   return [
@@ -213,18 +177,18 @@ const nonNull = (list: (JsonLd | null)[]): JsonLd[] =>
   list.filter((entry): entry is JsonLd => entry !== null);
 
 // All JSON-LD objects for one page, in output order.
-// home: site and organization, FAQ, film. about: person and organization,
-// breadcrumb. Every other page: breadcrumb, FAQ if it has one, film if it has one.
+// home: site and organization, FAQ. about: person and organization,
+// breadcrumb. Every other page: breadcrumb, FAQ if it has one.
+// No VideoObject in release 1: the hero films are HTML animations, not video
+// files, so there is nothing to mark up (P1-WP-09, deferred).
 export function pageGraph(id: string, data: SiteData): JsonLd[] {
   findPage(data, id);
   const faqItems = data.faq[id];
   const faq = faqItems ? faqPage(id, faqItems, data) : null;
-  const film = data.videos[id];
-  const video = film ? videoObject(id, film, data) : null;
-  if (id === "home") return [...homeGraph(data), ...nonNull([faq, video])];
+  if (id === "home") return [...homeGraph(data), ...nonNull([faq])];
   if (id === "about")
     return [...aboutGraph(data), ...nonNull([breadcrumbList(id, data)])];
-  return nonNull([breadcrumbList(id, data), faq, video]);
+  return nonNull([breadcrumbList(id, data), faq]);
 }
 
 // JSON for a script tag: "<" is escaped so no text can close the tag early.

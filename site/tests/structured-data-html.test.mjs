@@ -19,7 +19,7 @@ const items = [
   },
   { q: "What if not?", aHtml: "Then we stop." },
 ];
-const data = { origin: ORIGIN, pages, faq: {}, videos: {}, descriptions: {} };
+const data = { origin: ORIGIN, pages, faq: {} };
 const script = (obj) =>
   `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const fixturePage = (faqItems = items) => `<!doctype html><html><body><main>
