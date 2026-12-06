@@ -3,6 +3,7 @@ import "./styles/site.css";
 import "./styles/site2.css";
 import "./styles/pal.css";
 import "./styles/menu.css";
+import { AnalyticsConsentLoader } from "@/components/analytics-consent-loader";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://practical-ai-leadership.com"),
@@ -27,7 +28,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
-        {/* P1-WP-07 SLOT: the analytics consent loader goes here, as the last child of <body>. */}
+        {/* P1-WP-07: the analytics consent loader, last child of <body>. */}
+        <AnalyticsConsentLoader />
       </body>
     </html>
   );

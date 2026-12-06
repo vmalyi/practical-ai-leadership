@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAL acquisition value registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "founder_approval_reference",
+    "campaign_values",
+    "campaign_pattern",
+    "campaign_pattern_keys",
+    "route_map",
+    "referrer_hosts",
+    "unknown_value"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": { "enum": ["pending_founder_approval", "approved"] },
+    "founder_approval_reference": { "type": ["string", "null"] },
+    "campaign_values": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["utm_source", "utm_medium", "utm_campaign", "utm_content"],
+      "properties": {
+        "utm_source": { "type": "array", "items": { "type": "string" } },
+        "utm_medium": { "type": "array", "items": { "type": "string" } },
+        "utm_campaign": { "const": ["other"] },
+        "utm_content": { "const": ["other"] }
+      }
+    },
+    "campaign_pattern": { "const": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$" },
+    "campaign_pattern_keys": { "const": ["utm_campaign", "utm_content"] },
+    "route_map": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "referrer_hosts": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "unknown_value": { "const": "other" }
+  }
+}

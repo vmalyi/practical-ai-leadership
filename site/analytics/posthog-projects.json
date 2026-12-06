@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "host": "https://eu.i.posthog.com",
+  "ui_host": "https://eu.posthog.com",
+  "projects": [
+    {
+      "deployment": "staging",
+      "project_id": 385883,
+      "name": "PAL website Stage",
+      "token": "phc_sdDS6LXB8AyuHayoe6HQZUwce9PZnmbeRi5XYpDDcisw"
+    },
+    {
+      "deployment": "production",
+      "project_id": null,
+      "name": "PAL website",
+      "token": null,
+      "status": "waiting for a free PostHog project slot (founder decision)"
+    }
+  ]
+}

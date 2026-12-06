@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "sdk": "posthog-js==1.439.0",
+  "defaults": "2026-05-30",
+  "max_snapshot_request_bytes": 1048576,
+  "transport_properties": ["distinct_id", "token", "$geoip_disable"],
+  "events": [
+    {
+      "event": "$pageview",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 4096,
+      "required_properties": [
+        "$current_url",
+        "$host",
+        "$pathname",
+        "deployment",
+        "route_key"
+      ],
+      "optional_properties": [
+        "$browser",
+        "$browser_version",
+        "$device_id",
+        "$device_type",
+        "$geoip_disable",
+        "$lib",
+        "$lib_version",
+        "$os",
+        "$process_person_profile",
+        "$raw_user_agent",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "$viewport_height",
+        "$viewport_width",
+        "referrer_host",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "$pageleave",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 3072,
+      "required_properties": [
+        "$prev_pageview_duration",
+        "$prev_pageview_pathname",
+        "deployment",
+        "route_key"
+      ],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$lib",
+        "$lib_version",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "$web_vitals",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 3072,
+      "required_properties": ["$current_url", "deployment", "route_key"],
+      "optional_properties": [
+        "$device_id",
+        "$host",
+        "$lib",
+        "$lib_version",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "$web_vitals_CLS_value",
+        "$web_vitals_FCP_value",
+        "$web_vitals_INP_value",
+        "$web_vitals_LCP_value",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "$autocapture",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 4096,
+      "required_properties": [
+        "$elements",
+        "$event_type",
+        "deployment",
+        "route_key"
+      ],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$lib",
+        "$lib_version",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "$$heatmap",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 16384,
+      "required_properties": ["$heatmap_data", "deployment", "route_key"],
+      "optional_properties": [
+        "$device_id",
+        "$lib",
+        "$lib_version",
+        "$process_person_profile",
+        "$session_id"
+      ]
+    },
+    {
+      "event": "$snapshot",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 1048576,
+      "required_properties": ["$session_id", "$snapshot_data", "$window_id"],
+      "optional_properties": [
+        "$device_id",
+        "$lib",
+        "$lib_version",
+        "$snapshot_source"
+      ]
+    },
+    {
+      "event": "$set",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 2048,
+      "required_properties": ["$set", "deployment"],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$lib",
+        "$lib_version",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "booking_link_opened",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 2048,
+      "required_properties": ["deployment", "placement"],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "landing_cta_clicked",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 2048,
+      "required_properties": ["deployment", "destination", "placement"],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "ask_ai_prompt_opened",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 2048,
+      "required_properties": ["assistant", "deployment", "placement"],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "hero_video_played",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 2048,
+      "required_properties": ["deployment", "film"],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    },
+    {
+      "event": "analytics_settings_opened",
+      "identity_mode": "anonymous_after_consent",
+      "max_bytes": 2048,
+      "required_properties": ["deployment"],
+      "optional_properties": [
+        "$current_url",
+        "$device_id",
+        "$host",
+        "$pathname",
+        "$process_person_profile",
+        "$referrer",
+        "$referring_domain",
+        "$session_id",
+        "utm_campaign",
+        "utm_content",
+        "utm_medium",
+        "utm_source"
+      ]
+    }
+  ]
+}

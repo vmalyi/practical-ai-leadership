@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-06T17:10:00Z",
+  "source": "official PostHog MCP, project-get and project-settings-update read-back",
+  "organization": "Practical AI Leadership",
+  "api_host": "https://eu.i.posthog.com",
+  "ui_host": "https://eu.posthog.com",
+  "managed_proxy": null,
+  "projects": [
+    {
+      "deployment": "staging",
+      "project_id": 385883,
+      "name": "PAL website Stage",
+      "timezone": "Europe/Berlin",
+      "anonymize_ips": true,
+      "event_retention": "organization plan retention, 7 years",
+      "event_retention_years": 7,
+      "session_recording_opt_in": true,
+      "session_recording_sample_rate": "1.00",
+      "session_recording_retention_days": 30,
+      "capture_console_log_opt_in": false,
+      "capture_performance_opt_in": true,
+      "autocapture_web_vitals_opt_in": true,
+      "autocapture_exceptions_opt_in": true,
+      "heatmaps_opt_in": true,
+      "autocapture_opt_out": false,
+      "internal_test_cohort": "Internal / Test users (person property $internal_or_test_user = true)",
+      "test_account_filters_default_checked": true
+    },
+    {
+      "deployment": "production",
+      "project_id": null,
+      "name": "PAL website",
+      "status": "not created: waiting for a free PostHog project slot (founder decision); created with the same settings as the Stage project"
+    }
+  ],
+  "notes": [
+    "No token, personal key or secret is in this file. Public project tokens are in posthog-projects.json.",
+    "The PostHog project-settings read does not return event retention; the value is the organization plan's product analytics retention (7 years), the same as for the reference site.",
+    "Refresh retrieved_at with a new read of both projects before every production release."
+  ]
+}
