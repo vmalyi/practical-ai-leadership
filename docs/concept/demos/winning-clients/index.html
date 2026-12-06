@@ -6,7 +6,7 @@
 <title>Demo: Winning clients</title>
 <style>
 /* VOICE  calm product film, silent, for a recruitment agency owner
-   IDEA   an owner's real afternoon in Claude: signal watch, CRM record, first message, back to the CRM
+   IDEA   an owner's real afternoon in Claude: who has a reason to hire, CRM record, first message, saved to the CRM
    PICTURE one 1920x1080 stage; every beat morphs into the next
    COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, one red for the hardest requirement
    TYPE   Archivo 400-800 (the site's own font)
@@ -33,7 +33,6 @@ body.rec #view{inset:0}
 #desk{left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px}
 #menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
 #menu span,#menu b{position:static}
-#menu .clock{margin-left:auto}
 #win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
 #p1,#p2,#p3{left:0;top:0;width:1600px;height:1200px}
 #bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
@@ -67,20 +66,19 @@ body.rec #view{inset:0}
 .tag{padding:5px 16px;border-radius:999px;font-size:20px;font-weight:600;white-space:nowrap}
 .tag.crm{background:var(--pb);color:#fff}
 .tag.mk{background:var(--tint);color:var(--pp)}
-/* signal watch rows: who owns the hire, the reason to get in touch, the source */
+/* list rows: who owns the hire, the reason to get in touch, the source */
 .srow{left:0;width:1100px;height:70px;border-top:1px solid var(--line)}
 .srow .nm{left:28px;top:8px;font-size:25px;font-weight:700;white-space:nowrap}
 .srow .sb{left:28px;top:41px;font-size:19px;color:var(--mut);white-space:nowrap}
 .srow .why{left:440px;top:8px;width:420px;font-size:21px;line-height:1.3}
 .srow .tag{right:24px;top:17px}
-/* prompt box as in Claude: "+" bottom left, model picker and send bottom right */
+/* prompt box as in Claude: "+" bottom left, send bottom right, no model picker (Viktor, 6 Dec) */
 #prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
 #ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
 #caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
 #send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb)}
 #send svg{left:10px;top:10px;width:20px;height:20px}
-#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
 /* market map inside Claude: an app frame with its own title strip */
 .frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;font-weight:700;color:var(--mut);background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
 .mrow{left:0;width:1100px;height:50px}
@@ -95,10 +93,8 @@ body.rec #view{inset:0}
 #chg .lb{left:14px;top:13px;font-size:25px;font-weight:600}
 #chg .v{right:18px;top:13px;font-size:25px;font-weight:700;color:var(--pp);white-space:nowrap}
 #chg span{position:static}
-.msg .tag{right:24px;top:16px}
 .mb{left:28px;top:68px;width:1044px;font-size:25px;line-height:1.42}
 #mtile{left:28px}
-#lnk{left:385px;font-size:29px;font-weight:600;color:var(--pb);text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
 /* the team's CRM: a neutral app window, no brand */
 .appw{border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
 .nav{left:0;top:0;height:2000px;background:#F1F2F5;border-right:1px solid var(--line)}
@@ -114,18 +110,15 @@ body.rec #view{inset:0}
 #crmA .nav{width:220px}
 #crmA .crumb,#crmA .who,#crmA .fld{left:262px}
 #crmA .fld{width:550px}
-#crmB{left:300px;top:96px;width:1320px;height:890px}
-#crmB .nav{width:250px}
-#crmB .crumb,#crmB .who,#crmB .role{left:300px}
-#crmB .role{top:128px;font-size:27px;font-weight:700;color:var(--pp)}
-#nx{left:300px;top:186px;width:960px;height:340px;border-radius:16px;background:var(--tint);border:2px solid var(--soft)}
-#nx .sh{left:32px;top:24px}
-#nx .big{left:32px;top:52px;font-size:54px;font-weight:800;letter-spacing:-.02em}
-#nx .fld{left:32px;width:880px}
-#nx .frow{left:32px;top:252px;display:flex;gap:12px}
+/* the saved record, shown by the CRM tool inside Claude: its own app frame with a title strip */
+#rec .rn{left:28px;top:64px;font-size:34px;font-weight:800}
+#rec .role{left:28px;top:108px;font-size:23px;font-weight:700;color:var(--pp)}
+#nx{left:28px;top:152px;width:1044px;height:270px;border-radius:16px;background:var(--tint);border:2px solid var(--soft)}
+#nx .sh{left:28px;top:20px}
+#nx .big{left:28px;top:44px;font-size:46px;font-weight:800;letter-spacing:-.02em}
+#nx .fld{left:28px;top:108px;width:980px}
+#nx .frow{left:28px;top:190px;display:flex;gap:12px}
 #nx .frow>*{position:static!important}
-#crmB .low{left:300px;top:560px;width:960px;border-top:1px solid var(--line);padding-top:24px;display:flex;gap:80px}
-#crmB .low>*{position:static!important}
 #end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
 #end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 #end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
@@ -143,15 +136,15 @@ body.rec #ctl{display:none}
   <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
 
   <div id="desk" class="L">
-    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="clock">Tue 14:05</span></div>
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
     <div id="win" class="L">
-      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Signal watch</div></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Next clients in our niche</div></div>
 
       <div id="p1" class="L">
-        <div class="ublk L" id="m1" style="top:72px"><div class="bub"><span>Run the signal watch for our niche. Start with people we placed.</span></div></div>
-        <div class="pill L" id="pl1" style="top:176px"><span class="spin"></span><span>Skill: signal watch</span></div>
+        <div class="ublk L" id="m1" style="top:72px"><div class="bub"><span data-p="1"></span></div></div>
+        <div class="pill L" id="pl1" style="top:176px"><span class="spin"></span><span>Checking your CRM and market signals</span></div>
         <div class="card L" id="c1" style="top:236px;height:458px">
-          <div class="hd">Signal watch · Berlin fintech</div>
+          <div class="hd">Reasons to get in touch · Berlin fintech</div>
           <div class="sh" style="top:66px">Who owns the hire</div>
           <div class="sh" style="top:66px;left:440px">Reason to get in touch</div>
           <div class="sh" style="top:66px;left:auto;right:24px">Source</div>
@@ -159,8 +152,8 @@ body.rec #ctl{display:none}
       </div>
 
       <div id="p2" class="L">
-        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>Draft a first message to Jana. Bring a market map for her open role.</span></div></div>
-        <div class="pill L" id="pl2" style="top:176px"><span class="spin"></span><span>Skill: market map</span></div>
+        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span data-p="2"></span></div></div>
+        <div class="pill L" id="pl2" style="top:176px"><span class="spin"></span><span>Mapping the Berlin market for the role</span></div>
         <div class="card L" id="map" style="top:236px;height:412px">
           <div class="frame">Market map · Senior Data Engineer, Berlin</div>
           <div class="sh" style="top:62px">How many people fit each requirement</div>
@@ -170,21 +163,29 @@ body.rec #ctl{display:none}
         <div class="pill L" id="pl3" style="top:672px"><span class="spin"></span><span>Skill: personal outreach</span></div>
         <div class="card msg L" id="msg" style="top:732px;height:318px">
           <div class="hd">First message to Jana Weber</div>
-          <div class="tag mk">In your voice</div>
-          <div class="mb L" id="mb">Hi Jana, congrats on the Head of Data role! Your Senior Data Engineer role has been open for 9 weeks, so I mapped the Berlin market for it. Only 7% of profiles show streaming data at scale. As a plus, four times more people fit. Happy to share the map, and a long list if you want one. Tom</div>
+          <div class="mb L" id="mb">Hi Jana, I hope you are doing well and still enjoy the team we placed you in back in 2023. I saw you are looking for a Senior Data Engineer, so I mapped the Berlin market for the role. Only 7% of profiles show streaming data at scale; as a plus, four times more people fit. Happy to share the map, and a long list if you want one. Tom</div>
           <div class="ftile L" id="mtile" style="top:236px"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div>
         </div>
       </div>
 
       <div id="p3" class="L">
-        <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span>Looks good. Save it to Jana's record in our CRM.</span></div></div>
+        <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span data-p="3"></span></div></div>
         <div class="pill L" id="pl4" style="top:176px"><span class="spin"></span><span>Your CRM: saving to Jana Weber</span></div>
-        <div class="txt L" id="t3" style="top:236px">Saved to Jana's record: the reason to get in touch, the first message and the market map.</div>
-        <div id="lnk" class="L" style="top:336px">Open Jana Weber in your CRM ↗</div>
+        <div class="card L" id="rec" style="top:236px;height:446px">
+          <div class="frame">Your CRM · Contacts / Jana Weber</div>
+          <div class="rn">Jana Weber</div>
+          <div class="role L">Head of Data, a payments scale-up</div>
+          <div id="nx" class="L">
+            <div class="sh">Next step</div>
+            <div class="big L" id="nbig">Message ready to send</div>
+            <div class="fld L"><b>Why now</b><span>Her Senior Data Engineer role is open for 9 weeks.</span></div>
+            <div class="frow L"><div class="ftile"><span class="bd">MSG</span><span>First message to Jana</span></div><div class="ftile"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div></div>
+          </div>
+        </div>
       </div>
 
       <div id="pmask"></div>
-      <div id="prompt"><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="prompt"><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
       <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
     </div>
   </div>
@@ -198,21 +199,6 @@ body.rec #ctl{display:none}
     <div class="fld L" style="top:160px"><b>Placed by you</b><span>Data Lead, a payments scale-up, March 2023</span></div>
     <div class="fld L" style="top:250px"><b>Last contact</b><span>March 2023</span></div>
     <div class="fld L" style="top:340px"><b>Note</b><span>Very happy with the new team. Asked to stay in touch.</span></div>
-  </div>
-
-  <div id="crmB" class="appw wb L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Your CRM</b></div>
-    <div class="nav"><span style="top:40px">Candidates</span><span class="on" style="top:90px">Contacts</span><span style="top:140px">Companies</span><span style="top:190px">Jobs</span></div>
-    <div class="crumb">Contacts / Jana Weber</div>
-    <div class="who">Jana Weber</div>
-    <div class="role L">Head of Data, a payments scale-up</div>
-    <div id="nx" class="L">
-      <div class="sh">Next step</div>
-      <div class="big L" id="nbig">Message ready to send</div>
-      <div class="fld L" style="top:140px"><b>Why now</b><span>Her Senior Data Engineer role is open for 9 weeks.</span></div>
-      <div class="sh" style="top:222px">Attached</div>
-      <div class="frow L"><div class="ftile"><span class="bd">MSG</span><span>First message to Jana</span></div><div class="ftile"><span class="bd">MAP</span><span>Market map · Senior Data Engineer, Berlin</span></div></div>
-    </div>
-    <div class="low L"><div class="fld"><b>Placed by you</b><span>Data Lead, March 2023</span></div><div class="fld"><b>Last contact</b><span>March 2023</span></div></div>
   </div>
 
   <div id="end" class="L"><h2>Win mandates from companies that need your expertise</h2><p>Practical AI Leadership</p></div>
@@ -231,15 +217,15 @@ body.rec #ctl{display:none}
 {
 /* a new film: beats are written in real seconds with the pauses built in, so no motion can slow down inside a pause */
 const D = 59;
-const P1 = "Run the signal watch for our niche. Start with people we placed.";
-const P2 = "Draft a first message to Jana. Bring a market map for her open role.";
+const P1 = "Who in our niche has a reason to hire now? Start with people we placed.";
+const P2 = "Jana asked to stay in touch. Draft her a message with a market map.";
 const P3 = "Looks good. Save it to Jana's record in our CRM.";
 const CHIPS = ["Candidate you placed now hires", "Role open for 9 weeks", "New funding", "New leader", "Contact who moved"];
 const SIG = [
-  ["Jana Weber", "Head of Data, a payments scale-up", "Placed by you in 2023. Her data role is open for 9 weeks.", "From your CRM ↗", 1],
+  ["Jana Weber", "Head of Data, a payments scale-up", "Placed by you in 2023. Her data role is open for 9 weeks.", "From your CRM", 1],
   ["Elif Demir", "VP Engineering, a neobank", "New funding: raised a Series B last week.", "Market signal", 0],
   ["Marc Feld", "CTO, an insurtech", "New leader: started as CTO in November.", "Market signal", 0],
-  ["Paul Richter", "Head of Platform, a lending app", "Your client contact. Moved to this company in October.", "From your CRM ↗", 1],
+  ["Paul Richter", "Head of Platform, a lending app", "Your client contact. Moved to this company in October.", "From your CRM", 1],
   ["Nora Lind", "Head of Engineering, a card issuer", "Look-alike of 2 clients where you filled data roles.", "Look-alike", 0]
 ];
 const REQ = ["5+ years as a data engineer", "Streaming data at scale", "Python and SQL", "In Berlin or will move there"];
@@ -250,7 +236,8 @@ const stage = $("stage");
 const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 
-/* build repeated parts */
+/* build repeated parts; the sent bubbles show the same text as the typed prompts */
+[P1, P2, P3].forEach((x, i) => { document.querySelector(`[data-p="${i + 1}"]`).textContent = x; });
 const chips = CHIPS.map(m => mk(stage, "chip L", esc(m)));
 stage.insertBefore($("title"), chips[0]);
 const c1 = $("c1");
@@ -277,10 +264,10 @@ const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)
 
 const CHIPPOS = [[150,190,-3],[1180,180,3],[230,640,2],[1340,650,-3],[760,720,1]];
 const SENDS = [9.3, 27.6, 45.4];
-const TAPS = [17.3, 24.4, 48.2];        /* Jana's CRM tag, the Claude composer, the CRM link */
+const TAPS = [17.3, 24.4];              /* Jana's row, the Claude composer */
 const CLICKS = [...SENDS, ...TAPS];
 /* cursor: arrival points in real seconds; it travels at one speed */
-const CUR = [[6.8,1000,860],[9.3,1607,944],[17.3,1520,462],[19.0,700,850],[27.6,1607,944],[45.4,1607,944],[48.2,760,446]];
+const CUR = [[6.8,1000,860],[9.3,1607,944],[17.3,700,452],[19.0,700,850],[27.6,1607,944],[45.4,1607,944]];
 function curAt(T) {
   if (T <= CUR[0][0]) return [CUR[0][1], CUR[0][2]];
   let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= T) i++;
@@ -312,12 +299,11 @@ function render(t) {
     st(c, {x: lerp(hx, 960 - c.offsetWidth / 2, f), y: lerp(hy, 520, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 6.2 + i * 0.05, 6.5 + i * 0.05)), b: (1 - k) * 16 + f * 4});
   });
 
-  /* desk: in, aside for the CRM record, back, then recedes behind the CRM result */
+  /* desk: in, aside for the CRM record, back */
   const dk = eo(seg(t, 6.0, 6.7));
   const aside = eio(seg(t, 17.6, 18.3)) * (1 - eio(seg(t, 24.4, 25.0)));
-  const rc = eio(seg(t, 48.4, 49.1));
   st($("win"), {x: -150 * aside});
-  st($("desk"), {s: lerp(1.05, 1, dk) - rc * 0.06, o: dk * (1 - rc * 0.55), b: (1 - dk) * 8 + rc * 4});
+  st($("desk"), {s: lerp(1.05, 1, dk), o: dk, b: (1 - dk) * 8});
 
   /* prompt */
   let ptxt = "", typing = false;
@@ -329,7 +315,7 @@ function render(t) {
   const press = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
   st($("send"), {s: 1 - Math.sin(press * Math.PI) * 0.15, o: (ptxt || press > 0) ? 1 : 0.4});
 
-  /* 1: signal watch */
+  /* 1: who has a reason to hire now */
   const p1out = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
   st($("p1"), {y: -p1out * 700, o: 1 - p1out});
   const m1 = eo(seg(t, SENDS[0], SENDS[0] + 0.45));
@@ -377,26 +363,19 @@ function render(t) {
   const mt = eo(seg(t, 36.9, 37.2));
   st($("mtile"), {o: mt, s: 0.9 + 0.1 * mt});
 
-  /* 5: saved to the CRM */
+  /* 5: saved to the CRM; the CRM tool shows Jana's record inside Claude */
   st($("p3"), {o: t < SENDS[2] ? 0 : 1});
   const m3 = eo(seg(t, SENDS[2] + 0.1, SENDS[2] + 0.5));
   st($("m3"), {y: (1 - m3) * 60, o: m3});
   pill($("pl4"), 46.0, 47.0, t);
-  st($("t3"), {o: eo(seg(t, 47.0, 47.3)), y: (1 - eo(seg(t, 47.0, 47.3))) * 16});
-  st($("lnk"), {o: eo(seg(t, 47.2, 47.5)), y: (1 - eo(seg(t, 47.2, 47.5))) * 16});
-
-  /* 6: result in the CRM */
-  const bin = eo(seg(t, 48.4, 49.1));
-  st($("crmB"), {y: (1 - bin) * 80, s: 0.96 + 0.04 * bin, o: bin});
-  const B = $("crmB");
-  st(B.querySelector(".role"), {o: eo(seg(t, 49.0, 49.3))});
-  const nk = back(seg(t, 49.2, 49.7));
-  st($("nx"), {o: cl(seg(t, 49.2, 49.5)), s: 0.94 + 0.06 * nk});
-  const np = Math.sin(seg(t, 49.8, 50.8) * Math.PI);
+  const rk = eo(seg(t, 47.0, 47.4));
+  st($("rec"), {o: rk, y: (1 - rk) * 30});
+  st($("rec").querySelector(".role"), {o: eo(seg(t, 47.3, 47.6))});
+  const nk = back(seg(t, 47.6, 48.1));
+  st($("nx"), {o: cl(seg(t, 47.6, 47.9)), s: 0.94 + 0.06 * nk});
+  const np = Math.sin(seg(t, 48.2, 49.2) * Math.PI);
   $("nx").style.boxShadow = `0 0 0 ${2 + 3 * np}px rgba(47,91,255,${0.5 * np})`;
-  const nf = [...$("nx").querySelectorAll(".fld,.frow")];
-  nf.forEach((f, i) => { const k = eo(seg(t, 49.6 + i * 0.25, 50.0 + i * 0.25)); st(f, {x: (1 - k) * 30, o: k}); });
-  st(B.querySelector(".low"), {o: eo(seg(t, 50.2, 50.6))});
+  [...$("nx").querySelectorAll(".fld,.frow")].forEach((f, i) => { const k = eo(seg(t, 48.0 + i * 0.25, 48.4 + i * 0.25)); st(f, {x: (1 - k) * 30, o: k}); });
 
   /* end card */
   const ek = eio(seg(t, 55.0, 55.7));
@@ -406,7 +385,7 @@ function render(t) {
 
   /* cursor */
   const [cx, cy] = curAt(t);
-  const cvis = t > 6.8 && t < 48.6;
+  const cvis = t > 6.8 && t < 46.0;
   st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
   const ck = CLICKS.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
   st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ck, o: cvis && ck > 0 ? (1 - ck) : 0});
