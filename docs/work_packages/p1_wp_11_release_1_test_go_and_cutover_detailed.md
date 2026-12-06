@@ -1,0 +1,133 @@
+# P1-WP-11: Release 1 — Test, Go and Cutover — Detailed Plan
+
+## Parent
+
+[Phase 1 Overview](../project_phases/P1_phase_overview.md)
+
+## Children
+
+None currently.
+
+---
+
+## Overview
+
+This package takes release 1 from a passing Stage to production and proves every phase success metric on
+practical-ai-leadership.com. It follows the sengi.ai release procedure (Sengi P3-WP-03 "Current operational contract"):
+Stage first, production only for the exact SHA that passed Stage, evidence redone after every deploy. The one change is
+the gate: Viktor's written go replaces the key touch (phase decision of 2026-12-06).
+
+**Objective:** Release 1 is live on Cloudflare at the apex, GitHub Pages is off, and the committed release record proves
+each of the 7 phase success metrics on production.
+
+**Out of Scope:** post-launch SEO and AI discovery (P1-WP-14); German pages (P1-WP-12).
+
+Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reuse-map.md), section P1-WP-11.
+
+---
+
+## Methods
+
+| Sub-problem | Established method | Source | Why it fits |
+|-------------|--------------------|--------|-------------|
+| Release flow | Staged rollout with a promotion gate on an immutable build (same SHA) | Humble and Farley, "Continuous Delivery", 2010 | What Sengi's release chain does |
+| Release proof | Acceptance test suite run against each environment after deploy | Playwright suite from P1-WP-06 to P1-WP-10 | Same tests, two environments |
+| Cutover | DNS cutover with rollback plan (old records kept until the read-back passes) | Cloudflare custom-domain docs; Sengi P3-WP-03 | Old site can come back if the read-back fails |
+
+---
+
+## Acceptance Criteria
+
+- [ ] `<release-dir>` is `ops/releases/`; the release record `ops/releases/release-1/record.md` names the SHA, the Stage
+      PASS manifest and its SHA-256, the checks run, the gate texts in `ops/releases/gates-<env>/`, and the production
+      version ID.
+- [ ] The Playwright suite and the live-verification skill pass on Stage for the release SHA (metric 6, Stage part).
+- [ ] Viktor's written go for production is quoted with its date in `ops/releases/gates-production/` and in the record,
+      relayed by the PAL session coordinator (metric 7).
+- [ ] Production deploy of the same SHA; the apex is attached to `<worker-prod>`; the GitHub Pages records are removed
+      only after the read-back passes; the www rule is on; GitHub Pages is switched off in the repo settings.
+- [ ] Metric 1: Cloudflare serves the apex (response headers); all 16 pages answer 200; on home and the 11 challenge
+      pages the video's `currentTime` advances after a click in a real browser.
+- [ ] Metric 2: the 4 old addresses answer 301 to their targets; `/` answers 200; no page links to `#`.
+- [ ] Metric 3: every booking button opens its Google Calendar page from the P1-WP-04 map.
+- [ ] Metric 4: the production PostHog project shows a page view and a booking click from a real browser, marked as
+      internal test traffic, after Accept; no request before a choice.
+- [ ] Metric 5: the P1-WP-08 network-log test and the P1-WP-09 canonical, sitemap and structured-data tests pass on
+      production.
+- [ ] Metric 6: the Playwright suite passes on production; the Search Console property for the apex exists and the
+      sitemap is submitted (`<search-console>`); IndexNow is pinged after the read-back.
+- [ ] The PAL skill placeholders `<release-dir>` and `<search-console>` are filled and the skill version is bumped.
+
+---
+
+## Deliverables
+
+| # | Deliverable | Description | Status |
+|---|-------------|-------------|--------|
+| 1 | Stage release | Stage PASS manifest for the release SHA | Pending |
+| 2 | Production cutover | Apex on Cloudflare, GitHub Pages off | Pending |
+| 3 | Release record | `ops/releases/release-1/record.md` with all 7 metrics proven | Pending |
+| 4 | Search Console | Property and sitemap | Pending |
+| 5 | Skill facts | `<release-dir>`, `<search-console>` filled | Pending |
+
+---
+
+## Steps
+
+### Step 11.1: Stage
+Deploy the release SHA to Stage with `consulting-pal-website-deploy`; verify with
+`consulting-pal-website-live-verification`; write the Stage PASS manifest.
+
+### Step 11.2: Go
+Send the Stage result to the PAL session coordinator; wait for Viktor's written go, relayed with his words.
+
+### Step 11.3: Production and cutover
+Deploy the same SHA; attach the apex; read back; then remove the GitHub Pages records and switch Pages off.
+
+### Step 11.4: Proof
+Run the live-verification skill on production; real-browser analytics check; Search Console; IndexNow; write the record.
+
+**Validation:** every metric row in the record has its evidence file.
+
+---
+
+## Dependencies
+
+- P1-WP-02 deploy and live-verification skills (done).
+- P1-WP-04 to P1-WP-10 completed.
+- Viktor's written go (relayed by the PAL session coordinator).
+
+---
+
+## Agent Feedback Loops
+
+### Dependency Gate
+All predecessor packages completed; `origin/main` equals the release SHA; no push between Stage and production.
+
+### Verification Checkpoints
+- Stage PASS manifest exists for the SHA before the go is asked.
+- Read-back on production passes before the GitHub Pages records go.
+
+### Iteration Protocol
+N/A — binary pass/fail verification.
+
+### Commit Milestones
+Stage record; production record. Raw run output stays outside the repo; the record links it by path.
+
+### Completion Gate
+- [ ] Every acceptance criterion above is checked
+- [ ] Full production run, not a sample
+- [ ] All artifacts are committed and pushed
+
+### Escalation Protocol
+- Failed or partial production deploy: read the live site first, record the attempt as partial, keep the GitHub Pages
+  records, tell the PAL session coordinator.
+- Any push to `main` between Stage and production: redo Stage.
+
+---
+
+## Estimated Complexity
+- Step 11.1: Medium
+- Step 11.2: Low
+- Step 11.3: Medium (DNS cutover)
+- Step 11.4: Medium

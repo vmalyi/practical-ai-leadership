@@ -69,7 +69,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 ```text
 [HISTORY]
   +-- [P1-WP-03: Stop the old auto-deploy - Completed]
-  +-- [P1-WP-02: PAL website skills from the Sengi skills - Completed 2026-12-06]
+  +-- [P1-WP-02: PAL website skills from the Sengi skills - Completed]
+  +-- [P1-WP-01: Plan, cut and final page addresses - Completed]
   |
   v
 [CURRENT STATE]
@@ -79,23 +80,21 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
   |
   v
 [IMMEDIATE NEXT]
-  +-- [P1-WP-01: Plan, cut and final page addresses - Not Started] <- IMMEDIATE NEXT STEP
-        Details: Reads Sengi P3, P5, P10, sengi-site and ops/site; details WP-06 to WP-11.
   +-- [P1-WP-04: Google Calendar booking pages - Not Started] <- IMMEDIATE NEXT STEP
         Details: Needs only the challenge list, which is final.
+  +-- [P1-WP-06: Site stack and page build - Not Started] <- IMMEDIATE NEXT STEP
+        Details: Stack and pages can start now; booking and video tests wait for P1-WP-04 and P1-WP-05.
+  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Not Started] <- IMMEDIATE NEXT STEP
+        Details: DNS inventory, zone move (founder step) and Stage Access start now; deploy needs P1-WP-06.
   |
   v
 [LATER]
-  +-- [P1-WP-06: Site stack and page build - Not Started]
-        Depends on: P1-WP-01 addresses, P1-WP-04 links and P1-WP-05 video files.
   +-- [P1-WP-07: Analytics and consent - Not Started]
-        Depends on: P1-WP-06 build.
+        Depends on: P1-WP-06 build and P1-WP-10 Stage.
   +-- [P1-WP-08: Legal pages and privacy check - Not Started]
         Depends on: P1-WP-06 build and P1-WP-07 analytics setup.
   +-- [P1-WP-09: SEO basics - Not Started]
-        Depends on: P1-WP-01 addresses and P1-WP-06 build.
-  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Not Started]
-        Depends on: P1-WP-01 addresses and P1-WP-06 build output.
+        Depends on: P1-WP-06 build and P1-WP-05 video files.
   +-- [P1-WP-11: Release 1 test, go and cutover - Not Started]
         Depends on: P1-WP-02 deploy and verification skills, P1-WP-04 to P1-WP-10.
 
@@ -116,17 +115,17 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 
 | ID | Description | Status |
 |----|-------------|--------|
-| [P1-WP-01](../work_packages/p1_wp_01_plan_cut_and_final_page_addresses_detailed.md) | Plan and cut: read Sengi P3 (Website), P5 (Analytics), P10 (SEO), P3-WP-03, `sengi-site` and `ops/site`; set the final address of every page; write the detailed work packages P1-WP-06 to P1-WP-11 with acceptance criteria and evidence paths | Not Started |
+| [P1-WP-01](../work_packages/p1_wp_01_plan_cut_and_final_page_addresses_detailed.md) | Plan and cut: read Sengi P3 (Website), P5 (Analytics), P10 (SEO), P3-WP-03, `sengi-site` and `ops/site`; set the final address of every page; write the detailed work packages P1-WP-06 to P1-WP-11 with acceptance criteria and evidence paths | Completed 2026-12-06 |
 | [P1-WP-02](../work_packages/p1_wp_02_pal_website_skills_from_sengi_skills_detailed.md) | PAL website skills: copy the Sengi website skills into `consulting-pal-website-*` skills with every Sengi name, domain, path and account swapped for PAL. Deploy (written go, no approval window) and live verification first; search visibility and blog after them; testimonials and directories skipped by Viktor (final list in the WP) | Completed 2026-12-06 |
 | [P1-WP-03](../work_packages/p1_wp_03_stop_the_old_auto_deploy_detailed.md) | Stop the old auto-deploy: disable `.github/workflows/deploy.yml` so pushes to `main` no longer publish; the last GitHub Pages build stays live until the cutover; drop the old PostHog key and project `104927` from the workflow | Completed 2026-12-06 |
 | [P1-WP-04](../work_packages/p1_wp_04_google_calendar_booking_pages_detailed.md) | Google Calendar booking pages in the practical-ai-leadership workspace: 8 "PAL – Discovery call – <challenge area>", a general discovery page, "PAL – Next steps", "PAL – Working together"; the button-to-page map for P1-WP-06 | Not Started |
 | [P1-WP-05](../work_packages/p1_wp_05_hero_video_files_and_page_map_detailed.md) | Hero video files and page map: MP4 and poster for the 8 challenge films and the home film (from the video session, skill `consulting-pal-website-hero-videos-creation`), size budget, storage place in the repo, and the map of which film plays on each of the 12 video pages; the film count grows if the in-house pages get their own cuts | In Progress |
-| P1-WP-06 | Site stack and page build: `sengi-site` stack (Next.js static export, Playwright, Justfile); all 16 approved pages as components at their final addresses; hero videos in their slots; booking links; ask-your-AI prompts with real page addresses; Resources link hidden; AGENTS.md rewritten for the new site | Not Started |
-| P1-WP-07 | Analytics and consent: new PostHog EU project "PAL website", Sengi event set (page views, button and booking clicks, ask-your-AI clicks, video plays), internal-traffic marking, consent behaviour as on sengi.ai | Not Started |
-| P1-WP-08 | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Not Started |
-| P1-WP-09 | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
-| P1-WP-10 | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); GitHub Pages switched off after the cutover | Not Started |
-| P1-WP-11 | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | Not Started |
+| [P1-WP-06](../work_packages/p1_wp_06_site_stack_and_page_build_detailed.md) | Site stack and page build: `sengi-site` stack (Next.js static export, Playwright, Justfile); all 16 approved pages as components at their final addresses; hero videos in their slots; booking links; ask-your-AI prompts with real page addresses; Resources link hidden; AGENTS.md rewritten for the new site | Not Started |
+| [P1-WP-07](../work_packages/p1_wp_07_analytics_and_consent_detailed.md) | Analytics and consent: new PostHog EU projects "PAL website" and "PAL website Stage", Sengi event set (page views, button and booking clicks, ask-your-AI clicks, video plays), internal-traffic marking, consent behaviour as on sengi.ai, choice kept in the browser | Not Started |
+| [P1-WP-08](../work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md) | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Not Started |
+| [P1-WP-09](../work_packages/p1_wp_09_seo_basics_detailed.md) | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
+| [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Not Started |
+| [P1-WP-11](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | Not Started |
 | P1-WP-12 | German pages (release 2); replaces the `/de/` redirects with the German pages | Deferred |
 | P1-WP-13 | Resources section with lead magnets | Deferred |
 | P1-WP-14 | Post-launch SEO and AI discovery, following Sengi Phase 10 (search engines, directories, answer pages, monthly check) | Deferred |
@@ -148,6 +147,13 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 - 2026-12-06 (phase review): the domain's nameservers are at the registrar and Google mail runs on the domain, so the
   Cloudflare move needs a founder step and a copy of every mail record first.
 
+- 2026-12-06 (P1-WP-01): page addresses set by the PAL session coordinator under Viktor's delegation ("Use the best SEO
+  practices."); list in [`2026-12-07_page-addresses.md`](../concept/2026-12-07_page-addresses.md). The build replaces 8
+  draft addresses in the ask-your-AI prompts.
+- 2026-12-06 (P1-WP-01): consent choice stays in the visitor's browser (PAL session coordinator decision; release 1 has
+  no forms, so no relay Worker). Deferred: stored consent record = add with the first form (P1-WP-13).
+- 2026-12-06 (P1-WP-01): the zone must be on Cloudflare before Stage (Access, Stage host, analytics proxy), so the
+  nameserver move is the first step of P1-WP-10; the GitHub Pages records stay until the cutover in P1-WP-11.
 ---
 
 ## Files Reference
@@ -161,3 +167,11 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | P1-WP-03 | [`docs/work_packages/p1_wp_03_stop_the_old_auto_deploy_detailed.md`](../work_packages/p1_wp_03_stop_the_old_auto_deploy_detailed.md) |
 | P1-WP-04 | [`docs/work_packages/p1_wp_04_google_calendar_booking_pages_detailed.md`](../work_packages/p1_wp_04_google_calendar_booking_pages_detailed.md) |
 | P1-WP-05 | [`docs/work_packages/p1_wp_05_hero_video_files_and_page_map_detailed.md`](../work_packages/p1_wp_05_hero_video_files_and_page_map_detailed.md) |
+| P1-WP-06 | [`docs/work_packages/p1_wp_06_site_stack_and_page_build_detailed.md`](../work_packages/p1_wp_06_site_stack_and_page_build_detailed.md) |
+| P1-WP-07 | [`docs/work_packages/p1_wp_07_analytics_and_consent_detailed.md`](../work_packages/p1_wp_07_analytics_and_consent_detailed.md) |
+| P1-WP-08 | [`docs/work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md`](../work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md) |
+| P1-WP-09 | [`docs/work_packages/p1_wp_09_seo_basics_detailed.md`](../work_packages/p1_wp_09_seo_basics_detailed.md) |
+| P1-WP-10 | [`docs/work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md`](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) |
+| P1-WP-11 | [`docs/work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md`](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) |
+| Page addresses | [`docs/concept/2026-12-07_page-addresses.md`](../concept/2026-12-07_page-addresses.md) |
+| Sengi reuse map | [`docs/concept/2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reuse-map.md) |

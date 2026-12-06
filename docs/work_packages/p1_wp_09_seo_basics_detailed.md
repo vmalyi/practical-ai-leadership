@@ -1,0 +1,107 @@
+# P1-WP-09: SEO Basics — Detailed Plan
+
+## Parent
+
+[Phase 1 Overview](../project_phases/P1_phase_overview.md)
+
+## Children
+
+None currently.
+
+---
+
+## Overview
+
+The SEO pass ([`2026-12-06_seo-pass.md`](../concept/2026-12-06_seo-pass.md)) set titles, descriptions and one primary
+term per page, and Viktor approved it. sengi.ai launched without a favicon, with a wrong canonical on some pages and
+without structured data on others, and fixed this later (Sengi P10-WP-04). PAL ships these in release 1. The designed
+pages carry no structured data yet; FAQ markup is new (Sengi has none).
+
+**Objective:** Every page has its approved title and description, a canonical URL, a social card and an entry in the
+sitemap; home and the 11 challenge pages carry FAQ structured data; every page except home carries breadcrumb
+structured data; both match the visible text.
+
+**Out of Scope:** Search Console, Bing, IndexNow submission (P1-WP-11 and P1-WP-14); German alternates (P1-WP-12);
+content changes.
+
+Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reuse-map.md), section P1-WP-09.
+
+---
+
+## Methods
+
+| Sub-problem | Established method | Source | Why it fits |
+|-------------|--------------------|--------|-------------|
+| Canonical and sitemap | One canonical URL per page; XML sitemap | Google Search Central, "Canonicalization", "Build a sitemap"; sitemaps.org | Standard |
+| Structured data | schema.org `FAQPage`, `BreadcrumbList`, `VideoObject`, `WebSite`, `Person` in JSON-LD | Google Search Central, structured data guidelines | Must match visible text |
+| Generation | Single source of truth: JSON-LD built from the same data that renders the FAQ and breadcrumb | DRY principle (Hunt and Thomas, "The Pragmatic Programmer") | Text and markup cannot drift |
+| Crawler rules | robots.txt with Content Signals, llms.txt | RFC 9309; sengi.ai `app/robots.ts` | Same rules as sengi.ai |
+
+---
+
+## Acceptance Criteria
+
+- [ ] Title and meta description of each page equal the approved values in the SEO pass; a test checks length limits
+      and equality.
+- [ ] Each page has one canonical URL equal to its address in the address list, and Open Graph and Twitter tags with
+      its own title, description and card image.
+- [ ] `sitemap.xml` lists exactly the 16 addresses; `robots.txt` names the sitemap and copies the sengi.ai bot rules;
+      `llms.txt` describes PAL and lists the pages.
+- [ ] Home and the 11 challenge pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
+      carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; challenge pages carry `VideoObject` for their
+      film; a test compares markup and visible text.
+- [ ] The Rich Results Test (or schema.org validator) shows no errors for home and 2 challenge pages on Stage; the
+      result is saved in the execution record.
+- [ ] Stage answers with `noindex` (header); production does not.
+- [ ] A PAL favicon and a social card image exist; built pages declare the icon.
+- [ ] A new IndexNow key file exists (never the Sengi key).
+- [ ] The PAL skill placeholder `<seo-files>` is filled and the skill version is bumped.
+
+---
+
+## Deliverables
+
+| # | Deliverable | Description | Status |
+|---|-------------|-------------|--------|
+| 1 | Page metadata | Titles, descriptions, canonical, social tags | Pending |
+| 2 | SEO files | Sitemap, robots.txt, llms.txt, IndexNow key | Pending |
+| 3 | Structured data | FAQ, breadcrumb, video, site and person markup with tests | Pending |
+| 4 | Icon and card | Favicon and social card | Pending |
+| 5 | Skill facts | `<seo-files>` filled | Pending |
+
+---
+
+## Steps
+
+### Step 09.1: Metadata and files
+Port `lib/seo.ts`, sitemap, robots and llms.txt; set the 16 titles and descriptions.
+
+### Step 09.2: Structured data
+Build JSON-LD from the FAQ and breadcrumb data of each page; add the tests.
+
+**Validation:** `just check` green; Rich Results Test clean on Stage.
+
+---
+
+## Dependencies
+
+- P1-WP-01 address list (done); P1-WP-06 pages; P1-WP-05 video files for `VideoObject`.
+
+---
+
+## Agent Feedback Loops
+
+**Verification:** the markup test compares JSON-LD and visible text on all 16 pages.
+
+**Commit:** metadata and files; structured data; push only in a granted lane.
+
+**Completion gate:**
+- [ ] Every acceptance criterion above is checked
+- [ ] Rich Results output saved in the execution record
+- [ ] All artifacts are committed; any authorized push is complete
+
+---
+
+## Estimated Complexity
+- Step 09.1: Low
+- Step 09.2: Medium

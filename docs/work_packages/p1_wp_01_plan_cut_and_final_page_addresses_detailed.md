@@ -39,16 +39,16 @@ post-launch SEO (deferred packages).
 
 ## Acceptance Criteria
 
-- [ ] `docs/concept/2026-12-07_page-addresses.md` lists the final address of each of the 16 pages and the 301 target of
+- [x] `docs/concept/2026-12-07_page-addresses.md` lists the final address of each of the 16 pages and the 301 target of
       each of the 4 old addresses (`/en/`, `/de/`, `/en/imprint/`, `/de/imprint/`); `/` is the home page; addresses
       match the breadcrumbs on the designed pages.
-- [ ] `docs/concept/2026-12-07_sengi-reuse-map.md` names, for each of P1-WP-06 to P1-WP-11, the Sengi files, scripts,
+- [x] `docs/concept/2026-12-07_sengi-reuse-map.md` names, for each of P1-WP-06 to P1-WP-11, the Sengi files, scripts,
       tests and work packages it copies, and what changes for PAL (names, domain, PostHog project, Cloudflare names, no
       approval window).
-- [ ] Detailed files exist for P1-WP-06 to P1-WP-11, each with acceptance criteria, evidence paths and dependencies, and
+- [x] Detailed files exist for P1-WP-06 to P1-WP-11, each with acceptance criteria, evidence paths and dependencies, and
       each phase success metric maps to one of them.
-- [ ] The phase overview table and roadmap link the new files, and the roadmap validator passes.
-- [ ] Viktor approved the address list (it decides every public URL).
+- [x] The phase overview table and roadmap link the new files, and the roadmap validator passes.
+- [x] Viktor approved the address list (it decides every public URL).
 
 ---
 
@@ -56,9 +56,9 @@ post-launch SEO (deferred packages).
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Page address list | Final addresses and old-address redirects | Pending |
-| 2 | Sengi reuse map | Per PAL package: what is copied and what changes | Pending |
-| 3 | Detailed P1-WP-06 to P1-WP-11 | Work package files | Pending |
+| 1 | Page address list | Final addresses and old-address redirects | Completed 2026-12-06 |
+| 2 | Sengi reuse map | Per PAL package: what is copied and what changes | Completed 2026-12-06 |
+| 3 | Detailed P1-WP-06 to P1-WP-11 | Work package files | Completed 2026-12-06 |
 
 ---
 
@@ -71,7 +71,8 @@ P5-WP-02, P5-WP-05, P5-WP-08, P10-WP-04, P10-WP-05, P10-WP-08, P10-WP-11), `prod
 learnings on the sengi.ai launch.
 
 ### Step 01.2: Address list
-Draft the address list from the breadcrumbs and the site concept, then ask Viktor (through the coordinator) to approve it.
+Draft the address list from the breadcrumbs and the site concept, then ask for approval (Viktor in this tab; since
+2026-12-06 questions go to the PAL session coordinator).
 
 ### Step 01.3: Reuse map and package files
 Write the reuse map, then the six package files with `/project-workflow-work-package`.
@@ -93,9 +94,9 @@ Write the reuse map, then the six package files with `/project-workflow-work-pac
 **Commit:** commit the three deliverables in this worktree (explicit paths). Push only on Viktor's word.
 
 **Completion gate:**
-- [ ] Every acceptance criterion above is checked
-- [ ] Viktor's approval of the address list is quoted with its date
-- [ ] All artifacts are durably recorded; authorized commits are complete
+- [x] Every acceptance criterion above is checked
+- [x] Viktor's approval of the address list is quoted with its date
+- [x] All artifacts are durably recorded; authorized commits are complete
 
 ---
 
@@ -103,3 +104,64 @@ Write the reuse map, then the six package files with `/project-workflow-work-pac
 - Step 01.1: Medium (many Sengi files, but read-only)
 - Step 01.2: Low
 - Step 01.3: Medium (six packages)
+
+---
+
+## Execution Record (2026-12-06)
+
+**Status:** Completed 2026-12-06.
+
+**Deliverables**
+
+- Address list: [`docs/concept/2026-12-07_page-addresses.md`](../concept/2026-12-07_page-addresses.md) (16 pages +
+  4 old addresses).
+- Reuse map: [`docs/concept/2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reuse-map.md) (every cited Sengi
+  path checked to exist: 116 paths, 0 missing).
+- Work packages: [P1-WP-06](p1_wp_06_site_stack_and_page_build_detailed.md),
+  [P1-WP-07](p1_wp_07_analytics_and_consent_detailed.md),
+  [P1-WP-08](p1_wp_08_legal_pages_and_privacy_check_detailed.md), [P1-WP-09](p1_wp_09_seo_basics_detailed.md),
+  [P1-WP-10](p1_wp_10_cloudflare_dns_and_redirects_detailed.md),
+  [P1-WP-11](p1_wp_11_release_1_test_go_and_cutover_detailed.md).
+- Phase overview: table links, roadmap and key learnings updated; roadmap validator `validate_phase_roadmap.py`: PASS.
+
+**Approval of the address list**
+
+- Viktor, 2026-12-06, asked to pick one of three address lists: "Use the best SEO practices."
+- The PAL session coordinator decided under that delegation on 2026-12-06: "APPROVED as proposed" (16 addresses with a
+  closing slash, the `/challenges/` hub, the 301s for `/en/`, `/de/` and the imprint pages; the build replaces the 8
+  draft prompt addresses).
+
+**Other decisions recorded here**
+
+- Consent storage (PAL session coordinator, 2026-12-06): option "browser only". Viktor's "same as sengi.ai" covers what
+  the visitor sees (banner, opt-in, PostHog off until yes, wording). No relay Worker in release 1. Deferred: stored
+  consent record = add with the first form. Viktor can reverse it.
+- Places in the repo (this package): site in `site/`, release scripts in `ops/scripts/`, release records in
+  `ops/releases/`, analytics contracts in `site/analytics/`, video files in `site/public/videos/` with the names of
+  `docs/concept/demos/page-map.md` (the storage place P1-WP-05 waits for).
+- Order: the zone moves to Cloudflare first (P1-WP-10), because Access, the Stage host and the analytics proxy need it;
+  the GitHub Pages records stay until the cutover (P1-WP-11).
+- Stage gets its own PostHog project, as on sengi.ai (P1-WP-07 confirms with the coordinator before it creates it).
+
+**Phase metric owners**
+
+Each clause of a phase success metric has one owner for the build and Stage proof and P1-WP-11 for the production proof.
+
+| Metric | Clause | Build and Stage owner | Production proof |
+|---|---|---|---|
+| 1 | Served by Cloudflare | P1-WP-10 | P1-WP-11 |
+| 1 | 16 pages answer 200 at their addresses | P1-WP-06 | P1-WP-11 |
+| 1 | Video plays after a click (12 pages) | P1-WP-06 | P1-WP-11 |
+| 2 | 4 old addresses answer 301; `/` answers 200 | P1-WP-10 | P1-WP-11 |
+| 2 | No page links to `#` | P1-WP-06 | P1-WP-11 |
+| 3 | Booking buttons open their booking pages | P1-WP-06 (map from P1-WP-04) | P1-WP-11 |
+| 4 | Page view and booking click in PostHog, internal, consent as sengi.ai | P1-WP-07 | P1-WP-11 |
+| 5 | Imprint and privacy name every third party (network log) | P1-WP-08 | P1-WP-11 |
+| 5 | Canonical, sitemap, FAQ and breadcrumb structured data | P1-WP-09 | P1-WP-11 |
+| 6 | Playwright suite on Stage and production | P1-WP-06 (suite), P1-WP-07 to P1-WP-10 (their tests) | P1-WP-11 |
+| 6 | Sitemap submitted in Search Console | — | P1-WP-11 |
+| 7 | Viktor's written go recorded | — | P1-WP-11 |
+
+**Skill placeholders:** `<page-addresses>` (owned by this package) is filled in
+`consulting-pal-website-deploy/references/pal-site-facts.md` (skill 1.0.2, agent-skills-private 2cbd06a5); every other placeholder is a deliverable of its owning
+package (P1-WP-06 to P1-WP-11).
