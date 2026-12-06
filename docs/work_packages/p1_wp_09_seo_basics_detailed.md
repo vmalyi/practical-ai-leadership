@@ -54,7 +54,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
       carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; a test compares markup and visible text.
       VideoObject deferred, films are HTML animations (P1-WP-05, c19393b; PAL coordinator, 2026-12-06).
-- [ ] (open, see execution record) The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors
+- [x] (moved to P1-WP-11 by URL, PAL coordinator 2026-12-06; Schema Markup Validator result in the execution record) The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors
       for home and 2 challenge pages; the result is saved in the execution record. P1-WP-11 repeats it by URL on
       production.
 - [ ] Stage answers with `noindex` (header); production does not. Script done and tested; the live check runs at the
@@ -84,6 +84,10 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 - Social cards: one card per page (16), rendered by `site/scripts/render-og-image.mjs`.
 - Breadcrumb structured data on all 15 pages except home.
 - VideoObject deferred, films are HTML animations: release 1 has no video file to mark up.
+- Organization, not ProfessionalService: Google reads ProfessionalService as LocalBusiness, which requires an address;
+  PAL has no walk-in office and a home address must not go into structured data. The service is a `makesOffer`
+  Service with `serviceType` and `audience`.
+- The Rich Results Test runs by URL on production in P1-WP-11 as the gate (code mode needs a Google sign-in).
 
 ## Execution record (2026-12-06)
 
@@ -91,20 +95,32 @@ Commits on origin/main: 8c064e9 (metadata helper, sitemap, robots, llms.txt, ico
 `noindex` script), f5f2c99 (JSON-LD builders), dba621c (no VideoObject), 181cca7 (pages wired, built-page tests on),
 and the commit that adds this record (schema fix). Skill: agent-skills-private c1f5680f.
 
-Checks in `site/`: `npm test` 47 pass, 0 fail, 1 skip (the skip is the P1-WP-08 privacy-claims file, not this package);
-`node --test ../ops/scripts/*.test.mjs` 12 pass; lint, typecheck, prettier and build pass.
+Checks in `site/` after the last rebase: `just check` exit 0 (format, lint, types, build, `npm test` 104 pass / 0 fail /
+1 skip for the P1-WP-08 privacy-claims file, `seo-copy`, audit, verify, route check, 16 pages checked, Lighthouse
+median SEO 100, accessibility 100, performance 97).
 
 Structured-data validation (built HTML pasted, 2026-12-06 ~17:45Z):
 
 | Tool | Page | Result |
 |---|---|---|
-| Schema Markup Validator (validator.schema.org), code mode | home | WebSite, FAQPage detected; 0 errors; 2 warnings (`serviceType` and `audience` are not properties of ProfessionalService). Fixed afterwards: both now sit on a `Service` in `makesOffer` |
+| Schema Markup Validator (validator.schema.org), code mode | home | WebSite, FAQPage detected; 0 errors; 2 warnings (`serviceType` and `audience` are not properties of ProfessionalService). Fixed afterwards: both now sit on a `Service` in `makesOffer`, and the type is `Organization` |
 | Schema Markup Validator, code mode | candidate-outreach | BreadcrumbList, FAQPage; 0 errors, 0 warnings ([screenshot](evidence/p1_wp_09/2026-12-06_schema-validator_candidate-outreach.png)) |
 | Rich Results Test, code mode | all | Not run: the code mode answered "Something went wrong. Log in and try again" for a signed-out browser, and the only signed-in browser holds a private Google account. A re-run of the validator after the fix met a reCAPTCHA |
 
 Home screenshot before the fix: [evidence](evidence/p1_wp_09/2026-12-06_schema-validator_home.png). Open: the Rich
 Results Test runs by URL on production in P1-WP-11 (already planned there), which also covers the home markup after
 the fix.
+
+For the release package (P1-WP-11):
+
+- Search Console: the apex already has a `google-site-verification` TXT record (P1-WP-10 DNS inventory, copied to the
+  Cloudflare zone). Add a Domain property `practical-ai-leadership.com` with the account that owns that token (check
+  first; if it is not viktor@practical-ai-leadership.com, add a new TXT in the Cloudflare zone). Submit
+  `https://practical-ai-leadership.com/sitemap.xml`.
+- IndexNow: `just indexnow` in `site/` after the production read-back (key file
+  `/e7979171cbd747e0ccc3f616f9c081a4.txt`).
+- Rich Results Test by URL on production for home and 2 challenge pages; save the result in the release record.
+- Stage: `curl -sI <stage-host>/ | grep -i x-robots-tag` shows `noindex, nofollow`; production shows none.
 
 ## Steps
 

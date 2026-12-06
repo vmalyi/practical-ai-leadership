@@ -146,7 +146,7 @@ export function homeGraph(data: SiteData): JsonLd[] {
     },
     {
       "@context": CONTEXT,
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "@id": idOrganization(origin),
       name: SITE_NAME,
       url: `${origin}/`,
@@ -173,7 +173,7 @@ export function aboutGraph(data: SiteData): JsonLd[] {
     },
     {
       "@context": CONTEXT,
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "@id": idOrganization(origin),
       name: SITE_NAME,
       url: `${origin}/`,
