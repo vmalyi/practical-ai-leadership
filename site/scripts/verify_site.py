@@ -18,6 +18,8 @@ ALLOWED_EXTERNAL_HOSTS = [
     "calendar.google.com",
     "calendar.app.google",
     "sengi.ai",
+    # The site's own origin (canonical and social-card URLs from P1-WP-09).
+    "practical-ai-leadership.com",
     # Source links in the approved copy (home "why" section, privacy page supervisory authority).
     "www.manpowergroup.com",
     "recruitwithatlas.com",
