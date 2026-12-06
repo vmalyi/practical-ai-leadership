@@ -1,3 +1,7 @@
+Parent context: [README.md](README.md) · Project docs: [docs/README.md](docs/README.md) · Phases: [docs/project_phases/](docs/project_phases/)
+
+> **2026-12-06:** this repo is being rebuilt as the new PAL website (Phase 1: Website). The guide below describes the OLD single-offer site (Next.js on GitHub Pages). It is replaced in P1-WP-03 (stack from sengi-site, Cloudflare). Until then, follow the phase overview for the new work.
+
 # Next.js Project Agent Guidelines
 
 ## Project Overview

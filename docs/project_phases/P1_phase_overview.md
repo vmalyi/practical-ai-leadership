@@ -1,0 +1,161 @@
+# Phase 1: Website
+
+## Problem
+The new practical-ai-leadership.com is designed and approved, but it exists only as a review artifact. The 16 designed
+pages sit as static HTML and CSS in [`docs/concept/design/`](../concept/design/): home (`index.html`), the challenges
+list, about, imprint, privacy and 11 challenge pages. The silent hero films (8 challenge films and 1 home film) are being
+finished in [`docs/concept/demos/`](../concept/demos/) as HTML animations, still without MP4 files. The live domain
+still serves the old "Built-In AI for SMEs" Next.js site (English and German) from GitHub Pages, and the workflow
+[`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) publishes every push to `main` to that domain.
+There is no analytics project for the new site, no booking target for its buttons, no Stage environment and no release
+process. Only two PAL website skills exist (page writing and page rules; hero videos); deploy and verification skills are missing.
+Sengi solved all of these for sengi.ai (Sengi Phase 3 Website, Phase 5 Analytics, Phase 10 SEO, `product/sengi-site/`,
+`ops/site/` and the `sengi-ai-*` website skills). This phase reuses that proven setup and takes the new site live.
+
+## Success Metric
+Release 1 (English) passes when all of these hold on production, each with committed evidence in P1-WP-11:
+1. practical-ai-leadership.com is served by Cloudflare, not by GitHub Pages. All 16 pages from the final address list
+   (P1-WP-01) answer HTTP 200. On the home page and the 11 challenge pages, the hero video starts after a click on its
+   play control and its `currentTime` advances in a real browser.
+2. The 4 old addresses (`/en/`, `/de/`, `/en/imprint/`, `/de/imprint/`) answer with a 301 to the target in the
+   redirect map (P1-WP-10); `/` answers 200 with the new home page. No page links to `#`.
+3. Every booking button opens its Google Calendar booking page: each challenge page the "PAL – Discovery call – <area>"
+   page for its area (8 areas, 11 pages), the home page and the challenges list a general discovery page (map in P1-WP-04).
+4. The new PostHog EU project records a production page view and a booking-button click from a real browser, marked
+   as internal test traffic, with the same consent behaviour as sengi.ai.
+5. The imprint and the privacy page name every third party the site loads (checked against the network log of each
+   page), and every page has its canonical URL and a sitemap entry; the home page and the 11 challenge pages carry FAQ
+   structured data and every page except home carries breadcrumb structured data, each matching the visible text.
+6. The Playwright suite passes on Stage and on production. It covers at least: every page answers 200, no `#` links,
+   booking links, video play, the old-address redirects, the consent banner and the analytics events. The sitemap is
+   submitted in Google Search Console.
+7. Viktor's written go for the production release is recorded in P1-WP-11.
+
+## Parent
+Founder request, 2026-12-06: after the design review, the FAQ pass and the hero videos, Viktor asked to build the
+website end to end "exactly the same as in Sengi, just for a different project". Decisions taken in that session:
+- The phase lives in this repo (vmalyi/practical-ai-leadership), next to the code.
+- Copy the `sengi-site` stack: Next.js static export, Playwright tests, Justfile, Cloudflare deploy scripts.
+- Stage behind Cloudflare Access, then production. A production deploy needs Viktor's written go, no key touch: the
+  PAL copies drop Sengi's approval window (`SENGI_APPROVAL_WINDOW` in `ops/site/scripts/deploy_environment.sh`).
+- A new, clean PostHog project in the EU cloud. Consent and privacy wording as on sengi.ai.
+- Old addresses get a 301 to the closest new page.
+- Buttons go to Google Calendar booking pages in the practical-ai-leadership workspace, prefixed "PAL".
+- P1-WP-01 plans and cuts the work from Sengi's work packages; the Sengi website skills are copied as PAL skills first.
+- German pages, the Resources section, post-launch SEO and a blog are later work packages in this phase.
+- Larger work packages run in separate sessions started through the session coordinator.
+
+Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
+[`docs/concept/2026-12-04_page-rules.md`](../concept/2026-12-04_page-rules.md), site concept
+[`docs/concept/2026-12-02_site-concept.md`](../concept/2026-12-02_site-concept.md), SEO pass
+[`docs/concept/2026-12-06_seo-pass.md`](../concept/2026-12-06_seo-pass.md), video brief
+[`docs/concept/demos/BRIEF.md`](../concept/demos/BRIEF.md), the skills `consulting-pal-website-development` and
+`consulting-pal-website-hero-videos-creation`, and the Sengi sources in
+`singularity/projects/ai-consultancy/ai-consulting-projects/sengi/`: `docs/project_phases/` P3, P5 and P10,
+`docs/work_packages/p3_wp_03_*`, `product/sengi-site/` and `ops/site/`.
+
+---
+
+## Current Status
+**Status:** In Progress
+**Defined:** 2026-12-06
+**Started:** 2026-12-06
+**Last Updated:** 2026-12-06
+
+---
+
+## Phase Roadmap
+
+```text
+[HISTORY]
+  +-- None.
+  |
+  v
+[CURRENT STATE]
+  +-- Phase 1 is defined; the 16 designed pages are approved.
+  +-- [P1-WP-05: Hero video files and page map - In Progress]
+        Details: The video session finishes the 9 films; MP4, poster and page map remain.
+  |
+  v
+[IMMEDIATE NEXT]
+  +-- [P1-WP-01: Plan, cut and final page addresses - Not Started] <- IMMEDIATE NEXT STEP
+        Details: Reads Sengi P3, P5, P10, sengi-site and ops/site; details WP-06 to WP-11.
+  +-- [P1-WP-02: PAL website skills from the Sengi skills - Not Started] <- IMMEDIATE NEXT STEP
+        Details: Founder decision: skills before the build; deploy and live verification skills lead.
+  +-- [P1-WP-03: Stop the old auto-deploy - Not Started] <- IMMEDIATE NEXT STEP
+        Details: Must land before any new site code reaches main.
+  +-- [P1-WP-04: Google Calendar booking pages - Not Started] <- IMMEDIATE NEXT STEP
+        Details: Needs only the challenge list, which is final.
+  |
+  v
+[LATER]
+  +-- [P1-WP-06: Site stack and page build - Not Started]
+        Depends on: P1-WP-01 addresses, P1-WP-03, P1-WP-04 links and P1-WP-05 video files.
+  +-- [P1-WP-07: Analytics and consent - Not Started]
+        Depends on: P1-WP-06 build.
+  +-- [P1-WP-08: Legal pages and privacy check - Not Started]
+        Depends on: P1-WP-06 build and P1-WP-07 analytics setup.
+  +-- [P1-WP-09: SEO basics - Not Started]
+        Depends on: P1-WP-01 addresses and P1-WP-06 build.
+  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Not Started]
+        Depends on: P1-WP-01 addresses and P1-WP-06 build output.
+  +-- [P1-WP-11: Release 1 test, go and cutover - Not Started]
+        Depends on: P1-WP-02 deploy and verification skills, P1-WP-04 to P1-WP-10.
+
+[DEFERRED]
+  +-- [P1-WP-12: German pages - Deferred]
+        Starts when: release 1 is live.
+  +-- [P1-WP-13: Resources section - Deferred]
+        Starts when: release 1 is live.
+  +-- [P1-WP-14: Post-launch SEO and AI discovery - Deferred]
+        Starts when: release 1 is live and indexed.
+  +-- [P1-WP-15: Blog - Deferred]
+        Starts when: release 1 is live.
+```
+
+---
+
+## Planned Work Packages
+
+| ID | Description | Status |
+|----|-------------|--------|
+| P1-WP-01 | Plan and cut: read Sengi P3 (Website), P5 (Analytics), P10 (SEO), P3-WP-03, `sengi-site` and `ops/site`; set the final address of every page; write the detailed work packages P1-WP-06 to P1-WP-11 with acceptance criteria and evidence paths | Not Started |
+| P1-WP-02 | PAL website skills: copy the Sengi website skills into `consulting-pal-website-*` skills with every Sengi name, domain, path and account swapped for PAL. Deploy (written go, no approval window) and live verification first; search visibility, blog, testimonials and directories after them (final list in the WP) | Not Started |
+| P1-WP-03 | Stop the old auto-deploy: disable `.github/workflows/deploy.yml` so pushes to `main` no longer publish; the last GitHub Pages build stays live until the cutover; drop the old PostHog key and project `104927` from the workflow | Not Started |
+| P1-WP-04 | Google Calendar booking pages in the practical-ai-leadership workspace: 8 "PAL – Discovery call – <challenge area>", a general discovery page, "PAL – Next steps", "PAL – Working together"; the button-to-page map for P1-WP-06 | Not Started |
+| P1-WP-05 | Hero video files and page map: MP4 and poster for the 8 challenge films and the home film (from the video session, skill `consulting-pal-website-hero-videos-creation`), size budget, storage place in the repo, and the map of which film plays on each of the 12 video pages; the film count grows if the in-house pages get their own cuts | In Progress |
+| P1-WP-06 | Site stack and page build: `sengi-site` stack (Next.js static export, Playwright, Justfile); all 16 approved pages as components at their final addresses; hero videos in their slots; booking links; ask-your-AI prompts with real page addresses; Resources link hidden; AGENTS.md rewritten for the new site | Not Started |
+| P1-WP-07 | Analytics and consent: new PostHog EU project "PAL website", Sengi event set (page views, button and booking clicks, ask-your-AI clicks, video plays), internal-traffic marking, consent behaviour as on sengi.ai | Not Started |
+| P1-WP-08 | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Not Started |
+| P1-WP-09 | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
+| P1-WP-10 | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); GitHub Pages switched off after the cutover | Not Started |
+| P1-WP-11 | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | Not Started |
+| P1-WP-12 | German pages (release 2); replaces the `/de/` redirects with the German pages | Deferred |
+| P1-WP-13 | Resources section with lead magnets | Deferred |
+| P1-WP-14 | Post-launch SEO and AI discovery, following Sengi Phase 10 (search engines, directories, answer pages, monthly check) | Deferred |
+| P1-WP-15 | Blog, following the sengi.ai blog | Deferred |
+
+---
+
+## Consultations
+
+| ID | Topic | Status | Key Insight |
+|----|-------|--------|-------------|
+| None | No consultations yet | N/A | N/A |
+
+---
+
+## Key Learnings
+- 2026-12-06 (phase review): `deploy.yml` publishes every push to `main` to the live domain, so the old auto-deploy
+  must stop (P1-WP-03) before new site code is pushed.
+- 2026-12-06 (phase review): the domain's nameservers are at the registrar and Google mail runs on the domain, so the
+  Cloudflare move needs a founder step and a copy of every mail record first.
+
+---
+
+## Files Reference
+| Component | File |
+|-----------|------|
+| Phase overview | [`docs/project_phases/P1_phase_overview.md`](../project_phases/P1_phase_overview.md) |
+| Approved designed pages | [`docs/concept/design/`](../concept/design/) |
+| Hero video brief | [`docs/concept/demos/BRIEF.md`](../concept/demos/BRIEF.md) |
