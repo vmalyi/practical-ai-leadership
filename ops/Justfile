@@ -6,7 +6,7 @@ test:
     node --test tests/*.test.mjs
 
 lint:
-    sh -n scripts/deploy_environment.sh scripts/build_environment.sh cf-cli/cf.sh cf-cli/cf_env.sh
-    shellcheck -s sh -e SC1091 scripts/deploy_environment.sh scripts/build_environment.sh cf-cli/cf.sh cf-cli/cf_env.sh
+    sh -n scripts/deploy_environment.sh scripts/build_environment.sh scripts/stage_access.sh cf-cli/cf.sh cf-cli/cf_env.sh
+    shellcheck -s sh -e SC1091 scripts/deploy_environment.sh scripts/build_environment.sh scripts/stage_access.sh cf-cli/cf.sh cf-cli/cf_env.sh
 
 check: lint test

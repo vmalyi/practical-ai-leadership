@@ -13,6 +13,9 @@ Step 10.3). Nothing here pushes, and nothing calls Cloudflare unless a token fil
 | `scripts/validate-deploy-inputs.mjs` | Preflight, production gate text, Stage PASS manifest and its SHA-256 |
 | `scripts/release-state.mjs` | Attempt record and append-only attempt ledger |
 | `scripts/record_cloudflare_identity.mjs` | Identity record from a post-deploy snapshot |
+| `scripts/cloudflare-snapshot.mjs`, `cloudflare-api.mjs` | Writes the preflight and post-deploy snapshots from the Cloudflare API (read token, GET only); the shapes come from the builders in `cloudflare-evidence.mjs` |
+| `scripts/stage_access.sh` | `plan`, `read`, `apply`: Cloudflare Access for the Stage host (service token, application, two policies); secrets only in `~/.config/pal-website/stage-access.env` |
+| `STAGE-FIRST-DEPLOY.md` | Copy-paste command sequence for the first Stage deploy |
 | `scripts/stage-pass-manifest.mjs` | Create and validate the Stage PASS manifest |
 | `scripts/cloudflare-evidence.mjs`, `dns-guard.mjs` | Snapshot and DNS and mail transition checks, the DNS guard |
 | `scripts/check-posthog-settings.mjs` | PostHog release-settings freshness guard |
@@ -31,10 +34,11 @@ Step 10.3). Nothing here pushes, and nothing calls Cloudflare unless a token fil
 1. Push the commit to `origin/main`. Make a detached worktree at it: `git worktree add --detach .claude-worktrees/<name> origin/main`.
 2. Fill `ops/resource-identifiers.env` (account ID, zone ID, three token IDs) and commit it first. Put one token per file in
    `~/.config/pal-website/` (`cloudflare-read.env`, `cloudflare-staging.env`, `cloudflare-production.env`).
-3. Record a Cloudflare preflight (schema below) for Stage, at most 120 seconds old when the deploy starts.
+3. Record a Cloudflare preflight (schema below) for Stage, at most 120 seconds old when the deploy starts:
+   `ops/cf-cli/cf_env.sh read node ops/scripts/cloudflare-snapshot.mjs preflight staging <out-dir>` prints its path.
 4. In the worktree: `PAL_BUILD_COMMIT=<full sha> PAL_CLOUDFLARE_PREFLIGHT=<preflight.json> sh ops/scripts/deploy_environment.sh staging`
    (or `just deploy-staging` in `site/`).
-5. Write the post-deploy snapshot, then `node ops/scripts/record_cloudflare_identity.mjs <attempt record> <snapshot> ops/releases/staging-cloudflare-identities.jsonl ops/releases/staging-deployment-attempts.jsonl`.
+5. Write the post-deploy snapshot (`... cloudflare-snapshot.mjs post-deploy staging <out-dir>`), then `node ops/scripts/record_cloudflare_identity.mjs <attempt record> <snapshot> ops/releases/staging-cloudflare-identities.jsonl ops/releases/staging-deployment-attempts.jsonl`.
 6. Run the live checks, list them in `checks.json`, then `node ops/scripts/stage-pass-manifest.mjs create <attempt record> <checks.json> <manifest>`. It prints the manifest SHA-256.
 
 ## Run a production release
@@ -98,7 +102,6 @@ written go and the Stage PASS manifest only (decision of 2026-12-06), and releas
 - [x] DNS guard accepts only the four GitHub Pages records (`tests/dns-guard.test.mjs`).
 - [ ] Release checks cover the Phase 1 success metrics: P1-WP-11 defines the checks. The manifest tool refuses an empty list but does not choose it.
 
-Also open: a writer for the Cloudflare snapshots from `cf.sh read` output and
-a `verify_environment.sh` equivalent (Stage procedure, P1-WP-11); imprint and privacy gate texts (P1-WP-08 adds their gate ids to
+Also open: a `verify_environment.sh` equivalent (Stage procedure, P1-WP-11; the command sequence is in `STAGE-FIRST-DEPLOY.md`); imprint and privacy gate texts (P1-WP-08 adds their gate ids to
 `PRODUCTION_GATES` in `scripts/release-contract.mjs`); `site/tsconfig.json`, `site/eslint.config.mjs` and `site/.prettierignore` should
 exclude `cloudflare-deploy` (then delete `site/cloudflare-deploy/modules.d.ts`).

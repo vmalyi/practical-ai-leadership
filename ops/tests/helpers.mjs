@@ -33,7 +33,7 @@ export const git = (cwd, ...args) =>
 const FAKE_CF = `#!/bin/sh
 d=$(dirname "$0")
 echo "$*" >> "$d/calls.log"
-if [ "$1 $2 $3" = "accounts tokens verify" ]; then
+if [ "$1 $2 $3" = "accounts tokens verify" ] || [ "$1 $2 $3" = "user tokens verify" ]; then
   case "$CLOUDFLARE_API_TOKEN" in
     ${TOKENS.read}) id=${IDS.read} ;;
     ${TOKENS.staging}) id=${IDS.staging} ;;

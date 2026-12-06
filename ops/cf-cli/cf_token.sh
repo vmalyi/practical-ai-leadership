@@ -50,6 +50,15 @@ pal_cf_token_id_key() {
   esac
 }
 
+_pal_cf_id_matches() {
+  # _pal_cf_id_matches ANSWER EXPECTED_ID: the JSON answer is active and has EXPECTED_ID.
+  printf '%s' "$1" | PAL_EXPECTED_ID=$2 node -e '
+    let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
+      try { const a = JSON.parse(s); process.exit(a.id === process.env.PAL_EXPECTED_ID && a.status === "active" ? 0 : 1); }
+      catch { process.exit(1); }
+    });' >/dev/null 2>&1
+}
+
 pal_cf_verify_id() {
   # pal_cf_verify_id TOKEN EXPECTED_ID PURPOSE: Cloudflare must say active and return EXPECTED_ID.
   _pal_cf_bin=$PAL_CF_LOADER_DIR/node_modules/.bin/cf
@@ -57,13 +66,15 @@ pal_cf_verify_id() {
     echo "Refusing $3: the pinned cf CLI is missing, so the token ID cannot be checked" >&2
     return 67
   }
+  # Account-owned tokens verify at the account endpoint, personal (user) tokens at the user endpoint (the PAL tokens
+  # are user tokens). Either answer must be active and carry the expected ID.
   _pal_cf_answer=$(cd "$PAL_CF_LOADER_DIR" && CLOUDFLARE_API_TOKEN=$1 CLOUDFLARE_ACCOUNT_ID=$PAL_CF_ACCOUNT_ID_CHECKED \
     CF_SEND_TELEMETRY=false "$_pal_cf_bin" accounts tokens verify 2>/dev/null) || _pal_cf_answer=
-  if printf '%s' "$_pal_cf_answer" | PAL_EXPECTED_ID=$2 node -e '
-    let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
-      try { const a = JSON.parse(s); process.exit(a.id === process.env.PAL_EXPECTED_ID && a.status === "active" ? 0 : 1); }
-      catch { process.exit(1); }
-    });' >/dev/null 2>&1; then
+  if ! _pal_cf_id_matches "$_pal_cf_answer" "$2"; then
+    _pal_cf_answer=$(cd "$PAL_CF_LOADER_DIR" && CLOUDFLARE_API_TOKEN=$1 CF_SEND_TELEMETRY=false \
+      "$_pal_cf_bin" user tokens verify 2>/dev/null) || _pal_cf_answer=
+  fi
+  if _pal_cf_id_matches "$_pal_cf_answer" "$2"; then
     unset _pal_cf_answer
     return 0
   fi

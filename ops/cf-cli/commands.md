@@ -20,7 +20,7 @@ Account, zone and token IDs come from `ops/resource-identifiers.env`. Empty valu
 
 | Task | Command |
 |---|---|
-| Token check | `cf.sh read accounts tokens verify` (returns `id` and `status`) |
+| Token check | `cf.sh read accounts tokens verify` or, for personal tokens, `cf.sh read user tokens verify` (returns `id` and `status`) |
 | Workers | `cf.sh read workers list`, `cf.sh read workers get pal-site-staging` |
 | Deployments | `cf.sh read workers deployments list --worker pal-site-staging` |
 | DNS records | `cf.sh read dns records list --zone practical-ai-leadership.com` |

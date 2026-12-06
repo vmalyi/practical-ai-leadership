@@ -1,5 +1,6 @@
 // Cloudflare preflight and post-deploy snapshots, and the DNS and mail transition between them.
-// The snapshots are written by the release procedure from `cf.sh read` output; this file only judges them.
+// This file judges the snapshots (validate*) and holds the one set of builders for their shapes (build*), which
+// cloudflare-snapshot.mjs uses to write them from the Cloudflare API. Writer and judge cannot drift apart.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
@@ -193,3 +194,54 @@ export function validateDnsAndMailTransition(preflight, post, options) {
     approved_removed_record_ids: approvedRemovals.map(({ id }) => id),
   };
 }
+
+// ---- Builders: the shapes the validators above accept ----
+
+// One DNS record in the inventory shape (Cloudflare API fields reduced to the six that are judged).
+export const inventoryRecord = (raw) => ({
+  id: raw.id,
+  type: raw.type,
+  name: String(raw.name).toLowerCase(),
+  content: raw.content,
+  proxied: Boolean(raw.proxied),
+  ttl: raw.ttl,
+});
+
+// A stable order (by record ID), so the same zone state gives the same bytes, and mail stays a subsequence of DNS.
+export const sortedInventoryRecords = (rawRecords) =>
+  rawRecords.map(inventoryRecord).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+export const mailInventoryRecords = (records) => records.filter(isProtectedMailRecord);
+
+export const inventoryText = (platform, records) =>
+  `${JSON.stringify({ schema_version: 1, account_id: platform.account_id, zone_id: platform.zone_id, records }, null, 2)}\n`;
+
+export const buildPreflightSnapshot = ({ platform, environment, observedAt, customDomainPresent, dnsBefore, mailBefore }) => ({
+  schema_version: 1,
+  kind: "preflight",
+  environment,
+  account_id: platform.account_id,
+  zone_id: platform.zone_id,
+  observed_at: observedAt,
+  site: { worker: TARGETS[environment].worker, host: TARGETS[environment].host, custom_domain_present: customDomainPresent },
+  dns_before: dnsBefore,
+  mail_before: mailBefore,
+  host_collisions_clear: true,
+});
+
+export const buildPostDeploySnapshot = ({ platform, environment, observedAt, deploymentId, versionId, dnsAfter, mailAfter }) => ({
+  schema_version: 1,
+  kind: "post_deploy",
+  environment,
+  account_id: platform.account_id,
+  zone_id: platform.zone_id,
+  observed_at: observedAt,
+  site: {
+    worker: TARGETS[environment].worker,
+    host: TARGETS[environment].host,
+    deployment_id: deploymentId,
+    version_id: versionId,
+  },
+  dns_after: dnsAfter,
+  mail_after: mailAfter,
+});
