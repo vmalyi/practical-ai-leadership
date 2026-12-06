@@ -83,3 +83,4 @@ slots with silent animated demos that let a recruiter SEE the AI assistant doing
   at bottom left, send arrow at bottom right), the file tile above the user's message, separate app windows with
   title bars. No pop-up or panel moves into a place the real app does not use (for example the sidebar).
 - The cursor moves at one constant speed in real time, like a person's hand. Pauses in the story never slow it down.
+- An element that is meant to look different must look clearly different. The one problem the story shows (for example the must-have that limits the result) is red and bold, an allowed exception to blue only.

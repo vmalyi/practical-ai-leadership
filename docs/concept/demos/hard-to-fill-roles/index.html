@@ -78,6 +78,9 @@ body.rec #view{inset:0}
 .track{left:500px;top:17px;width:300px;height:16px;border-radius:8px;background:var(--grey)}
 .fill{left:0;top:0;height:16px;border-radius:8px;background:var(--pb)}
 .mrow .v{left:822px;top:11px;font-size:22px;color:var(--mut);white-space:nowrap}
+/* the must-have that limits the result most: red, so the viewer sees the problem (Viktor, 6 Dec) */
+.mrow.lim .fill{background:#E5484D}
+.mrow.lim .lb,.mrow.lim .v{color:#D92D3A;font-weight:700}
 .sh{left:28px;font-size:23px;font-weight:700}
 #chg{left:16px;width:1068px;height:58px;border-radius:12px;background:var(--tint)}
 #chg .lb{left:14px;top:13px;font-size:25px;font-weight:600}
@@ -434,6 +437,7 @@ function render(t, T) {
   mrows.forEach((r, i) => {
     const k = eo(seg(t, 12.7 + i * 0.12, 13.1 + i * 0.12));
     st(r, {x: (1 - k) * -40, o: k * (i === 2 ? 1 : 1 - hl2 * 0.55), b: (1 - k) * 6});
+    r.classList.toggle("lim", i === 2 && t > 13.9);
     r.querySelector(".fill").style.width = (SHARE[i] / 100 * 300 * eo(seg(t, 13.0 + i * 0.12, 13.8 + i * 0.12))) + "px";
   });
   const cg = back(seg(t, 14.3, 14.7));
