@@ -95,7 +95,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
         Starts when: release 1 is live.
   +-- [P1-WP-13: Resources section - Deferred]
         Starts when: release 1 is live.
-  +-- [P1-WP-14: Post-launch SEO and AI discovery - Deferred]
+  +-- [P1-WP-14: Post-launch SEO and AI discovery - In Progress (submissions done 2026-12-06; follow-up checks open)]
         Starts when: release 1 is live and indexed.
   +-- [P1-WP-15: Blog - Deferred]
         Starts when: release 1 is live.
@@ -120,7 +120,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | [P1-WP-11](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | In Progress: production live 2026-12-06 21:51:44 UTC (SHA b307f33); analytics round and Search Console open |
 | P1-WP-12 | German pages (release 2); replaces the `/de/` redirects with the German pages | Deferred |
 | P1-WP-13 | Resources section with lead magnets | Deferred |
-| P1-WP-14 | Post-launch SEO and AI discovery, following Sengi Phase 10 (search engines, directories, answer pages, monthly check) | Deferred |
+| [P1-WP-14](../work_packages/p1_wp_14_post_launch_seo_and_ai_discovery_detailed.md) | Post-launch SEO and AI discovery: llms-full.txt, metadata audit, Search Console, Bing, Brave, AI-answer baseline (no directories, Viktor 2026-12-06) | In Progress: done 2026-12-06 except the 5 remaining indexing requests (7 Dec) and the 14- and 30-day checks |
 | P1-WP-15 | Blog, following the sengi.ai blog | Deferred |
 
 ---
