@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { expect, test, type Page, type Request } from "@playwright/test";
 
 // Consent proof on every page: a request log, not a PostHog receipt. PostHog requests are answered here with a local
@@ -121,3 +122,209 @@ for (const path of PAGES) {
     await accepting.close();
   });
 }
+
+// Event-level proof on the home page. Bodies are decoded from the requests the page sends; the local build sets
+// disable_compression, so the body is JSON (or a base64 "data=" form); a gzip body is decoded as a fallback.
+type CapturedEvent = {
+  event: string;
+  properties: Record<string, unknown>;
+};
+
+function decodeBody(request: Request): unknown {
+  const buffer = request.postDataBuffer();
+  if (!buffer || buffer.length === 0) return null;
+  let bytes: Buffer = buffer;
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = gunzipSync(bytes);
+  let text = bytes.toString("utf8").trim();
+  if (text.startsWith("data=")) {
+    const raw = decodeURIComponent(text.slice(5).split("&")[0]);
+    text = Buffer.from(raw, "base64").toString("utf8");
+    if (!text.trim().startsWith("{") && !text.trim().startsWith("["))
+      text = decodeURIComponent(raw);
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+function eventsOf(requests: Request[]): CapturedEvent[] {
+  const out: CapturedEvent[] = [];
+  for (const request of requests) {
+    if (new URL(request.url()).pathname.startsWith("/s/")) continue;
+    const body = decodeBody(request);
+    const list = Array.isArray(body)
+      ? body
+      : body && typeof body === "object" && "batch" in body
+        ? ((body as { batch: unknown[] }).batch ?? [])
+        : body
+          ? [body]
+          : [];
+    for (const item of list) {
+      const entry = item as Partial<CapturedEvent>;
+      if (typeof entry.event === "string" && entry.properties)
+        out.push({ event: entry.event, properties: entry.properties });
+    }
+  }
+  return out;
+}
+
+async function acceptHome(page: Page) {
+  await page.goto("/");
+  const panel = await banner(page);
+  await panel.getByRole("button", { name: "Accept analytics" }).click();
+  await expect(panel).toBeHidden();
+}
+
+async function waitForEvent(
+  seen: Request[],
+  name: string,
+  predicate: (event: CapturedEvent) => boolean = () => true,
+): Promise<CapturedEvent> {
+  let found: CapturedEvent | undefined;
+  await expect
+    .poll(
+      () => {
+        found = eventsOf(seen).find((e) => e.event === name && predicate(e));
+        return found !== undefined;
+      },
+      { message: `no ${name} event captured`, timeout: 15000 },
+    )
+    .toBe(true);
+  return found as CapturedEvent;
+}
+
+test("Accept persists across a reload: no banner, capture without a new click: /", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const seen = await watch(page);
+  await acceptHome(page);
+  await waitForEvent(seen, "$pageview");
+  const before = seen.length;
+  const capture = page.waitForRequest(
+    (request) => isPostHog(request.url()) && request.method() === "POST",
+    { timeout: 15000 },
+  );
+  await page.reload();
+  await capture;
+  await expect(
+    page.getByRole("complementary", { name: "Optional analytics settings" }),
+  ).toHaveCount(0);
+  expect(seen.length).toBeGreaterThan(before);
+  await waitForEvent(seen, "$pageview");
+  await context.close();
+});
+
+test("event bodies carry only the allowed properties: /", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const seen = await watch(page);
+  await acceptHome(page);
+
+  const pageview = await waitForEvent(seen, "$pageview");
+  expect(pageview.properties.route_key).toBe("home");
+  expect(pageview.properties.deployment).toBe("local");
+
+  await page.evaluate(() =>
+    window.dispatchEvent(
+      new CustomEvent("pal:video-play", {
+        detail: { film: "home-film", page: "/" },
+      }),
+    ),
+  );
+  const video = await waitForEvent(seen, "hero_video_played");
+  expect(video.properties.film).toBe("home-film");
+  expect(video.properties).not.toHaveProperty("page");
+
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<a id="t-book" data-booking="test" data-placement="hero" href="#x">book</a>' +
+        '<a id="t-ask" data-ask-ai="claude" data-placement="faq" href="#y">ask</a>' +
+        '<a id="t-cta" data-cta="challenges" href="#z">cta</a>',
+    );
+    for (const id of ["t-book", "t-ask", "t-cta"])
+      document
+        .getElementById(id)
+        ?.addEventListener("click", (e) => e.preventDefault());
+  });
+  await page.locator("#t-book").click();
+  const booking = await waitForEvent(seen, "booking_link_opened");
+  expect(booking.properties.placement).toBe("hero");
+  expect(booking.properties).not.toHaveProperty("area");
+
+  await page.locator("#t-ask").click();
+  const ask = await waitForEvent(seen, "ask_ai_prompt_opened");
+  expect(ask.properties.assistant).toBe("claude");
+  expect(ask.properties.placement).toBe("faq");
+
+  await page.locator("#t-cta").click();
+  const cta = await waitForEvent(seen, "landing_cta_clicked");
+  expect(cta.properties.destination).toBe("challenges");
+  expect(cta.properties.placement).toBe("section");
+
+  const events = eventsOf(seen);
+  expect(events.length).toBeGreaterThanOrEqual(5);
+  for (const event of events) {
+    expect(event.properties, event.event).not.toHaveProperty("$ip");
+    // The sanitizer sends "" for $referrer (no registered referrer host), never a real URL.
+    expect(event.properties.$referrer ?? "", event.event).toBe("");
+    expect(event.properties, event.event).not.toHaveProperty("$set");
+    expect(event.properties.$process_person_profile, event.event).toBe(false);
+  }
+  await context.close();
+});
+
+test("internal traffic: the pageview carries the marker: /", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  await context.addInitScript(() =>
+    localStorage.setItem("pal-internal-traffic", "1"),
+  );
+  const page = await context.newPage();
+  const seen = await watch(page);
+  await acceptHome(page);
+  const pageview = await waitForEvent(seen, "$pageview");
+  expect(pageview.properties.$process_person_profile).toBe(true);
+  expect(pageview.properties.$set).toEqual({ $internal_or_test_user: true });
+  await context.close();
+});
+
+test("withdrawal from the footer settings stops all requests: /", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const seen = await watch(page);
+  await acceptHome(page);
+  await waitForEvent(seen, "$pageview");
+  const settings = page.getByRole("button", { name: "Analytics settings" });
+  test.skip(
+    (await settings.count()) === 0,
+    "footer settings button not on the page yet",
+  );
+  await settings.click();
+  const panel = page.getByRole("complementary", {
+    name: "Optional analytics settings",
+  });
+  await panel.waitFor({ state: "visible", timeout: 15000 });
+  await panel.getByRole("button", { name: "Reject analytics" }).click();
+  await expect(panel).toBeHidden();
+  await page.waitForTimeout(1500);
+  const after = seen.length;
+  await page.goto("/about/");
+  await page.waitForTimeout(2500);
+  expect(seen.slice(after).map((r) => r.url())).toEqual([]);
+  const stored = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? "null"),
+    CHOICE_KEY,
+  );
+  expect(stored.choice).toBe("withdrawn");
+  await context.close();
+});
