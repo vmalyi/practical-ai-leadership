@@ -21,7 +21,7 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 | Session | Work package | Worktree | HEAD | Needs Stage/prod | State (2026-12-06 16:50Z) |
 |---|---|---|---|---|---|
 | pal - website - plan and page addresses | P1-WP-01 | websites/practical-ai-leadership/.claude-worktrees/pal-plan-addresses | ce617b1 | no | busy |
-| pal - website - skills from the Sengi skills | P1-WP-02 | .claude-worktrees/pal-skills | ce617b1 (skills repo c3f9e55f) | no | closing: WP file push, ETA 10 min |
+| pal - website - skills from the Sengi skills | P1-WP-02 | .claude-worktrees/pal-skills (to remove) | c8e748b pushed (skills repo c3f9e55f) | no | done; worktree removal open |
 | pal - website - booking pages | P1-WP-04 | .claude-worktrees/booking-pages (PAL repo) | be5981b (local) | no | busy: 11 pages in Google Calendar, ETA ~1.5 h |
 | pal - website - animated demos | P1-WP-05 | .claude-worktrees/pal-site-concept (shared with this tab) | b01b15e | no | waits on Viktor's film approval; then ~45 min recording; home film CRF 24+ for 8 MB (coordinator call) |
 
@@ -44,5 +44,8 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 - 2026-12-06 16:50Z: tab renamed "pal - session coordinator"; worker contract sent to the 4 PAL sessions; check cron
   every ~30 min.
-- 2026-12-06 17:05Z: Viktor's new question rule sent to all 4 PAL sessions; statuses in from WP-02, WP-04, WP-05;
+- 2026-12-06 16:50Z: Viktor's new question rule sent to all 4 PAL sessions; statuses in from WP-02, WP-04, WP-05;
   file-size call for WP-05 made here (CRF 24+, at most 8 MB).
+- 2026-12-06 16:53Z: check. P1-WP-02 on origin/main (c8e748b). PAL main checkout had 1 unique old commit (9428525,
+  copy-recruiting-icp-v1.md, Sept 2026): pushed as a1d7473, main reset to origin/main. `.claude-worktrees/` added to
+  .gitignore. main: ahead 0 behind 0 files 0 after this commit is pushed.
