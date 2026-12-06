@@ -87,10 +87,16 @@ two MP4 files from one animation, with these text swaps only:
 | CRM record, last contact 2024 | ATS record, applied 2024 |
 | "9 from your CRM, 32 new to your client" | "9 past applicants, 32 who never applied" |
 
-## Open questions for Viktor
+## Decisions (Viktor, 6 Dec)
 
-1. Approve this storyboard?
-2. "No subtitles": may the film open with the role title (kinetic type) and end on a card with the page's button text
-   ("Show your clients new people for hard-to-fill roles") and "Practical AI Leadership"? Option: no words at all
-   outside the screens.
-3. Show "within an hour" as a small clock in beat 3 (for example "Started 10:02 · Ready 10:41")? Default: no clock.
+1. Storyboard approved.
+2. The film opens with the role title as moving text and ends on a card with the page's button text and
+   "Practical AI Leadership".
+3. No clock for "within an hour".
+
+## Build
+
+- Animation: `hard-to-fill-roles/index.html` (one page, fonts in `fonts/`). Review controls under the stage;
+  `?v=inhouse` for the in-house words, `?rec=1` for recording (stage only, `window.seek(t)`).
+- Review artifact: https://claude.ai/artifact/YUtwNpZSP8anDqG3AcZ8bx
+- Length: 33 s (30 s film plus the end card).

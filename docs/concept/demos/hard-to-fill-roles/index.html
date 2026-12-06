@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: hard-to-fill roles</title>
+<style>
+/* VOICE  calm product film, silent, for a recruiting leader
+   IDEA   a recruiter's real afternoon in Claude: brief, market, long list
+   PICTURE one 1920x1080 stage; every beat morphs into the next
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0));}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:132px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#menu .clock{margin-left:auto}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+#p1,#p2,#p3{left:0;top:0;width:1600px;height:920px}
+#bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line)}
+#side .nt{left:28px;top:30px;font-size:22px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;font-size:21px;color:var(--mut)}
+#tray{left:20px;top:600px;width:230px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:19px}
+#tray b,#tray span{position:static;display:block}
+#tray span{margin-top:8px;color:var(--ink);line-height:1.3}
+.bub{right:170px;max-width:820px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
+.bub span,.bub i,.bub br,#pt{position:static}
+.file{display:inline-block;padding:8px 16px;margin-bottom:12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:22px;font-weight:600;font-style:normal}
+.pill{left:330px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.txt{left:330px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:330px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
+.row{left:0;width:1100px;height:56px;background:transparent;border-top:1px solid var(--line)}
+.row .lb{left:28px;top:13px;font-size:26px}
+.tag{top:10px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
+.tag.on{background:var(--tint);color:var(--pp)}
+.tag.ask{background:var(--ink);color:#fff}
+.ptchip{left:20px;top:16px;padding:8px 16px;border-radius:12px;background:var(--tint);border:1px solid var(--soft);font-size:22px;font-weight:600;color:var(--pp)}
+#prompt{left:330px;top:740px;width:1100px;height:140px;border-radius:20px;border:2px solid var(--line);background:#fff}
+#ptext{left:24px;right:90px;bottom:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+#send{right:20px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--pb)}
+#send:after{content:"";position:absolute;left:17px;top:15px;border:9px solid transparent;border-bottom:13px solid #fff;border-top:0;transform:translateY(4px)}
+.frame{font-size:20px;font-weight:700;color:var(--mut);left:28px;top:16px}
+.mrow{left:0;width:1100px;height:50px}
+.mrow .lb{left:28px;top:10px;font-size:25px;width:460px}
+.track{left:500px;top:17px;width:300px;height:16px;border-radius:8px;background:var(--grey)}
+.fill{left:0;top:0;height:16px;border-radius:8px;background:var(--pb)}
+.mrow .v{left:822px;top:11px;font-size:22px;color:var(--mut);white-space:nowrap}
+.sh{left:28px;font-size:23px;font-weight:700}
+#chg{left:16px;width:1068px;height:58px;border-radius:12px;background:var(--tint)}
+#chg .lb{left:14px;top:13px;font-size:25px;font-weight:600}
+#chg .v{right:18px;top:13px;font-size:25px;font-weight:700;color:var(--pp);white-space:nowrap}
+.src{top:96px;padding:18px 34px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:32px;font-weight:700;box-shadow:0 12px 30px rgba(47,91,255,.12);white-space:nowrap}
+.src.crm{background:var(--pb);color:#fff;border-color:var(--pb)}
+#rib{left:0;top:0;width:1920px;height:1080px}
+#list{left:360px;top:330px;width:1200px;height:660px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
+#list .frame{top:22px;left:36px}
+#list .tt{left:36px;top:56px;font-size:36px;font-weight:800}
+#list .cnt{right:36px;top:60px;font-size:26px;color:var(--mut)}
+.lr{left:24px;width:1152px;height:88px;border-radius:14px}
+.lr .nm{left:20px;top:12px;font-size:29px;font-weight:700}
+.lr .sb{left:20px;top:50px;font-size:21px;color:var(--mut)}
+.lr .tag{top:26px;left:620px}
+.st{top:26px;left:850px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:700;border:2px solid var(--ink)}
+.st.fit{background:var(--ink);color:#fff}
+.lr .mh{right:20px;top:31px;font-size:21px;color:var(--mut)}
+#crm{left:0;top:0;width:1920px;height:1080px}
+#crmw{left:110px;top:80px;width:1700px;height:920px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
+#crmw .nav{left:0;top:0;width:250px;height:920px;background:#F1F2F5;border-right:1px solid var(--line)}
+#crmw .nav span{left:30px;font-size:24px;color:var(--mut)}
+#crmw .crumb{left:300px;top:40px;font-size:22px;color:var(--mut)}
+#crmw .who{left:300px;top:90px;font-size:52px;font-weight:800}
+#crmw .old{left:300px;top:160px;font-size:30px;color:var(--mut)}
+.fld{left:300px;width:560px;font-size:24px}
+.fld b,.fld span{position:static;display:block}
+.fld b{font-weight:600;color:var(--mut);font-size:20px;margin-bottom:4px}
+#proof{left:1010px;top:110px;width:770px;height:860px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.2),0 0 0 2px var(--pb)}
+#proof .frame{top:24px;left:34px}
+#proof .pn{left:34px;top:58px;font-size:40px;font-weight:800}
+#proof .pt{left:34px;top:110px;font-size:25px}
+#proof .st{left:34px;top:152px}
+#proof .mhs{left:200px;top:156px;font-size:22px;color:var(--mut)}
+.pr{left:34px;width:700px}
+.pr .q{left:0;top:6px;width:18px;height:18px;border-radius:4px;background:var(--pb)}
+.pr .q.open{background:#fff;border:2px solid var(--mut)}
+.pr .lb{left:32px;top:0;font-size:24px;font-weight:600;width:520px}
+.pr .s{right:0;top:0;font-size:21px;font-weight:700;color:var(--pp)}
+.pr .s.open{color:var(--mut)}
+.pr .r{left:32px;top:34px;font-size:20px;color:var(--mut);width:640px}
+.psec{left:34px;font-size:19px;font-weight:700;color:var(--mut)}
+#ask{left:34px;top:640px;width:700px;height:190px;border-radius:14px;background:var(--tint);border:1px solid var(--soft)}
+#ask b{left:22px;top:18px;font-size:21px;font-weight:700;color:var(--pp)}
+#ask span{left:22px;font-size:23px;width:650px;line-height:1.3}
+#res{left:410px;top:230px;width:1100px;height:620px;border-radius:26px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
+#res .frame{left:50px;top:40px}
+#res .big{left:50px;top:80px;font-size:72px;font-weight:800;letter-spacing:-.02em}
+#res .l2{left:50px;top:180px;font-size:34px;font-weight:600;color:var(--pp)}
+#res .l3{left:50px;top:232px;font-size:30px;color:var(--mut)}
+.mr{left:50px;width:1000px;height:64px;border-top:1px solid var(--line)}
+.mr .cb{left:0;top:18px;width:30px;height:30px;border-radius:7px;border:2px solid #9AA3B5;background:#fff}
+.mr .cb.on{background:var(--pb);border-color:var(--pb)}
+.mr .cb.on:after{content:"";position:absolute;left:8px;top:3px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.mr .nm{left:50px;top:16px;font-size:27px;font-weight:600}
+.mr .tag{left:620px;top:14px}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl button[aria-pressed=true]{background:var(--pb);border-color:var(--pb)}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="clock">Tue 14:05</span></div>
+    <div id="win" class="L">
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px">Head of Fraud Risk</div><div class="ni" style="top:120px">Weekly pipeline</div><div class="ni" style="top:160px">Client call notes</div></div>
+      <div id="tray" class="L"><b>Interview questions</b><span id="trayq">Has worked through a regulator audit?</span></div>
+
+      <div id="p1" class="L">
+        <div class="bub L" id="m1" style="top:70px"><i class="file">Client_brief.pdf</i><br><span data-t="m1"></span></div>
+        <div class="pill L" id="pl1" style="top:236px"><span class="spin"></span><span>Skill: agree the position</span></div>
+        <div class="txt L" id="i1" style="top:300px">From the brief: 5 must-haves. One cannot be proven online.</div>
+        <div class="card L" id="c1" style="top:350px;height:356px"><div class="hd" data-t="c1h"></div></div>
+      </div>
+
+      <div id="p2" class="L">
+        <div class="bub L" id="m2" style="top:70px"><i class="file">4 must-haves to check</i><br><span>Use sengi.ai. Map the market for this role.</span></div>
+        <div class="pill L" id="pl2" style="top:236px"><span class="spin"></span><span>sengi.ai: mapping the market</span></div>
+        <div class="card L" id="map" style="top:300px;height:416px">
+          <div class="frame">sengi.ai · Market map · Head of Fraud Risk, Berlin</div>
+          <div class="sh" style="top:56px">Which must-haves limit the result</div>
+          <div class="sh" style="top:310px">How each change affects the result</div>
+          <div id="chg" class="L" style="top:346px"><div class="lb">Has led a risk team as a plus</div><div class="v">If yes: <span id="n1" style="position:static">34</span> → <span id="n2" style="position:static">120</span> profiles</div></div>
+        </div>
+      </div>
+
+      <div id="p3" class="L"><div class="bub L" id="m3" style="top:70px"><span data-t="m3"></span></div></div>
+
+      <div id="prompt"><div id="pchip" class="ptchip L">4 must-haves to check</div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="send" class="L"></div></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1">Head of Fraud Risk</h1><p id="h2">Berlin · payments scale-up</p></div>
+
+  <div id="flow" class="L" style="left:0;top:0;width:1920px;height:1080px">
+    <svg id="rib" viewBox="0 0 1920 1080"></svg>
+    <div class="src crm L" id="s1" style="left:420px" data-t="src"></div>
+    <div class="src L" id="s2" style="left:1170px">Open market</div>
+    <div id="list" class="L">
+      <div class="frame">sengi.ai · Long list</div>
+      <div class="tt">Head of Fraud Risk, Berlin</div>
+      <div class="cnt"><span id="cf" style="position:static">12</span> Fit · <span id="cm" style="position:static">29</span> Might fit</div>
+    </div>
+    <div class="pill L" id="pl3" style="left:640px;top:1004px"><span class="spin"></span><span data-t="pl3"></span></div>
+  </div>
+
+  <div id="crm" class="L">
+    <div id="crmw">
+      <div class="nav"><span style="top:40px;font-weight:700;color:var(--ink)" data-t="crmName"></span><span style="top:110px;color:var(--ink);font-weight:600">Candidates</span><span style="top:160px" data-t="nav2"></span><span style="top:210px">Jobs</span><span style="top:260px">Reports</span></div>
+      <div class="crumb">Candidates / Lea Hartmann</div>
+      <div class="who">Lea Hartmann</div>
+      <div class="old">Fraud Analyst, a payment provider</div>
+      <div class="fld" style="top:250px"><b data-t="f1k"></b><span data-t="f1v"></span></div>
+      <div class="fld" style="top:345px"><b data-t="f2k"></b><span data-t="f2v"></span></div>
+      <div class="fld" style="top:440px"><b>Note</b><span data-t="f3v"></span></div>
+    </div>
+    <div id="proof" class="L">
+      <div class="frame">sengi.ai · Person</div>
+      <div class="pn">Lea Hartmann</div>
+      <div class="pt">Head of Fraud Analytics, a neobank · Berlin</div>
+      <div class="st fit">Fit</div><div class="mhs">3 of 3 must-haves shown</div>
+      <div class="psec" style="top:212px">Must-haves</div>
+      <div class="psec" style="top:520px">Plus</div>
+      <div id="ask" class="L"><b>Ask on the first call</b><span id="q1" class="L" style="top:56px">Have you led the risk team yourself? How many people?</span><span id="q2" class="L" style="top:122px">Have you worked through a regulator audit?</span></div>
+    </div>
+  </div>
+
+  <div id="res" class="L">
+    <div class="frame">sengi.ai · Long list</div>
+    <div class="big">Long list: 41 people</div>
+    <div class="l2" data-t="r2"></div>
+    <div class="l3">Each with proof why they fit.</div>
+  </div>
+
+  <div id="end" class="L"><h2 data-t="end"></h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="33" step="0.01" value="0" aria-label="Time">
+  <span id="tm">0.0 s</span>
+  <button id="va" type="button" aria-pressed="true">Agency</button>
+  <button id="vi" type="button" aria-pressed="false">In-house</button>
+</div>
+
+<script>
+{
+const D = 33;
+const TXT = {
+  agency: {
+    m1: "Help me agree this role with the client. Here's the brief.",
+    c1h: "Must-haves to agree with your client",
+    m3: "Client agreed: team lead is a plus. Build the long list, CRM included.",
+    src: "Your CRM", pl3: "sengi.ai: searching your CRM and the open market",
+    known: "In your CRM", crmName: "Your CRM", nav2: "Clients",
+    f1k: "Last contact", f1v: "March 2024", f2k: "Source", f2v: "Shortlist for a client, 2022",
+    f3v: "Strong on fraud models. Not open to a move in 2024.",
+    r2: "9 from your CRM · 32 new to your client", end: "Show your clients new people for hard-to-fill roles"
+  },
+  inhouse: {
+    m1: "Help me agree this role with the hiring manager. Here's the brief.",
+    c1h: "Must-haves to agree with your hiring manager",
+    m3: "Hiring manager agreed: team lead is a plus. Build the long list, ATS included.",
+    src: "Your ATS", pl3: "sengi.ai: searching your ATS and the open market",
+    known: "Applied before", crmName: "Your ATS", nav2: "Jobs and applications",
+    f1k: "Last application", f1v: "March 2024, Senior Fraud Analyst", f2k: "Result", f2v: "Strong final round, another hire chosen",
+    f3v: "Strong on fraud models. Keep in touch for lead roles.",
+    r2: "9 past applicants · 32 who never applied", end: "Fill hard-to-fill roles with your own team"
+  }
+};
+const MH = ["6+ years in payments fraud or risk","Took a fraud model live","Has led a risk team","In Berlin or will move there","Has worked through a regulator audit"];
+const SHARE = [72, 41, 9, 64];
+const PEOPLE = [
+  ["Lea Hartmann","Head of Fraud Analytics, a neobank",1,"Fit","3/3"],
+  ["Jonas Brandt","Fraud Risk Lead, a card issuer",0,"Fit","3/3"],
+  ["Mira Okafor","Risk Manager, a payment provider",0,"Fit","3/3"],
+  ["Tobias Lenz","Senior Fraud Manager, an online bank",1,"Might fit","2/3"],
+  ["Sara Nyberg","Fraud Strategy Lead, a pay-later firm",0,"Might fit","2/3"]
+];
+const PROOF = [
+  [MH[0],"Shown","8 years at two payment firms (profile)"],
+  [MH[1],"Shown","Shipped real-time fraud scoring, 2025 (profile)"],
+  [MH[3],"Shown","Lives in Berlin (profile)"],
+  [MH[2],"Open","The profile doesn't say."]
+];
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let V = TXT.agency;
+
+/* build repeated parts */
+const chips = MH.map((m, i) => mk(stage, "chip L", esc(m)));
+stage.insertBefore($("title"), chips[0]);
+const c1 = $("c1");
+const rows1 = MH.map((m, i) => { const r = mk(c1, "row L", `<div class="lb">${esc(m)}</div>`, `top:${70 + i * 56}px`); const t = mk(r, i < 4 ? "tag on" : "tag ask", i < 4 ? "Checked online" : "Ask in the interview"); t.style.right = "24px"; return r; });
+const flyer = MH.slice(0, 4).map((m, i) => mk($("win"), "chip L", esc(m), "font-size:24px;padding:10px 20px;opacity:0"));
+const fly5 = mk($("win"), "chip L", esc(MH[4]), "font-size:24px;padding:10px 20px;opacity:0;background:var(--ink);color:#fff;border-color:var(--ink)");
+const map = $("map");
+const mrows = SHARE.map((s, i) => mk(map, "mrow L", `<div class="lb">${esc(MH[i])}</div><div class="track"><div class="fill"></div></div><div class="v">${s}% of checked profiles</div>`, `top:${100 + i * 50}px`));
+const list = $("list");
+const lrows = PEOPLE.map((p, i) => mk(list, "lr L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="tag ${p[2] ? "on" : ""}" style="${p[2] ? "background:var(--pb);color:#fff" : "background:var(--tint);color:var(--pp)"}" data-k="${p[2]}"></div><div class="st ${p[3] === "Fit" ? "fit" : ""}">${p[3]}</div><div class="mh">${p[4]} must-haves</div>`, `top:${120 + i * 104}px`));
+const proof = $("proof");
+const prow = PROOF.map((p, i) => mk(proof, "pr L", `<div class="q ${p[1] === "Open" ? "open" : ""}"></div><div class="lb">${esc(p[0])}</div><div class="s ${p[1] === "Open" ? "open" : ""}">${p[1]}</div><div class="r">${esc(p[2])}</div>`, `top:${i < 3 ? 246 + i * 88 : 554}px`));
+const res = $("res");
+const mres = PEOPLE.slice(0, 4).map((p, i) => mk(res, "mr L", `<div class="cb"></div><div class="nm">${esc(p[0])}</div><div class="tag ${p[2] ? "" : "on"}" style="${p[2] ? "background:var(--pb);color:#fff" : ""}" data-k="${p[2]}"></div>`, `top:${320 + i * 64}px`));
+
+/* ribbons */
+const rib = $("rib");
+const RIB = [[560,170,520,330,30],[600,170,760,330,20],[640,170,1010,330,12],[1300,170,1400,330,30],[1270,170,1150,330,22],[1240,170,880,330,14]];
+rib.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5BFF" stop-opacity=".85"/><stop offset="1" stop-color="#2F5BFF" stop-opacity=".25"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".9"/><stop offset="1" stop-color="#8FA8FF" stop-opacity=".3"/></linearGradient></defs>` +
+  RIB.map((r, i) => `<path d="M${r[0]} ${r[1]} C ${r[0]} ${r[1] + 90}, ${r[2]} ${r[3] - 90}, ${r[2]} ${r[3]}" fill="none" stroke="url(#${i < 3 ? "ga" : "gb"})" stroke-width="${r[4]}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join("");
+const paths = [...rib.querySelectorAll("path")];
+
+function applyVariant(k) {
+  V = TXT[k];
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = V[e.dataset.t]; });
+  document.querySelectorAll("[data-k]").forEach(e => { e.textContent = e.dataset.k === "1" ? V.known : "New"; });
+}
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+const CHIPPOS = [[180,170,-4],[1300,150,3],[120,760,3],[1250,780,-3],[640,900,1]];
+const SENDS = [5.6, 11.6, 18.2];
+const CUR = [[3.3,1300,700],[5.2,1550,935],[5.9,1550,935],[8.6,1120,640],[11.2,1550,935],[11.9,1550,935],[13.9,1180,780],[15.8,1240,830],[17.8,1550,935],[18.5,1550,935],[21.3,1500,720],[21.9,760,520],[27.8,1300,880],[28.4,476,566],[28.9,476,566],[29.2,476,630],[30.2,476,630]];
+function curAt(t) { let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= t) i++; const a = CUR[i], b = CUR[Math.min(i + 1, CUR.length - 1)]; const k = a === b ? 0 : eio(seg(t, a[0], b[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+
+function render(t) {
+  /* background drift */
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 0: kinetic open */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 2.4, 3.2));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.6 + i * 0.22, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 2.3 + i * 0.05, 3.1 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 520, f), y: lerp(hy, 860, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 2.9 + i * 0.05, 3.1 + i * 0.05)), b: (1 - k) * 16});
+  });
+
+  /* desk + window */
+  const dk = eo(seg(t, 2.6, 3.4)), dOut = eio(seg(t, 18.2, 19.2));
+  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.12, y: -dOut * 40, o: dk * (1 - dOut * 0.94), b: (1 - dk) * 8});
+  st($("tray"), {o: eo(seg(t, 9.6, 10.0)), y: (1 - eo(seg(t, 9.6, 10.0))) * 20});
+
+  /* prompt */
+  let ptxt = "", typing = false;
+  if (t < SENDS[0]) { ptxt = typed(V.m1, t, 3.5, 34); typing = t > 3.4; }
+  else if (t >= 10.1 && t < SENDS[1]) { ptxt = typed("Use sengi.ai. Map the market for this role.", t, 10.1, 33); typing = true; }
+  else if (t >= 16.0 && t < SENDS[2]) { ptxt = typed(V.m3, t, 16.0, 36); typing = true; }
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  const pc = t >= 3.0 && t < SENDS[0] ? eo(seg(t, 3.0, 3.3)) : (t >= 9.8 && t < SENDS[1] ? back(seg(t, 9.8, 10.2)) : 0);
+  st($("pchip"), {s: 0.6 + 0.4 * cl(pc, 0, 1.2), o: cl(pc)});
+  $("pchip").textContent = t < 6 ? "Client_brief.pdf" : "4 must-haves to check";
+  $("ptext").style.bottom = pc > 0.01 ? "22px" : "48px";
+  const click = SENDS.map(s => seg(t, s - 0.05, s + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15});
+
+  /* page 1 */
+  const p1out = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
+  st($("p1"), {y: -p1out * 700, o: 1 - p1out});
+  const m1 = eo(seg(t, SENDS[0], SENDS[0] + 0.45));
+  st($("m1"), {y: (1 - m1) * 60, o: m1});
+  const pl1 = eo(seg(t, 5.9, 6.2));
+  st($("pl1"), {o: pl1 * (1 - seg(t, 6.6, 6.9) * 0.4), x: (1 - pl1) * -20});
+  $("pl1").firstChild.style.transform = `rotate(${t * 400}deg)`;
+  st($("i1"), {o: eo(seg(t, 6.6, 6.9)), y: (1 - eo(seg(t, 6.6, 6.9))) * 16});
+  const c1k = eo(seg(t, 6.8, 7.2));
+  st(c1, {o: c1k, y: (1 - c1k) * 30});
+  const hl = eio(seg(t, 8.1, 8.5));
+  rows1.forEach((r, i) => {
+    const k = eo(seg(t, 7.0 + i * 0.18, 7.4 + i * 0.18));
+    const gone = i < 4 ? eio(seg(t, 9.0 + i * 0.08, 9.5 + i * 0.08)) : eio(seg(t, 9.0, 9.4));
+    st(r, {x: (1 - k) * -30, o: k * (i < 4 ? 1 - hl * 0.6 : 1) * (1 - gone * 0.75)});
+    r.style.background = i === 4 ? `rgba(47,91,255,${hl * 0.08 * (1 - gone)})` : "transparent";
+  });
+  /* flyers: card rows -> prompt chip, row 5 -> tray */
+  flyer.forEach((f, i) => {
+    const k = eio(seg(t, 9.0 + i * 0.08, 9.8 + i * 0.08));
+    const on = t > 9.0 + i * 0.08 && k < 1;
+    st(f, {x: lerp(350, 350, k), y: lerp(350 + 70 + i * 56 + 8, 755, k), s: lerp(1, 0.35, k), o: on ? 1 - k * 0.6 : 0, b: Math.sin(k * Math.PI) * 3});
+  });
+  { const k = eio(seg(t, 9.0, 9.7)); st(fly5, {x: lerp(350, 20, k), y: lerp(350 + 70 + 4 * 56 + 8, 640, k), s: lerp(1, 0.55, k), o: t > 9.0 && k < 1 ? 1 - k * 0.5 : 0, b: Math.sin(k * Math.PI) * 3}); }
+
+  /* page 2 */
+  const p2out = eio(seg(t, SENDS[2], SENDS[2] + 0.6));
+  const m2 = eo(seg(t, SENDS[1] + 0.2, SENDS[1] + 0.65));
+  st($("p2"), {y: -p2out * 120, o: t < SENDS[1] ? 0 : 1});
+  st($("m2"), {y: (1 - m2) * 60, o: m2});
+  const pl2 = eo(seg(t, 11.95, 12.25));
+  st($("pl2"), {o: pl2 * (1 - seg(t, 12.6, 12.9) * 0.4), x: (1 - pl2) * -20});
+  $("pl2").firstChild.style.transform = `rotate(${t * 400}deg)`;
+  const mp = eo(seg(t, 12.5, 12.9));
+  st(map, {o: mp, y: (1 - mp) * 30});
+  const hl2 = eio(seg(t, 13.9, 14.3));
+  mrows.forEach((r, i) => {
+    const k = eo(seg(t, 12.7 + i * 0.12, 13.1 + i * 0.12));
+    st(r, {x: (1 - k) * -40, o: k * (i === 2 ? 1 : 1 - hl2 * 0.55), b: (1 - k) * 6});
+    r.querySelector(".fill").style.width = (SHARE[i] / 100 * 300 * eo(seg(t, 13.0 + i * 0.12, 13.8 + i * 0.12))) + "px";
+  });
+  const cg = back(seg(t, 14.3, 14.7));
+  st($("chg"), {o: cl(cg), s: 0.96 + 0.04 * cg});
+  $("chg").style.boxShadow = `0 0 0 ${2 + 2 * Math.sin(seg(t, 14.6, 15.6) * Math.PI)}px rgba(47,91,255,${0.25 + 0.5 * seg(t, 14.6, 15.0)})`;
+  $("n2").textContent = Math.round(lerp(34, 120, eio(seg(t, 14.7, 15.5))));
+
+  /* page 3 message (seen briefly as the desk recedes) */
+  const m3 = eo(seg(t, SENDS[2] + 0.1, SENDS[2] + 0.5));
+  st($("p3"), {o: t < SENDS[2] ? 0 : 1});
+  st($("m3"), {y: (1 - m3) * 60, o: m3});
+
+  /* flow: sources, ribbons, long list */
+  const fin = eo(seg(t, 18.5, 19.1)), push = eio(seg(t, 22.0, 23.0)), whip = eio(seg(t, 23.0, 23.5));
+  st($("flow"), {s: 1 + push * 0.6, x: -whip * 2400, y: 0, o: fin, b: whip * 18});
+  $("flow").style.transformOrigin = "960px 494px";
+  st($("s1"), {y: (1 - eo(seg(t, 18.5, 18.9))) * -60, o: eo(seg(t, 18.5, 18.9)) * (1 - push)});
+  st($("s2"), {y: (1 - eo(seg(t, 18.65, 19.05))) * -60, o: eo(seg(t, 18.65, 19.05)) * (1 - push)});
+  paths.forEach((p, i) => { const k = eio(seg(t, 18.9 + (i % 3) * 0.12, 19.9 + (i % 3) * 0.12)); p.setAttribute("stroke-dashoffset", 1 - k); p.style.opacity = 1 - push; });
+  const lk = eo(seg(t, 19.2, 19.7));
+  st(list, {y: (1 - lk) * 80, o: lk});
+  lrows.forEach((r, i) => {
+    const k = ex(seg(t, 19.9 + i * 0.3, 20.4 + i * 0.3));
+    st(r, {y: (1 - k) * -40, o: k * (i === 0 ? 1 : 1 - push), b: (1 - k) * 10});
+    r.style.background = i === 0 ? `rgba(47,91,255,${0.07 * eio(seg(t, 21.6, 22.0))})` : "transparent";
+  });
+  $("cf").textContent = Math.round(12 * eo(seg(t, 19.9, 21.6)));
+  $("cm").textContent = Math.round(29 * eo(seg(t, 19.9, 21.6)));
+  const pl3 = eo(seg(t, 19.0, 19.3));
+  st($("pl3"), {x: (1 - pl3) * 20, o: pl3 * (1 - eio(seg(t, 21.5, 21.9)))});
+  $("pl3").firstChild.style.transform = `rotate(${t * 400}deg)`;
+
+  /* CRM + proof */
+  const cin = eio(seg(t, 23.0, 23.5)), cout = eio(seg(t, 26.6, 27.4));
+  $("crm").style.transformOrigin = "960px 540px";
+  st($("crm"), {x: (1 - cin) * 2200, s: 1 - cout * 0.55, o: (t < 23 ? 0 : 1) * (1 - cout), b: (1 - cin) * 18 + cout * 6});
+  const pk = eo(seg(t, 23.7, 24.3));
+  st(proof, {x: (1 - pk) * 900, o: pk});
+  prow.forEach((r, i) => { const k = eo(seg(t, 24.3 + i * 0.25, 24.7 + i * 0.25)); st(r, {x: (1 - k) * 30, o: k}); });
+  st($("ask"), {o: eo(seg(t, 25.3, 25.6)), y: (1 - eo(seg(t, 25.3, 25.6))) * 20});
+  st($("q1"), {o: eo(seg(t, 25.4, 25.7))});
+  { const k = eio(seg(t, 25.8, 26.4)); st($("q2"), {o: k, x: (1 - k) * -400, y: (1 - k) * 160, b: (1 - k) * 6}); $("q2").style.fontWeight = k > 0.98 ? 400 : 600; }
+  $("crmw").querySelector(".old").style.textDecoration = t > 24.0 ? "line-through" : "none";
+
+  /* result */
+  const rk = back(seg(t, 27.0, 27.6));
+  st(res, {s: 0.6 + 0.4 * cl(rk, 0, 1.1), o: cl(seg(t, 27.0, 27.3)) * (1 - eio(seg(t, 30.2, 30.6)))});
+  mres.forEach((r, i) => { const k = eo(seg(t, 27.5 + i * 0.1, 27.9 + i * 0.1)); st(r, {o: k, y: (1 - k) * 20}); r.querySelector(".cb").classList.toggle("on", (i === 0 && t > 28.75) || (i === 1 && t > 29.85)); });
+
+  /* end card */
+  const ek = eio(seg(t, 30.2, 30.9));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 30.2 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 30.6, 31.3))) * 40, o: eo(seg(t, 30.6, 31.3))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 31.0, 31.6))});
+
+  /* cursor */
+  const [cx, cy] = curAt(t);
+  const cvis = (t > 3.3 && t < 21.95) || (t > 27.8 && t < 30.3);
+  st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
+  const clicks = [...SENDS, 28.7, 29.8];
+  const ck = clicks.map(c => seg(t, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ck, o: cvis && ck > 0 ? (1 - ck) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+applyVariant(/[?&]v=inhouse/.test(location.search) ? "inhouse" : "agency");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
+const setV = k => { applyVariant(k); $("va").setAttribute("aria-pressed", k === "agency"); $("vi").setAttribute("aria-pressed", k === "inhouse"); render(T); };
+$("va").addEventListener("click", () => setV("agency"));
+$("vi").addEventListener("click", () => setV("inhouse"));
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>
