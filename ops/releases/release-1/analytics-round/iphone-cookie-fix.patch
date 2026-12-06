@@ -1,0 +1,14 @@
+diff --git a/site/lib/analytics.ts b/site/lib/analytics.ts
+index fe9fd4b..a7ef9f3 100644
+--- a/site/lib/analytics.ts
++++ b/site/lib/analytics.ts
+@@ -643,6 +643,9 @@ export function stopAnalytics(): void {
+   if (client) {
+     client.stopSessionRecording();
+     client.opt_out_capturing();
++    // Pins persistence off in the config. Without it, a later config change inside PostHog (for example the answer
++    // to its remote-config request, which can arrive after Reject) re-enables persistence and writes the cookie again.
++    client.set_config({ disable_persistence: true });
+     client.reset(true);
+     // reset(true) writes a fresh identifier; disabled persistence removes it and stores nothing more on this page.
+     client.persistence?.set_disabled(true);
