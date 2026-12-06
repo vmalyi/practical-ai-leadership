@@ -60,10 +60,10 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   project "PAL website" needs a slot. Options: A (recommended) Viktor deletes 230460 "PAL - For Recruiting" (old agent
   data, last event 21 Sep 2026; cannot be undone); B delete the old-site project 104927 after the cutover; C buy a higher
   limit. Blocks only P1-WP-11.
-- QUEUED: Cloudflare account for the PAL zone. Recommended: a new clean PAL account (Viktor: "The same for Cloudflare";
-  Sengi account writes fall under the Sengi change-declaration system). Alternative: the Sengi account. Same sitting:
-  add the zone, create 3 scoped tokens into ~/.config/pal-website/ (read, staging, production), then the nameserver
-  change at Namecheap (P1-WP-10 prepares values and clicks).
+- QUEUED: Cloudflare account path A (new clean PAL account, recommended) or B (Sengi account); for A, Viktor enters a
+  card for Zero Trust Free himself. P1-WP-10 then adds the zone and tokens itself in 9333 (steps in
+  ~/.config/pal-website/2026-12-06_founder-sitting-cloudflare.md). Namecheap nameserver change goes to Viktor only if
+  Namecheap is not signed in for an agent.
 - FOLLOW-UP for Viktor: the domain has no SPF and no DKIM record (mail unauthenticated today); not part of the move.
 
 - Film approval for recording (P1-WP-05): asked by the animated-demos tab in its own tab (his own approval rule).
