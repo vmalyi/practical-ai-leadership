@@ -50,6 +50,11 @@ body.rec #view{inset:0}
 .ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
 .ftile>*{position:static!important}
 .ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.ftile .bd.app{background:var(--pp);color:#fff}
+.ftile .bd.app svg{width:22px;height:22px}
+.ftile .two>*{position:static!important}
+.ftile .two{display:flex;flex-direction:column;line-height:1.15}
+.ftile .two small{font-size:16px;font-weight:500;color:var(--mut,#6b7280)}
 .frow{display:flex;gap:10px}
 .frow>*{position:static!important}
 .bub{max-width:1000px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
@@ -131,7 +136,7 @@ body.rec #ctl{display:none}
 
       <!-- Anna solves one real task in a normal chat -->
       <div id="p1" class="L">
-        <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Interview_notes_Schulz.txt</span></div><div class="ftile"><span class="bd">PDF</span><span>CV_Maria_Schulz.pdf</span></div><div class="ftile"><span class="bd">DOC</span><span>Team_format.docx</span></div></div><div class="bub"><span id="m1t"></span></div></div>
+        <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>Interview with Maria Schulz</span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd">PDF</span><span>CV_Maria_Schulz.pdf</span></div><div class="ftile"><span class="bd">DOC</span><span>Team_format.docx</span></div></div><div class="bub"><span id="m1t"></span></div></div>
         <div class="txt L" id="i1" style="top:250px">Here is Maria's summary in your team format:</div>
         <div class="card L" id="sa" style="top:304px;height:330px;overflow:hidden"><div class="hd">Candidate summary · Maria Schulz · Senior Accountant</div></div>
       </div>
@@ -159,7 +164,7 @@ body.rec #ctl{display:none}
 
       <!-- Tom covers for Anna and runs the same skill on his job -->
       <div id="p4" class="L">
-        <div class="ublk L" id="m4" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Interview_notes_Weber.txt</span></div><div class="ftile"><span class="bd">PDF</span><span>CV_Daniel_Weber.pdf</span></div></div><div class="bub"><span id="m4t"></span></div></div>
+        <div class="ublk L" id="m4" style="top:72px"><div class="frow"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>Interview with Daniel Weber</span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd">PDF</span><span>CV_Daniel_Weber.pdf</span></div></div><div class="bub"><span id="m4t"></span></div></div>
         <div class="pill L" id="pl4" style="top:242px"><span class="spin"></span><span>Using Anna's candidate summary skill</span></div>
         <div class="card L" id="sum" style="top:300px;height:392px;overflow:hidden"><div class="hd">Candidate summary · Daniel Weber · Payroll Lead</div>
           <div id="runbar" class="L"><div class="ck"></div><b>Run recorded · 25 min saved for the team</b></div>
@@ -179,7 +184,7 @@ body.rec #ctl{display:none}
         </div>
       </div>
 
-      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd" id="fb1"></span><span id="fn1"></span></div><div class="ftile"><span class="bd" id="fb2"></span><span id="fn2"></span></div><div class="ftile" id="ft3"><span class="bd" id="fb3"></span><span id="fn3"></span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span id="fn1"></span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd" id="fb2"></span><span id="fn2"></span></div><div class="ftile" id="ft3"><span class="bd" id="fb3"></span><span id="fn3"></span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
 
@@ -277,8 +282,8 @@ function setPerson(i) {
   if (who === i) return; who = i;
   const p = PEOPLE[i];
   $("chat").textContent = p.chat; $("fav").textContent = p.ini; $("fname").textContent = p.name;
-  const files = i === 0 ? [["TXT", "Interview_notes_Schulz.txt"], ["PDF", "CV_Maria_Schulz.pdf"], ["DOC", "Team_format.docx"]] : [["TXT", "Interview_notes_Weber.txt"], ["PDF", "CV_Daniel_Weber.pdf"]];
-  $("fb1").textContent = files[0][0]; $("fn1").textContent = files[0][1];
+  const files = i === 0 ? [["", "Interview with Maria Schulz"], ["PDF", "CV_Maria_Schulz.pdf"], ["DOC", "Team_format.docx"]] : [["", "Interview with Daniel Weber"], ["PDF", "CV_Daniel_Weber.pdf"]];
+  $("fn1").textContent = files[0][1];
   $("fb2").textContent = files[1][0]; $("fn2").textContent = files[1][1];
   $("ft3").style.display = files[2] ? "" : "none";
   if (files[2]) { $("fb3").textContent = files[2][0]; $("fn3").textContent = files[2][1]; }

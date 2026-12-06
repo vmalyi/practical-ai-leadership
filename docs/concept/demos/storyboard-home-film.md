@@ -84,7 +84,8 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 
 - Recruiter: Sofia R. Agency for data and engineering roles, Berlin.
 - Client: Paula Meyer, Head of Data, a payments scale-up, an existing client. She gave us the mandate for the
-  role. Role: Senior Data Engineer, Berlin. Her brief: Brief_Senior_Data_Engineer.pdf.
+  role. Role: Senior Data Engineer, Berlin. Her brief: Brief_Senior_Data_Engineer.pdf. The intake call
+  comes as a transcript tile from a meeting notes app (an app icon, never a TXT file).
 - ATS or CRM search, 3 people: Ben Akin (past application 2024, "Streaming data for 2 million users"), Ravi Menon (CV,
   "Real-time pipelines for card payments"), Greta Holm (call note 2025, "Live event data for fraud checks").
 - Long list (sengi.ai): 41 people, 12 Fit, 29 Might fit, 3 from your ATS or CRM, 38 new. Rows: Lukas Brenner (New,
@@ -118,8 +119,9 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 
 ## Typed prompts
 
-1. (with Brief_Senior_Data_Engineer.pdf) "Our client Paula gave us the mandate for her Senior Data Engineer
-   role! Who in our ATS or CRM fits her brief?"
+1. (with the meeting-app tile "Intake call with Paula · Meeting notes app · transcript" and
+   Brief_Senior_Data_Engineer.pdf) "Our client Paula gave us the mandate for her Senior Data Engineer role! Here's her
+   brief and our intake call. Who in our ATS or CRM fits?"
 2. "Oh, only three people in our ATS or CRM fit Paula's role? That's way too few. Let's build a proper long list with
    sengi.ai."
 3. "Draft first messages to Lukas, Ben, Ana and Ravi from Paula's long list, then to the rest."
@@ -140,7 +142,7 @@ joins the sidebar list.
 | Time | Beat | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
 | 0–6.7 | Open | Kinetic title "Sofia's week" / "Recruiter · data and engineering roles · Berlin"; the 8 demo names in film order as chips above and below, readable about 3.5 s; chips fold into the Claude window as it appears | – |
-| 6.7–19.5 | 1 ATS or CRM search | Splash "Search your ATS or CRM". Chat "Data Engineer search". File tile, composer grows; prompt 1. Pill "Your ATS or CRM: searching CVs, notes and past applications". "3 people in your ATS or CRM fit. Only one record says “streaming”." Card "From your ATS or CRM" | Paula gave us the mandate |
+| 6.7–19.5 | 1 ATS or CRM search | Splash "Search your ATS or CRM". Chat "Data Engineer search". Meeting-app tile and file tile, composer grows; prompt 1. Pill "Your ATS or CRM: searching CVs, notes and past applications". "3 people in your ATS or CRM fit. Only one record says “streaming”." Card "From your ATS or CRM" | Paula gave us the mandate |
 | 19.5–34.0 | 2 Sourcing | Splash "Fill hard-to-fill roles". New chat "Long list for Paula". Prompt 2. Pill "sengi.ai: searching your ATS or CRM and the open market". App frame "sengi.ai · Long list · Senior Data Engineer, Berlin": "41 people, ranked with proof", counts, four ranked rows | only 3 people |
 | 34.0–48.9 | 3 Outreach | Splash "Personal outreach". New chat "First messages". Prompt 3. Pill "Skill: personal outreach". Card: Lukas's first message with its source. Row: Ravi Menon "Changed jobs" (red). "41 first messages, two drafts each, ready for you to check and send." | the long list |
 | 48.9–63.7 | 4 Application screening | Splash "Screen applications". New chat "Inbound applications". Prompt 4. Two pills. Card "Screening · Senior Data Engineer, Berlin": 31 Passed the first screening (blue), 5 Unclear, for a recruiter, 176 Set aside; why set aside | the outreach and the job ad |

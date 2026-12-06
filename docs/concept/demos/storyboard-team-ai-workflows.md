@@ -30,7 +30,7 @@ time the team skills saved this month and sees one number.
 ## Demo data (all made up)
 
 - People: Anna K. (recruiter, builds the skill), Tom B. (recruiter, covers for Anna), Sandra M. (team lead).
-- Anna's task: candidate Maria Schulz, Senior Accountant. Files `Interview_notes_Schulz.txt`, `CV_Maria_Schulz.pdf`,
+- Anna's task: candidate Maria Schulz, Senior Accountant. Meeting-app tile "Interview with Maria Schulz", files `CV_Maria_Schulz.pdf`,
   `Team_format.docx`. Summary: Must-haves 4 of 5 shown, each with proof; EUR 72k, 1 month notice; No SAP experience
   yet; 1 page, in the team format.
 - Skill "Candidate summary" (made by the real skill "create skill from conversation"). Same every time: Must-haves,
@@ -38,7 +38,7 @@ time the team skills saved this month and sees one number.
   must-haves and questions. Line: "Maria's name and details stay out of the skill."
 - Team skills before: Role intake (30 min a run, Lena S.), Interview questions (30 min a run, Tom B.). New: Candidate
   summary (25 min a run, Anna K.).
-- Tom's job: Payroll Lead. Candidate: Daniel Weber. Files `Interview_notes_Weber.txt`, `CV_Daniel_Weber.pdf`.
+- Tom's job: Payroll Lead. Candidate: Daniel Weber. Meeting-app tile "Interview with Daniel Weber", file `CV_Daniel_Weber.pdf`.
   Summary: 3 of 4 Payroll Lead must-haves shown; EUR 78k, 3 months notice; Has not led a team yet; 1 page, in the
   team format.
 - Return this month: Candidate summary 34 runs × 25 min = 14 h 10 min; Role intake 52 × 30 = 26 h;
@@ -54,7 +54,7 @@ time the team skills saved this month and sees one number.
 | 15.6–23.6 s | 3 Skill | Typed: "Perfect. Turn what we just did into a skill." Pill "Skill: create skill from conversation". Card "Skill · Candidate summary": section "Same every time" (four rows), section "Comes from each job" (one row, highlighted), line "Maria's name and details stay out of the skill." | the good summary |
 | 23.6–32.3 s | 4 Value and share | Typed: "One takes me 25 minutes by hand. Share it with the whole team." Pill "Adding the skill to your team skills". App frame "Team skills": Role intake 30 min, Interview questions 30 min, Candidate summary 25 min, "New", by Anna K. | the skill card |
 | 32.3–34.9 s | Switch | Anna's chat fades; the window stays; chat title changes to "Daniel Weber, Payroll Lead"; name tag "Tom B. · Recruiter" appears over the window and lands in the sidebar footer | – |
-| 34.9–44.9 s | 5 Tom covers | Files `Interview_notes_Weber.txt`, `CV_Daniel_Weber.pdf`; typed: "Covering for Anna today. Write Daniel Weber's candidate summary." Pill "Using Anna's candidate summary skill". Card "Candidate summary · Daniel Weber · Payroll Lead" with the same four steps and Tom's job content; status line "Run recorded · 25 min saved for the team" | Anna's shared skill |
+| 34.9–44.9 s | 5 Tom covers | Meeting-app tile "Interview with Daniel Weber", file `CV_Daniel_Weber.pdf`; typed: "Covering for Anna today. Write Daniel Weber's candidate summary." Pill "Using Anna's candidate summary skill". Card "Candidate summary · Daniel Weber · Payroll Lead" with the same four steps and Tom's job content; status line "Run recorded · 25 min saved for the team" | Anna's shared skill |
 | 44.9–47.5 s | Switch | Tom's chat fades; chat "Team skills this month"; name tag "Sandra M. · Team lead" | – |
 | 47.5–56.8 s | 6 Return | Typed: "How much time did our team skills save this month?" Pill "Counting this month's skill runs". App frame "Team skills · return this month": big "61 hours saved", "128 skill runs", three rows with runs × minutes = hours; Candidate summary row marked "New". Push-in at 53.5 s | each run recorded |
 | 56.8–59.9 s | End card | Blue: "Turn your team's best work into shared AI skills", "Practical AI Leadership" | – |

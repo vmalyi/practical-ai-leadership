@@ -49,6 +49,11 @@ body.rec #view{inset:0}
 .ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
 .ftile>*{position:static!important}
 .ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.ftile .bd.app{background:var(--pp);color:#fff}
+.ftile .bd.app svg{width:22px;height:22px}
+.ftile .two>*{position:static!important}
+.ftile .two{display:flex;flex-direction:column;line-height:1.15}
+.ftile .two small{font-size:16px;font-weight:500;color:var(--mut,#6b7280)}
 .frow{display:flex;gap:10px}
 .frow>*{position:static!important}
 .bub{max-width:900px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
@@ -129,7 +134,7 @@ body.rec #ctl{display:none}
 
       <!-- chat 1, this Friday: the task in a normal conversation, one correction, then the conversation becomes a skill -->
       <div id="p1" class="pg L">
-        <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Call_notes_wk48.txt</span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div class="bub"><span id="b1"></span></div></div>
+        <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>Client calls · week 48</span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div class="bub"><span id="b1"></span></div></div>
         <div class="txt L" id="t1">Here is your update for week 48:</div>
         <div class="card L" id="d48" style="height:272px"><div class="hd">Friday update · week 48</div></div>
         <div class="ublk L" id="m2"><div class="bub"><span id="b2"></span></div></div>
@@ -142,14 +147,14 @@ body.rec #ctl{display:none}
 
       <!-- chat 2, next Friday: the skill does the task -->
       <div id="p2" class="pg L">
-        <div class="ublk L" id="m4" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Call_notes_wk49.txt</span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div class="bub"><span id="b4"></span></div></div>
+        <div class="ublk L" id="m4" style="top:72px"><div class="frow"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>Client calls · week 49</span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div class="bub"><span id="b4"></span></div></div>
         <div class="pill L" id="pl4"><span class="spin"></span><span>Skill: Friday role update</span></div>
         <div class="card L" id="d49" style="height:272px"><div class="hd">Friday update · week 49</div></div>
       </div>
 
       <div id="tfade"></div>
       <div id="fade"></div>
-      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">TXT</span><span id="pf1">Call_notes_wk48.txt</span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span id="pf1">Client calls · week 48</span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd">CSV</span><span>Candidates_by_stage.csv</span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
 
@@ -291,7 +296,7 @@ function render(t) {
   $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
   const fw = FILES.find(([a, b]) => t >= a && t < b);
   const pc = fw ? back(seg(t, fw[0], fw[0] + 0.35)) : 0;
-  $("pf1").textContent = t < NEW_CHAT ? "Call_notes_wk48.txt" : "Call_notes_wk49.txt";
+  $("pf1").textContent = t < NEW_CHAT ? "Client calls · week 48" : "Client calls · week 49";
   st($("pfile"), {s: 0.7 + 0.3 * pc, o: cl(pc)});
   $("ptext").style.top = pc > 0.01 ? "76px" : "22px";
   const click = SENDS.map(c => seg(t, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;

@@ -63,6 +63,11 @@ body.rec #view{inset:0}
 .ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
 .ftile>*{position:static!important}
 .ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.ftile .bd.app{background:var(--pp);color:#fff}
+.ftile .bd.app svg{width:22px;height:22px}
+.ftile .two>*{position:static!important}
+.ftile .two{display:flex;flex-direction:column;line-height:1.15}
+.ftile .two small{font-size:16px;font-weight:500;color:var(--mut,#6b7280)}
 .bub{max-width:1000px;padding:20px 28px;border-radius:22px;background:var(--grey);font-size:28px;line-height:1.35}
 .pill{left:115px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
 .pill *{position:static}
@@ -149,7 +154,7 @@ body.rec #ctl{display:none}
 
         <!-- 1 ATS or CRM search -->
         <div class="pg L" id="pg1">
-          <div class="ublk L"><div class="frow"><div class="ftile"><span class="bd">PDF</span><span>Brief_Senior_Data_Engineer.pdf</span></div></div><div class="bub" data-p="0"></div></div>
+          <div class="ublk L"><div class="frow"><div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>Intake call with Paula</span><small>Meeting notes app · transcript</small></span></div><div class="ftile"><span class="bd">PDF</span><span>Brief_Senior_Data_Engineer.pdf</span></div></div><div class="bub" data-p="0"></div></div>
           <div class="pill L"><span class="spin"></span><span>Your ATS or CRM: searching CVs, notes and past applications</span></div>
           <div class="txt L">3 people in your ATS or CRM fit. Only one record says “streaming”.</div>
           <div class="card L" id="c2" style="height:292px">
@@ -306,9 +311,11 @@ const CAPS = [
   "Get more clients"
 ];
 const TILE = (bd, name) => `<div class="ftile"><span class="bd">${bd}</span><span>${esc(name)}</span></div>`;
+/* A meeting recorded in the team's meeting-notes app (not a file): app icon, title and source line */
+const MEET = (name, src) => `<div class="ftile"><span class="bd app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="two"><span>${esc(name)}</span><small>${esc(src)}</small></span></div>`;
 /* one entry per send. ch = chapter. hold = seconds from this send to the next beat (or to the end card) */
 const BEATS = [
-  {ch: 0, hold: 6.8, chat: "Data Engineer search", files: TILE("PDF", "Brief_Senior_Data_Engineer.pdf"), p: "Our client Paula gave us the mandate for her Senior Data Engineer role! Who in our ATS or CRM fits her brief?"},
+  {ch: 0, hold: 6.8, chat: "Data Engineer search", files: MEET("Intake call with Paula", "Meeting notes app · transcript") + TILE("PDF", "Brief_Senior_Data_Engineer.pdf"), p: "Our client Paula gave us the mandate for her Senior Data Engineer role! Here's her brief and our intake call. Who in our ATS or CRM fits?"},
   {ch: 1, hold: 8.0, nc: true, chat: "Long list for Paula", p: "Oh, only three people in our ATS or CRM fit Paula's role? That's way too few. Let's build a proper long list with sengi.ai."},
   {ch: 2, hold: 9.2, nc: true, chat: "First messages", p: "Draft first messages to Lukas, Ben, Ana and Ravi from Paula's long list, then to the rest."},
   {ch: 3, hold: 9.0, nc: true, chat: "Inbound applications", p: "Okay, now let's deal with the inbound applications. The messages and the job ad brought in 212."},
