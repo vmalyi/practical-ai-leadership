@@ -387,7 +387,7 @@ function render(t, T) {
   st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
   st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
   chips.forEach((c, i) => {
-    const a = 0.6 + i * 0.22, k = ex(seg(t, a, a + 0.6)), f = eio(seg(t, 2.3 + i * 0.05, 3.1 + i * 0.05));
+    const a = inv(0.6) + i * 0.22, k = ex(seg(T, a, a + 0.6)), f = eio(seg(t, 2.3 + i * 0.05, 3.1 + i * 0.05));
     const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
     const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
     st(c, {x: lerp(hx, 565, f), y: lerp(hy, 824, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 2.9 + i * 0.05, 3.1 + i * 0.05)), b: (1 - k) * 16});
@@ -443,7 +443,7 @@ function render(t, T) {
     const k = eo(seg(t, 12.7 + i * 0.12, 13.1 + i * 0.12));
     st(r, {x: (1 - k) * -40, o: k * (i === 2 ? 1 : 1 - hl2 * 0.55), b: (1 - k) * 6});
     r.classList.toggle("lim", i === 2 && t > 13.9);
-    r.querySelector(".fill").style.width = (SHARE[i] / 100 * 300 * eo(seg(t, 13.0 + i * 0.12, 13.8 + i * 0.12))) + "px";
+    r.querySelector(".fill").style.width = (SHARE[i] / 100 * 300 * eo(seg(T, inv(13.0) + i * 0.12, inv(13.0) + i * 0.12 + 0.8))) + "px";
   });
   const cg = back(seg(t, 14.3, 14.7));
   st($("chg"), {o: cl(cg), s: 0.96 + 0.04 * cg});
@@ -465,12 +465,12 @@ function render(t, T) {
   const lk = eo(seg(t, 18.6, 19.1));
   st(list, {y: (1 - lk) * 80, o: lk});
   lrows.forEach((r, i) => {
-    const k = ex(seg(t, 19.9 + i * 0.3, 20.4 + i * 0.3));
+    const r0 = inv(19.9) + i * 0.5, k = ex(seg(T, r0, r0 + 0.5)); /* real time: rows arrive at an even pace */
     st(r, {y: (1 - k) * -40, o: k * (i === 0 ? 1 : 1 - push), b: (1 - k) * 10});
-    r.style.background = i === 0 ? `rgba(47,91,255,${0.07 * eio(seg(t, 21.6, 22.0))})` : "transparent";
+    r.style.background = i === 0 ? `rgba(47,91,255,${0.07 * eio(seg(t, 21.5, 21.85))})` : "transparent";
   });
-  $("cf").textContent = Math.round(12 * eo(seg(t, 19.9, 21.6)));
-  $("cm").textContent = Math.round(29 * eo(seg(t, 19.9, 21.6)));
+  $("cf").textContent = Math.round(12 * eo(seg(T, inv(19.9), inv(21.6))));
+  $("cm").textContent = Math.round(29 * eo(seg(T, inv(19.9), inv(21.6))));
   const pl3 = eo(seg(t, 19.0, 19.3));
   st($("pl3"), {x: (1 - pl3) * 20, o: pl3 * (1 - eio(seg(t, 21.5, 21.9)))});
   spin($("pl3")); $("pl3").classList.toggle("done", t > 21.5);
@@ -483,15 +483,15 @@ function render(t, T) {
   st(proof, {x: (1 - pk) * 900, o: pk});
   st($("crmw"), {x: (1 - eio(seg(t, 23.65, 24.3))) * 420});
   prow.forEach((r, i) => { const k = eo(seg(t, 24.3 + i * 0.25, 24.7 + i * 0.25)); st(r, {x: (1 - k) * 30, o: k}); });
-  st($("ask"), {o: eo(seg(t, 25.3, 25.6)), y: (1 - eo(seg(t, 25.3, 25.6))) * 20});
-  st($("q1"), {o: eo(seg(t, 25.4, 25.7))});
+  st($("ask"), {o: eo(seg(t, 25.15, 25.45)), y: (1 - eo(seg(t, 25.15, 25.45))) * 20});
+  st($("q1"), {o: eo(seg(t, 25.2, 25.48))});
   { const k = eio(seg(t, 25.8, 26.4)); st($("q2"), {o: k, x: (1 - k) * -40}); }
   $("crmw").querySelector(".old").style.textDecoration = t > 24.0 ? "line-through" : "none";
 
   /* result */
   const rk = back(seg(t, 27.0, 27.6));
   st(res, {s: 0.6 + 0.4 * cl(rk, 0, 1.1), o: cl(seg(t, 27.0, 27.3)) * (1 - eio(seg(t, 30.2, 30.6)))});
-  mres.forEach((r, i) => { const k = eo(seg(t, 27.5 + i * 0.1, 27.9 + i * 0.1)); st(r, {o: k, y: (1 - k) * 20}); r.querySelector(".cb").classList.toggle("on", (i === 0 && t > 28.75) || (i === 1 && t > 29.85)); });
+  mres.forEach((r, i) => { const k = eo(seg(T, inv(27.5) + i * 0.1, inv(27.5) + i * 0.1 + 0.4)); st(r, {o: k, y: (1 - k) * 20}); r.querySelector(".cb").classList.toggle("on", (i === 0 && t > 28.75) || (i === 1 && t > 29.85)); });
 
   /* end card */
   const ek = eio(seg(t, 30.2, 30.9));
