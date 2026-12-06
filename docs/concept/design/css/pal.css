@@ -308,6 +308,12 @@ main .site-footer.ink .pal-logo svg g{fill:var(--pal-ink)}
 main .site-footer.ink .foot-links a.fl,main .site-footer.ink .foot-links a.fl:hover{color:var(--pal-ink)!important}
 main .site-footer.ink .footer-bottom,main .site-footer.ink .footer-bottom span{color:var(--pal-grey)!important}
 
+.ask-copy{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--pb-press);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer}
+.ask-copy:hover{color:var(--pb);text-decoration-thickness:2px}
+.final .ask-line .ask-copy{color:#fff;margin-left:12px}
+
+.ask-left .ask-inner{max-width:none;text-align:left}.ask-left .ask-inner p{margin:0;max-width:60ch}.ask-left .ask-links{justify-content:flex-start}
+
 /* footer links in one row */
 .site-footer .pal-logo{text-decoration:none!important}.footer-bottom,.footer-bottom span{color:#ffffffcc!important}.footer-bottom{border-color:#ffffff40!important}
 .foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
