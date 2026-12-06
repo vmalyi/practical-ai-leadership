@@ -31,19 +31,24 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Roster
 
-| Session | Work package | Worktree | State (2026-12-06 17:12Z) |
+| Session | Work package | Worktree | State (2026-12-06 19:27Z) |
 |---|---|---|---|
 | pal - website - plan and page addresses | P1-WP-01 | removed | DONE (3e4e71b, 2398679, 5ef9ad7); tab closed |
 | pal - website - skills from the Sengi skills | P1-WP-02 | removed | DONE (b4a1813); tab closed |
-| pal - website - booking pages | P1-WP-04 | .claude-worktrees/booking-pages | busy; ETA ~1 h |
-| pal - website - animated demos | P1-WP-05 | .claude-worktrees/pal-site-concept (shared) | busy; MP4s to site/public/videos/<film>/ |
-| pal - website - build the site and pages | P1-WP-06 | .claude-worktrees/site-build | started 17:07Z; skeleton ~1 h, Stage-ready ~5-6 h |
-| pal - website - analytics and consent | P1-WP-07 | .claude-worktrees/analytics-consent | started 17:09Z |
-| pal - website - Cloudflare, DNS and redirects | P1-WP-10 | .claude-worktrees/cloudflare-dns | started 17:10Z; zone move first (founder step) |
+| pal - website - booking pages | P1-WP-04 | removed | DONE (2756c44); tab closed |
+| pal - website - animated demos | P1-WP-05 | removed | DONE (71803bb); tab closed |
+| pal - website - build the site and pages | P1-WP-06 | .claude-worktrees/site-build | busy: seams commit, imprint mask paragraph fix, AGENTS.md |
+| pal - website - analytics and consent | P1-WP-07 | removed | DONE (30d9d6d, 682c48a, 3e6225a, e0d14d3); production project = 8 Dec Todoist task; tab to close |
+| pal - website - legal pages and privacy | P1-WP-08 | removed | DONE (18c49bc, 63a71e4, e7e65a5, 10d1bde, 70e4766); tab to close |
+| pal - website - SEO basics | P1-WP-09 | removed | DONE (8f67fe4); tab closed |
+| pal - website - Cloudflare, DNS and redirects | P1-WP-10 | removed | DONE (87cdff5 Stage PASS of 443b711, d178e74, 3648153); tab closed |
+| pal - website - release 1 to production | P1-WP-11 | own | busy: Stage round 1 after the recording hold (19:55Z) |
 
 ## Release train
 
-- No Stage or production lane yet. First lane: P1-WP-11 after P1-WP-06 to P1-WP-10.
+- Stage lane: P1-WP-10 first deploy 443b711 PASS (87cdff5); lane now reserved for P1-WP-11 round 1 (provisional
+  SHA = origin/main after its pushes; sends SHA to the coordinator before deploy). Round 2 = final SHA on 8 Dec.
+- Production lane: P1-WP-11 on 8 Dec after the PostHog slot (Todoist task 6j7cmMqx5rhQV9CG, due 20:00 Berlin).
 - Pushes of docs and demos to main are safe (no deploy workflow since P1-WP-03).
 
 ## Next to start
@@ -108,3 +113,7 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   records identical after the move; inbound test mail arrived; zone pending activation. PostHog 230460 deletion is
   scheduled, not instant: slot free on 8 Dec 18:51 UTC; Viktor chose to wait. Stage round runs on a provisional SHA.
   main: ahead 0 behind 0 files 0.
+- 2026-12-06 19:27Z: P1-WP-07, -08, -10 DONE (verified on origin/main). Viktor approved the privacy text, then asked
+  for less detail ("Only things which are really required there."); short text 63a71e4. Outside-mail check moved to
+  P1-WP-11 step 11.3 (no question to Viktor). Todoist task 6j7cmMqx5rhQV9CG for 8 Dec 20:00. Recording hold for
+  Viktor's video 19:19-19:55Z (no heavy local work, no tab closes). main: ahead 0 behind 0 files 0.
