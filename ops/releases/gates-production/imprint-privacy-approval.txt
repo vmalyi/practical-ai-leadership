@@ -3,4 +3,4 @@ Basis (relayed by the PAL session coordinator, 2026-12-06):
 - Viktor approved the designed imprint and privacy pages in the design artifact review.
 - The privacy changes since that review follow his consent decisions, quoted: "Same as sengi.ai" and "Accept browser only (Recommended)".
 - His written production go (written-go.txt in this folder) covers the release.
-Evidence: the old-to-new privacy page diff from the legal pages work package (P1-WP-08), path recorded in ops/releases/release-1/record.md.
+Evidence: the old-to-new privacy text and the network-log evidence in docs/work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md, section "Execution Record"; final privacy text commit 63a71e4.

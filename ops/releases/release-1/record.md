@@ -115,3 +115,40 @@ Extra rows from the P1-WP-11 acceptance criteria:
 | What | Path | SHA-256 |
 |---|---|---|
 | TODO | TODO | TODO |
+
+## Before the production go (round 3)
+
+From the legal pages work package (P1-WP-08), 2026-12-06:
+- Re-read both PostHog projects. The production project needs: discard IP on, GeoIP skipped per event (the code sets
+  `$geoip_disable`) or the GeoIP transformation off, replay retention 30 days, console logs off.
+- Run `node scripts/check-privacy-claims.mjs` in `site/` against the production project (the claims read
+  `projects.0` of `site/analytics/posthog-release-settings.json`, which is Stage today). Result: TODO.
+- The network-log test `site/tests/browser/network-hosts.spec.ts` runs with the analytics values set; it must not
+  skip. Evidence: `site/test-results/network-hosts/<page>--<state>.json`, summarized here. Result: TODO.
+
+## Founder Stage check (new gate, 2026-12-06)
+
+Viktor, verbatim, relayed by the PAL session coordinator: "before you go to production with the website, you should
+let me know. I will check on stage." Production therefore needs, in addition to the written go: Viktor's own check of
+Stage and his go after it, for the final SHA. Stage SHA sent for his check: TODO. His words after the check: TODO
+(saved as `ops/releases/gates-production/founder-stage-check.txt`).
+
+## Cloudflare write declarations (rule from the Sengi session coordinator, 2026-12-06)
+
+Each PAL Cloudflare write is declared to the Sengi session coordinator with its time before it runs, and runs at or
+after that time: cutover DNS record changes, the apex attach, the www proxy switch, any token change. Stage Worker
+deploys with the existing token need no declaration.
+
+| Write | Declared at (UTC) | Run at (UTC) |
+|---|---|---|
+| Apex attach to `pal-site-production` (and any exact blocking record removal on error 100117) | TODO | TODO |
+| `www` record switched to proxied | TODO | TODO |
+| Remaining GitHub Pages records removed after the read-back | TODO | TODO |
+
+## Known failures at round 1 (must be green before production)
+
+Local full suite on the tree before 9179d91 (chrome, webkit, iphone): 418 passed, 9 failed, 146 skipped; chrome had no
+failure. Coordinator decision 2026-12-06: Stage round 1 does not wait for them; both must pass before production.
+- `consent.spec.ts` "event bodies carry only the allowed properties: /" on webkit and iphone: no `booking_link_opened`
+  event captured. Fails the same at 682c48a, so it is in the analytics capture path. Owner: this release package.
+- `site.spec.ts` "home demo tiles" 2 to 8 on iphone: 2-minute timeouts. Owner: the page build session.

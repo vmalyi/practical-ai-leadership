@@ -1,4 +1,5 @@
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { type BrowserContext, type Page } from "@playwright/test";
+import { expect, test } from "./live-target";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Network-log proof for the privacy page (P1-WP-08): every host a page contacts, and what it stores,

@@ -1,10 +1,14 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { expect, test, type Page, type Request } from "@playwright/test";
+import { type Page, type Request } from "@playwright/test";
+import { expect, live, liveRemote, test } from "./live-target";
 
 // Consent proof on every page: a request log, not a PostHog receipt. PostHog requests are answered here with a local
 // 200, so this test never sends real data. It needs a build with analytics on (NEXT_PUBLIC_PAL_DEPLOYMENT=local, a
 // project token and NEXT_PUBLIC_PAL_POSTHOG_HOST set); without the banner every test skips with a clear message.
+// Against a live Stage or production host (PAL_SITE_URL) nothing is answered locally: the page talks to the real
+// PostHog host of the build, the tests only observe the requests, and live-target.ts marks every context as internal
+// test traffic (localStorage pal-internal-traffic=1). The banner is then required, never skipped.
 
 const registry = JSON.parse(
   readFileSync(
@@ -39,15 +43,16 @@ async function watch(page: Page): Promise<Request[]> {
       get: () => false,
     });
   });
-  await page.route(
-    (url) => isPostHog(url.href),
-    (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: "{}",
-      }),
-  );
+  if (!liveRemote)
+    await page.route(
+      (url) => isPostHog(url.href),
+      (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: "{}",
+        }),
+    );
   page.on("request", (request) => {
     if (isPostHog(request.url())) seen.push(request);
   });
@@ -58,7 +63,7 @@ async function banner(page: Page) {
   // The banner is lazy-loaded after hydration. With the analytics variables set for this run it must appear; without
   // them every test skips, so a missing banner in an analytics build is a failure, never a silent skip.
   test.skip(
-    !process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN,
+    !liveRemote && !process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN,
     "analytics build required (NEXT_PUBLIC_PAL_* variables)",
   );
   const panel = page.getByRole("complementary", {
@@ -228,7 +233,11 @@ test("event bodies carry only the allowed properties: /", async ({
 
   const pageview = await waitForEvent(seen, "$pageview");
   expect(pageview.properties.route_key).toBe("home");
-  expect(pageview.properties.deployment).toBe("local");
+  expect(pageview.properties.deployment).toBe(
+    live?.kind === "staging" || live?.kind === "production"
+      ? live.kind
+      : "local",
+  );
 
   await page.evaluate(() =>
     window.dispatchEvent(
@@ -274,8 +283,18 @@ test("event bodies carry only the allowed properties: /", async ({
     expect(event.properties, event.event).not.toHaveProperty("$ip");
     // The sanitizer sends "" for $referrer (no registered referrer host), never a real URL.
     expect(event.properties.$referrer ?? "", event.event).toBe("");
-    expect(event.properties, event.event).not.toHaveProperty("$set");
-    expect(event.properties.$process_person_profile, event.event).toBe(false);
+    // Live runs are marked as internal test traffic, so a person profile and the one allowed $set are expected.
+    if (liveRemote) {
+      expect(event.properties.$set ?? {}, event.event).toEqual(
+        event.properties.$set === undefined
+          ? {}
+          : { $internal_or_test_user: true },
+      );
+      expect(event.properties.$process_person_profile, event.event).toBe(true);
+    } else {
+      expect(event.properties, event.event).not.toHaveProperty("$set");
+      expect(event.properties.$process_person_profile, event.event).toBe(false);
+    }
   }
   await context.close();
 });

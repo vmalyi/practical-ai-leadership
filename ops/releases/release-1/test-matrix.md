@@ -133,3 +133,9 @@ Section "Placeholders" (table starts at line 52): `<site-dir>` line 54, `<site-c
 11. Search Console property and sitemap (row 31).
 12. IndexNow after the read-back: `just indexnow` (row 32).
 13. Fill `record.md` (every metric row links its evidence), fill the three skill placeholders, bump the skill version, ask the coordinator to confirm the exact SHA, commit and push.
+
+## Added 2026-12-06 (coordinator, from the legal pages work package)
+
+| Metric | Check | How | Stage | Production | Evidence |
+|---|---|---|---|---|---|
+| 5 | Session replay masks personal data on the legal pages | Real browser, internal-traffic mark set, Accept; open `/imprint/` and `/privacy/`; capture every replay request body (`/s/`), decompress it, and search it for the street, the email address and the W-IdNr. Any hit is FAIL. Zero replay requests is BLOCKED, not PASS. | yes (Access headers) | yes | `ops/releases/release-1/<env>-replay-masking.json` (hit counts only, never the values) |

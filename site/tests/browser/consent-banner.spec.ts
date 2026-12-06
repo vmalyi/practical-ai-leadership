@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./live-target";
 
 // Banner and footer control of an analytics build. Builds nothing itself: it runs only when the served build has the
 // banner (see `just analytics-browser-check`); on the normal build it skips with a reason.

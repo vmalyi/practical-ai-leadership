@@ -1,10 +1,5 @@
-import {
-  expect,
-  test,
-  type Frame,
-  type Locator,
-  type Page,
-} from "@playwright/test";
+import { type Frame, type Locator, type Page } from "@playwright/test";
+import { expect, test } from "./live-target";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
