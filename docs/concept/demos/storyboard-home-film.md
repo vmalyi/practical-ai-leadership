@@ -129,7 +129,7 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 6. "Good, let's move forward with Lina, Ben and Lukas, the three who met the expectations. Write Paula a short
    summary of each."
 7. "Perfect. Turn what we just did into a skill, so I can do this for every client."
-8. "The team has used Client shortlist all week. How much time are our skills saving us this month?"
+8. "I shared my Client shortlist skill with the team last week. How much time do our skills save us now?"
 9. "Paula's role was fun, and we have more strong data engineers than she can hire. Who else is hiring for a similar
    role now?"
 
