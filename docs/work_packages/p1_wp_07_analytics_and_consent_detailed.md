@@ -100,7 +100,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 | 1 | PostHog projects | Production and Stage projects, settings file | Stage done; production waits for a project slot |
 | 2 | Analytics code | Adapted init, sanitizer, events, consent banner, settings link | Done (footer button placed by P1-WP-06) |
 | 3 | Tests | Unit and Playwright consent tests | Done |
-| 4 | Stage proof | Real-browser events in the Stage project, recorded in the execution record | Pending |
+| 4 | Stage proof | Real-browser events in the Stage project, recorded in the execution record | Done (2026-12-06, Stage commit 443b711) |
 | 5 | Skill facts | `<posthog-project>`, `<link-tagging>` filled | Done (deploy skill 1.0.4, live verification 1.0.2) |
 
 ---
@@ -174,8 +174,16 @@ Code and tests; Stage proof record.
 - Local evidence (Chrome, local analytics build, PostHog answered locally, no real data sent): request-log consent test
   passes on all 16 pages; Accept survives a reload; event bodies carry only schema properties; the test mark appears
   only in a marked browser.
-- Open: Stage proof (needs the Stage host, Access and release scripts of P1-WP-10); production project "PAL
-  website" on 2026-12-08 after 18:51 UTC, with the Stage settings, its token committed before the release SHA is fixed; withdrawal test runs once the footer button is on the page.
+- Stage proof, 2026-12-06 19:10 UTC: https://staging.practical-ai-leadership.com (Worker version 3e775a8b, commit
+  443b711) in the automation Chrome, through Cloudflare Access. The browser was marked with
+  `localStorage pal-internal-traffic = 1`, then reloaded; Accept analytics; one home demo video tile; one booking
+  link (it opened the Google Calendar booking page; no slot booked). Read back in PostHog project 385883 (event
+  names and marker fields only): `$set`, `$pageview`, `$web_vitals` x2, `demo_video_opened` (film
+  hard-to-fill-roles), `booking_link_opened` (placement section), `$pageleave`. Every event has
+  `deployment = staging` and the person property `$internal_or_test_user = true`.
+- Open: production project "PAL website" on 2026-12-08 after 18:51 UTC, with the Stage settings, its token committed
+  before the release SHA is fixed. The footer withdrawal check runs on Stage after the next Stage upload (443b711 does
+  not yet contain the footer button, 682c48a); the local consent spec already covers withdrawal.
 - For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI clicks, demo video openings, and session
   replay with masking.
 
