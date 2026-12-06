@@ -75,6 +75,11 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
   challenge page (shared pages 02, 03, 05 use the in-house "your team" wording; 03 says "the ATS or CRM you use").
   "PAL – Discovery call (general)" uses the home page sentence. "PAL – Next steps": "We agree on the next steps for
   your team." "PAL – Working together": "Final details on how we work together next."
+- Later the same day, for **all PAL pages**: at most **one booking per day**, bookable at most **5 days ahead** and at
+  least **12 hours before**, with **30 minutes buffer**. This replaces the copied Sengi window and daily maximum.
+- Rename the Sengi pages to the same form: "Sengi – Discovery call", "Sengi – Next steps",
+  "Sengi – Moving forward together", "Sengi – Onboarding" (done; links unchanged).
+- The general page is named "PAL – Discovery call" ("general" was only the label in the table above).
 
 ---
 
@@ -82,11 +87,11 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
 
 - [x] The settings of the existing Sengi booking pages (length, buffer, hours, booking form questions, reminders,
       video link) are recorded here, and the PAL pages copy them unless Viktor decides otherwise.
-- [ ] All 11 PAL booking pages exist in the practical-ai-leadership workspace calendar with the names above.
-- [ ] Each page's public link opens in a private browser window and shows free times (checked, not booked).
+- [x] All 11 PAL booking pages exist in the practical-ai-leadership workspace calendar with the names above.
+- [x] Each page's public link opens in a private browser window and shows free times (checked, not booked).
 - [x] Whether "PAL – Working together" is a new page or the existing `iE16wK6wVCa31GNs9` renamed is Viktor's
       recorded decision.
-- [ ] `docs/concept/2026-12-07_booking-links.md` maps each page file to its booking URL for P1-WP-06.
+- [x] `docs/concept/2026-12-07_booking-links.md` maps each page file to its booking URL for P1-WP-06.
 
 ---
 
@@ -94,8 +99,8 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Booking pages | 11 Google Calendar appointment schedules | Pending |
-| 2 | Link map | `docs/concept/2026-12-07_booking-links.md` | Pending |
+| 1 | Booking pages | 11 Google Calendar appointment schedules | Done (2026-12-06) |
+| 2 | Link map | `docs/concept/2026-12-07_booking-links.md` | Done (2026-12-06) |
 
 ---
 
@@ -126,9 +131,9 @@ Open every public link in a private window; write the link map.
 **Commit:** commit the link map and this file in this worktree.
 
 **Completion gate:**
-- [ ] Every acceptance criterion above is checked
-- [ ] No test booking was made on a real calendar slot
-- [ ] All artifacts are durably recorded; authorized commits are complete
+- [x] Every acceptance criterion above is checked
+- [x] No test booking was made on a real calendar slot
+- [x] All artifacts are durably recorded; authorized commits are complete
 
 ---
 
