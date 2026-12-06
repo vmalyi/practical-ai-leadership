@@ -54,8 +54,8 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
   card.
 - Pills name only real skills and tools: "Skill: personal outreach" and "Skill: create skill from conversation"
   (real skills), "sengi.ai: …" and "Your ATS or CRM: …" (real tools). Every other pill says in plain words what Claude
-  does ("Checking job ads and company news for similar roles", "Checking each application against the must-haves",
-  "Checking 6 AI sessions against what the role expects", "Counting this month's skill runs for your team").
+  does ("Checking job ads and company news for similar roles", "Screening out fake CVs, bots and repeat applicants",
+  "Checking 6 test task chats against what the role expects", "Counting this month's skill runs for your team").
 - Claude's own results are answer cards. Only sengi.ai output gets an app frame with a title strip.
 - No tag labels on answer cards ("In your voice" is removed). No links or pseudo buttons in answers: the next step is
   always Sofia's next typed prompt.
@@ -68,12 +68,12 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 - Scene change: at each chapter start a soft blue wash covers the window (the window sinks a little and blurs), the
   chapter title pops in at 120 px with a small zoom overshoot, holds about 0.7 s, then shrinks and moves up into the
   chapter line (48 px, bold) as the window comes back. Total 1.8 s, all in real time.
-- Chapter titles, 2 to 4 words: "Search your ATS or CRM", "Fill hard-to-fill roles", "Personal outreach", "Screen
-  applications", "Check AI fluency", "Turn work into skills", "Team skills that save time", "Get more clients". No
+- Chapter titles state the outcome in buyer words (Viktor 6 Dec: "All the titles ... must be outcome-based"), at most 28 characters: "Find fits you already know", "New people for hard roles", "A personal message for each", "Keep fake
+  applicants out", "Prove candidates' AI fluency", "Your best work in one step", "See the hours skills save", "Win more clients". No
   "N of 8" counter.
 - Sidebar: under "Chats" every chat of the week stays listed. A new chat joins at the top (highlighted) and the
-  earlier ones move down: "Data Engineer search", "Long list for Paula", "First messages", "Inbound applications",
-  "AI fluency check", "Shortlist summary", "Team skills this month", "Who else is hiring".
+  earlier ones move down: "Paula's fits we know", "New people for Paula", "Personal messages", "Fake applicants out",
+  "Who uses AI well", "Paula's shortlist", "Hours saved by skills", "New clients to win".
 - Menu bar: "Claude File Edit View Window Help", no clock.
 - One recruiter (Sofia R., name tag in the sidebar footer), one agency, one client for the role (Paula Meyer, Head of
   Data, a payments scale-up), one role (Senior Data Engineer, Berlin), one cast of new names.
@@ -98,13 +98,13 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
 - Screening: 212 applications, 31 passed the first screening, 5 unclear for a recruiter, 176 set aside (97 bot
   applications, 56 clear misfits, 14 fake CVs, 9 repeat applicants). The 212, 31, 14 and 9 match the home page's hero
   picture.
-- AI fluency (candidates): Lina Park meets the expectations (4 of 5 practices), Ben Akin meets (5 of 5), Lukas
+- AI fluency (candidates): Lina Park meets the expectations (4 of 5 expectations met; table columns Candidate, Result, Expectations met), Ben Akin meets (5 of 5), Lukas
   Brenner meets (4 of 5), Ravi Menon partly meets (2 of 5), 2 more below the expectations.
 - Summary for Paula, one paragraph each: Lina Park applied to the job ad and passed the first screening, 4 of 5; Ben
   Akin built streaming data for 2 million users at a lending app, 5 of 5; Lukas Brenner gave a conference talk on
   streaming data in Berlin, 4 of 5.
 - New skill "Client shortlist", steps from the conversation: 1 read the client's brief and the screening results in
-  your ATS or CRM; 2 check each candidate's AI session against what the role expects; 3 keep the people who meet the
+  your ATS or CRM; 2 check each candidate's test task chat against what the role expects; 3 keep the people who meet the
   expectations; 4 write the client one short paragraph per person, with the proof. "Saved to your team's skills.
   Anyone on the team can run it."
 - Hiring for a similar role now (last scene): Henrik Saar, VP Engineering, a neobank ("We placed Jana Wolf with him
@@ -126,8 +126,9 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
    sengi.ai."
 3. "Draft first messages to Lukas, Ben, Ana and Ravi from Paula's long list, then to the rest."
 4. "Okay, now let's deal with the inbound applications. The messages and the job ad brought in 212."
-5. (with the session tiles) "I gave our 6 shortlisted candidates Paula's task. Here are their AI sessions. How did
-   they do?"
+5. (with the tiles "Test task chat · Lina Park", "Test task chat · Ben Akin", "+4 more chats") "Our 6 shortlisted
+   candidates solved Paula's test task with their AI assistant. Here are their chats from it. How well did
+   they use AI?"
 6. "Good, let's move forward with Lina, Ben and Lukas, the three who met the expectations. Write Paula a short
    summary of each."
 7. "Perfect. Turn what we just did into a skill, so I can do this for every client."
@@ -141,15 +142,15 @@ joins the sidebar list.
 
 | Time | Beat | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6.7 | Open | Kinetic title "Sofia's week" / "Recruiter · data and engineering roles · Berlin"; the 8 demo names in film order as chips above and below, readable about 3.5 s; chips fold into the Claude window as it appears | – |
-| 6.7–19.5 | 1 ATS or CRM search | Splash "Search your ATS or CRM". Chat "Data Engineer search". Meeting-app tile and file tile, composer grows; prompt 1. Pill "Your ATS or CRM: searching CVs, notes and past applications". "3 people in your ATS or CRM fit. Only one record says “streaming”." Card "From your ATS or CRM" | Paula gave us the mandate |
-| 19.5–34.0 | 2 Sourcing | Splash "Fill hard-to-fill roles". New chat "Long list for Paula". Prompt 2. Pill "sengi.ai: searching your ATS or CRM and the open market". App frame "sengi.ai · Long list · Senior Data Engineer, Berlin": "41 people on the long list", counts, four ranked rows | only 3 people |
-| 34.0–48.9 | 3 Outreach | Splash "Personal outreach". New chat "First messages". Prompt 3. Pill "Skill: personal outreach". Card: Lukas's first message with its source. Row: Ravi Menon "Changed jobs" (red). "41 first messages, two drafts each, ready for you to check and send." | the long list |
-| 48.9–63.7 | 4 Application screening | Splash "Screen applications". New chat "Inbound applications". Prompt 4. Two pills. Card "Screening · Senior Data Engineer, Berlin": 31 Passed the first screening (blue), 5 Unclear, for a recruiter, 176 Set aside; why set aside | the outreach and the job ad |
-| 63.7–76.4 | 5 AI fluency check | Splash "Check AI fluency". New chat "AI fluency check". Session tiles, composer grows; prompt 5. Pill "Checking 6 AI sessions against what the role expects". Card "AI fluency · Senior Data Engineer": five rows | the screening's shortlist |
-| 76.4–103.2 | 6 AI upskilling | Splash "Turn work into skills". New chat "Shortlist summary". Prompt 6. Pill "Your ATS or CRM: reading their screening results". Card "For Paula: 3 candidates for Senior Data Engineer". Prompt 7 in the same chat. Pill "Skill: create skill from conversation". Card "New skill: Client shortlist", 4 steps, "Saved to your team's skills. Anyone on the team can run it." | the 3 who met the expectations |
-| 103.2–116.7 | 7 Team AI skills | Splash "Team skills that save time". New chat "Team skills this month". Prompt 8. Pill "Counting this month's skill runs for your team". Card "Team skills · time saved this month": "63 hours saved", three rows; "Client shortlist · New · by Sofia R." lights up | the new skill, used by the team for a week |
-| 116.7–134.8 | 8 Winning clients | Splash "Get more clients". New chat "Who else is hiring"; the sidebar now lists all 8 chats. Prompt 9. Pills "Your ATS or CRM: reading past clients and placements", "Checking job ads and company news for similar roles". Card "Hiring for a similar role now": who owns the hire, reason to get in touch, source; Henrik's row lights up. The answer scrolls on: pill "Skill: personal outreach", card "First message to Henrik Saar", "looking for a Senior Data Engineer" in blue. Holds about 6 s | more strong candidates than Paula can hire |
+| 0–6.7 | Open | Kinetic title "Sofia's day" / "Recruiter · data and engineering roles · Berlin"; the 8 demo names in film order as chips above and below, readable about 3.5 s; chips fold into the Claude window as it appears | – |
+| 6.7–19.5 | 1 ATS or CRM search | Splash "Find fits you already know". Chat "Paula's fits we know". Meeting-app tile and file tile, composer grows; prompt 1. Pill "Your ATS or CRM: searching CVs, notes and past applications". "3 people in your ATS or CRM fit. Only one record says “streaming”." Card "From your ATS or CRM" | Paula gave us the mandate |
+| 19.5–34.0 | 2 Sourcing | Splash "New people for hard roles". New chat "New people for Paula". Prompt 2. Pill "sengi.ai: searching your ATS or CRM and the open market". App frame "sengi.ai · Long list · Senior Data Engineer, Berlin": "41 people on the long list", counts, four ranked rows | only 3 people |
+| 34.0–48.9 | 3 Outreach | Splash "A personal message for each". New chat "Personal messages". Prompt 3. Pill "Skill: personal outreach". Card: Lukas's first message with its source. Row: Ravi Menon "Changed jobs" (red). "41 first messages, two drafts each, ready for you to check and send." | the long list |
+| 48.9–63.7 | 4 Application screening | Splash "Keep fake applicants out". New chat "Fake applicants out". Prompt 4. Two pills. Card "Screening · Senior Data Engineer, Berlin": 31 Passed the first screening (blue), 5 Unclear, for a recruiter, 176 Set aside; why set aside | the outreach and the job ad |
+| 63.7–76.4 | 5 AI fluency check | Splash "Prove candidates' AI fluency". New chat "Who uses AI well". Test task chat tiles, composer grows; prompt 5. Pill "Checking 6 test task chats against what the role expects". Card "AI fluency · Senior Data Engineer": five rows | the screening's shortlist |
+| 76.4–103.2 | 6 AI upskilling | Splash "Your best work in one step". New chat "Paula's shortlist". Prompt 6. Pill "Your ATS or CRM: reading their screening results". Card "For Paula: 3 candidates for Senior Data Engineer". Prompt 7 in the same chat. Pill "Skill: create skill from conversation". Card "New skill: Client shortlist", 4 steps, "Saved to your team's skills. Anyone on the team can run it." | the 3 who met the expectations |
+| 103.2–116.7 | 7 Team AI skills | Splash "See the hours skills save". New chat "Hours saved by skills". Prompt 8. Pill "Counting this month's skill runs for your team". Card "Team skills · time saved this month": "63 hours saved", three rows; "Client shortlist · New · by Sofia R." lights up | the new skill, used by the team for a week |
+| 116.7–134.8 | 8 Winning clients | Splash "Win more clients". New chat "New clients to win"; the sidebar now lists all 8 chats. Prompt 9. Pills "Your ATS or CRM: reading past clients and placements", "Checking job ads and company news for similar roles". Card "Hiring for a similar role now": who owns the hire, reason to get in touch, source; Henrik's row lights up. The answer scrolls on: pill "Skill: personal outreach", card "First message to Henrik Saar", "looking for a Senior Data Engineer" in blue. Holds about 6 s | more strong candidates than Paula can hire |
 | 134.8–139.2 | End card | Blue: "Make AI work for your recruitment team" (the home page's button), "Practical AI Leadership" | – |
 
 ## Holds and motion
