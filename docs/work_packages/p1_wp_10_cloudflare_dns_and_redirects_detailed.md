@@ -58,7 +58,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       write.
 - [x] A Stage Worker (`<worker-stage>`) serves the `site/` build on `<stage-host>` (proposed
       `staging.practical-ai-leadership.com`); `workersDev` and preview URLs are off.
-- [ ] Cloudflare Access protects `<stage-host>`: an unauthenticated request gets the Access login; Viktor's account and a
+- [x] Cloudflare Access protects `<stage-host>`: an unauthenticated request gets the Access login; Viktor's account and a
       service token pass. Test tools send the token headers only to the Stage origin (`<stage-access>`).
 - [x] The release scripts are ported to `ops/scripts/`; their tests run through real git in a linked worktree, as the
       monorepo rule asks. Each item of the port checklist in
@@ -250,6 +250,9 @@ SEO 100), upload of `pal-site-staging` version `3e775a8b-8223-47a6-b17a-8ea5ed51
 `staging.practical-ai-leadership.com`; preflight, post-deploy snapshot and identity record in `ops/releases/`. Checks:
 unauthenticated request → 302 to the Access login; service token → 200 with `server: cloudflare`, `cf-ray` and
 `x-robots-tag: noindex, nofollow`; all 16 pages 200 and an unknown path 404; redirect test 11 of 11 on Stage.
+Viktor's account passes too: in the automation browser (signed in to Cloudflare as viktor@practical-ai-leadership.com)
+"Sign in with Cloudflare" opened the Stage home page (title "AI in Recruitment: AI Consulting for TA Teams and
+Agencies"), 2026-12-06 ~20:20 Berlin.
 Stage PASS manifest `ops/releases/stage-pass-manifest.json`, SHA-256
 `20b5c76753157809c996af903211aee05ff4809a0f65206fea10e192d03c7fd0`.
 
