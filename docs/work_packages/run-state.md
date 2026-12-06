@@ -123,3 +123,8 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 - 2026-12-06 19:47Z: Viktor's Stage-check gate added (Authority; WP-11 record; Todoist comment 6j7f2hMmcMvPrXrG).
   Imprint mask fix a269c5b. WP-07 and WP-08 tabs closed. Round 1 Stage deploy ETA 20:45Z (cutoff for pushes
   20:20Z). main: ahead 0 behind 0 files 0.
+- 2026-12-06 20:37Z: Stage round 1 = 3bb6a0f, deployed 20:33:05Z (Worker version d9083b4c). Viktor's local check
+  (http://localhost:8790 from 6361f96) gave 7 page/video fixes -> "build the site and pages" (round 2). Viktor:
+  "We don't need any login there. Just remove it." -> release session removes the Stage Access app (declared to the
+  Sengi coordinator; noindex stays). Viktor: rename all booking pages to "Viktor Malyi - Practical AI Leadership -
+  [CALL TYPE]" -> new tab "pal - website - booking page names". main: ahead 0 behind 0 files 0.
