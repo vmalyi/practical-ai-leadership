@@ -12,7 +12,7 @@ here.' ... Is there someone else hiring for a similar role? It's far more superi
 ## The one story
 
 A recruiter at an agency works on a Senior Data Engineer role for a client. The role goes well: six people passed the
-first screening, more strong data engineers than one client can hire. The recruiter asks Claude who else is hiring for
+first screening, more strong data engineers than one role needs. The recruiter asks Claude who else is hiring for
 a similar role right now. Claude checks the CRM and the market and lists four people who own such a hire, each with a
 reason to get in touch. At the top is Jana Weber, a past client: the agency placed Sven Albers with her in 2023, and
 she is now hiring a Senior Data Engineer. The recruiter clicks her row and her CRM record opens beside Claude (Sven

@@ -130,8 +130,7 @@ fluency check → AI upskilling → team AI skills → winning clients. Each lin
    summary of each."
 7. "Perfect. Turn what we just did into a skill, so I can do this for every client."
 8. "I shared my Client shortlist skill with the team last week. How much time do our skills save us now?"
-9. "Paula's role was fun, and we have more strong data engineers than she can hire. Who else is hiring for a similar
-   role now?"
+9. "Paula's role was fun, and we know more strong data engineers than it needs. Who else is in the market for similar engineers right now?"
 
 ## Steps (real seconds)
 
