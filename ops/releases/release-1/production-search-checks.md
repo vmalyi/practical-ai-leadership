@@ -50,7 +50,7 @@ e7979171cbd747e0ccc3f616f9c081a4.txt 200 text/plain
 
 ## Rich Results Test (by URL, production, Googlebot smartphone)
 
-- `/`: 2 valid items: Organization, and Local businesses (from the ProfessionalService type) with non-critical issues (no address; intended, no page shows one). Crawled 6 Dec 2026 23:05:13 Berlin.
+- `/`: 2 valid items: Organization, and Local businesses (from the ProfessionalService type) with 4 non-critical issues: missing "telephone", "priceRange", "address" and "image", all marked optional (read 23:09 Berlin). No page shows a phone, price or address, so they stay out. Crawled 6 Dec 2026 23:05:13 Berlin.
 - `/challenges/ats-integration-with-ai/`: 1 valid item, Breadcrumbs.
 - `/challenges/candidate-outreach/`: 1 valid item, Breadcrumbs.
 - FAQPage markup is on these pages but is not listed: Google no longer shows FAQ rich results for a site like this one, so the test does not list it. No errors.

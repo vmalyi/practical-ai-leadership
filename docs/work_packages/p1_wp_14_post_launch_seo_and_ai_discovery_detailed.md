@@ -54,11 +54,18 @@ interview with Viktor), the blog (P1-WP-15), German pages (P1-WP-12).
   logo, Person with image and description. No `sameAs`: no profile link is shown on the pages yet.
 - Audit data: DE and NL demand for these topics is 5 to 10% of US and English phrases lead in both ("ai in
   recruitment": US 4,400, UK 880, DE 260, NL 210 a month). Largest local phrase: "ki im recruiting", DE 210. Raw
-  exports: session scratchpad, summarised here.
+  exports, the proposal and the audit script: `~/.config/pal-website/search-visibility/seo-audit-2026-12-06/`.
 - cce6cb5: AI-answer baseline, [ai-answer-check-2026-12-06-baseline.md](../search-visibility/ai-answer-check-2026-12-06-baseline.md).
 - Release evidence: `ops/releases/release-1/search-console-property.md`, `search-console-indexing-requests.md`,
-  `bing-webmaster.md`, `brave-submissions.md`, `production-search-checks.md`.
+  `search-console-sitemap.md`, `sitemap-live-check.txt`, `bing-webmaster.md`, `brave-submissions.md`,
+  `production-search-checks.md`.
 - Spend: DataForSEO USD 0.47 (baseline 0.15, audit 0.32) of the USD 25 limit.
+
+## Not done
+
+- The AI-answer baseline covered ChatGPT (with web search) and Google AI Overview, before go-live. Claude, Perplexity
+  and Brave answers were not checked; add them to the 30-day check.
+- The contact email is now in the Organization JSON-LD on home and About (it is on the imprint page).
 
 ## Open for Viktor (not blocking)
 
