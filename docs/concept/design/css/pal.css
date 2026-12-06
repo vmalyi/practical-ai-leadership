@@ -276,6 +276,9 @@ h2+.prose{margin-top:20px}
 /* about round 1: "How I help" lines up with the text column of the history block above */
 @media (min-width:901px){.about-help .container{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px}.about-help .container>*{grid-column:2}}
 
+/* challenges list round 2: plain titles, reader links right next to the text */
+@media (min-width:901px){.clist-item{grid-template-columns:minmax(0,620px) auto!important;justify-content:start;column-gap:56px!important}}
+
 /* footer links in one row */
 .site-footer .pal-logo{text-decoration:none!important}.footer-bottom,.footer-bottom span{color:#ffffffcc!important}.footer-bottom{border-color:#ffffff40!important}
 .foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
