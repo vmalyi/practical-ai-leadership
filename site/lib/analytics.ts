@@ -608,13 +608,49 @@ export async function startAnonymousAnalytics(): Promise<boolean> {
   return (await analyticsClient()) !== null;
 }
 
+/** Names of the PostHog entries this site's token writes: the cookie and the local-storage entry share one name. */
+export function postHogStorageName(projectToken: string): string {
+  return `ph_${projectToken}_posthog`;
+}
+
+/** Cookie domains PostHog may have used: the host itself and each parent domain with at least two labels. */
+function cookieDomains(hostname: string): string[] {
+  const labels = hostname.split(".");
+  const domains: string[] = [];
+  for (let i = 0; i <= labels.length - 2; i += 1)
+    domains.push(labels.slice(i).join("."));
+  return domains;
+}
+
+/**
+ * Removes the PostHog cookie and local-storage entry of this site's token. Runs after Reject and withdrawal, also
+ * when PostHog did not start on this page, so only the site's own consent choice stays in the browser.
+ */
+export function clearPostHogStorage(projectToken: string): void {
+  const name = postHogStorageName(projectToken);
+  try {
+    window.localStorage.removeItem(name);
+  } catch {
+    // Storage blocked: nothing was stored.
+  }
+  const expired = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  document.cookie = expired;
+  for (const domain of cookieDomains(window.location.hostname))
+    document.cookie = `${expired}; domain=.${domain}`;
+}
+
 export function stopAnalytics(): void {
   if (client) {
     client.stopSessionRecording();
     client.opt_out_capturing();
     client.reset(true);
+    // reset(true) writes a fresh identifier; disabled persistence removes it and stores nothing more on this page.
+    client.persistence?.set_disabled(true);
+    client.sessionPersistence?.set_disabled(true);
   }
   client = null;
   clientPromise = null;
+  const config = getAnalyticsConfig();
+  if (config) clearPostHogStorage(config.projectToken);
   delete document.documentElement.dataset.analytics;
 }

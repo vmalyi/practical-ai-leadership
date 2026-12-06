@@ -326,5 +326,14 @@ test("withdrawal from the footer settings stops all requests: /", async ({
     CHOICE_KEY,
   );
   expect(stored.choice).toBe("withdrawn");
+  // Withdrawal leaves no PostHog cookie and no PostHog local-storage entry; only the site's own choice stays.
+  const phCookies = (await context.cookies())
+    .map((c) => c.name)
+    .filter((name) => name.startsWith("ph_"));
+  expect(phCookies).toEqual([]);
+  const phStorage = await page.evaluate(() =>
+    Object.keys(localStorage).filter((key) => key.startsWith("ph_")),
+  );
+  expect(phStorage).toEqual([]);
   await context.close();
 });
