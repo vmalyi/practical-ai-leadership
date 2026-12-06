@@ -46,5 +46,10 @@ On 2026-12-06 every link was opened in a separate browser that was not signed in
 name and free times (Monday 7 to Thursday 10 December; Friday 11 December is blocked by an all-day event).
 No test booking was made.
 
-The Sengi booking pages were renamed to the same form on Viktor's request: "Sengi – Discovery call",
-"Sengi – Next steps", "Sengi – Moving forward together", "Sengi – Onboarding". Their links did not change.
+The Sengi booking pages keep their old names ("sengi.ai: Discovery Call" and so on). Viktor asked to rename them to the
+"Sengi – ..." form. The rename was done and then undone the same day, because the Sengi booking sync
+(`sengi/product/sengi-status/src/calendar-sync.mjs`, `TITLE_PREFIX = "sengi.ai:"`) only handles bookings whose title
+starts with "sengi.ai:". New names need that code to change first.
+
+Note on the daily limit: Google counts it per booking page. With nine discovery pages at one booking each, up to nine
+PAL discovery calls can still fall on the same day.

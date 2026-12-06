@@ -66,7 +66,7 @@ Read in the practical-ai-leadership workspace calendar (viktor@practical-ai-lead
 
 Template per PAL page: the nine discovery pages copy Discovery Call, "PAL – Next steps" copies Next Steps,
 "PAL – Working together" copies Moving forward together. Descriptions cannot be copied (they name sengi.ai).
-Note: the daily maximum counts per page, so nine discovery pages at 3 each no longer cap all discovery calls at 3 a day.
+Note: the daily maximum counts per page, so nine discovery pages at 1 each still allow up to nine discovery calls on one day.
 Google Calendar has no "duplicate" action for booking pages, so each page is built by hand.
 
 **Viktor's decisions (2026-12-06):**
@@ -77,9 +77,12 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
   your team." "PAL – Working together": "Final details on how we work together next."
 - Later the same day, for **all PAL pages**: at most **one booking per day**, bookable at most **5 days ahead** and at
   least **12 hours before**, with **30 minutes buffer**. This replaces the copied Sengi window and daily maximum.
-- Rename the Sengi pages to the same form: "Sengi – Discovery call", "Sengi – Next steps",
-  "Sengi – Moving forward together", "Sengi – Onboarding" (done; links unchanged).
-- The general page is named "PAL – Discovery call" ("general" was only the label in the table above).
+- Rename the Sengi pages to the same form ("Sengi – Discovery call" and so on). Done, then undone the same day: the
+  Sengi booking sync (`sengi-status/src/calendar-sync.mjs`, `TITLE_PREFIX = "sengi.ai:"`) skips any booking whose
+  title does not start with "sengi.ai:". The rename waits for that code change (open point for the Sengi sessions).
+- The Sengi pages keep their own window and daily maximum; the new rule covers the PAL pages only.
+
+**Agent choice:** the general page is named "PAL – Discovery call" ("(general)" was only the label in the table above).
 
 ---
 
