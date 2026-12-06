@@ -33,6 +33,20 @@ export function isAllowedApiHost(apiHost, deployment) {
   );
 }
 
+// TEMPORARY (until 2026-12-08, Viktor 2026-12-06: "No analytics until 8 Dec"): a deployment may build with analytics
+// off on purpose. This holds only when its entry has a non-empty "analytics_off" field and no project id and no token;
+// the build then sets no PostHog variable at all. Without the field a null token still fails.
+export function analyticsOffOnPurpose(projects, target) {
+  const entry = projects.projects.find((p) => p.deployment === target);
+  return Boolean(
+    entry &&
+    typeof entry.analytics_off === "string" &&
+    entry.analytics_off.trim() !== "" &&
+    entry.project_id === null &&
+    entry.token === null,
+  );
+}
+
 const mask = (token) => `${token.slice(0, 4)}…`;
 
 export function checkEnv(target, env, projects) {
@@ -41,6 +55,24 @@ export function checkEnv(target, env, projects) {
     return [
       `unknown deployment argument "${target}" (use staging, production or local)`,
     ];
+  }
+  if (target !== "local" && analyticsOffOnPurpose(projects, target)) {
+    const stray = [
+      "NEXT_PUBLIC_PAL_POSTHOG_TOKEN",
+      "NEXT_PUBLIC_PAL_POSTHOG_HOST",
+      "NEXT_PUBLIC_PAL_POSTHOG_UI_HOST",
+    ].filter((name) => env[name]);
+    for (const name of stray)
+      problems.push(
+        `${name} is set but ${target} analytics are off on purpose`,
+      );
+    if (!env.NEXT_PUBLIC_PAL_DEPLOYMENT)
+      problems.push("NEXT_PUBLIC_PAL_DEPLOYMENT is missing");
+    else if (env.NEXT_PUBLIC_PAL_DEPLOYMENT !== target)
+      problems.push(
+        `NEXT_PUBLIC_PAL_DEPLOYMENT is "${env.NEXT_PUBLIC_PAL_DEPLOYMENT}" but the build target is "${target}"`,
+      );
+    return problems;
   }
   const names = [
     "NEXT_PUBLIC_PAL_DEPLOYMENT",
@@ -97,5 +129,9 @@ if (process.argv[1]?.endsWith("check-env.mjs")) {
       console.error(`analytics check: ${problem}`);
     process.exit(1);
   }
-  console.log(`analytics check: ok (${target})`);
+  console.log(
+    target !== "local" && analyticsOffOnPurpose(projects, target)
+      ? `analytics check: ok (${target}, analytics off on purpose)`
+      : `analytics check: ok (${target})`,
+  );
 }

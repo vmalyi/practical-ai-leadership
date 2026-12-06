@@ -12,6 +12,30 @@ if (environment !== "staging" && environment !== "production") {
   process.exit(2);
 }
 
+// TEMPORARY (until 2026-12-08, Viktor 2026-12-06: "No analytics until 8 Dec"): production with analytics off on purpose
+// has no PostHog project, so no settings read is needed. Only a production entry with a non-empty "analytics_off" field,
+// no project id and no token counts; otherwise the freshness rule below applies unchanged.
+function productionAnalyticsOff() {
+  const projectsPath = process.env.PAL_POSTHOG_PROJECTS_FILE || "site/analytics/posthog-projects.json";
+  let projects;
+  try {
+    projects = JSON.parse(readFileSync(projectsPath, "utf8"));
+  } catch {
+    return false;
+  }
+  const entry = projects?.projects?.find?.((p) => p?.deployment === "production");
+  return (
+    typeof entry?.analytics_off === "string" &&
+    entry.analytics_off.trim() !== "" &&
+    entry.project_id === null &&
+    entry.token === null
+  );
+}
+if (environment === "production" && productionAnalyticsOff()) {
+  console.log("posthog release settings: analytics off on purpose (production); no settings read needed");
+  process.exit(0);
+}
+
 const path = process.env.PAL_POSTHOG_SETTINGS_FILE || "site/analytics/posthog-release-settings.json";
 try {
   let settings;

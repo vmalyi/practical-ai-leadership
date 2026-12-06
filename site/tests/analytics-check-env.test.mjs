@@ -3,7 +3,11 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import "./helpers/ts-alias.mjs";
-import { isAllowedApiHost } from "../analytics/check-env.mjs";
+import {
+  analyticsOffOnPurpose,
+  checkEnv,
+  isAllowedApiHost,
+} from "../analytics/check-env.mjs";
 
 const script = new URL("../analytics/check-env.mjs", import.meta.url).pathname;
 const projects = JSON.parse(
@@ -95,18 +99,32 @@ test("a wrong staging token fails and prints only 4 characters", () => {
   assert.ok(result.output.includes("ph" + "c_…"));
 });
 
-test("production fails while its token is null", () => {
-  fails(
-    "production",
-    good({ NEXT_PUBLIC_PAL_DEPLOYMENT: "production" }),
+test("production fails while its token is null and analytics are not marked off", () => {
+  const data = {
+    ...projects,
+    projects: [
+      projects.projects[0],
+      { deployment: "production", project_id: null, token: null },
+    ],
+  };
+  const env = good({ NEXT_PUBLIC_PAL_DEPLOYMENT: "production" });
+  assert.match(
+    checkEnv("production", env, data).join("\n"),
     /production analytics project not created yet/,
   );
 });
 
 test("the staging token in a production build fails", () => {
-  fails(
-    "production",
-    good({ NEXT_PUBLIC_PAL_DEPLOYMENT: "production" }),
+  const data = {
+    ...projects,
+    projects: [
+      projects.projects[0],
+      { deployment: "production", project_id: 7, token: FAKE_PROD },
+    ],
+  };
+  const env = good({ NEXT_PUBLIC_PAL_DEPLOYMENT: "production" });
+  assert.match(
+    checkEnv("production", env, data).join("\n"),
     /is the staging token/,
   );
 });
@@ -161,4 +179,67 @@ test("check-env isAllowedApiHost agrees with lib/analytics-config.ts", async () 
         config.isAllowedApiHost(host, deployment),
         `${deployment} ${host}`,
       );
+});
+
+// TEMPORARY (until 2026-12-08): analytics off on purpose, allowed only with the "analytics_off" field.
+const stageEntry = projects.projects.find((p) => p.deployment === "staging");
+const withProduction = (production) => ({
+  ...projects,
+  projects: [stageEntry, { deployment: "production", ...production }],
+});
+const REASON = "on purpose until the project exists; test";
+const offEnv = { NEXT_PUBLIC_PAL_DEPLOYMENT: "production" };
+
+test("production passes with no PostHog variable only when analytics_off is set and project and token are null", () => {
+  const data = withProduction({
+    project_id: null,
+    token: null,
+    analytics_off: REASON,
+  });
+  assert.equal(analyticsOffOnPurpose(data, "production"), true);
+  assert.deepEqual(checkEnv("production", offEnv, data), []);
+  const result = run("production", offEnv);
+  assert.equal(
+    result.status === 0,
+    analyticsOffOnPurpose(projects, "production"),
+  );
+});
+
+test("a null production token still fails without a non-empty analytics_off field", () => {
+  for (const extra of [{}, { analytics_off: "" }, { analytics_off: true }]) {
+    const data = withProduction({ project_id: null, token: null, ...extra });
+    assert.equal(analyticsOffOnPurpose(data, "production"), false);
+    assert.match(checkEnv("production", offEnv, data).join("\n"), /is missing/);
+  }
+});
+
+test("analytics_off with a PostHog variable set, or with a token in the entry, fails", () => {
+  const data = withProduction({
+    project_id: null,
+    token: null,
+    analytics_off: REASON,
+  });
+  assert.match(
+    checkEnv(
+      "production",
+      { ...offEnv, NEXT_PUBLIC_PAL_POSTHOG_TOKEN: FAKE_PROD },
+      data,
+    ).join("\n"),
+    /off on purpose/,
+  );
+  const withToken = withProduction({
+    project_id: 5,
+    token: FAKE_PROD,
+    analytics_off: REASON,
+  });
+  assert.equal(analyticsOffOnPurpose(withToken, "production"), false);
+});
+
+test("the staging build is not affected by production analytics_off", () => {
+  const data = withProduction({
+    project_id: null,
+    token: null,
+    analytics_off: REASON,
+  });
+  assert.deepEqual(checkEnv("staging", good(), data), []);
 });

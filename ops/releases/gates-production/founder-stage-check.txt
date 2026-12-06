@@ -1,0 +1,16 @@
+Gate: Viktor's go after his Stage check, release 1 of practical-ai-leadership.com
+Given by: Viktor Malyi, 2026-12-06 about 20:55 UTC, in the PAL session coordinator tab; relayed by the coordinator.
+His rule before it (2026-12-06): "before you go to production with the website, you should let me know. I will check on stage."
+His words after the Stage round 1 deploy (3bb6a0f on Stage since 20:33 UTC):
+
+"please, can we do the domain switch and everything else related to it, like SPF and DKIM? ... I do not understand what the 8th of December rehearsal is. I don't need a rehearsal. Push everything to the new website, including the domain, everything. I'm surprised that SEO hasn't been done yet. It must be done immediately, including submitting all the pages"
+
+The coordinator records this as his production go for tonight, replacing the wait for 8 December; production deploys
+only the SHA that passes the full Stage round 2.
+
+Later answers, 2026-12-06 about 21:05 UTC (overnight mode; relayed by the PAL session coordinator):
+- Production go after the automated Stage pass, no visual check by Viktor: "Yes, go after auto pass".
+- Test failures: "Ship if minor": go live if a Safari or iPhone-only failure is only visual or timing; hold production
+  if privacy, analytics or consent, booking links or redirects fail.
+- Analytics: "No analytics until 8 Dec": production goes live with analytics off (no PostHog script, no banner, no
+  token) until the PostHog project "PAL website" exists.

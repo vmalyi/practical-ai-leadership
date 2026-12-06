@@ -132,7 +132,7 @@ export function freshEnvironment({
     // Stand-in for the site's check: names the deployment and refuses a missing token.
     writeFileSync(
       join(clone, "site/analytics/check-env.mjs"),
-      "if (!process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN) { console.error(`check-env ${process.argv[2]}: token missing`); process.exit(1); }\nconsole.log(`check-env ${process.argv[2]}: pass`);\n",
+      "import { readFileSync } from 'node:fs';\nconst d = JSON.parse(readFileSync('analytics/posthog-projects.json', 'utf8'));\nconst off = d.projects.some((p) => p.deployment === process.argv[2] && typeof p.analytics_off === 'string' && p.analytics_off && p.token === null);\nif (!off && !process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN) { console.error(`check-env ${process.argv[2]}: token missing`); process.exit(1); }\nconsole.log(`check-env ${process.argv[2]}: pass`);\n",
     );
   }
   writeFileSync(join(clone, ".gitignore"), "node_modules/\nout/\n.cloudflare/\n");

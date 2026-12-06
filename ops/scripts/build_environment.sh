@@ -34,11 +34,19 @@ posthog_value() {
 }
 NEXT_PUBLIC_PAL_DEPLOYMENT="$environment"
 NEXT_PUBLIC_PAL_SITE_ORIGIN="$origin"
-NEXT_PUBLIC_PAL_POSTHOG_TOKEN=$(posthog_value token)
-NEXT_PUBLIC_PAL_POSTHOG_HOST=$(posthog_value host)
-NEXT_PUBLIC_PAL_POSTHOG_UI_HOST=$(posthog_value ui_host)
-export NEXT_PUBLIC_PAL_DEPLOYMENT NEXT_PUBLIC_PAL_SITE_ORIGIN NEXT_PUBLIC_PAL_POSTHOG_TOKEN NEXT_PUBLIC_PAL_POSTHOG_HOST \
-  NEXT_PUBLIC_PAL_POSTHOG_UI_HOST
+export NEXT_PUBLIC_PAL_DEPLOYMENT NEXT_PUBLIC_PAL_SITE_ORIGIN
+# TEMPORARY (until 2026-12-08): an entry with a non-empty "analytics_off" field, no project id and no token builds with
+# no PostHog variable (analytics off on purpose, no banner). check-env.mjs enforces the same rule; any other missing
+# token still stops the build.
+analytics_off=$(node -e 'const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+  const p = d.projects.find((x) => x.deployment === process.argv[2]) || {};
+  process.stdout.write(typeof p.analytics_off === "string" && p.analytics_off.trim() !== "" && p.token == null && p.project_id == null ? "yes" : "no");' "$projects" "$environment")
+if [ "$analytics_off" != "yes" ]; then
+  NEXT_PUBLIC_PAL_POSTHOG_TOKEN=$(posthog_value token)
+  NEXT_PUBLIC_PAL_POSTHOG_HOST=$(posthog_value host)
+  NEXT_PUBLIC_PAL_POSTHOG_UI_HOST=$(posthog_value ui_host)
+  export NEXT_PUBLIC_PAL_POSTHOG_TOKEN NEXT_PUBLIC_PAL_POSTHOG_HOST NEXT_PUBLIC_PAL_POSTHOG_UI_HOST
+fi
 (cd site && node analytics/check-env.mjs "$environment")
 
 just --justfile site/Justfile --working-directory site build

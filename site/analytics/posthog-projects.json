@@ -14,7 +14,7 @@
       "project_id": null,
       "name": "PAL website",
       "token": null,
-      "status": "waiting for a free PostHog project slot (founder decision)"
+      "analytics_off": "on purpose until the PostHog project 'PAL website' exists (2026-12-08); Viktor 2026-12-06: No analytics until 8 Dec"
     }
   ]
 }
