@@ -1,0 +1,149 @@
+{
+  "about": "Privacy-page claims tied to the code or the analytics release settings that make them true (P1-WP-08). scripts/check-privacy-claims.mjs fails when a value drifts, a required phrase is lost or a forbidden phrase returns. Paths are relative to site/.",
+  "claims": [
+    {
+      "id": "opt-in",
+      "claim": "Website analytics stay off unless you select Accept analytics.",
+      "source": "lib/analytics.ts",
+      "pattern": "opt_out_capturing_by_default: (true),",
+      "occurrences": 1,
+      "value": "true",
+      "pages": ["content/privacy.html"],
+      "requires": [
+        "website analytics stay off unless you select accept analytics."
+      ],
+      "forbids": [
+        "legitimate interest in understanding",
+        "sets no cookie",
+        "stores nothing on your device",
+        "consent cookie",
+        "consent record"
+      ]
+    },
+    {
+      "id": "consent-key",
+      "claim": "The choice is stored in local storage under pal-analytics-consent.",
+      "source": "lib/analytics-consent-state.ts",
+      "pattern": "export const LOCAL_CHOICE_KEY = \"([^\"]+)\";",
+      "occurrences": 1,
+      "value": "pal-analytics-consent",
+      "pages": ["content/privacy.html"],
+      "requires": ["local storage under pal-analytics-consent"]
+    },
+    {
+      "id": "consent-lifetime",
+      "claim": "The choice is kept for up to 180 days.",
+      "source": "lib/analytics-consent-state.ts",
+      "pattern": "export const CHOICE_LIFETIME_DAYS = ([0-9_]+);",
+      "occurrences": 1,
+      "value": "180",
+      "pages": ["content/privacy.html"],
+      "requires": ["for up to 180 days"]
+    },
+    {
+      "id": "posthog-storage",
+      "claim": "After Accept, PostHog stores a cookie and local-storage entries.",
+      "source": "lib/analytics.ts",
+      "pattern": "persistence: \"([^\"]+)\",",
+      "occurrences": 1,
+      "value": "localStorage+cookie",
+      "pages": ["content/privacy.html"],
+      "requires": [
+        "posthog stores a cookie and local-storage entries with a random identifier"
+      ]
+    },
+    {
+      "id": "no-ip",
+      "claim": "PostHog does not store the IP address with events.",
+      "source": "lib/analytics.ts",
+      "pattern": "\\bip: (false),",
+      "occurrences": 1,
+      "value": "false",
+      "pages": ["content/privacy.html"],
+      "requires": ["does not store your ip address"]
+    },
+    {
+      "id": "no-ip-project",
+      "claim": "The analytics project discards IP addresses.",
+      "source": "analytics/posthog-release-settings.json",
+      "jsonPath": "projects.0.anonymize_ips",
+      "value": "true",
+      "pages": ["content/privacy.html"],
+      "requires": ["does not store your ip address"]
+    },
+    {
+      "id": "no-location",
+      "claim": "PostHog does not store a location with events.",
+      "source": "lib/analytics.ts",
+      "pattern": "output\\.\\$geoip_disable = (true);",
+      "occurrences": 1,
+      "value": "true",
+      "pages": ["content/privacy.html"],
+      "requires": ["or your location"]
+    },
+    {
+      "id": "eu-host",
+      "claim": "Analytics go to the PostHog EU cloud.",
+      "source": "analytics/posthog-release-settings.json",
+      "jsonPath": "api_host",
+      "value": "https://eu.i.posthog.com",
+      "pages": ["content/privacy.html"],
+      "requires": ["posthog (eu cloud)"]
+    },
+    {
+      "id": "no-console-logs",
+      "claim": "Replays capture no console logs.",
+      "source": "analytics/posthog-release-settings.json",
+      "jsonPath": "projects.0.capture_console_log_opt_in",
+      "value": "false",
+      "pages": ["content/privacy.html"],
+      "requires": ["without console logs or network data"]
+    },
+    {
+      "id": "event-retention",
+      "claim": "PostHog keeps events for up to 7 years.",
+      "source": "analytics/posthog-release-settings.json",
+      "jsonPath": "projects.0.event_retention_years",
+      "value": "7",
+      "pages": ["content/privacy.html"],
+      "requires": ["posthog keeps events for up to 7 years"]
+    },
+    {
+      "id": "replay-retention",
+      "claim": "PostHog keeps replays for up to 30 days.",
+      "source": "analytics/posthog-release-settings.json",
+      "jsonPath": "projects.0.session_recording_retention_days",
+      "value": "30",
+      "pages": ["content/privacy.html"],
+      "requires": ["replays for up to 30 days"]
+    },
+    {
+      "id": "replay-text-mask",
+      "claim": "Contact details are masked in replay: the SDK's default text-mask class applies.",
+      "source": "lib/analytics.ts",
+      "pattern": "maskTextSelector: (null),",
+      "occurrences": 1,
+      "value": "null",
+      "pages": ["content/privacy.html"],
+      "requires": ["masks contact details"]
+    },
+    {
+      "id": "imprint-mask",
+      "claim": "Address (twice), email and W-IdNr. on the imprint carry the replay mask class.",
+      "source": "content/imprint.html",
+      "pattern": "class=\"(ph-mask)\"",
+      "occurrences": 4,
+      "value": "ph-mask",
+      "pages": ["content/imprint.html"]
+    },
+    {
+      "id": "privacy-mask",
+      "claim": "The controller's address and email on the privacy page carry the replay mask class.",
+      "source": "content/privacy.html",
+      "pattern": "class=\"(ph-mask)\"",
+      "occurrences": 1,
+      "value": "ph-mask",
+      "pages": ["content/privacy.html"]
+    }
+  ]
+}
