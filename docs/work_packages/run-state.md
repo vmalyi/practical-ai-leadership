@@ -29,6 +29,9 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   search-engine submission, after a Stage PASS. Mail (MX, SPF, DKIM, DMARC) must keep working through the DNS move.
 - 2026-12-06: "check every session every 10 minutes."
 
+- Viktor, 2026-12-06 ~19:40Z, in the coordinator tab (production gate): "before you go to production with the website,
+  you should let me know. I will check on stage." Production waits for his go after his own Stage check.
+
 ## Roster
 
 | Session | Work package | Worktree | State (2026-12-06 19:27Z) |
@@ -117,3 +120,6 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   for less detail ("Only things which are really required there."); short text 63a71e4. Outside-mail check moved to
   P1-WP-11 step 11.3 (no question to Viktor). Todoist task 6j7cmMqx5rhQV9CG for 8 Dec 20:00. Recording hold for
   Viktor's video 19:19-19:55Z (no heavy local work, no tab closes). main: ahead 0 behind 0 files 0.
+- 2026-12-06 19:47Z: Viktor's Stage-check gate added (Authority; WP-11 record; Todoist comment 6j7f2hMmcMvPrXrG).
+  Imprint mask fix a269c5b. WP-07 and WP-08 tabs closed. Round 1 Stage deploy ETA 20:45Z (cutoff for pushes
+  20:20Z). main: ahead 0 behind 0 files 0.
