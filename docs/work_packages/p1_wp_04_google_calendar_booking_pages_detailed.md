@@ -43,9 +43,37 @@ Not applicable: an operations task in Google Calendar; settings are copied from 
 
 ---
 
+## Recorded Settings of the Sengi Booking Pages (2026-12-06)
+
+Read in the practical-ai-leadership workspace calendar (viktor@practical-ai-leadership.com), nothing saved. The
+"Working together" link `iE16wK6wVCa31GNs9` opens the page named **"sengi.ai: Moving forward together"**.
+"sengi.ai: Onboarding" and "30 min with Viktor" were not read: no PAL page copies them.
+
+| Setting | sengi.ai: Discovery Call | sengi.ai: Next Steps | sengi.ai: Moving forward together |
+|---|---|---|---|
+| Length | 30 min | 30 min | 60 min |
+| Hours (Mon–Fri, Berlin time) | 09:00–18:00 | 09:00–17:00 | Mon 08:00–17:00, Tue–Fri 09:00–17:00 |
+| Scheduling window | 20 days ahead to 12 hours before | at most 14 days ahead | 7 days ahead to 4 hours before |
+| Buffer time | 30 min | 30 min | 30 min |
+| Maximum bookings per day | 3 | 2 | 1 |
+| Guests can invite others | on | on | on |
+| Calendars checked | PAL, Family <-> PAL, v.stratus, simpleclub; avoid conflicts | same | same |
+| Video | Google Meet | Google Meet | Google Meet |
+| Booking form | first name, surname, email (default); no email verification | same | same |
+| Payment / cancellation policy | none | none | none |
+| Email reminders | 1 hour and 10 minutes before | 1 hour and 10 minutes before | 1 hour and 10 minutes before |
+| Description | "We talk about your needs in sourcing candidates and if sengi.ai can help." | "Final details on sengi.ai" | "Final details on how we work together next." |
+
+Template per PAL page: the nine discovery pages copy Discovery Call, "PAL – Next steps" copies Next Steps,
+"PAL – Working together" copies Moving forward together. Descriptions cannot be copied (they name sengi.ai).
+Note: the daily maximum counts per page, so nine discovery pages at 3 each no longer cap all discovery calls at 3 a day.
+Google Calendar has no "duplicate" action for booking pages, so each page is built by hand.
+
+---
+
 ## Acceptance Criteria
 
-- [ ] The settings of the existing Sengi booking pages (length, buffer, hours, booking form questions, reminders,
+- [x] The settings of the existing Sengi booking pages (length, buffer, hours, booking form questions, reminders,
       video link) are recorded here, and the PAL pages copy them unless Viktor decides otherwise.
 - [ ] All 11 PAL booking pages exist in the practical-ai-leadership workspace calendar with the names above.
 - [ ] Each page's public link opens in a private browser window and shows free times (checked, not booked).
