@@ -21,12 +21,26 @@ Decision of 2026-12-06 (PAL session coordinator, under Viktor's rule "consent as
 in the visitor's browser. Sengi stores it through its form-relay Worker; PAL release 1 has no forms, so it has no relay.
 Viktor can reverse this.
 
-**Open conflict (asked 2026-12-06, must be settled before Step 07.2):** the approved privacy page
-([`docs/concept/design/privacy.html`](../concept/design/privacy.html)) says "PostHog sets no cookie and stores nothing on
-your device", and no designed page has a banner or an "Analytics settings" control. This follows the site concept of
-2 Dec ("PostHog stays cookie-free (memory only), so no cookie banner"). The phase decision of 6 Dec says consent "as on
-sengi.ai" (opt-in banner; the choice is stored in the browser). The PAL session coordinator decides which one this
-package builds; the acceptance criteria below assume the 6 Dec decision.
+**Consent conflict settled (PAL session coordinator, 2026-12-06):** the site uses the sengi.ai opt-in banner (Accept
+and Reject, PostHog off until Accept, "Analytics settings" button in the footer). Reason: Viktor's decisions of 6 Dec,
+"Same as sengi.ai" and "Accept browser only (Recommended)" (asked with this banner), come after the cookie-free concept
+of 2 Dec. The privacy page sentence "PostHog sets no cookie" changes in P1-WP-08: PostHog uses localStorage and one
+first-party cookie after Accept.
+
+**Further decisions (PAL session coordinator, 2026-12-06):**
+- Data beyond the sengi.ai set, approved: `ask_ai_prompt_opened` (assistant from a fixed list, placement),
+  `hero_video_played` (film slug), and the internal-traffic mark. Sengi's form, blog, lead-magnet, identify,
+  rage-click and error events are dropped.
+- Internal test traffic: a browser whose owner sets localStorage `pal-internal-traffic` = `1` (no URL trigger) sends
+  `$internal_or_test_user = true` and person processing on every event after Accept. Every other visitor stays
+  personless.
+- Public `phc_` tokens and project IDs live in `site/analytics/posthog-projects.json`, the only file the hygiene tests
+  allow a token in. Personal API keys never enter the repo.
+- Production project: the PostHog organisation allows 6 projects; "PAL website Stage" took the last slot. Creating
+  "PAL website" waits for Viktor's decision (recommended: he deletes the old agent-experiment project; nothing is
+  deleted by an agent).
+- Analytics host: `https://eu.i.posthog.com` for release 1 unless P1-WP-10 sets up a managed proxy on a PAL subdomain
+  before the release; the host is a build variable, and the privacy page names the host really used.
 
 **Objective:** On Stage, a real browser that accepts analytics sends a page view and a booking-button click to the PAL
 Stage PostHog project, marked as internal test traffic; with no choice or after Reject, no request goes to PostHog.
@@ -51,28 +65,28 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 ## Acceptance Criteria
 
-- [ ] Two new PostHog projects exist in the EU cloud: "PAL website" (production) and "PAL website Stage", as on
+- [ ] (Stage done: project 385883 "PAL website Stage"; production waits for a free project slot) Two new PostHog projects exist in the EU cloud: "PAL website" (production) and "PAL website Stage", as on
       sengi.ai, so Stage traffic never counts in production data (decided in P1-WP-01; the phase's "one new project" is
       the production project).
-- [ ] Retention and replay settings match sengi.ai and are recorded in a release-settings file that the PAL deploy skill
+- [x] (Stage; production copies it when created) Retention and replay settings match sengi.ai and are recorded in a release-settings file that the PAL deploy skill
       reads.
-- [ ] The site code copies Sengi's init flags, sanitizer and replay masking; the event schema in
+- [x] The site code copies Sengi's init flags, sanitizer and replay masking; the event schema in
       `site/analytics/browser-event-schemas.json` lists only PAL events: page view, booking click, call-to-action click,
       ask-your-AI click, video play, analytics settings opened.
-- [ ] Tests cover: the sanitizer against the pinned SDK, the event schema, `$raw_user_agent` only on `$pageview`, the
+- [x] Tests cover: the sanitizer against the pinned SDK, the event schema, `$raw_user_agent` only on `$pageview`, the
       consent storage key and its expiry.
-- [ ] A Playwright test (request log, not PostHog receipt) shows no request to the PostHog host before a choice and after
+- [x] A Playwright test (request log, not PostHog receipt) shows no request to the PostHog host before a choice and after
       Reject, and shows the capture request after Accept, on all 16 pages.
 - [ ] A real-browser check on Stage (plain Chrome, not headless) shows a page view and a booking click in the Stage
       project, on a person in the internal/test cohort.
-- [ ] Both projects have the internal/test cohort and the test-account filter, so the production proof in P1-WP-11 can
+- [ ] (Stage done) Both projects have the internal/test cohort and the test-account filter, so the production proof in P1-WP-11 can
       mark its events as internal test traffic.
-- [ ] Link tagging: the UTM tag rules for links to the PAL site in texts that leave PAL are written down, a helper
+- [x] Link tagging: the UTM tag rules for links to the PAL site in texts that leave PAL are written down, a helper
       script builds a tagged link, and a test checks that the site keeps only allowed tags (as sengi.ai `just link` and
       `just link-check`).
-- [ ] The analytics host (PostHog managed proxy on a PAL subdomain, or the direct EU host) is decided and recorded for
+- [x] The analytics host (PostHog managed proxy on a PAL subdomain, or the direct EU host) is decided and recorded for
       P1-WP-08.
-- [ ] The PAL skill placeholders `<posthog-project>` and `<link-tagging>` are filled and the skill version is bumped.
+- [x] The PAL skill placeholders `<posthog-project>` and `<link-tagging>` are filled and the skill version is bumped.
 
 ---
 
@@ -80,11 +94,11 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | PostHog projects | Production and Stage projects, settings file | Pending |
-| 2 | Analytics code | Adapted init, sanitizer, events, consent banner, settings link | Pending |
-| 3 | Tests | Unit and Playwright consent tests | Pending |
+| 1 | PostHog projects | Production and Stage projects, settings file | Stage done; production waits for a project slot |
+| 2 | Analytics code | Adapted init, sanitizer, events, consent banner, settings link | Done (footer button placed by P1-WP-06) |
+| 3 | Tests | Unit and Playwright consent tests | Done |
 | 4 | Stage proof | Real-browser events in the Stage project, recorded in the execution record | Pending |
-| 5 | Skill facts | `<posthog-project>`, `<link-tagging>` filled | Pending |
+| 5 | Skill facts | `<posthog-project>`, `<link-tagging>` filled | Done (deploy skill 1.0.4, live verification 1.0.2) |
 
 ---
 
@@ -144,3 +158,21 @@ Code and tests; Stage proof record.
 - Step 07.1: Low
 - Step 07.2: Medium (large Sengi file, many removals)
 - Step 07.3: Medium (real-browser proof)
+
+---
+
+## Execution Record
+
+- 2026-12-06: Stage project "PAL website Stage" (385883) created in the EU organisation and set like the Sengi Stage
+  project (IP off, Europe/Berlin, replay 100 % for 30 days, console off, Internal / Test users cohort, test filter on
+  by default). Snapshot: `site/analytics/posthog-release-settings.json`.
+- Public docs cleaned of Sengi and old PostHog project IDs: eb0c816. Link tagging rules and tools: 1d41798.
+- Analytics and consent code: 30d9d6d. Build-variable check and wider consent spec: see the next commit on this file.
+- Local evidence (Chrome, local analytics build, PostHog answered locally, no real data sent): request-log consent test
+  passes on all 16 pages; Accept survives a reload; event bodies carry only schema properties; the test mark appears
+  only in a marked browser.
+- Open: Stage proof (needs the Stage host, Access and release scripts of P1-WP-10); production project (founder
+  decision); withdrawal test runs once the footer button is on the page.
+- For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI and video clicks, and session
+  replay with masking.
+
