@@ -1,2 +1,8 @@
+/
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+
 /llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
   Content-Type: text/plain; charset=utf-8

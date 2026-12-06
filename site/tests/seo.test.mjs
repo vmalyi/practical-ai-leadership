@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { linkedPages, llmsFull, mainText } from "../scripts/llms-full.mjs";
 import { INDEXNOW_KEY, indexNowBody, sitemapUrls } from "../lib/indexnow.ts";
 
 const ORIGIN = "https://practical-ai-leadership.com";
@@ -84,7 +85,63 @@ test("built llms.txt lists all 16 page URLs and is served as text", () => {
   );
   assert.equal(
     headers.trim(),
-    "/llms.txt\n  Content-Type: text/plain; charset=utf-8",
+    [
+      '/\n  Link: </llms.txt>; rel="describedby"; type="text/plain"',
+      "/llms.txt\n  Content-Type: text/plain; charset=utf-8",
+      "/llms-full.txt\n  Content-Type: text/plain; charset=utf-8",
+    ].join("\n\n"),
+  );
+});
+
+test("llms-full: mainText turns a page into Markdown-like text", () => {
+  const html =
+    "<html><body><header>skip</header><main><h1>A &amp; B</h1><p>One <b>two</b></p><ul><li>x</li><li>y</li></ul><script>bad()</script></main><footer>skip</footer></body></html>";
+  assert.equal(mainText(html), "# A & B\n\nOne two\n\n- x\n- y");
+  assert.throws(
+    () => mainText("<html><body>no main</body></html>"),
+    /no <main>/,
+  );
+});
+
+test("llms-full: linkedPages keeps own-domain paths once, in order", () => {
+  const llms = `# T\n- [A](${ORIGIN}/a/): x\n- [B](${ORIGIN}/b/): y\n- [A again](${ORIGIN}/a/): z\n- [Other](https://example.com/c/): w\n- [Look-alike](https://practical-ai-leadership-com.example/d/): v`;
+  assert.deepEqual(linkedPages(llms), ["/a/", "/b/"]);
+});
+
+test("llms-full: llmsFull puts llms.txt first, then one Source block per linked page", () => {
+  const llms = `# T\n\n- [A](${ORIGIN}/a/): x\n- [B](${ORIGIN}/b/): y\n`;
+  const out = llmsFull(llms, (path) => `<main><h1>Page ${path}</h1></main>`);
+  assert.ok(out.startsWith(llms.trim()));
+  assert.ok(out.includes(`---\n\nSource: ${ORIGIN}/a/\n\n# Page /a/`));
+  assert.ok(out.includes(`Source: ${ORIGIN}/b/\n\n# Page /b/`));
+  assert.ok(out.endsWith("\n"));
+  assert.throws(
+    () => llmsFull("no heading", () => ""),
+    /must start with an H1/,
+  );
+  assert.throws(() => llmsFull(llms, () => "<p>no main</p>"), /no <main>/);
+});
+
+test("built llms-full.txt starts with llms.txt and has one Source entry per page", () => {
+  const llms = readFileSync(
+    new URL("../out/llms.txt", import.meta.url),
+    "utf8",
+  );
+  const full = readFileSync(
+    new URL("../out/llms-full.txt", import.meta.url),
+    "utf8",
+  );
+  assert.ok(full.startsWith(llms.trim()));
+  const sources = [
+    ...full.matchAll(
+      /^Source: (https:\/\/practical-ai-leadership\.com\/\S*)$/gm,
+    ),
+  ];
+  assert.ok(sources.length > 0, "no Source entries");
+  assert.equal(sources.length, 16);
+  assert.deepEqual(
+    sources.map((m) => m[1]).sort(),
+    pages.map((page) => `${ORIGIN}${page.address}`).sort(),
   );
 });
 
