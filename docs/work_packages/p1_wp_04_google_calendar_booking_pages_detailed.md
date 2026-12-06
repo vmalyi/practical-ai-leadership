@@ -21,17 +21,17 @@ appointment schedules), including "Working together" (`iE16wK6wVCa31GNs9`).
 
 | Booking page | Used by |
 |---|---|
-| PAL – Discovery call – Application screening | `01-application-screening` |
-| PAL – Discovery call – Candidate AI fluency | both `02-…` pages |
-| PAL – Discovery call – ATS/CRM and AI | both `03-…` pages |
-| PAL – Discovery call – Candidate outreach | `04-candidate-outreach` |
-| PAL – Discovery call – Hard-to-fill roles | both `05-…` pages |
-| PAL – Discovery call – Team AI workflows | `06-team-ai-workflows` |
-| PAL – Discovery call – Winning clients | `07-winning-clients-for-agencies` |
-| PAL – Discovery call – AI upskilling | `08-ai-upskilling-for-recruiters` |
-| PAL – Discovery call (general) | home, challenges list, about |
-| PAL – Next steps | follow-up emails (not on the site) |
-| PAL – Working together | follow-up emails (not on the site) |
+| Viktor Malyi - Discovery call - Application screening | `01-application-screening` |
+| Viktor Malyi - Discovery call - Candidate AI fluency | both `02-…` pages |
+| Viktor Malyi - Discovery call - ATS/CRM and AI | both `03-…` pages |
+| Viktor Malyi - Discovery call - Candidate outreach | `04-candidate-outreach` |
+| Viktor Malyi - Discovery call - Hard-to-fill roles | both `05-…` pages |
+| Viktor Malyi - Discovery call - Team AI workflows | `06-team-ai-workflows` |
+| Viktor Malyi - Discovery call - Winning clients | `07-winning-clients-for-agencies` |
+| Viktor Malyi - Discovery call - AI upskilling | `08-ai-upskilling-for-recruiters` |
+| Viktor Malyi - Discovery call (general) | home, challenges list, about |
+| Viktor Malyi - Next steps | follow-up emails (not on the site) |
+| Viktor Malyi - Working together | follow-up emails (not on the site) |
 
 **Out of Scope:** Wiring the links into pages (P1-WP-06); analytics on clicks (P1-WP-07); changing Sengi's pages.
 
@@ -64,17 +64,17 @@ Read in the practical-ai-leadership workspace calendar (viktor@practical-ai-lead
 | Email reminders | 1 hour and 10 minutes before | 1 hour and 10 minutes before | 1 hour and 10 minutes before |
 | Description | "We talk about your needs in sourcing candidates and if sengi.ai can help." | "Final details on sengi.ai" | "Final details on how we work together next." |
 
-Template per PAL page: the nine discovery pages copy Discovery Call, "PAL – Next steps" copies Next Steps,
-"PAL – Working together" copies Moving forward together. Descriptions cannot be copied (they name sengi.ai).
+Template per PAL page: the nine discovery pages copy Discovery Call, "Viktor Malyi - Next steps" copies Next Steps,
+"Viktor Malyi - Working together" copies Moving forward together. Descriptions cannot be copied (they name sengi.ai).
 Note: the daily maximum counts per page, so nine discovery pages at 1 each still allow up to nine discovery calls on one day.
 Google Calendar has no "duplicate" action for booking pages, so each page is built by hand.
 
 **Viktor's decisions (2026-12-06):**
-- "PAL – Working together" is a **new page**. "sengi.ai: Moving forward together" and its link stay unchanged.
+- "Viktor Malyi - Working together" is a **new page**. "sengi.ai: Moving forward together" and its link stay unchanged.
 - Descriptions: each discovery page uses the approved "In a short discovery call, we look at ..." sentence of its
   challenge page (shared pages 02, 03, 05 use the in-house "your team" wording; 03 says "the ATS or CRM you use").
-  "PAL – Discovery call (general)" uses the home page sentence. "PAL – Next steps": "We agree on the next steps for
-  your team." "PAL – Working together": "Final details on how we work together next."
+  "Viktor Malyi - Discovery call (general)" uses the home page sentence. "Viktor Malyi - Next steps": "We agree on the next steps for
+  your team." "Viktor Malyi - Working together": "Final details on how we work together next."
 - Later the same day, for **all PAL pages**: at most **one booking per day**, bookable at most **5 days ahead** and at
   least **12 hours before**, with **30 minutes buffer**. This replaces the copied Sengi window and daily maximum.
 - Rename the Sengi pages to the same form ("Sengi – Discovery call" and so on). Done, then undone the same day: the
@@ -82,7 +82,21 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
   title does not start with "sengi.ai:". The rename waits for that code change (open point for the Sengi sessions).
 - The Sengi pages keep their own window and daily maximum; the new rule covers the PAL pages only.
 
-**Agent choice:** the general page is named "PAL – Discovery call" ("(general)" was only the label in the table above).
+**Agent choice:** the general page is named "Viktor Malyi - Discovery call" ("(general)" was only the label in the table above).
+
+---
+
+## Rename 2026-12-06
+
+Renamed 2026-12-06 per Viktor. Reason (Viktor, 2026-12-06): the names must look right in invitees' calendars. Verbatim:
+"you need to rename all booking pages on google workspace to "Viktor Malyi - Practical AI Leadership - [CALL TYPE] Because otherwise all these appointments look really weird in people's calendars."
+
+The same day Viktor shortened the form: ""Viktor Malyi - Practical AI Leadership - Discovery call - Hard-to-fill roles" is to long - drop "Practical AI Leadership"".
+
+Final rule: "PAL – <call type>[ – <area>]" became "Viktor Malyi - <call type>[ - <area>]" (plain hyphen).
+The booking links did not change; only the titles changed. The tables above show the new names.
+All 11 public links were opened after the rename and show the new names and free times. Google has no separate
+event-title field; a booked event is titled with the booking page name plus the guest's name in brackets.
 
 ---
 
@@ -92,7 +106,7 @@ Google Calendar has no "duplicate" action for booking pages, so each page is bui
       video link) are recorded here, and the PAL pages copy them unless Viktor decides otherwise.
 - [x] All 11 PAL booking pages exist in the practical-ai-leadership workspace calendar with the names above.
 - [x] Each page's public link opens in a private browser window and shows free times (checked, not booked).
-- [x] Whether "PAL – Working together" is a new page or the existing `iE16wK6wVCa31GNs9` renamed is Viktor's
+- [x] Whether "Viktor Malyi - Working together" is a new page or the existing `iE16wK6wVCa31GNs9` renamed is Viktor's
       recorded decision.
 - [x] `docs/concept/2026-12-07_booking-links.md` maps each page file to its booking URL for P1-WP-06.
 
