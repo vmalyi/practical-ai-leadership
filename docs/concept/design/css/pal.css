@@ -279,6 +279,9 @@ h2+.prose{margin-top:20px}
 /* challenges list round 2: plain titles, reader links right next to the text */
 @media (min-width:901px){.clist-item{grid-template-columns:minmax(0,620px) auto!important;justify-content:start;column-gap:56px!important}}
 
+/* footer stays one wide row on all desktop widths */
+@media (min-width:901px){.footer-top{grid-template-columns:minmax(200px,1fr) auto!important;align-items:start}.footer-top>:last-child{justify-self:end}}
+
 /* footer links in one row */
 .site-footer .pal-logo{text-decoration:none!important}.footer-bottom,.footer-bottom span{color:#ffffffcc!important}.footer-bottom{border-color:#ffffff40!important}
 .foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
