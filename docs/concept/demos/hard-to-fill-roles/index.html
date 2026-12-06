@@ -70,8 +70,10 @@ body.rec #view{inset:0}
 #ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
 #caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
-#send{right:16px;bottom:14px;width:44px;height:44px;border-radius:12px;background:var(--pb)}
-#send svg{left:10px;top:10px;width:24px;height:24px}
+/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; model picker to its left */
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb);transition:none}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
 .frame{font-size:20px;font-weight:700;color:var(--mut);left:28px;top:16px}
 .mrow{left:0;width:1100px;height:50px}
 .mrow .lb{left:28px;top:10px;font-size:25px;width:460px}
@@ -180,7 +182,7 @@ body.rec #ctl{display:none}
 
       <div id="p3" class="L"><div class="ublk L" id="m3" style="top:72px"><div class="bub"><span data-t="m3"></span></div></div></div>
 
-      <div id="prompt"><div id="pfile" class="ftile L"><span class="bd">PDF</span><span>Client_brief.pdf</span></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="prompt"><div id="pfile" class="ftile L"><span class="bd">PDF</span><span>Client_brief.pdf</span></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
 
@@ -403,7 +405,7 @@ function render(t, T) {
   st($("pfile"), {s: 0.7 + 0.3 * pc, o: pc});
   $("ptext").style.top = pc > 0.01 ? "76px" : "22px";
   const click = CLICKS.slice(0, 3).map(c => seg(T, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
-  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15});
+  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15, o: (ptxt || click > 0) ? 1 : 0.4});
 
   /* page 1 */
   const p1out = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
