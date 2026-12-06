@@ -62,11 +62,14 @@ body.rec #view{inset:0}
 .card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
 .row{left:0;width:1100px;height:50px;background:transparent;border-top:1px solid var(--line)}
 .row .lb{left:28px;top:11px;font-size:26px}
+.row .nt{left:520px;top:15px;font-size:20px;color:var(--mut);white-space:nowrap}
 .tag{top:9px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
 .tag.on{background:var(--tint);color:var(--pp)}
 .tag.ask{background:var(--ink);color:#fff}
 #prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
-#pfile{left:16px;top:14px}
+#pfile{left:16px;top:14px;display:flex;gap:10px}
+#pfile>*,.frow>*{position:static!important}
+.frow{display:flex;gap:10px}
 #ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
 #caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
@@ -93,8 +96,8 @@ body.rec #view{inset:0}
 .src.crm{background:var(--pb);color:#fff;border-color:var(--pb)}
 #rib{left:0;top:0;width:1920px;height:1080px}
 #list{left:360px;top:300px;width:1200px;height:706px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
-#list .frame{top:22px;left:36px}
-#list .tt{left:36px;top:56px;font-size:36px;font-weight:800}
+#list .frame,#res .frame{top:20px;left:36px;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pb)}
+#list .tt{left:36px;top:56px;font-size:40px;font-weight:800}
 #list .cnt{right:36px;top:60px;font-size:26px;color:var(--mut)}
 .lr{left:24px;width:1152px;height:88px;border-radius:14px}
 .lr .nm{left:20px;top:12px;font-size:29px;font-weight:700}
@@ -107,18 +110,25 @@ body.rec #view{inset:0}
 #crmw{left:60px;top:90px;width:930px;height:900px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
 #crmw .nav{left:0;top:0;width:250px;height:854px;background:#F1F2F5;border-right:1px solid var(--line)}
 #crmw .nav span{left:30px;font-size:24px;color:var(--mut)}
-#crmw .crumb{left:300px;top:40px;font-size:22px;color:var(--mut)}
-#crmw .who{left:300px;top:90px;font-size:52px;font-weight:800}
-#crmw .old{left:300px;top:160px;font-size:30px;color:var(--mut)}
+#crmw .crumb,#proof .pcrumb{top:30px;font-size:22px;color:var(--mut)}
+#crmw .crumb{left:300px}
+#crmw .who,#proof .pn{top:70px;font-size:48px;font-weight:800}
+#crmw .who{left:300px}
 .fld{left:300px;width:590px;font-size:24px}
-.fld b,.fld span{position:static;display:block}
-.fld b{font-weight:600;color:var(--mut);font-size:20px;margin-bottom:4px}
+/* CRM record and Claude profile share the same field rows, so the eye reads across (Viktor, 6 Dec) */
+.fld *,.pf *{position:static!important}
+.fld>b,.fld>span,.pf>b,.pf>span{display:block}
+.fld>b,.pf>b{font-weight:600;color:var(--mut);font-size:20px;margin-bottom:4px}
+.pf{left:34px;width:760px;font-size:24px}
+.pf .new{color:var(--pp);font-weight:700}
+.pf>span.new{display:inline-block;padding:0 8px;margin-left:-8px;border-radius:6px}
+.fld .chg.gone{color:#B4232E;text-decoration:line-through}
+#outd{display:inline-block;margin-left:12px;padding:3px 12px;border-radius:999px;background:#FDECEC;color:#D92D3A;font-style:normal;font-size:18px;font-weight:700;vertical-align:2px}
+.fld i{font-style:normal}
 #proof{left:1020px;top:90px;width:840px;height:900px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.18),0 0 0 1px var(--line)}
-#proof .frame{top:24px;left:34px}
-#proof .pn{left:34px;top:58px;font-size:40px;font-weight:800}
-#proof .pt{left:34px;top:110px;font-size:25px}
-#proof .st{left:34px;top:152px}
-#proof .mhs{left:200px;top:156px;font-size:22px;color:var(--mut)}
+#proof .pcrumb,#proof .pn{left:34px}
+#proof .st{left:34px;top:440px}
+#proof .mhs{left:130px;top:444px;font-size:22px;color:var(--mut)}
 .pr{left:34px;width:700px}
 .pr .q{left:0;top:6px;width:18px;height:18px;border-radius:4px;background:var(--pb)}
 .pr .q.open{background:#fff;border:2px solid var(--mut)}
@@ -127,14 +137,10 @@ body.rec #view{inset:0}
 .pr .s.open{color:var(--mut)}
 .pr .r{left:32px;top:34px;font-size:20px;color:var(--mut);width:640px}
 .psec{left:34px;font-size:19px;font-weight:700;color:var(--mut)}
-#ask{left:34px;top:640px;width:700px;height:190px;border-radius:14px;background:var(--tint);border:1px solid var(--soft)}
-#ask b{left:22px;top:18px;font-size:21px;font-weight:700;color:var(--pp)}
-#ask span{left:22px;font-size:23px;width:650px;line-height:1.3}
-#res{left:410px;top:230px;width:1100px;height:620px;border-radius:26px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
-#res .frame{left:50px;top:40px}
-#res .big{left:50px;top:80px;font-size:72px;font-weight:800;letter-spacing:-.02em}
-#res .l2{left:50px;top:180px;font-size:34px;font-weight:600;color:var(--pp)}
-#res .l3{left:50px;top:232px;font-size:30px;color:var(--mut)}
+#res{left:360px;top:130px;width:1200px;height:820px;border-radius:22px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line)}
+#res .big{left:36px;top:60px;font-size:60px;font-weight:800;letter-spacing:-.02em}
+#res .l2{left:36px;top:140px;font-size:30px;font-weight:600;color:var(--pp)}
+#res .l3{left:36px;top:184px;font-size:26px;color:var(--mut)}
 .mr{left:50px;width:1000px;height:64px;border-top:1px solid var(--line)}
 .mr .cb{left:0;top:18px;width:30px;height:30px;border-radius:7px;border:2px solid #9AA3B5;background:#fff}
 .mr .cb.on{background:var(--pb);border-color:var(--pb)}
@@ -165,14 +171,14 @@ body.rec #ctl{display:none}
       <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Head of Fraud Risk</div></div>
 
       <div id="p1" class="L">
-        <div class="ublk L" id="m1" style="top:72px"><div class="ftile"><span class="bd">PDF</span><span>Client_brief.pdf</span></div><div class="bub"><span data-t="m1"></span></div></div>
-        <div class="pill L" id="pl1" style="top:244px"><span class="spin"></span><span data-t="sk1"></span></div>
-        <div class="txt L" id="i1" style="top:306px">From the brief: 5 must-haves. One cannot be proven online.</div>
-        <div class="card L" id="c1" style="top:362px;height:330px"><div class="hd" data-t="c1h"></div></div>
+        <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">TXT</span><span>Intake_call_transcript.txt</span></div><div class="ftile"><span class="bd">DOC</span><span>JD_draft_v3.docx</span></div></div><div class="bub"><span data-t="m1"></span></div></div>
+        <div class="pill L" id="pl1" style="top:278px"><span class="spin"></span><span data-t="sk1"></span></div>
+        <div class="txt L" id="i1" style="top:332px" data-t="i1"></div>
+        <div class="card L" id="c1" style="top:382px;height:314px"><div class="hd" data-t="c1h"></div></div>
       </div>
 
       <div id="p2" class="L">
-        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>Use sengi.ai. Map the market for this role.</span></div></div>
+        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>Use sengi.ai. Map the market for these must-haves.</span></div></div>
         <div class="pill L" id="pl2" style="top:182px"><span class="spin"></span><span>sengi.ai: mapping the market</span></div>
         <div class="card L" id="map" style="top:240px;height:428px">
           <div class="frame">sengi.ai · Market map · Head of Fraud Risk, Berlin</div>
@@ -184,7 +190,7 @@ body.rec #ctl{display:none}
 
       <div id="p3" class="L"><div class="ublk L" id="m3" style="top:72px"><div class="bub"><span data-t="m3"></span></div></div></div>
 
-      <div id="prompt"><div id="pfile" class="ftile L"><span class="bd">PDF</span><span>Client_brief.pdf</span></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">TXT</span><span>Intake_call_transcript.txt</span></div><div class="ftile"><span class="bd">DOC</span><span>JD_draft_v3.docx</span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
 
@@ -194,7 +200,7 @@ body.rec #ctl{display:none}
     <svg id="rib" viewBox="0 0 1920 1080"></svg>
     <div class="src crm L" id="s1" style="left:0" data-t="src"></div>
     <div class="src L" id="s2" style="left:0">Open market</div>
-    <div id="list" class="L wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>sengi.ai</b></div>
+    <div id="list" class="L wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
       <div class="frame">Long list</div>
       <div class="tt">Head of Fraud Risk, Berlin</div>
       <div class="cnt"><span id="cf" style="position:static">12</span> Fit · <span id="cm" style="position:static">29</span> Might fit</div>
@@ -207,25 +213,25 @@ body.rec #ctl{display:none}
       <div class="nav"><span style="top:40px;color:var(--ink);font-weight:600">Candidates</span><span style="top:90px" data-t="nav2"></span><span style="top:140px">Jobs</span><span style="top:190px">Reports</span></div>
       <div class="crumb">Candidates / Lea Hartmann</div>
       <div class="who">Lea Hartmann</div>
-      <div class="old">Fraud Analyst, a payment provider</div>
-      <div class="fld" style="top:250px"><b data-t="f1k"></b><span data-t="f1v"></span></div>
-      <div class="fld" style="top:345px"><b data-t="f2k"></b><span data-t="f2v"></span></div>
+      <div class="fld" style="top:170px"><b>Current role</b><span class="chg">Fraud Analyst, a payment provider</span></div>
+      <div class="fld" style="top:255px"><b>Location</b><span class="chg">Munich</span></div>
+      <div class="fld" style="top:340px"><b>Last updated</b><span><i data-t="upd"></i><em id="outd">Outdated</em></span></div>
       <div class="fld" style="top:440px"><b>Note</b><span data-t="f3v"></span></div>
     </div>
-    <div id="proof" class="L wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>sengi.ai</b></div>
-      <div class="frame">Candidate</div>
+    <div id="proof" class="L wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
+      <div class="pcrumb">Long list › Lea Hartmann</div>
       <div class="pn">Lea Hartmann</div>
-      <div class="pt">Head of Fraud Analytics, a neobank · Berlin</div>
+      <div class="pf" style="top:170px"><b>Current role</b><span class="new">Head of Fraud Analytics, a neobank</span></div>
+      <div class="pf" style="top:255px"><b>Location</b><span class="new">Berlin</span></div>
+      <div class="pf" style="top:340px"><b>Last updated</b><span>Today, from her public profile</span></div>
       <div class="st fit">Fit</div><div class="mhs">3 of 3 must-haves shown</div>
-      <div class="psec" style="top:212px">Must-haves</div>
-      <div class="psec" style="top:520px">Plus</div>
-      <div id="ask" class="L"><b>Ask on the first call</b><span id="q1" class="L" style="top:56px">Have you led the risk team yourself? How many people?</span><span id="q2" class="L" style="top:122px">Have you worked through a regulator audit?</span></div>
+      <div class="psec" style="top:500px">Must-haves</div>
     </div>
   </div>
 
-  <div id="res" class="L">
-    <div class="frame">sengi.ai · Long list</div>
-    <div class="big">Long list: 41 people</div>
+  <div id="res" class="L wb"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
+    <div class="frame">Long list · Head of Fraud Risk, Berlin</div>
+    <div class="big">41 people, ready for outreach</div>
     <div class="l2" data-t="r2"></div>
     <div class="l3">Each with proof why they fit.</div>
   </div>
@@ -247,7 +253,7 @@ body.rec #ctl{display:none}
 <script>
 {
 const OLD_D = 33;
-const HOLDS = [[1.6,1.0],[5.3,0.6],[6.3,1.2],[8.7,2.5],[10.05,0.8],[11.5,0.4],[12.4,1.2],[13.9,2.0],[15.6,2.5],[18.1,0.4],[19.6,1.4],[20.6,1.2],[21.9,2.0],[23.6,1.5],[25.5,2.5],[26.5,1.0],[28.0,1.5],[30.0,1.0],[32.0,1.0]];
+const HOLDS = [[1.6,2.6],[5.3,0.6],[6.3,1.2],[8.7,2.5],[10.05,0.8],[11.5,0.4],[12.4,1.2],[13.9,2.0],[15.6,2.5],[18.1,0.4],[19.6,1.4],[20.6,1.2],[21.9,2.0],[23.6,1.5],[25.5,2.5],[28.0,1.5],[30.0,1.0],[32.0,1.0]];
 const SLOW = 0.1;
 const D = OLD_D + HOLDS.reduce((a, h) => a + h[1] * (1 - SLOW), 0);
 function story(T) {
@@ -262,26 +268,24 @@ function story(T) {
 }
 const TXT = {
   agency: {
-    m1: "Help me agree this role with the client. Here's the brief.",
-    sk1: "Skill: clarify the must-haves",
-    c1h: "Must-haves to agree with your client",
+    m1: "Here's my intake call and the client's JD draft. Turn them into clear must-haves.",
+    sk1: "Skill: role intake", i1: "JD draft: 10+ years. On the call: 6+ is enough. One clear list:",
+    c1h: "Must-haves for Head of Fraud Risk",
     m3: "Client agreed: team lead is a plus. Build the long list, CRM included.",
     src: "Your CRM", pl3: "sengi.ai: searching your CRM and the open market",
-    known: "In your CRM", crmName: "Your CRM", nav2: "Clients",
-    f1k: "Last contact", f1v: "March 2024", f2k: "Source", f2v: "Shortlist for a client, 2022",
+    known: "From your CRM", crmName: "Your CRM", nav2: "Clients", upd: "March 2024",
     f3v: "Strong on fraud models. Not open to a move in 2024.",
     r2: "9 from your CRM · 32 new to your client", end: "Show your clients new people for hard-to-fill roles"
   },
   inhouse: {
-    m1: "Help me agree this role with the hiring manager. Here's the brief.",
-    sk1: "Skill: clarify the must-haves",
-    c1h: "Must-haves to agree with your hiring manager",
+    m1: "Here's my intake call with the hiring manager and the JD draft. Turn them into clear must-haves.",
+    sk1: "Skill: role intake", i1: "JD draft: 10+ years. On the call: 6+ is enough. One clear list:",
+    c1h: "Must-haves for Head of Fraud Risk",
     m3: "Hiring manager agreed: team lead is a plus. Build the long list, ATS included.",
     src: "Your ATS", pl3: "sengi.ai: searching your ATS and the open market",
-    known: "Applied before", crmName: "Your ATS", nav2: "Applications",
-    f1k: "Last application", f1v: "March 2024, for a Fraud Risk Lead role", f2k: "Result", f2v: "Strong final round, another hire chosen",
-    f3v: "Strong on fraud models. Keep in touch for lead roles.",
-    r2: "9 past applicants · 32 who never applied", end: "Fill hard-to-fill roles with your own team"
+    known: "From your ATS", crmName: "Your ATS", nav2: "Applications", upd: "March 2024, when she applied",
+    f3v: "Strong final round in 2024. Keep in touch for lead roles.",
+    r2: "9 from your ATS · 32 who never applied", end: "Fill hard-to-fill roles with your own team"
   }
 };
 const MH = ["6+ years in payments fraud or risk","Took a fraud model live","Has led a risk team","In Berlin or will move there","Has worked through a regulator audit"];
@@ -297,7 +301,7 @@ const PROOF = [
   [MH[0],"Shown","8 years at two payment firms (profile)"],
   [MH[1],"Shown","Shipped real-time fraud scoring, 2025 (profile)"],
   [MH[3],"Shown","Lives in Berlin (profile)"],
-  [MH[2],"Open","The profile doesn't say."]
+  [MH[2] + " (a plus)","Open","The profile doesn't say."]
 ];
 const $ = id => document.getElementById(id);
 const stage = $("stage");
@@ -309,15 +313,15 @@ let V = TXT.agency;
 const chips = MH.map((m, i) => mk(stage, "chip L", esc(m)));
 stage.insertBefore($("title"), chips[0]);
 const c1 = $("c1");
-const rows1 = MH.map((m, i) => { const r = mk(c1, "row L", `<div class="lb">${esc(m)}</div>`, `top:${62 + i * 50}px`); const t = mk(r, i < 4 ? "tag on" : "tag ask", i < 4 ? "Checked online" : "Ask in the interview"); t.style.right = "24px"; return r; });
+const rows1 = MH.map((m, i) => { const r = mk(c1, "row L", `<div class="lb">${esc(m)}</div>`, `top:${62 + i * 50}px`); const t = mk(r, i < 4 ? "tag on" : "tag ask", i < 4 ? "Checked online" : "Ask in the interview"); t.style.right = "24px"; if (i === 0) mk(r, "nt", "JD draft said 10+"); if (i === 4) mk(r, "nt", "Only on the call"); return r; });
 const map = $("map");
 const mrows = SHARE.map((s, i) => mk(map, "mrow L", `<div class="lb">${esc(MH[i])}</div><div class="track"><div class="fill"></div></div><div class="v">${s}% of checked profiles</div>`, `top:${104 + i * 50}px`));
 const list = $("list");
 const lrows = PEOPLE.map((p, i) => mk(list, "lr L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="tag ${p[2] ? "on" : ""}" style="${p[2] ? "background:var(--pb);color:#fff" : "background:var(--tint);color:var(--pp)"}" data-k="${p[2]}"></div><div class="st ${p[3] === "Fit" ? "fit" : ""}">${p[3]}</div><div class="mh">${p[4]} must-haves</div>`, `top:${120 + i * 104}px`));
 const proof = $("proof");
-const prow = PROOF.map((p, i) => mk(proof, "pr L", `<div class="q ${p[1] === "Open" ? "open" : ""}"></div><div class="lb">${esc(p[0])}</div><div class="s ${p[1] === "Open" ? "open" : ""}">${p[1]}</div><div class="r">${esc(p[2])}</div>`, `top:${i < 3 ? 246 + i * 88 : 554}px`));
+const prow = PROOF.map((p, i) => mk(proof, "pr L", `<div class="q ${p[1] === "Open" ? "open" : ""}"></div><div class="lb">${esc(p[0])}</div><div class="s ${p[1] === "Open" ? "open" : ""}">${p[1]}</div><div class="r">${esc(p[2])}</div>`, `top:${535 + i * 72}px`));
 const res = $("res");
-const mres = PEOPLE.slice(0, 4).map((p, i) => mk(res, "mr L", `<div class="cb"></div><div class="nm">${esc(p[0])}</div><div class="tag ${p[2] ? "" : "on"}" style="${p[2] ? "background:var(--pb);color:#fff" : ""}" data-k="${p[2]}"></div>`, `top:${320 + i * 64}px`));
+const mres = PEOPLE.map((p, i) => mk(res, "lr L", `<div class="nm">${esc(p[0])}</div><div class="sb">${esc(p[1])}</div><div class="tag" style="${p[2] ? "background:var(--pb);color:#fff" : "background:var(--tint);color:var(--pp)"}" data-k="${p[2]}"></div><div class="st ${p[3] === "Fit" ? "fit" : ""}">${p[3]}</div><div class="mh">${p[4]} must-haves</div>`, `top:${232 + i * 96}px`));
 
 /* ribbons */
 const rib = $("rib");
@@ -351,10 +355,10 @@ function st(el, o) {
 }
 const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
 
-const CHIPPOS = [[180,170,-4],[1300,150,3],[120,760,3],[1250,780,-3],[640,900,1]];
+const CHIPPOS = [[230,215,-3],[1240,200,3],[170,615,2],[1230,630,-3],[690,705,1]];
 const SENDS = [5.6, 11.6, 18.2];
 /* cursor: arrival points in story time; it travels at one speed in real time */
-const CUR = [[3.4,1255,720],[5.6,1607,944],[8.0,1205,640],[11.6,1607,944],[14.6,1075,716],[18.2,1607,944],[19.4,1450,760],[27.8,1250,860],[28.7,475,583],[29.8,475,647]];
+const CUR = [[3.4,1255,720],[5.6,1607,944],[8.0,1205,640],[11.6,1607,944],[14.6,1075,716],[18.2,1607,944],[19.4,1450,760],[22.05,700,512]];
 function inv(o) {
   let to = 0, tn = 0;
   for (const [h, d] of HOLDS) {
@@ -366,7 +370,7 @@ function inv(o) {
   return tn + (o - to);
 }
 const CURR = CUR.map(c => [inv(c[0]), c[1], c[2]]);
-const CLICKS = [...SENDS, 28.7, 29.8].map(inv);
+const CLICKS = [...SENDS, 22.12].map(inv);
 function curAt(T) {
   if (T <= CURR[0][0]) return [CURR[0][1], CURR[0][2]];
   let i = 0; while (i < CURR.length - 1 && CURR[i + 1][0] <= T) i++;
@@ -399,9 +403,9 @@ function render(t, T) {
 
   /* prompt */
   let ptxt = "", typing = false;
-  if (t < SENDS[0]) { ptxt = typed(V.m1, t, 3.5, 34); typing = t > 3.4; }
-  else if (t >= 10.1 && t < SENDS[1]) { ptxt = typed("Use sengi.ai. Map the market for this role.", t, 10.1, 33); typing = true; }
-  else if (t >= 16.0 && t < SENDS[2]) { ptxt = typed(V.m3, t, 16.0, 36); typing = true; }
+  if (t < SENDS[0]) { ptxt = typed(V.m1, T, inv(3.5), 40); typing = t > 3.4; }
+  else if (t >= 10.1 && t < SENDS[1]) { ptxt = typed("Use sengi.ai. Map the market for these must-haves.", T, inv(10.1), 33); typing = true; }
+  else if (t >= 16.0 && t < SENDS[2]) { ptxt = typed(V.m3, T, inv(16.0), 36); typing = true; }
   $("pt").textContent = ptxt;
   $("caret").style.opacity = typing && Math.floor(T * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
   const pc = t >= 3.0 && t < SENDS[0] ? eo(seg(t, 3.0, 3.3)) : 0;
@@ -456,7 +460,7 @@ function render(t, T) {
   st($("m3"), {y: (1 - m3) * 60, o: m3});
 
   /* flow: sources, ribbons, long list */
-  const fin = eo(seg(t, 18.5, 19.1)), push = eio(seg(t, 22.0, 23.0)), whip = eio(seg(t, 23.0, 23.5));
+  const fin = eo(seg(t, 18.5, 19.1)), push = eio(seg(T, inv(22.15), inv(22.15) + 0.85)), whip = eio(seg(t, 23.0, 23.5));
   st($("flow"), {s: 1 + push * 0.6, x: -whip * 2400, y: 0, o: fin, b: whip * 18});
   $("flow").style.transformOrigin = "960px 494px";
   st($("s1"), {y: (1 - eo(seg(t, 18.5, 18.9))) * -60, o: eo(seg(t, 18.5, 18.9)) * (1 - push)});
@@ -479,19 +483,20 @@ function render(t, T) {
   const cin = eio(seg(t, 23.0, 23.5)), cout = eio(seg(t, 26.6, 27.4));
   $("crm").style.transformOrigin = "960px 540px";
   st($("crm"), {x: (1 - cin) * 2200, s: 1 - cout * 0.55, o: (t < 23 ? 0 : 1) * (1 - cout), b: (1 - cin) * 18 + cout * 6});
-  const pk = eo(seg(t, 23.7, 24.3));
-  st(proof, {x: (1 - pk) * 900, o: pk});
-  st($("crmw"), {x: (1 - eio(seg(t, 23.65, 24.3))) * 420});
-  prow.forEach((r, i) => { const k = eo(seg(t, 24.3 + i * 0.25, 24.7 + i * 0.25)); st(r, {x: (1 - k) * 30, o: k}); });
-  st($("ask"), {o: eo(seg(t, 25.15, 25.45)), y: (1 - eo(seg(t, 25.15, 25.45))) * 20});
-  st($("q1"), {o: eo(seg(t, 25.2, 25.48))});
-  { const k = eio(seg(t, 25.8, 26.4)); st($("q2"), {o: k, x: (1 - k) * -40}); }
-  $("crmw").querySelector(".old").style.textDecoration = t > 24.0 ? "line-through" : "none";
+  /* her profile opens in Claude (centre), then her CRM record opens beside it and Claude moves right */
+  const side = eio(seg(t, 23.7, 24.3));
+  st(proof, {x: (1 - side) * -480});
+  st($("crmw"), {x: (1 - side) * -700, o: side});
+  prow.forEach((r, i) => { const k = eo(seg(t, 23.2 + i * 0.12, 23.5 + i * 0.12)); st(r, {x: (1 - k) * 30, o: k}); });
+  const gone = t > 24.45;
+  $("crmw").querySelectorAll(".chg").forEach(e => e.classList.toggle("gone", gone));
+  st($("outd"), {o: eo(seg(t, 24.5, 24.8)), s: 0.8 + 0.2 * back(seg(t, 24.5, 24.8))});
+  proof.querySelectorAll(".new").forEach(e => { e.style.background = `rgba(47,91,255,${0.1 * eo(seg(t, 24.45, 24.75))})`; });
 
   /* result */
   const rk = back(seg(t, 27.0, 27.6));
   st(res, {s: 0.6 + 0.4 * cl(rk, 0, 1.1), o: cl(seg(t, 27.0, 27.3)) * (1 - eio(seg(t, 30.2, 30.6)))});
-  mres.forEach((r, i) => { const k = eo(seg(T, inv(27.5) + i * 0.1, inv(27.5) + i * 0.1 + 0.4)); st(r, {o: k, y: (1 - k) * 20}); r.querySelector(".cb").classList.toggle("on", (i === 0 && t > 28.75) || (i === 1 && t > 29.85)); });
+  mres.forEach((r, i) => { const k = eo(seg(T, inv(27.5) + i * 0.1, inv(27.5) + i * 0.1 + 0.4)); st(r, {o: k, y: (1 - k) * 20}); });
 
   /* end card */
   const ek = eio(seg(t, 30.2, 30.9));
@@ -501,7 +506,7 @@ function render(t, T) {
 
   /* cursor */
   const [cx, cy] = curAt(T);
-  const cvis = (t > 3.3 && t < 21.95) || (t > 27.8 && t < 30.3);
+  const cvis = t > 3.3 && t < 22.3;
   st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
   const ck = CLICKS.map(c => seg(T, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
   st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ck, o: cvis && ck > 0 ? (1 - ck) : 0});
@@ -519,6 +524,7 @@ function fit() {
 const ro = new ResizeObserver(fit); ro.observe($("view"));
 let T = 0, playing = !rec, last = null;
 const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
 function show(t) { T = cl(t, 0, D); render(story(T), T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
 function loop(ts) {
   if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
@@ -526,7 +532,7 @@ function loop(ts) {
 }
 pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Play"; last = null; });
 sc.addEventListener("input", () => { playing = false; pp.textContent = "Play"; show(+sc.value); });
-const setV = k => { applyVariant(k); $("va").setAttribute("aria-pressed", k === "agency"); $("vi").setAttribute("aria-pressed", k === "inhouse"); render(T); };
+const setV = k => { applyVariant(k); $("va").setAttribute("aria-pressed", k === "agency"); $("vi").setAttribute("aria-pressed", k === "inhouse"); show(T); };
 $("va").addEventListener("click", () => setV("agency"));
 $("vi").addEventListener("click", () => setV("inhouse"));
 document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });

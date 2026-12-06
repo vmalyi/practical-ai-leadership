@@ -69,7 +69,7 @@ Never treg colours, logos or assets. PAL look only: blue `#2F5BFF`, tint `#F2F5F
 
 - A price, credits or the special terms.
 - That sengi.ai learns from yes/no answers, or that we calibrate the search.
-- Any send action: no "ready to send". The recruiter picks the shortlist.
+- Any send action. The film ends on the long list, ready for outreach (Viktor, 6 Dec); nothing is sent.
 - Real names of people or companies; real ATS or CRM brands.
 - A time claim beyond the page ("within an hour") unless Viktor approves the clock (question 3).
 
@@ -100,3 +100,22 @@ two MP4 files from one animation, with these text swaps only:
   `?v=inhouse` for the in-house words, `?rec=1` for recording (stage only, `window.seek(t)`).
 - Review artifact: https://claude.ai/artifact/YUtwNpZSP8anDqG3AcZ8bx
 - Length: 56 s since the second build (holds after each action, per Viktor: up to 1 minute).
+
+## Third review round (Viktor, 6 Dec): how a real recruiter works
+
+Each step is caused by the one before, and every screen is Claude or the CRM. sengi.ai has no window of its own: it shows
+its results inside Claude.
+
+1. Open: the role title and the must-haves, close to the title and long enough to read.
+2. Intake: the recruiter attaches the intake call transcript and the client's draft job description and asks Claude to
+   turn them into clear must-haves. Skill "role intake". Claude shows where the two sources disagree and settles it
+   (job description draft 10+ years, call 6+ is fine). Nobody "agrees the role with the client" here: the role comes
+   from the client.
+3. Market map in Claude; the must-have that limits the result is red. The client agrees offline to "team lead as a
+   plus"; the recruiter says so in the next prompt.
+4. Long list: the source lines (your CRM, open market) pour into the long list, which opens in Claude. Label "Long
+   list" in large type; tags "From your CRM" and "New".
+5. The cursor clicks Lea Hartmann (from your CRM). Her profile opens in Claude; her CRM record opens beside it. Both
+   show the same fields in the same rows (current role, location, last updated), so the eye reads left to right. The
+   CRM record is marked "Outdated". No "Plus" section, no "Ask on the first call" box.
+6. End: the long list, ready for outreach, then the end card. No checkbox ticks.
