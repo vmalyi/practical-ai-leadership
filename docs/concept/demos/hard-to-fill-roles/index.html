@@ -32,7 +32,6 @@ body.rec #view{inset:0}
 .chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
 #menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
 #menu span,#menu b{position:static}
-#menu .clock{margin-left:auto}
 #win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
 #p1,#p2,#p3{left:0;top:0;width:1600px;height:920px}
 #bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
@@ -73,10 +72,9 @@ body.rec #view{inset:0}
 #ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:nowrap;overflow:hidden}
 #plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
 #caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
-/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; model picker to its left */
+/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; no model picker (Viktor, 6 Dec) */
 #send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb);transition:none}
 #send svg{left:10px;top:10px;width:20px;height:20px}
-#model{right:72px;bottom:24px;font-size:20px;font-weight:500;color:var(--mut);white-space:nowrap}
 .frame{font-size:20px;font-weight:700;color:var(--mut);left:28px;top:16px}
 .mrow{left:0;width:1100px;height:50px}
 .mrow .lb{left:28px;top:10px;font-size:25px;width:460px}
@@ -165,7 +163,7 @@ body.rec #ctl{display:none}
   <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
 
   <div id="desk" class="L">
-    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="clock">Tue 14:05</span></div>
+    <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
     <div id="win" class="L">
       <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
       <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Head of Fraud Risk</div></div>
@@ -178,7 +176,7 @@ body.rec #ctl{display:none}
       </div>
 
       <div id="p2" class="L">
-        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span>Use sengi.ai. Map the market for these must-haves.</span></div></div>
+        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span data-t="m2"></span></div></div>
         <div class="pill L" id="pl2" style="top:182px"><span class="spin"></span><span>sengi.ai: mapping the market</span></div>
         <div class="card L" id="map" style="top:240px;height:428px">
           <div class="frame">sengi.ai · Market map · Head of Fraud Risk, Berlin</div>
@@ -190,7 +188,7 @@ body.rec #ctl{display:none}
 
       <div id="p3" class="L"><div class="ublk L" id="m3" style="top:72px"><div class="bub"><span data-t="m3"></span></div></div></div>
 
-      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">TXT</span><span>Intake_call_transcript.txt</span></div><div class="ftile"><span class="bd">DOC</span><span>JD_draft_v3.docx</span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="model">Opus 5.5 &#8964;</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">TXT</span><span>Intake_call_transcript.txt</span></div><div class="ftile"><span class="bd">DOC</span><span>JD_draft_v3.docx</span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
   </div>
 
@@ -268,20 +266,20 @@ function story(T) {
 }
 const TXT = {
   agency: {
-    m1: "Here's my intake call and the client's JD draft. Turn them into clear must-haves.",
-    sk1: "Skill: role intake", i1: "JD draft: 10+ years. On the call: 6+ is enough. One clear list:",
+    m1: "Here's my call with our client Paula and her JD draft. What does she really need?",
+    sk1: "Comparing the call with the JD draft", m2: "Good list. Now ask sengi.ai how many people match each one.", i1: "JD draft: 10+ years. On the call: 6+ is enough. One clear list:",
     c1h: "Must-haves for Head of Fraud Risk",
-    m3: "Client agreed: team lead is a plus. Build the long list, CRM included.",
+    m3: "I called Paula. Team lead is fine as a plus. Build the long list, CRM too.",
     src: "Your CRM", pl3: "sengi.ai: searching your CRM and the open market",
     known: "From your CRM", crmName: "Your CRM", nav2: "Clients", upd: "March 2024",
     f3v: "Strong on fraud models. Not open to a move in 2024.",
     r2: "9 from your CRM · 32 new to your client", end: "Show your clients new people for hard-to-fill roles"
   },
   inhouse: {
-    m1: "Here's my intake call with the hiring manager and the JD draft. Turn them into clear must-haves.",
-    sk1: "Skill: role intake", i1: "JD draft: 10+ years. On the call: 6+ is enough. One clear list:",
+    m1: "Here's my call with hiring manager Markus and his JD draft. What does he need?",
+    sk1: "Comparing the call with the JD draft", m2: "Good list. Now ask sengi.ai how many people match each one.", i1: "JD draft: 10+ years. On the call: 6+ is enough. One clear list:",
     c1h: "Must-haves for Head of Fraud Risk",
-    m3: "Hiring manager agreed: team lead is a plus. Build the long list, ATS included.",
+    m3: "I called Markus. Team lead is fine as a plus. Build the long list, ATS too.",
     src: "Your ATS", pl3: "sengi.ai: searching your ATS and the open market",
     known: "From your ATS", crmName: "Your ATS", nav2: "Applications", upd: "March 2024, when she applied",
     f3v: "Strong final round in 2024. Keep in touch for lead roles.",
@@ -404,7 +402,7 @@ function render(t, T) {
   /* prompt */
   let ptxt = "", typing = false;
   if (t < SENDS[0]) { ptxt = typed(V.m1, T, inv(3.5), 40); typing = t > 3.4; }
-  else if (t >= 10.1 && t < SENDS[1]) { ptxt = typed("Use sengi.ai. Map the market for these must-haves.", T, inv(10.1), 33); typing = true; }
+  else if (t >= 10.1 && t < SENDS[1]) { ptxt = typed(V.m2, T, inv(10.1), 33); typing = true; }
   else if (t >= 16.0 && t < SENDS[2]) { ptxt = typed(V.m3, T, inv(16.0), 36); typing = true; }
   $("pt").textContent = ptxt;
   $("caret").style.opacity = typing && Math.floor(T * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);

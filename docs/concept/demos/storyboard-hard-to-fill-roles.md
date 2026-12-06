@@ -1,4 +1,4 @@
-# Storyboard: hard-to-fill roles demo (as built, fourth build, 6 Dec 2026)
+# Storyboard: hard-to-fill roles demo (as built, fifth build, 6 Dec 2026)
 
 Page: `docs/concept/design/05-candidate-sourcing.html` (agency) and `05-candidate-sourcing-in-house.html`.
 Slot: `a.hero-demo.pal-video.demo-ph`, 16:9. Silent, no voice, no subtitles. Length: 56.7 s. Format: 1920 × 1080.
@@ -37,9 +37,9 @@ against her old record, and the film ends on the long list, ready for outreach.
 | --- | --- | --- | --- |
 | 0–7 s | 1 Open | Kinetic title "Head of Fraud Risk / Berlin · payments scale-up"; the five must-haves as chips close above and below it, readable about 3.5 s | – |
 | 7–8 s | Transition | The chips fold into two file tiles in the Claude composer as the Claude window appears | – |
-| 8–18 s | 2 Intake | Files "Intake_call_transcript.txt" and "JD_draft_v3.docx"; typed: "Here's my intake call and the client's JD draft. Turn them into clear must-haves." Pill "Skill: role intake". Answer "JD draft: 10+ years. On the call: 6+ is enough. One clear list:" and the card "Must-haves for Head of Fraud Risk" with notes "JD draft said 10+" and "Only on the call"; four tagged "Checked online", one "Ask in the interview" | the recruiter's real inputs |
-| 18–28 s | 3 Market map | Typed: "Use sengi.ai. Map the market for these must-haves." Pill "sengi.ai: mapping the market". Map in a sengi.ai app frame inside Claude; "Has led a risk team" turns red (9 %); change row "Has led a risk team as a plus · If yes: 34 → 120 profiles" | the four online must-haves |
-| 28–31 s | 4 Long list asked | Typed: "Client agreed: team lead is a plus. Build the long list, CRM included." | the change the map suggested |
+| 8–18 s | 2 Intake | Files "Intake_call_transcript.txt" and "JD_draft_v3.docx"; typed: "Here's my call with our client Paula and her JD draft. What does she really need?" Pill "Comparing the call with the JD draft" (plain words: no real skill does this step). Answer "JD draft: 10+ years. On the call: 6+ is enough. One clear list:" and the card "Must-haves for Head of Fraud Risk" with notes "JD draft said 10+" and "Only on the call"; four tagged "Checked online", one "Ask in the interview" | the recruiter's real inputs |
+| 18–28 s | 3 Market map | Typed: "Good list. Now ask sengi.ai how many people match each one." Pill "sengi.ai: mapping the market". Map in a sengi.ai app frame inside Claude; "Has led a risk team" turns red (9 %); change row "Has led a risk team as a plus · If yes: 34 → 120 profiles" | the four online must-haves |
+| 28–31 s | 4 Long list asked | Typed: "I called Paula. Team lead is fine as a plus. Build the long list, CRM too." | the change the map suggested |
 | 31–38 s | 4 Long list | Source pills "Your CRM" and "Open market"; six lines of one style pour into the Claude window "LONG LIST · Head of Fraud Risk, Berlin"; rows with "From your CRM" or "New" and Fit / Might fit | the prompt |
 | 38–40 s | Click | The cursor clicks Lea Hartmann (From your CRM); camera push into her row | the CRM tag |
 | 40–48 s | 5 Lea | Her profile opens in Claude ("Long list › Lea Hartmann"); her CRM record opens beside it. Same rows: current role, location, last updated. CRM values struck through in red, "Outdated" next to "March 2024"; new values in blue; must-haves with Shown / Open | the click |
@@ -50,8 +50,8 @@ against her old record, and the film ends on the long list, ready for outreach.
 
 | Agency | In-house |
 | --- | --- |
-| "Here's my intake call and the client's JD draft. …" | "Here's my intake call with the hiring manager and the JD draft. …" |
-| "Client agreed: team lead is a plus. Build the long list, CRM included." | "Hiring manager agreed: team lead is a plus. Build the long list, ATS included." |
+| "Here's my call with our client Paula and her JD draft. What does she really need?" | "Here's my call with hiring manager Markus and his JD draft. What does he need?" |
+| "I called Paula. Team lead is fine as a plus. Build the long list, CRM too." | "I called Markus. Team lead is fine as a plus. Build the long list, ATS too." |
 | "Your CRM", "From your CRM", "Clients" | "Your ATS", "From your ATS", "Applications" |
 | Last updated "March 2024" | "March 2024, when she applied" |
 | "9 from your CRM · 32 new to your client" | "9 from your ATS · 32 who never applied" |
@@ -72,3 +72,6 @@ against her old record, and the film ends on the long list, ready for outreach.
 3. Third round: build it as a real recruiter works; sengi.ai shows inside Claude; no "Plus" section, no "Ask on the
    first call" box; CRM record and profile with the same rows; end on the long list ready for outreach.
 4. Send button PAL blue.
+5. General rules from the home film review: no model selector in the composer, no clock in the menu bar, no invented
+   skill names (the intake pill says in plain words what Claude does), prompts conversational and concrete with the
+   people named (Paula, the client; Markus, the hiring manager).
