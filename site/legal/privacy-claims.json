@@ -28,7 +28,7 @@
       "occurrences": 1,
       "value": "pal-analytics-consent",
       "pages": ["content/privacy.html"],
-      "requires": ["local storage under pal-analytics-consent"]
+      "requires": ["your analytics choice is stored in your browser"]
     },
     {
       "id": "consent-lifetime",
@@ -49,7 +49,7 @@
       "value": "localStorage+cookie",
       "pages": ["content/privacy.html"],
       "requires": [
-        "posthog stores a cookie and local-storage entries with a random identifier"
+        "posthog also stores a random identifier in a cookie and in your browser's storage"
       ]
     },
     {
@@ -60,7 +60,7 @@
       "occurrences": 1,
       "value": "false",
       "pages": ["content/privacy.html"],
-      "requires": ["does not store your ip address"]
+      "requires": ["posthog stores no ip address or location"]
     },
     {
       "id": "no-ip-project",
@@ -69,7 +69,7 @@
       "jsonPath": "projects.0.anonymize_ips",
       "value": "true",
       "pages": ["content/privacy.html"],
-      "requires": ["does not store your ip address"]
+      "requires": ["posthog stores no ip address or location"]
     },
     {
       "id": "no-location",
@@ -79,7 +79,7 @@
       "occurrences": 1,
       "value": "true",
       "pages": ["content/privacy.html"],
-      "requires": ["or your location"]
+      "requires": ["posthog stores no ip address or location"]
     },
     {
       "id": "eu-host",
@@ -89,15 +89,6 @@
       "value": "https://eu.i.posthog.com",
       "pages": ["content/privacy.html"],
       "requires": ["posthog (eu cloud)"]
-    },
-    {
-      "id": "no-console-logs",
-      "claim": "Replays capture no console logs.",
-      "source": "analytics/posthog-release-settings.json",
-      "jsonPath": "projects.0.capture_console_log_opt_in",
-      "value": "false",
-      "pages": ["content/privacy.html"],
-      "requires": ["without console logs or network data"]
     },
     {
       "id": "event-retention",
@@ -125,7 +116,7 @@
       "occurrences": 1,
       "value": "null",
       "pages": ["content/privacy.html"],
-      "requires": ["masks contact details"]
+      "requires": ["contact details and typed text masked"]
     },
     {
       "id": "imprint-mask",

@@ -141,22 +141,25 @@ live-target fixture). After a withdrawal the PostHog cookie and entry stay (a fr
 reported to P1-WP-07 as an optional clean-up.
 
 ### Text (Step 08.2): old -> new
-Shown to the PAL session coordinator; the coordinator shows it to Viktor (legal, public text).
+Viktor, 2026-12-06, on the first draft: "Please, could you not go crazy in all the details you've been explaining
+there? I love the one which you have been recommending to me, but please don't go into crazy details. Only things
+which are really required there." The PAL session coordinator then set the scope: what GDPR Art. 13 and § 25 TDDDG
+require, about half the length. Final text:
 - "Website analytics" OLD: "We use PostHog to count page visits and button clicks ... PostHog sets no cookie and stores
   nothing on your device ... our legitimate interest ... under Article 6(1)(f) GDPR. We delete the data when we no
-  longer need it for this purpose." NEW: opt-in ("stay off unless you select Accept analytics"), PostHog (EU cloud),
-  what is sent (pages, buttons and links, demo videos opened, referring website and link tag, browser and device type,
-  performance), masked replay without console logs or network data, no IP and no location, consent under Art. 6(1)(a)
-  GDPR and Section 25 TDDDG, events up to 7 years, replays up to 30 days.
-- NEW section "Browser storage and cookies": choice in local storage under `pal-analytics-consent` for up to 180 days;
-  nothing else before a choice or after Reject; PostHog cookie and local-storage entries after Accept; change through
-  "Analytics settings" in the footer; "Analytics then stop. Data already sent stays with PostHog for the periods
-  above."
-- "Discovery calls and emails": new first sentence, booking buttons open Google Calendar pages; Google is contacted
-  only on a click.
+  longer need it for this purpose." NEW: "Website analytics stay off unless you select Accept analytics. Then PostHog
+  (EU cloud) records the pages you visit, your clicks and your device type, and a replay of your visit with contact
+  details and typed text masked. We use this to improve the website. PostHog stores no IP address or location, and we
+  do not use the data for advertising. The legal basis is your consent under Article 6(1)(a) GDPR and Section 25
+  TDDDG. PostHog keeps events for up to 7 years and replays for up to 30 days."
+- NEW section "Browser storage and cookies": "Your analytics choice is stored in your browser for up to 180 days. After
+  you accept, PostHog also stores a random identifier in a cookie and in your browser's storage. You can change your
+  choice at any time through Analytics settings in the website footer."
+- "Discovery calls and emails": new first sentence: "The booking buttons open Google Calendar booking pages; your
+  browser contacts Google only when you click one."
 - Unchanged: Who is responsible, Website hosting (Cloudflare), Service providers, Your rights. Imprint text unchanged.
-- On purpose unlike sengi.ai: no consent cookie, no stored consent record, no deletion promise on withdrawal (no relay:
-  withdrawal is opt-out and a local reset; visitors can still ask under "Your rights").
+- On purpose unlike sengi.ai: no consent cookie, no stored consent record, no deletion promise on withdrawal (no relay).
+- Word count: the two analytics sections have 140 words; the page has 448.
 
 ### Settings read-back (Stage project 385883, PostHog MCP, 2026-12-06)
 `anonymize_ips` true; `session_recording_retention_period` 30d; `capture_console_log_opt_in` false. The GeoIP
@@ -176,10 +179,12 @@ go; the claims read `projects.0` of `site/analytics/posthog-release-settings.jso
   (EU cloud)"), Google (Calendar on a click; Workspace); Attio (customer records). Search Console: not named. Viktor,
   6 Dec: "There is absolutely no need to go into each and every tiny detail."; the legal-pages skill lists Search
   Console under "Leave out"; the PAL session coordinator decided to leave it out; it loads nothing on the pages.
-- "Browser storage and cookies": done; no consent cookie or stored record mentioned (claim `opt-in` forbids them).
+- "Browser storage and cookies": done (expiry, PostHog cookie, withdrawal through "Analytics settings"); the storage
+  key name is left out on the coordinator's short-text decision (claim `consent-key` still ties the code); no consent
+  cookie or stored record mentioned (claim `opt-in` forbids them).
 - Deferred note: in this file and in the phase overview (Key Learnings, P1-WP-01 entry).
 - Retention equals the release settings: claims `event-retention`, `replay-retention` (Stage project).
-- Claim registry: `site/legal/privacy-claims.json`, 14 claims, `node scripts/check-privacy-claims.mjs` green. Imprint:
+- Claim registry: `site/legal/privacy-claims.json`, 13 claims, `node scripts/check-privacy-claims.mjs` green. Imprint:
   § 5 DDG and § 18 (2) MStV kept; the sengi.ai imprint has no small-business line, so "small-business wording as on
   sengi.ai" means no VAT ID (§ 19 UStG), as now. Contact data masked: `class="ph-mask"` on 4 imprint blocks and the
   privacy controller block (claims `imprint-mask`, `privacy-mask`); no other page shows contact data.
