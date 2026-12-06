@@ -7,9 +7,9 @@
 // the lazy film iframe in the same box (the film autoplays because it is on screen) and moves focus to it.
 // The link has no aria-label: its name is its visible text ("Demo: sourcing Watch the demo"), which keeps
 // the accessible name equal to the visible label (Lighthouse audit label-content-name-mismatch).
-// The first play is announced like in VideoSlot ("pal:video-play").
-import { useEffect, useState, type ReactNode } from "react";
-import { useFilmPlayEvent } from "./video-slot";
+// Analytics seam: the click that opens a tile dispatches the window event "pal:video-play" ({ film, page }) once
+// (the link is gone afterwards). Only the 8 home tiles send it; the hero films send no play event.
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export function VideoTile({
   film,
@@ -36,6 +36,11 @@ export function VideoTile({
       data-video={film}
       onClick={(event) => {
         event.preventDefault();
+        window.dispatchEvent(
+          new CustomEvent("pal:video-play", {
+            detail: { film, page: location.pathname },
+          }),
+        );
         setOpen(true);
       }}
     >
@@ -55,10 +60,10 @@ function OpenTile({
   title: string;
   className: string;
 }) {
-  const frame = useFilmPlayEvent(film);
+  const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     frame.current?.focus();
-  }, [frame]);
+  }, []);
   return (
     <div className={`${className} is-film`} data-video={film}>
       <iframe

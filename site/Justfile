@@ -76,3 +76,18 @@ deploy-production:
 
 config-check:
     node cloudflare-deploy/check-config.mjs
+
+# Browser tests on a local analytics build (banner, consent proof). Not part of `check`. PostHog requests are answered
+# locally by the tests. The last step rebuilds without analytics, also after a failure, so out/ is never left as an analytics build.
+analytics-browser-check:
+    #!/bin/sh
+    set -eu
+    trap 'unset NEXT_PUBLIC_PAL_DEPLOYMENT NEXT_PUBLIC_PAL_POSTHOG_TOKEN NEXT_PUBLIC_PAL_POSTHOG_HOST NEXT_PUBLIC_PAL_POSTHOG_UI_HOST; npm run build' EXIT
+    export NEXT_PUBLIC_PAL_DEPLOYMENT=local
+    NEXT_PUBLIC_PAL_POSTHOG_TOKEN="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const p = JSON.parse(readFileSync("analytics/posthog-projects.json", "utf8")); process.stdout.write(p.projects.find((x) => x.deployment === "staging").token)')"
+    export NEXT_PUBLIC_PAL_POSTHOG_TOKEN
+    export NEXT_PUBLIC_PAL_POSTHOG_HOST=https://eu.i.posthog.com
+    export NEXT_PUBLIC_PAL_POSTHOG_UI_HOST=https://eu.posthog.com
+    node analytics/check-env.mjs local
+    npm run build
+    npx playwright test --project=chrome --project=webkit --project=iphone

@@ -75,6 +75,7 @@ export function AskAi({
         <p className="ask-links">
           <a
             className="ask-claude"
+            data-ask-ai="claude"
             href={claudeWeb}
             data-app={claudeApp}
             target="_blank"
@@ -83,7 +84,12 @@ export function AskAi({
           >
             {LABELS.askClaude}
           </a>
-          <a href={chatgpt} target="_blank" rel="noopener">
+          <a
+            href={chatgpt}
+            data-ask-ai="chatgpt"
+            target="_blank"
+            rel="noopener"
+          >
             {LABELS.askChatgpt}
           </a>
           <button

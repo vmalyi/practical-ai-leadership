@@ -48,6 +48,7 @@ export function SiteHeader({
             className="button header-button"
             href={bookingHref}
             area={bookingArea}
+            placement="header"
           >
             {buttonLabel}
           </BookingLink>

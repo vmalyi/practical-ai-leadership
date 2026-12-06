@@ -4,6 +4,7 @@ import "./styles/site2.css";
 import "./styles/pal.css";
 import "./styles/menu.css";
 import "./styles/video.css";
+import "./styles/consent.css";
 import { AnalyticsConsentLoader } from "@/components/analytics-consent-loader";
 
 export const metadata: Metadata = {

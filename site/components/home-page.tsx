@@ -100,6 +100,7 @@ export function HomePageView({
                 className="button"
                 href={booking.url}
                 area={booking.area}
+                placement="hero"
               >
                 {hero.button}
               </BookingLink>
@@ -271,6 +272,7 @@ export function HomePageView({
               className="button"
               href={booking.url}
               area={booking.area}
+              placement="final"
             >
               {page.final.button}
             </BookingLink>

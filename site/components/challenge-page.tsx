@@ -128,6 +128,7 @@ export function ChallengePageView({
                 className="button"
                 href={booking.url}
                 area={booking.area}
+                placement="hero"
               >
                 {hero.button}
               </BookingLink>
@@ -314,6 +315,7 @@ export function ChallengePageView({
               className="button"
               href={booking.url}
               area={booking.area}
+              placement="final"
             >
               {page.final.button}
             </BookingLink>

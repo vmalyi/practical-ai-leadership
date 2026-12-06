@@ -192,7 +192,7 @@ test("the video test covers home and 11 challenge pages", () => {
 
 // The films are HTML animations in an iframe (?embed=1). Same origin, so the test reads the film's own
 // elements: its pause button `#emb` shows "Pause" while it plays, and its time label `#tm` ("12.3 s")
-// counts up. The page announces the first play of each slot as the window event "pal:video-play".
+// counts up. Only a click on a home demo tile announces a play (window event "pal:video-play", once per tile); the hero films send none.
 type Plays = { film: string; page: string }[];
 const filmTime = (frame: Frame) =>
   frame.evaluate(() => ({
@@ -213,7 +213,12 @@ async function collectPlays(page: Page) {
 const plays = (page: Page) =>
   page.evaluate(() => (window as unknown as { palPlays: Plays }).palPlays);
 
-async function expectFilmPlays(page: Page, slot: Locator, film: string) {
+async function expectFilmPlays(
+  page: Page,
+  slot: Locator,
+  film: string,
+  announced: boolean,
+) {
   const iframe = slot.locator("iframe");
   await expect(iframe).toHaveCount(1);
   await iframe.scrollIntoViewIfNeeded();
@@ -226,13 +231,17 @@ async function expectFilmPlays(page: Page, slot: Locator, film: string) {
   await expect
     .poll(async () => (await filmTime(frame!)).seconds, { timeout: 10_000 })
     .toBeGreaterThan(first + 0.5);
-  await expect
-    .poll(async () => (await plays(page)).filter((p) => p.film === film))
-    .toHaveLength(1);
   await page.waitForTimeout(500);
   const own = (await plays(page)).filter((p) => p.film === film);
-  expect(own, "one pal:video-play event for the slot").toHaveLength(1);
-  expect(own[0].page).toBe(new URL(page.url()).pathname);
+  if (announced) {
+    expect(own, "one pal:video-play event for the tile click").toHaveLength(1);
+    expect(own[0].page).toBe(new URL(page.url()).pathname);
+  } else {
+    expect(own, "the hero film sends no pal:video-play event").toHaveLength(0);
+  }
+  expect(await plays(page), "no other film announced").toHaveLength(
+    announced ? 1 : 0,
+  );
 }
 
 const videoMap = JSON.parse(
@@ -262,7 +271,7 @@ test.describe("hero film plays", () => {
       await expect(slot).toHaveCount(1);
       await expect(slot).toHaveAttribute("data-video", entry.film);
       await expect(slot.locator("iframe")).toHaveAttribute("src", entry.src);
-      await expectFilmPlays(page, slot, entry.film);
+      await expectFilmPlays(page, slot, entry.film, false);
     });
   }
 });
@@ -282,6 +291,11 @@ test.describe("home demo tiles", () => {
       await collectPlays(page);
       await page.goto("/");
       await expect(page.locator("a.ch-demo")).toHaveCount(8);
+      // An analytics build shows the consent banner over the page bottom; rejecting it keeps the tile click clear.
+      if (process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN)
+        await page
+          .getByRole("button", { name: "Reject analytics" })
+          .click({ timeout: 15_000 });
       const panel = page.locator(`#chp${tile.index}`);
       const link = panel.locator("a.ch-demo");
       await expect(link).toHaveAttribute("href", tile.src);
@@ -292,7 +306,7 @@ test.describe("home demo tiles", () => {
       const slot = panel.locator(".ch-demo[data-video]");
       await expect(slot.locator("iframe")).toHaveAttribute("src", tile.src);
       await expect(slot.locator("a")).toHaveCount(0);
-      await expectFilmPlays(page, slot, tile.film);
+      await expectFilmPlays(page, slot, tile.film, true);
       await expect(slot.locator("iframe")).toBeFocused();
     });
   }

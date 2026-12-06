@@ -51,7 +51,12 @@ export function MobileMenu({
             <Link href="/challenges/">Recruitment challenges</Link>
             <Link href="/about/">About</Link>
           </nav>
-          <BookingLink className="button" href={bookingHref} area={bookingArea}>
+          <BookingLink
+            className="button"
+            href={bookingHref}
+            area={bookingArea}
+            placement="header"
+          >
             {buttonLabel}
           </BookingLink>
         </div>

@@ -1,0 +1,94 @@
+/* Analytics banner and the footer "Analytics settings" control. Rendered only in builds with analytics variables. */
+.foot-links li:empty {
+  display: none;
+}
+.analytics-settings-button {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--pal-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.analytics-settings-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.analytics-consent-layer {
+  position: fixed;
+  z-index: 29;
+  inset: 0;
+  pointer-events: none;
+}
+.analytics-consent-layer.settings-mode {
+  pointer-events: auto;
+}
+.analytics-consent {
+  position: fixed;
+  z-index: 30;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  max-width: 1100px;
+  padding: 22px;
+  margin-inline: auto;
+  color: #fff;
+  background: var(--pal-ink);
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  box-shadow: 0 18px 60px #00000047;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+.analytics-consent p {
+  max-width: 76ch;
+  margin: 6px 0 0;
+  color: var(--pal-grey-2);
+  font-size: 0.9rem;
+}
+.analytics-consent a {
+  color: #fff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.16em;
+}
+.analytics-consent-actions {
+  display: flex;
+  gap: 10px;
+}
+.analytics-consent .analytics-choice {
+  min-width: 154px;
+  padding-inline: 16px;
+  background: #fff !important;
+  color: var(--pb-press) !important;
+}
+.analytics-consent .analytics-choice:hover {
+  background: var(--tint) !important;
+}
+.analytics-consent .analytics-choice:focus-visible,
+.analytics-settings-button:focus-visible {
+  outline: 3px solid var(--pb);
+  outline-offset: 3px;
+}
+.analytics-consent-error {
+  color: #ffb8b7 !important;
+}
+@media (max-width: 640px) {
+  .analytics-consent {
+    grid-template-columns: 1fr;
+  }
+  .analytics-consent-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .analytics-consent .analytics-choice {
+    width: 100%;
+    min-width: 0;
+  }
+}

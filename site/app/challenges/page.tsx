@@ -84,6 +84,7 @@ export default function Page() {
               className="button"
               href={booking.url}
               area={booking.area}
+              placement="final"
             >
               {data.final.button}
             </BookingLink>

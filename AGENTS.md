@@ -1,199 +1,111 @@
 Parent context: [README.md](README.md) · Project docs: [docs/README.md](docs/README.md) · Phases: [docs/project_phases/](docs/project_phases/)
 
-> **2026-12-06:** this repo is being rebuilt as the new PAL website (Phase 1: Website). The guide below describes the OLD single-offer site (Next.js on GitHub Pages). It is replaced in P1-WP-03 (stack from sengi-site, Cloudflare). Until then, follow the phase overview for the new work.
+# practical-ai-leadership.com agent guide
 
-# Next.js Project Agent Guidelines
+This repo holds the website of Practical AI Leadership (PAL) and its project docs. The site is a static Next.js export
+built from the reference site's stack, with PAL content, design and release tooling.
 
-## Project Overview
+## Repo rules
 
-**Framework:** Next.js 15.x with App Router
-**Styling:** Tailwind CSS
-**Deployment:** GitHub Pages (static export)
-**Domain:** practical-ai-leadership.com
+The monorepo rules in [the singularity root AGENTS.md](../../../../AGENTS.md) apply. In short:
 
-This is a single-offer landing page for the AI Agent Velocity Audit service.
+- Work on `main` only. Do not create branches.
+- Agent sessions commit in their own detached worktree under `.claude-worktrees/`, never in the shared checkout.
+- Stage explicit paths. Never use `git add -A`.
+- Never bypass git hooks.
+- Push only when the owner of the work package says so.
 
----
+## Where things live
 
-## Before Making Any Change
+| Path | What it is |
+|---|---|
+| `site/` | The site: `app/` pages, `components/`, `content/` (all approved copy), `lib/`, `analytics/`, `scripts/`, `tests/`, `public/`, `cloudflare-deploy/` |
+| `ops/` | Release tooling and its tests (P1-WP-10): `scripts/`, `tests/`, `releases/`, `cf-cli/`, `STAGE-FIRST-DEPLOY.md`. See [ops/README.md](ops/README.md) |
+| `docs/concept/` | Concept, page rules, `design/` (the approved HTML pages), `demos/` (the hero films), page addresses, reuse map |
+| `docs/project_phases/`, `docs/work_packages/` | Phase overview and work packages (P1-WP-01 to P1-WP-11) |
+| `wireframe-*.html`, `copy-recruiting-icp-v1.md` | Earlier wireframes and copy. Not part of the build |
 
-1. Ensure you're in the correct directory: `projects/ai-consultancy/websites/practical-ai-leadership/`
-2. Check the dev server is running or start it: `npm run dev`
-3. Understand which component/file you're modifying
+Content files in `site/content/`:
 
----
+- `pages.json`: the 16 pages, with design file, address and breadcrumb.
+- `home.json`, `about.json`, `challenges-list.json`, `shared.json`: page copy and shared blocks.
+- `challenges/*.json`: one file per challenge page.
+- `imprint.html`, `privacy.html`: legal text, inserted as written.
+- `booking-links.json`: one booking link per page.
+- `video-map.json`: hero film per page.
+- `seo.json`: titles and descriptions (P1-WP-09).
+- `golden-master-allow.json`: the allowed differences from the design.
 
-## After Every Change
+Pages are `site/app/**/page.tsx`. Shared blocks are in `site/components/`; each file starts with a comment that says
+what it renders and where it is used. Analytics code and contracts are in `site/lib/analytics*.ts`, `site/analytics/`
+and `site/components/analytics-*.tsx` (P1-WP-07). SEO code is in `site/lib/seo.ts`, `site/lib/structured-data*.ts`
+and `site/app/sitemap.ts` (P1-WP-09).
 
-### Mandatory Verification Steps
+## Site rules
 
-Run these after every code change:
+- The HTML is useful without JavaScript. JavaScript only adds behaviour (carousel, tabs, menu, consented analytics).
+- Analytics and session replay stay off until consent.
+- Replay masks all element attributes and blocks elements with the class `ph-no-capture` (`site/lib/analytics.ts`). Contact details on the legal pages must be masked in replay. The `ph-mask` marker is not yet in `site/content/*.html`: it belongs to P1-WP-08 (legal). Do not claim it is done.
+- Approved copy is never changed in the build. The golden master (`just golden-master`) compares each built page
+  with its designed page in `docs/concept/design/`. Every intended difference needs an entry in
+  `site/content/golden-master-allow.json` with a reason and an owner. Read its `_doc` field before you add one.
+- No `#` links on built pages. Booking buttons use `site/content/booking-links.json`.
+- The "ask your AI" prompts carry the final page addresses from `docs/concept/2026-12-07_page-addresses.md`.
+- The Resources link stays hidden in release 1.
+- The hero films are HTML films. Copy them byte for byte from `docs/concept/demos/` with `just videos-sync`. Do not
+  edit `site/public/videos/`. Hero films autoplay in a lazy iframe. Only the 8 home demo tiles fire the
+  `pal:video-play` DOM event, on click-to-open. The site reads the film's `#emb` and `#tm` elements, so every film must keep them.
+- No reference-site names and no analytics tokens outside the allowed files. The repo-hygiene test
+  (`site/tests/repo-hygiene.test.mjs`) enforces this.
+- Nothing in `site/` imports a path outside `site/`.
+- Public copy follows the Writing rules below. Use `/meta-clear-copy-writing` for new public text.
 
-```bash
-# 1. Format code
-npm run format
+## Commands
 
-# 2. Lint code
-npm run lint
+Run them in `site/`. Run `just --list` for the full list.
 
-# 3. Type check
-npm run type-check
+| Command | What it does |
+|---|---|
+| `just dev-ready` | `npm ci`, then installs the Playwright Chrome and WebKit browsers |
+| `just check-fast` | `fmt-check`, `lint`, `typecheck` |
+| `just check` | The full gate, in this order: `fmt-check`, `lint`, `typecheck`, `build`, `test`, `seo-copy`, `audit`, `verify`, `route-check`, `golden-master`, `page-check`, `lighthouse` |
+| `just browser-check` | Playwright specs in `site/tests/browser/` on three projects: chrome, webkit, iphone |
+| `just serve` | Serves `site/out/` on port 8788. Set `PAL_SITE_PORT` when another worktree uses that port |
+| `just fmt` | Formats the code |
+| `just videos-sync` | Copies the 9 hero films to `site/public/videos/` |
+| `just analytics-browser-check` | Browser tests on a local analytics build (banner, consent proof). Not part of `check`. It rebuilds without analytics at the end |
+| `just config-check` | Checks the Cloudflare config in `site/cloudflare-deploy/` |
 
-# 4. Verify dev server still works
-# (should already be running, check for errors in terminal)
+`just build` must run before the checks that read `site/out/`, so a fresh worktree needs the build first.
+The release tooling in `ops/` has its own checks: run `just check` in `ops/` (shell lint and tests).
 
-# 5. Build test (before committing)
-npm run build
-```
+## SEO (P1-WP-09)
 
-### Quick Verification (During Development)
+- Titles and descriptions: `site/content/seo.json` only; pages call `pageMetadata("<pages.json id>")` from `site/lib/seo.ts` (canonical, Open Graph, X card, `/og/<id>.png`). `just seo-copy` checks them against `docs/concept/2026-12-06_seo-pass.md`; change both together.
+- Structured data: `<PageJsonLd id/>` (`site/components/page-json-ld.tsx`) at the end of `<main>`, built from the same FAQ data and pages.json breadcrumb that render the page; `npm test` compares markup and visible text on the built pages. No VideoObject while films are HTML animations.
+- Sitemap and robots: `site/app/sitemap.ts` (from pages.json), `site/app/robots.ts`; `site/public/llms.txt` lists every page — update it when a page is added.
+- Social cards and icons: `node scripts/render-og-image.mjs` in `site/` after a page headline changes.
+- Stage noindex: `node scripts/prepare_environment_headers.mjs staging|production` after `next build` (deploy build step). IndexNow after a production release: `just indexnow`.
 
-```bash
-npm run verify
-```
+## Release
 
-This runs format, lint, and type-check in sequence.
+Stage and production deploys go only through the `consulting-pal-website-deploy` skill. Production needs the written
+go from Viktor (P1-WP-11). The Justfile recipes `deploy-staging` and `deploy-production` are guarded and refuse to run
+without the deploy inputs. Do not call them by hand. After a production release, `just indexnow` pings IndexNow.
 
----
+## Before a change
 
-## Development Workflow
+1. Read the work package in `docs/work_packages/` and the page rules in `docs/concept/2026-12-04_page-rules.md`.
+2. Run `just dev-ready` in `site/` if `node_modules` is missing.
+3. Find the content file or component first. Change copy only when the owner of the copy approved it.
 
-### Starting Development
+## After a change
 
-```bash
-cd projects/ai-consultancy/websites/practical-ai-leadership
-npm install          # Only first time or after package changes
-npm run dev          # Start development server at localhost:3000
-```
-
-### Making Changes
-
-1. Make your code change
-2. Check browser for visual verification
-3. Run `npm run verify` to check formatting/linting/types
-4. If all passes, continue to next change
-5. Before committing: run `npm run build`
-
-### Before Committing
-
-```bash
-npm run build        # Full static export build
-```
-
-This ensures the static export works and no runtime errors exist.
-
----
-
-## Package.json Scripts
-
-Ensure these scripts exist in `package.json`:
-
-```json
-{
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "type-check": "tsc --noEmit",
-    "verify": "npm run format && npm run lint && npm run type-check"
-  }
-}
-```
-
----
-
-## Required Dev Dependencies
-
-```bash
-npm install -D prettier eslint-config-prettier
-```
-
----
-
-## Code Quality Standards
-
-### TypeScript
-- All files use `.tsx` or `.ts` extensions
-- No `any` types without explicit justification
-- Props interfaces defined for all components
-
-### Tailwind CSS
-- Use Tailwind utility classes exclusively
-- No inline styles unless absolutely necessary
-- Follow mobile-first responsive design
-
-### Component Structure
-```
-src/
-├── app/              # Next.js App Router pages
-│   ├── layout.tsx    # Root layout
-│   ├── page.tsx      # Home page
-│   └── [route]/      # Additional routes
-├── components/       # React components
-├── config/           # Configuration and content
-└── lib/              # Utilities
-```
-
-### File Naming
-- Components: PascalCase (e.g., `Hero.tsx`, `ThemeToggle.tsx`)
-- Config files: camelCase (e.g., `site.ts`, `content.ts`)
-- Utilities: camelCase (e.g., `utils.ts`)
-
----
-
-## Common Issues and Solutions
-
-### Hydration Errors
-- Use `'use client'` directive for components with useState/useEffect
-- Add `suppressHydrationWarning` to html tag for theme provider
-- Use mounted state pattern for client-only content
-
-### Static Export Issues
-- No `getServerSideProps` or API routes
-- Use `output: 'export'` in next.config.js
-- Set `images: { unoptimized: true }` for static images
-
-### Theme Toggle Issues
-- Ensure ThemeProvider wraps entire app
-- Use `defaultTheme="dark"` and `enableSystem={false}`
-- Handle hydration with mounted state check
-
----
-
-## Git Workflow
-
-### Commit Messages
-```
-feat: Add Hero component with CTA button
-fix: Resolve hydration error in FAQ accordion
-style: Format all components with Prettier
-refactor: Extract common styles to Container
-```
-
-### Before Push
-```bash
-npm run build        # Must succeed
-git status           # Check for untracked files
-git diff             # Review changes
-```
-
----
-
-## Directory Reference
-
-| Path | Purpose |
-|------|---------|
-| `src/app/layout.tsx` | Root layout with providers |
-| `src/app/page.tsx` | Home page composition |
-| `src/components/` | All React components |
-| `src/config/site.ts` | Site configuration |
-| `src/config/content.ts` | Landing page content |
-| `public/` | Static assets (images, CNAME) |
-| `next.config.js` | Next.js configuration |
-| `tailwind.config.ts` | Tailwind configuration |
+1. Run `just check-fast` in `site/`.
+2. Run `just check`. Run `just browser-check` when the change touches layout, consent or navigation.
+3. If `golden-master` fails on a deliberate difference, add an allow entry with reason and owner. Otherwise fix the build.
+4. Update the work package record in `docs/work_packages/` when the scope or the result changes.
+5. Commit with explicit paths in your own worktree. Do not push without the go.
 
 
 ## Writing rules — inherits from root
