@@ -31,12 +31,15 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Roster
 
-| Session | Work package | Worktree | HEAD | Needs Stage/prod | State (2026-12-06 16:50Z) |
-|---|---|---|---|---|---|
-| pal - website - plan and page addresses | P1-WP-01 | websites/practical-ai-leadership/.claude-worktrees/pal-plan-addresses | ce617b1 | no | busy |
-| pal - website - skills from the Sengi skills | P1-WP-02 | removed | b4a1813 | no | DONE; tab closed |
-| pal - website - booking pages | P1-WP-04 | .claude-worktrees/booking-pages (PAL repo) | be5981b (local) | no | busy: 11 pages in Google Calendar, ETA ~1.5 h |
-| pal - website - animated demos | P1-WP-05 | .claude-worktrees/pal-site-concept (shared with this tab) | b01b15e | no | waits on Viktor's film approval; then ~45 min recording; home film CRF 24+ for 8 MB (coordinator call) |
+| Session | Work package | Worktree | State (2026-12-06 17:12Z) |
+|---|---|---|---|
+| pal - website - plan and page addresses | P1-WP-01 | removed | DONE (3e4e71b, 2398679, 5ef9ad7); tab closed |
+| pal - website - skills from the Sengi skills | P1-WP-02 | removed | DONE (b4a1813); tab closed |
+| pal - website - booking pages | P1-WP-04 | .claude-worktrees/booking-pages | busy; ETA ~1 h |
+| pal - website - animated demos | P1-WP-05 | .claude-worktrees/pal-site-concept (shared) | busy; MP4s to site/public/videos/<film>/ |
+| pal - website - build the site and pages | P1-WP-06 | .claude-worktrees/site-build | started 17:07Z; skeleton ~1 h, Stage-ready ~5-6 h |
+| pal - website - analytics and consent | P1-WP-07 | .claude-worktrees/analytics-consent | started 17:09Z |
+| pal - website - Cloudflare, DNS and redirects | P1-WP-10 | .claude-worktrees/cloudflare-dns | started 17:10Z; zone move first (founder step) |
 
 ## Release train
 
@@ -45,6 +48,9 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Next to start
 
+- P1-WP-08 (legal) and P1-WP-09 (SEO): when the P1-WP-06 skeleton is on origin/main.
+- P1-WP-11 (release): when P1-WP-04 to P1-WP-10 are done.
+- (old) 
 - P1-WP-06 to P1-WP-10: when P1-WP-01 has written their detailed files (one session each, in parallel where the
   dependencies allow).
 
@@ -66,3 +72,7 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   consent browser only, Viktor accepted). Founder away ~1.5 h; build sessions approved.
 - 2026-12-06 ~18:05: Viktor set the goal: release 1 live on Cloudflare on the same domain, analytics and search
   submission included. Check interval 10 min.
+- 2026-12-06 17:12Z: P1-WP-01 DONE, tab closed. Spawned P1-WP-06, -07, -10 myself (Viktor: "Steer the sessions, create
+  them, rename them."). Consent conflict (approved privacy text "PostHog sets no cookie" vs 6 Dec "Same as sengi.ai"):
+  coordinator chose the sengi.ai opt-in banner, the later founder decision; privacy section changes in WP-07/08.
+  main: ahead 0 behind 0 files 0.
