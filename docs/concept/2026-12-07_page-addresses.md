@@ -15,7 +15,7 @@ practices."), as proposed: all 16 addresses, the 8 prompt changes and the 4 redi
 
 | Practice | Source | How the list follows it |
 |---|---|---|
-| Readable words that describe the page, hyphens between words, lower case | Google Search Central, "URL structure" | Each address uses the words searchers use for the page: the slug that the keyword research proposed (`seo-keywords.md`, 2 Dec), unless a later decision changed the page's term (SEO pass and page rules, 6 Dec); else the breadcrumb words |
+| Readable words that describe the page, hyphens between words, lower case | Google Search Central, "URL structure" | Each address uses the words searchers use for the page: the slug that the keyword research proposed (`projects/ai-consultancy/ai-consultancy-gtm/docs/website/research/seo-keywords.md`, singularity monorepo commit 97e430df7, 2 Dec), unless a later decision changed the page's term (SEO pass and page rules, 6 Dec); else the breadcrumb words |
 | The address path mirrors the site hierarchy | Google Search Central, "Breadcrumb" structured data | Every challenge page sits under `/challenges/`, as in "Home › Recruitment challenges › page" |
 | One canonical address per page, one format | Google Search Central, "Canonicalization" | Every address ends with `/` (as on sengi.ai, `trailingSlash: true`); the form without `/` redirects to it |
 | The address uses the page's own term, not a term another site of ours targets | SEO pass 2026-12-06, ownership map | The two "Hard-to-fill roles" pages do not use "candidate sourcing", the term sengi.ai ranks for |
@@ -76,7 +76,7 @@ a test checks that every prompt contains its own page's address from this list:
 | `07-winning-clients-for-agencies.html` | `/challenges/winning-clients-for-agencies` | `/challenges/win-clients-recruitment-agency/` |
 | `08-ai-upskilling-for-recruiters.html` | `/challenges/ai-upskilling-for-recruiters` | `/challenges/ai-training-for-recruiters/` |
 
-The other 3 challenge prompts and the home prompt keep their address; the build adds the closing `/`.
+The other 3 challenge prompts keep their address; the build adds the closing `/`. The home prompt names the bare domain.
 
 ## Old addresses (301)
 

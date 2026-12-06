@@ -45,8 +45,8 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 ## Acceptance Criteria
 
 - [ ] Two new PostHog projects exist in the EU cloud: "PAL website" (production) and "PAL website Stage", as on
-      sengi.ai, so Stage traffic never counts in production data. The coordinator confirms the second project before it
-      is created.
+      sengi.ai, so Stage traffic never counts in production data (decided in P1-WP-01; the phase's "one new project" is
+      the production project).
 - [ ] Retention and replay settings match sengi.ai and are recorded in a release-settings file that the PAL deploy skill
       reads.
 - [ ] The site code copies Sengi's init flags, sanitizer and replay masking; the event schema in
@@ -58,6 +58,11 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       Reject, and shows the capture request after Accept, on all 16 pages.
 - [ ] A real-browser check on Stage (plain Chrome, not headless) shows a page view and a booking click in the Stage
       project, on a person in the internal/test cohort.
+- [ ] Both projects have the internal/test cohort and the test-account filter, so the production proof in P1-WP-11 can
+      mark its events as internal test traffic.
+- [ ] Link tagging: the UTM tag rules for links to the PAL site in texts that leave PAL are written down, a helper
+      script builds a tagged link, and a test checks that the site keeps only allowed tags (as sengi.ai `just link` and
+      `just link-check`).
 - [ ] The analytics host (PostHog managed proxy on a PAL subdomain, or the direct EU host) is decided and recorded for
       P1-WP-08.
 - [ ] The PAL skill placeholders `<posthog-project>` and `<link-tagging>` are filled and the skill version is bumped.
@@ -96,7 +101,8 @@ Run the tests; deploy to Stage through the PAL deploy skill; run the real-browse
 ## Dependencies
 
 - P1-WP-06: site build in `site/`.
-- P1-WP-10: Stage host and Access, and the zone on Cloudflare if the managed proxy is used.
+- P1-WP-10: Stage host and Access (Step 10.2) and the ported release scripts (Step 10.3) for Stage deploys; the zone on
+  Cloudflare if the managed proxy is used.
 
 ---
 

@@ -85,7 +85,8 @@ legal-minimum style. Show the old and new text to the PAL session coordinator be
 
 ## Dependencies
 
-- P1-WP-06: built pages. P1-WP-07: consent code, analytics host and retention settings.
+- P1-WP-06: built pages. P1-WP-07: consent code, analytics host and retention settings. P1-WP-10: Stage and the
+  ported release scripts (Step 10.3) for the Stage run of the network-log test.
 
 ---
 

@@ -90,11 +90,11 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
   v
 [LATER]
   +-- [P1-WP-07: Analytics and consent - Not Started]
-        Depends on: P1-WP-06 build and P1-WP-10 Stage.
+        Depends on: P1-WP-06 build and P1-WP-10 Stage with release scripts.
   +-- [P1-WP-08: Legal pages and privacy check - Not Started]
-        Depends on: P1-WP-06 build and P1-WP-07 analytics setup.
+        Depends on: P1-WP-06 build, P1-WP-07 analytics setup and P1-WP-10 Stage.
   +-- [P1-WP-09: SEO basics - Not Started]
-        Depends on: P1-WP-06 build and P1-WP-05 video files.
+        Depends on: P1-WP-06 build, P1-WP-05 video files and P1-WP-10 Stage.
   +-- [P1-WP-11: Release 1 test, go and cutover - Not Started]
         Depends on: P1-WP-02 deploy and verification skills, P1-WP-04 to P1-WP-10.
 

@@ -38,14 +38,16 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 ## Acceptance Criteria
 
-- [ ] `<release-dir>` is `ops/releases/`; the release record `ops/releases/release-1/record.md` names the SHA, the Stage
-      PASS manifest and its SHA-256, the checks run, the gate texts in `ops/releases/gates-<env>/`, and the production
-      version ID.
+- [ ] `<release-dir>` is `ops/releases/`; the release record `ops/releases/release-1/record.md` names the SHA, the attempt
+      records, the Cloudflare preflights and identity records, the Stage PASS manifest and its SHA-256, the checks run,
+      the gate texts in `ops/releases/gates-<env>/`, and the production version ID. Each metric row links a committed,
+      sanitized evidence file in `ops/releases/release-1/` (no tokens, no personal data).
 - [ ] The Playwright suite and the live-verification skill pass on Stage for the release SHA (metric 6, Stage part).
 - [ ] Viktor's written go for production is quoted with its date in `ops/releases/gates-production/` and in the record,
       relayed by the PAL session coordinator (metric 7).
-- [ ] Production deploy of the same SHA; the apex is attached to `<worker-prod>`; the GitHub Pages records are removed
-      only after the read-back passes; the www rule is on; GitHub Pages is switched off in the repo settings.
+- [ ] Production deploy of the same SHA; the apex is attached to `<worker-prod>`; if Cloudflare refuses the attach
+      (error 100117), only the exact blocking record named in `<dns-baseline>` is removed and the removal is recorded with
+      its rollback line; the other GitHub Pages records are removed only after the read-back passes; the www rule is on; GitHub Pages is switched off in the repo settings.
 - [ ] Metric 1: Cloudflare serves the apex (response headers); all 16 pages answer 200; on home and the 11 challenge
       pages the video's `currentTime` advances after a click in a real browser.
 - [ ] Metric 2: the 4 old addresses answer 301 to their targets; `/` answers 200; no page links to `#`.
@@ -56,7 +58,9 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       production.
 - [ ] Metric 6: the Playwright suite passes on production; the Search Console property for the apex exists and the
       sitemap is submitted (`<search-console>`); IndexNow is pinged after the read-back.
-- [ ] The PAL skill placeholders `<release-dir>` and `<search-console>` are filled and the skill version is bumped.
+- [ ] The FAQ and breadcrumb markup passes the Rich Results Test by URL on production for home and 2 challenge pages.
+- [ ] The PAL skill placeholders `<release-dir>`, `<search-console>` and the evidence-script part of
+      `<release-scripts>` are filled and the skill version is bumped.
 
 ---
 
@@ -82,7 +86,8 @@ Deploy the release SHA to Stage with `consulting-pal-website-deploy`; verify wit
 Send the Stage result to the PAL session coordinator; wait for Viktor's written go, relayed with his words.
 
 ### Step 11.3: Production and cutover
-Deploy the same SHA; attach the apex; read back; then remove the GitHub Pages records and switch Pages off.
+Deploy the same SHA; attach the apex (on error 100117 remove only the exact blocking record, recorded with its
+rollback); read back; then remove the other GitHub Pages records and switch Pages off.
 
 ### Step 11.4: Proof
 Run the live-verification skill on production; real-browser analytics check; Search Console; IndexNow; write the record.
@@ -112,7 +117,8 @@ All predecessor packages completed; `origin/main` equals the release SHA; no pus
 N/A — binary pass/fail verification.
 
 ### Commit Milestones
-Stage record; production record. Raw run output stays outside the repo; the record links it by path.
+Stage record; production record. Sanitized evidence per metric is committed in `ops/releases/release-1/`; large raw
+run output stays outside the repo and the record names its path and SHA-256.
 
 ### Completion Gate
 - [ ] Every acceptance criterion above is checked

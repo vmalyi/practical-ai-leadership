@@ -57,13 +57,28 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       `staging.practical-ai-leadership.com`); `workersDev` and preview URLs are off.
 - [ ] Cloudflare Access protects `<stage-host>`: an unauthenticated request gets the Access login; Viktor's account and a
       service token pass. Test tools send the token headers only to the Stage origin (`<stage-access>`).
-- [ ] The release scripts are ported to `ops/scripts/` and meet every item of the port checklist in
-      `consulting-pal-website-deploy/references/website-deployment.md`; their tests run through real git in a linked
-      worktree, as the monorepo rule asks.
+- [ ] The release scripts are ported to `ops/scripts/`; their tests run through real git in a linked worktree, as the
+      monorepo rule asks. Each item of the port checklist in
+      `consulting-pal-website-deploy/references/website-deployment.md` is checked on its own:
+  - [ ] no approval window, no key touch, no approval Worker, no 1Password or Touch ID path;
+  - [ ] production refuses to run without the written-go gate text and the Stage PASS manifest;
+  - [ ] no `SENGI_*` variable, Sengi Worker name, Sengi host, proxy, PostHog ID or `~/.config/sengi` path is left;
+  - [ ] the form relay, the MCP analytics-link prerequisite, the tutorial-voice check and the form-email step are
+        removed, not stubbed;
+  - [ ] production refuses the Stage token and Stage refuses the production token;
+  - [ ] the PostHog release-settings freshness guard reads the PAL settings file, or is removed with a written reason;
+  - [ ] the site version pin is kept and covered by `just check`, or removed with a written reason;
+  - [ ] the DNS guard accepts only the exact GitHub Pages records from `<dns-baseline>` as replaceable;
+  - [ ] the release checks cover the phase success metrics.
+- [ ] The evidence chain is kept: each Stage deploy writes an attempt record, a Cloudflare preflight, a Cloudflare
+      identity record and, after the checks, a PASS manifest with its SHA-256; gate texts live in
+      `ops/releases/gates-<env>/` (`<release-dir>` is `ops/releases/`, set in P1-WP-01).
 - [ ] Each environment has its own Cloudflare token; the production run refuses the Stage token and the Stage run
       refuses the production token (`<cf-token-stage>`, `<cf-token-prod>`, `<cf-cli>`).
 - [ ] `site/public/_redirects` holds the 4 old addresses with and without the closing `/` (`<redirect-map>`, from the
-      address list); on Stage each answers 301 to its target.
+      address list); a Playwright redirect test covers all 8 forms and `/` (200); it passes on Stage and runs again on
+      production in P1-WP-11.
+- [ ] Stage responses come from Cloudflare (response headers checked and saved).
 - [ ] The www host decision is recorded (`<www-host>`: zone redirect rule www → apex, keeping path and query, as on
       sengi.ai) and the rule is prepared for the cutover.
 - [ ] The production Worker (`<worker-prod>`) config exists; it is not attached to the apex before P1-WP-11.
@@ -102,8 +117,9 @@ through the PAL deploy skill.
 ### Step 10.4: Redirects
 Write `_redirects`; test locally with `serve_static.py` and on Stage; prepare the www rule.
 
-**Validation:** Stage deploy completes with an attempt record and a Stage PASS manifest; Access and redirects proven by
-the live-verification skill on Stage.
+**Validation:** Stage deploy completes with an attempt record and a Stage PASS manifest for the checks that exist at
+this point (the release manifest is made in P1-WP-11); Access and redirects proven by the live-verification skill on
+Stage.
 
 ---
 

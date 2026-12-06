@@ -50,12 +50,14 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       `docs/concept/design/` and passes; the only allowed differences are the 8 prompt addresses below.
 - [ ] The build replaces the 8 draft addresses in the ask-your-AI prompts (address list, section "Changes to the
       designed pages"); a test asserts that each prompt names its own page's final address.
-- [ ] No page links to `#`; a test asserts it over all 16 pages.
+- [ ] No page links to `#`; a test asserts it over all 16 pages. The "Analytics settings" control is a `<button>`.
 - [ ] Every booking button links to the page in the P1-WP-04 map (`docs/concept/2026-12-07_booking-links.md`); a test
       asserts each URL.
-- [ ] The home page and the 11 challenge pages show their film from the P1-WP-05 map
-      (`docs/concept/demos/page-map.md`, files in `site/public/videos/`); a Playwright test clicks play and asserts that
-      `currentTime` advances.
+- [ ] The 12 MP4 files and their posters from `docs/concept/demos/page-map.md` (9 films, 3 of them with an in-house cut)
+      are copied to `site/public/videos/<film>/<file>` with the same folder and file names; `page-map.md` gets the new
+      paths in its "Files" column.
+- [ ] The home page and the 11 challenge pages show their film from the page map, and the home page's 8 demo buttons
+      play their films; a Playwright test clicks play on each and asserts that `currentTime` advances.
 - [ ] The Resources link stays hidden (phase decision).
 - [ ] The Playwright suite covers: every page 200, no `#` links, booking links, video play, no overflow at the 5 widths,
       keyboard use, content without JavaScript. It passes locally in Chrome, WebKit and iPhone projects.
@@ -87,7 +89,10 @@ versions. Run `just check` on the empty skeleton (build before test).
 Build header, footer, FAQ, booking block, video slot and the challenge template from the designed HTML and CSS. Then
 build the 16 pages. Fonts come from `docs/concept/design/` (no remote font calls).
 
-### Step 06.3: Tests
+### Step 06.3: Videos
+Copy the MP4 and poster files named in the page map into `site/public/videos/`; update the page map's "Files" column.
+
+### Step 06.4: Tests
 Write the route check, the golden-master text test, the link, booking, prompt-address and video tests, and adapt the
 Sengi layout tests.
 
@@ -113,7 +118,7 @@ The address list file exists. Booking map and video map exist before the booking
 ### Verification Checkpoints
 - After 06.1: `just check` passes on the skeleton.
 - After 06.2: all 16 routes answer 200 on `just serve`.
-- After 06.3: the full local suite passes; the golden-master test shows only the 8 allowed address changes.
+- After 06.4: the full local suite passes; the golden-master test shows only the 8 allowed address changes.
 
 ### Iteration Protocol
 N/A — binary pass/fail verification.
@@ -135,4 +140,5 @@ Skeleton; pages; tests. Site code is pushed only in a lane the PAL session coord
 ## Estimated Complexity
 - Step 06.1: Medium (many files, mostly renames)
 - Step 06.2: High (16 pages, one template)
-- Step 06.3: Medium
+- Step 06.3: Low
+- Step 06.4: Medium

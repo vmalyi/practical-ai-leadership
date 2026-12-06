@@ -50,11 +50,12 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 - [ ] Home and the 11 challenge pages carry `FAQPage` JSON-LD built from the visible FAQ; every page except home
       carries `BreadcrumbList` JSON-LD equal to the visible breadcrumb; challenge pages carry `VideoObject` for their
       film; a test compares markup and visible text.
-- [ ] The Rich Results Test (or schema.org validator) shows no errors for home and 2 challenge pages on Stage; the
-      result is saved in the execution record.
+- [ ] The Rich Results Test in code mode (built HTML pasted, because Google cannot pass Access on Stage) shows no errors
+      for home and 2 challenge pages; the result is saved in the execution record. P1-WP-11 repeats it by URL on
+      production.
 - [ ] Stage answers with `noindex` (header); production does not.
 - [ ] A PAL favicon and a social card image exist; built pages declare the icon.
-- [ ] A new IndexNow key file exists (never the Sengi key).
+- [ ] A new IndexNow key file exists (never the Sengi key), and `just indexnow` pings the sitemap URLs (run in P1-WP-11).
 - [ ] The PAL skill placeholder `<seo-files>` is filled and the skill version is bumped.
 
 ---
@@ -79,13 +80,14 @@ Port `lib/seo.ts`, sitemap, robots and llms.txt; set the 16 titles and descripti
 ### Step 09.2: Structured data
 Build JSON-LD from the FAQ and breadcrumb data of each page; add the tests.
 
-**Validation:** `just check` green; Rich Results Test clean on Stage.
+**Validation:** `just check` green; Rich Results Test (code mode) clean.
 
 ---
 
 ## Dependencies
 
-- P1-WP-01 address list (done); P1-WP-06 pages; P1-WP-05 video files for `VideoObject`.
+- P1-WP-01 address list (done); P1-WP-06 pages; P1-WP-05 video files for `VideoObject`; P1-WP-10 Stage for the
+  `noindex` check.
 
 ---
 

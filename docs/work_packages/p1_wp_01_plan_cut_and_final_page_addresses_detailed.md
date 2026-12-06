@@ -137,11 +137,13 @@ Write the reuse map, then the six package files with `/project-workflow-work-pac
   the visitor sees (banner, opt-in, PostHog off until yes, wording). No relay Worker in release 1. Deferred: stored
   consent record = add with the first form. Viktor can reverse it.
 - Places in the repo (this package): site in `site/`, release scripts in `ops/scripts/`, release records in
-  `ops/releases/`, analytics contracts in `site/analytics/`, video files in `site/public/videos/` with the names of
-  `docs/concept/demos/page-map.md` (the storage place P1-WP-05 waits for).
+  `ops/releases/`, analytics contracts in `site/analytics/`, video files in `site/public/videos/<film>/` with the folder and file
+  names of `docs/concept/demos/page-map.md` (12 MP4 files and posters; the storage place P1-WP-05 waits for; P1-WP-06
+  copies them).
 - Order: the zone moves to Cloudflare first (P1-WP-10), because Access, the Stage host and the analytics proxy need it;
   the GitHub Pages records stay until the cutover (P1-WP-11).
-- Stage gets its own PostHog project, as on sengi.ai (P1-WP-07 confirms with the coordinator before it creates it).
+- Stage gets its own PostHog project, as on sengi.ai, so Stage traffic never counts in production data; the phase's
+  "one new project" is the production project.
 
 **Phase metric owners**
 
@@ -152,7 +154,8 @@ Each clause of a phase success metric has one owner for the build and Stage proo
 | 1 | Served by Cloudflare | P1-WP-10 | P1-WP-11 |
 | 1 | 16 pages answer 200 at their addresses | P1-WP-06 | P1-WP-11 |
 | 1 | Video plays after a click (12 pages) | P1-WP-06 | P1-WP-11 |
-| 2 | 4 old addresses answer 301; `/` answers 200 | P1-WP-10 | P1-WP-11 |
+| 2 | 4 old addresses answer 301 | P1-WP-10 | P1-WP-11 |
+| 2 | `/` answers 200 with the new home | P1-WP-06 | P1-WP-11 |
 | 2 | No page links to `#` | P1-WP-06 | P1-WP-11 |
 | 3 | Booking buttons open their booking pages | P1-WP-06 (map from P1-WP-04) | P1-WP-11 |
 | 4 | Page view and booking click in PostHog, internal, consent as sengi.ai | P1-WP-07 | P1-WP-11 |
