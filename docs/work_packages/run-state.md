@@ -60,10 +60,9 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   project "PAL website" needs a slot. Options: A (recommended) Viktor deletes 230460 "PAL - For Recruiting" (old agent
   data, last event 21 Sep 2026; cannot be undone); B delete the old-site project 104927 after the cutover; C buy a higher
   limit. Blocks only P1-WP-11.
-- QUEUED: Cloudflare account path A (new clean PAL account, recommended) or B (Sengi account); for A, Viktor enters a
-  card for Zero Trust Free himself. P1-WP-10 then adds the zone and tokens itself in 9333 (steps in
-  ~/.config/pal-website/2026-12-06_founder-sitting-cloudflare.md). Namecheap nameserver change goes to Viktor only if
-  Namecheap is not signed in for an agent.
+- QUEUED: (1) sign in once to Namecheap in the 9333 Chrome (agent then changes the nameservers); (2) card for Zero
+  Trust Free only if Cloudflare asks. Account question closed: coordinator chose path A (second account "PAL website" in
+  the same Cloudflare login; free, can be undone; Viktor: "The same for Cloudflare").
 - FOLLOW-UP for Viktor: the domain has no SPF and no DKIM record (mail unauthenticated today); not part of the move.
 
 - Film approval for recording (P1-WP-05): asked by the animated-demos tab in its own tab (his own approval rule).
@@ -90,3 +89,5 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   project 385883 created; production slot queued for Viktor; public phc_ tokens + IDs in site/analytics/posthog-projects.json.
 - 2026-12-06 17:30Z: WP-10 DNS baseline done (Namecheap, no DNSSEC, 3 GitHub Pages A records, Google MX, DMARC p=none);
   account question queued for Viktor; Namecheap read via 9333 only if signed in.
+- 2026-12-06 17:45Z: 9333: Cloudflare signed in, Namecheap not. Path A decided by the coordinator; WP-10 creates the account,
+  zone and tokens now.
