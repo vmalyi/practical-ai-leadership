@@ -158,3 +158,29 @@ failure. Coordinator decision 2026-12-06: Stage round 1 does not wait for them; 
 - `consent.spec.ts` "event bodies carry only the allowed properties: /" on webkit and iphone: no `booking_link_opened`
   event captured. Fails the same at 682c48a, so it is in the analytics capture path. Owner: this release package.
 - `site.spec.ts` "home demo tiles" 2 to 8 on iphone: 2-minute timeouts. Owner: the page build session.
+
+## Plan change, 2026-12-06 about 21:00 UTC (replaces the three-round plan above)
+
+Viktor's go after his Stage check (`gates-production/founder-stage-check.txt`): production and the full cutover tonight,
+no 8 December rehearsal. New plan:
+1. Stage round 2: full Stage round on `origin/main` after the Access removal (page fixes 1bf0ca7, llms-full 4893054,
+   analytics off a76258d, WebKit test fix c3ce738).
+2. Production of that exact SHA after the automated Stage pass ("Yes, go after auto pass"); then the cutover.
+3. Production has analytics off until the PostHog project "PAL website" exists ("No analytics until 8 Dec"). Metric 4
+   (production page view and booking click in PostHog) is therefore proven on 8 December in the analytics-on round,
+   not tonight; tonight's proof is that production loads no PostHog script, no banner and makes no PostHog request.
+4. The iPhone cookie fix (a PostHog cookie stays after withdrawal on Stage, iPhone only) does not block tonight:
+   production loads no PostHog script, so no cookie can stay. It goes into the 8 December analytics-on round and must
+   pass there (coordinator decision).
+5. The privacy text stays unchanged for two days (coordinator decision); the sentence about the Analytics settings
+   button is true again when analytics is on.
+6. "Ship if minor": a Safari or iPhone-only failure that is only visual or timing does not stop production; any failure
+   in privacy, analytics or consent, booking links or redirects stops it.
+
+## Stage Access removal (done)
+
+Declared to the Sengi session coordinator for 21:15 UTC; run 2026-12-06 21:15:04-21:15:16 UTC with
+`ops/scripts/stage_access.sh remove` (Stage token): deleted policies `fb49ee45` ("allow viktor") and `7fdbfc46`
+("service token") and the Access application `pal-site-staging` (`f9936d89`). Service token kept, unused. Read-back
+21:15:31 UTC: `https://staging.practical-ai-leadership.com/` answers 200 without login, `x-robots-tag: noindex, nofollow`,
+`server: cloudflare`.
