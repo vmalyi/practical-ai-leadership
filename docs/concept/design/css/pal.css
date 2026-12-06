@@ -291,6 +291,23 @@ h2+.prose{margin-top:20px}
 @media (min-width:901px){.hero:has(.crumbs){padding-top:14px!important}}
 @media (max-width:900px){.crumbs ol{justify-content:center}}
 
+/* ask your AI assistant (demo: section before the end band, or a line in the end band) */
+section.ask-ai{padding:44px 0!important;background:#fff!important}
+.ask-inner{max-width:760px;margin:0 auto;text-align:center}
+.ask-inner h2{margin:0 0 12px}
+.ask-inner p{margin:0 auto;max-width:60ch}
+.ask-links{display:flex;gap:28px;justify-content:center;margin-top:20px!important;font-weight:600}
+.ask-line{margin:28px auto 0!important;max-width:60ch;font-size:15px;color:#ffffffd9}
+.final .ask-line a,.final .ask-line a:visited{color:#fff!important;text-decoration-color:#fff!important;text-decoration:underline;margin-left:12px;font-weight:600}
+
+/* white footer on all pages (founder, 6 Dec): the blue end band stops above it */
+main .site-footer.ink{background:#fff!important;color:var(--pal-ink)!important;border-top:1px solid #e6e8ee!important}
+main .site-footer.ink .pal-logo,main .site-footer.ink .pal-logo span,main .site-footer.ink p{color:var(--pal-ink)!important}
+main .site-footer.ink .pal-logo small{color:var(--pal-grey)!important}
+main .site-footer.ink .pal-logo svg g{fill:var(--pal-ink)}
+main .site-footer.ink .foot-links a.fl,main .site-footer.ink .foot-links a.fl:hover{color:var(--pal-ink)!important}
+main .site-footer.ink .footer-bottom,main .site-footer.ink .footer-bottom span{color:var(--pal-grey)!important}
+
 /* footer links in one row */
 .site-footer .pal-logo{text-decoration:none!important}.footer-bottom,.footer-bottom span{color:#ffffffcc!important}.footer-bottom{border-color:#ffffff40!important}
 .foot-links{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
