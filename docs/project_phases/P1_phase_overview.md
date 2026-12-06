@@ -68,29 +68,23 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 
 ```text
 [HISTORY]
-  +-- [P1-WP-03: Stop the old auto-deploy - Completed]
-  +-- [P1-WP-02: PAL website skills from the Sengi skills - Completed]
-  +-- [P1-WP-01: Plan, cut and final page addresses - Completed]
+  +-- [P1-WP-08: Legal pages and privacy check - Completed]
+  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Completed]
+  +-- [Earlier: 5 work packages completed]
   |
   v
 [CURRENT STATE]
-  +-- Phase 1 is defined; the 16 designed pages are approved.
-  +-- [P1-WP-05: Hero video files and page map - Completed]
-        Details: 9 films (12 cuts) as HTML animations with ?embed=1, page map with iframe sources (c19393b).
+  +-- Phase 1 is defined; the 16 designed pages are approved; Stage runs behind Access; legal pages are final.
   |
   v
 [IMMEDIATE NEXT]
   +-- [P1-WP-06: Site stack and page build - Not Started] <- IMMEDIATE NEXT STEP
         Details: Stack and pages can start now; booking and video tests wait for P1-WP-04 and P1-WP-05.
-  +-- [P1-WP-10: Cloudflare, DNS move and redirects - Completed 2026-12-06]
-        Details: Zone on Cloudflare (account "PAL website"), records unchanged; Stage behind Access; first Stage PASS (443b711).
   |
   v
 [LATER]
   +-- [P1-WP-07: Analytics and consent - Not Started]
         Depends on: P1-WP-06 build and P1-WP-10 Stage with release scripts.
-  +-- [P1-WP-08: Legal pages and privacy check - Not Started]
-        Depends on: P1-WP-06 build, P1-WP-07 analytics setup and P1-WP-10 Stage.
   +-- [P1-WP-09: SEO basics - Not Started]
         Depends on: P1-WP-06 build, P1-WP-05 video files and P1-WP-10 Stage.
   +-- [P1-WP-11: Release 1 test, go and cutover - Not Started]
@@ -120,7 +114,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | [P1-WP-05](../work_packages/p1_wp_05_hero_video_files_and_page_map_detailed.md) | Hero video files and page map: MP4 and poster for the 8 challenge films and the home film (from the video session, skill `consulting-pal-website-hero-videos-creation`), size budget, storage place in the repo, and the map of which film plays on each of the 12 video pages; the film count grows if the in-house pages get their own cuts. Delivered as HTML animations in iframes, not MP4 (Viktor, 6 Dec) | Completed |
 | [P1-WP-06](../work_packages/p1_wp_06_site_stack_and_page_build_detailed.md) | Site stack and page build: `sengi-site` stack (Next.js static export, Playwright, Justfile); all 16 approved pages as components at their final addresses; hero videos in their slots; booking links; ask-your-AI prompts with real page addresses; Resources link hidden; AGENTS.md rewritten for the new site | Not Started |
 | [P1-WP-07](../work_packages/p1_wp_07_analytics_and_consent_detailed.md) | Analytics and consent: new PostHog EU projects "PAL website" and "PAL website Stage", Sengi event set (page views, button and booking clicks, ask-your-AI clicks, video plays), internal-traffic marking, consent behaviour as on sengi.ai, choice kept in the browser | Not Started |
-| [P1-WP-08](../work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md) | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Not Started |
+| [P1-WP-08](../work_packages/p1_wp_08_legal_pages_and_privacy_check_detailed.md) | Legal pages and privacy check: imprint and privacy page name every third party the site loads (PostHog, fonts, video, booking links), checked against each page's network log; small-business status wording as on sengi.ai | Completed 2026-12-06: Stage and production runs of the network-log test in P1-WP-11 |
 | [P1-WP-09](../work_packages/p1_wp_09_seo_basics_detailed.md) | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
 | [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site behind Cloudflare Access; production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Completed 2026-12-06 |
 | [P1-WP-11](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | Not Started |

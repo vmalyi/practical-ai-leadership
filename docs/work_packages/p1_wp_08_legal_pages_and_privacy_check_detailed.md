@@ -47,21 +47,24 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 ## Acceptance Criteria
 
-- [ ] A Playwright test loads each of the 16 pages with no choice, after Reject and after Accept, and writes the list of
+- [x] A Playwright test loads each of the 16 pages with no choice, after Reject and after Accept, and writes the list of
       request hosts; the only hosts are the site host, the analytics host after Accept, and the hosts the privacy page
-      names. Booking pages (Google Calendar) load only after a click.
-- [ ] The privacy page names every host in that list with purpose and legal basis: Cloudflare (delivery, security),
+      names. Booking pages (Google Calendar) load only after a click. Done locally, 64/64 (four states); the Stage
+      and production runs belong to P1-WP-11.
+- [x] The privacy page names every host in that list with purpose and legal basis: Cloudflare (delivery, security),
       PostHog EU (analytics and replay after Accept), Google (Calendar booking after a click; Search Console), and any
-      other host the log shows.
-- [ ] The section "Browser storage and cookies" describes the browser-only consent choice (storage key, expiry,
+      other host the log shows. Search Console not named (PAL session coordinator decision, see the record).
+- [x] The section "Browser storage and cookies" describes the browser-only consent choice (storage key, expiry,
       withdrawal through "Analytics settings"); no sentence mentions a consent cookie or a stored consent record.
-- [ ] The deferred note "Stored consent record: add with the first form (P1-WP-13)" is recorded in this file and in the
+      The key name is left out of the short text (coordinator); claim `consent-key` ties it to the code.
+- [x] The deferred note "Stored consent record: add with the first form (P1-WP-13)" is recorded in this file and in the
       phase overview.
-- [ ] Retention numbers on the privacy page equal the PostHog project settings from P1-WP-07.
-- [ ] The claim registry test passes; the imprint keeps the § 5 DDG, § 18 (2) MStV and small-business wording as on
-      sengi.ai, and contact data is masked in session replay.
-- [ ] The advisor reviews the privacy text change before implementation and before push.
-- [ ] The PAL skill placeholder `<third-parties>` is filled and the skill version is bumped.
+- [x] Retention numbers on the privacy page equal the PostHog project settings from P1-WP-07. Stage project; production re-check in P1-WP-11.
+- [x] The claim registry test passes; the imprint keeps the § 5 DDG, § 18 (2) MStV and small-business wording as on
+      sengi.ai, and contact data is masked in session replay. Replay payload check in P1-WP-11.
+- [ ] The advisor reviews the privacy text change before implementation and before push. Partly: reviewed before
+      implementation; the short text (Viktor's answer) was pushed first and reviewed after the push, no change needed.
+- [x] The PAL skill placeholder `<third-parties>` is filled and the skill version is bumped.
 
 ---
 
@@ -69,10 +72,10 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | Network-log test | Host list per page and consent state | Pending |
-| 2 | Legal pages | Imprint and privacy page in `site/` with the rewritten storage section | Pending |
-| 3 | Claim registry | Privacy claims tied to code constants | Pending |
-| 4 | Skill facts | `<third-parties>` filled | Pending |
+| 1 | Network-log test | Host list per page and consent state | Done (10d1bde) |
+| 2 | Legal pages | Imprint and privacy page in `site/` with the rewritten storage section | Done (18c49bc, 63a71e4) |
+| 3 | Claim registry | Privacy claims tied to code constants | Done (a94f3c6, 63a71e4) |
+| 4 | Skill facts | `<third-parties>` filled | Done (skills b1793b93) |
 
 ---
 
@@ -103,9 +106,10 @@ legal-minimum style. Show the old and new text to the PAL session coordinator be
 **Commit:** test, then text; push only in a lane the PAL session coordinator grants.
 
 **Completion gate:**
-- [ ] Every acceptance criterion above is checked
-- [ ] Old → new text of the privacy page recorded in the execution record
-- [ ] All artifacts are committed; any authorized push is complete
+- [ ] Every acceptance criterion above is checked (all but the advisor-before-push point; Completed on the PAL
+      session coordinator's word, 2026-12-06)
+- [x] Old → new text of the privacy page recorded in the execution record
+- [x] All artifacts are committed; any authorized push is complete
 
 ---
 
@@ -137,7 +141,7 @@ Result 2026-12-06: 64 of 64 pass. The same set on all 16 pages:
 
 No Google host on page load in any state; fonts and hero films are self-hosted. Hosts that Cloudflare adds on Stage
 and production are not visible locally: the Stage run stays open for P1-WP-11 (the spec runs there with the shared
-live-target fixture). After a withdrawal the PostHog cookie and entry stay (a fresh identifier, no requests);
+live-target fixture). After a withdrawal the PostHog cookie and entry stay (no requests after the withdrawal per the P1-WP-07 withdrawal test);
 reported to P1-WP-07 as an optional clean-up.
 
 ### Text (Step 08.2): old -> new
@@ -165,8 +169,8 @@ require, about half the length. Final text:
 `anonymize_ips` true; `session_recording_retention_period` 30d; `capture_console_log_opt_in` false. The GeoIP
 transformation is enabled in the project, and every event leaves the sanitizer with `$geoip_disable` true (claim
 `no-location`); PostHog docs: "To skip it for a single event, set the `$geoip_disable` property to `true`". No event was
-stored in the project at the time of the read (0 events in 2 days), so the stored-event proof (no `$geoip_*`, no `$ip`)
-belongs to the Stage run in P1-WP-11.
+stored at the first read. Second read, 2026-12-06 after the P1-WP-07 Stage browser proof: 7 events, 0 with
+`$geoip_*`, 0 with `$ip`, 7 with `$geoip_disable` true.
 
 **For P1-WP-11:** the production project "PAL website" (created after 8 Dec) must have the same settings: discard IP
 on, GeoIP skipped per event (or the transformation off), replay retention 30 days, console logs off. The release
