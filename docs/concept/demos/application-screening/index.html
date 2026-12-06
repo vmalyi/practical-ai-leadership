@@ -164,7 +164,7 @@ body.rec #ctl{display:none}
         <div class="ublk L" id="m1" style="top:72px"><div class="bub"><span id="m1t"></span></div></div>
         <div class="pill L" id="pl1" style="top:175px"><span class="spin"></span><span>Your ATS: reading 248 new applications and the job</span></div>
         <div class="txt L" id="i1" style="top:245px">248 new applications for Senior Data Analyst, Hamburg, on-site.</div>
-        <div class="pill L" id="pl2" style="top:300px"><span class="spin"></span><span>Checking each application against public profiles and the job</span></div>
+        <div class="pill L" id="pl2" style="top:300px"><span class="spin"></span><span>Screening out fake CVs, bots and repeat applicants</span></div>
         <div class="card L" id="chk" style="top:366px;height:270px"><div class="frame">Checks · Senior Data Analyst, Hamburg</div></div>
       </div>
 
@@ -186,7 +186,7 @@ body.rec #ctl{display:none}
       </div>
 
       <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
-      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Senior Data Analyst</div></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Fake applicants out</div></div>
       <div id="prompt"><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 
       <div id="case" class="L">
@@ -199,7 +199,7 @@ body.rec #ctl{display:none}
     </div>
   </div>
 
-  <div id="title" class="L"><h1 id="h1">Senior Data Analyst</h1><p id="h2">Hamburg · 248 new applications this week</p></div>
+  <div id="title" class="L"><h1 id="h1">Keep fake applicants out</h1><p id="h2">Senior Data Analyst, Hamburg · 248 new applications</p></div>
 
   <div id="end" class="L"><h2>Keep fake applicants away from your team</h2><p>Practical AI Leadership</p></div>
 
@@ -231,12 +231,12 @@ const CHECKS = [
   ["Fake CV check", "CV against public profiles", 41],
   ["Repeat applicant check", "Against earlier applications", 17],
   ["Look-alike application check", "Against other applications", 22],
-  ["Clear misfit filter", "Against the job's must-haves", 16]
+  ["Fake AI Bot Applications Filter", "Signs of AI-written CVs and mass sending", 16]
 ];
 const GROUPS = [
-  [143, "Passed the first screening", [["Jana Hoffmann", "CV matches her public profiles."], ["Priya Nair", "Unusual CV (a portfolio). Must-haves shown."]]],
+  [143, "Passed the first screening", [["Jana Hoffmann", "CV matches her public profiles."], ["Priya Nair", "Unusual CV (a portfolio). Matches her profiles."]]],
   [9, "Unclear, for a recruiter", [["Omar Haddad", "CV and public profile name different job titles."], ["Lena Vogt", "No public profile found."]]],
-  [96, "Set aside, with the reason", [["Daniel Brooks", "Made-up CV"], ["Anna Kowalska", "Applied again with another CV"], ["Marco Silva", "Lives in Lisbon. The job is on-site in Hamburg."]]]
+  [96, "Set aside, with the reason", [["Daniel Brooks", "Made-up CV"], ["Anna Kowalska", "Applied again with another CV"], ["Marco Silva", "AI bot application"]]]
 ];
 const CASE = [
   ["Current job", "Senior Data Analyst, a logistics group", "Junior Analyst, a retail chain", 0],
@@ -250,14 +250,14 @@ const UNC = [
 ];
 const PASSED = "Passed the first screening";
 const ATS = [
-  ["Jana Hoffmann", "ready", PASSED, "Must-haves shown. CV matches her public profiles."],
+  ["Jana Hoffmann", "ready", PASSED, "CV matches her public profiles."],
   ["Omar Haddad", "ready", PASSED, "Kept by a recruiter: BI work counts."],
-  ["Priya Nair", "ready", PASSED, "Unusual CV (a portfolio). Must-haves in her projects."],
+  ["Priya Nair", "ready", PASSED, "Unusual CV (a portfolio). Matches her profiles."],
   ["Lena Vogt", "unc", "Unclear", "No public profile found. A recruiter decides."],
   ["Daniel Brooks", "aside", "Set aside", "Made-up CV: work history does not match his profiles."],
   ["Anna Kowalska", "aside", "Set aside", "Applied 3 days ago with another CV."],
   ["Leon Fischer", "aside", "Set aside", "Same text as 11 other applications."],
-  ["Marco Silva", "aside", "Set aside", "Lives in Lisbon. The job is on-site in Hamburg."]
+  ["Marco Silva", "aside", "Set aside", "Same AI-written cover letter sent to 40 jobs in one hour."]
 ];
 
 /* build repeated parts */

@@ -18,8 +18,8 @@ behind Claude, and the film ends in the ATS, on the job's list with a result and
 | --- | --- |
 | Collect: "Your AI assistant pulls new applications from your ATS, together with the job each person applied for." | 2 |
 | Check: "compare each application with the person's public profiles, earlier applications and look-alikes, then with the must-haves of the job" | 2 |
-| Stack: "Fake CV check", "Repeat applicant check", "Look-alike application check", "Clear misfit filter" | 1, 2 |
-| Sort: "People who fit go straight to your team, while fakes and clear misfits are set aside and unclear cases go to a recruiter." | 3 |
+| Stack: "Fake CV check", "Repeat applicant check", "Look-alike application check"; the fourth check is named "Fake AI Bot Applications Filter" (Viktor, 6 Dec: "We need to name it exactly what it is.") | 1, 2 |
+| Sort: real applicants go straight to your team, fakes and bot applications are set aside, and unclear cases go to a recruiter. | 3 |
 | "Every CV is compared with what the person's public profiles show." | 4 |
 | "People who fit stay in, even with unusual CVs" | 3, 6 |
 | "When a case is unclear, it goes to a recruiter together with the reason." | 5 |
@@ -31,7 +31,7 @@ behind Claude, and the film ends in the ATS, on the job's list with a result and
   nothing, so the composer has no file tiles.
 - Windows: the Claude desktop app, and the team's neutral ATS (title "Your ATS", no brand).
 - The checks run inside Claude. No PAL skill for screening exists, so no skill name: the pill says in plain words
-  what Claude does, "Checking each application against public profiles and the job", and the tool frames are titled
+  what Claude does, "Screening out fake CVs, bots and repeat applicants", and the tool frames are titled
   "Checks · Senior Data Analyst, Hamburg" and "Screening result · Senior Data Analyst, Hamburg". The four check names
   come from the page's stack. Reading and saving show as "Your ATS: …" pills. No sengi.ai, no "MCP", no "connector".
 - Every step shows inside the Claude window or the ATS window. Nothing floats on the background. The ATS window sits
@@ -43,12 +43,12 @@ behind Claude, and the film ends in the ATS, on the job's list with a result and
 - Job: Senior Data Analyst, Hamburg, on-site. Must-haves from the job: SQL and Python; 3+ years as an analyst; works
   in Hamburg or will move there.
 - 248 new applications since Monday. Checks: Fake CV check 41, Repeat applicant check 17, Look-alike application
-  check 22, Clear misfit filter 16 (96 set aside). Groups: 143 passed the first screening, 9 unclear, 96 set aside.
+  check 22, Fake AI Bot Applications Filter 16, signs of AI-written CVs and mass sending (96 set aside). Groups: 143 passed the first screening, 9 unclear, 96 set aside.
   After the recruiter's decision on Omar: 144, 8, 96.
 - People: Jana Hoffmann (passed), Priya Nair (passed, unusual CV: a project portfolio), Omar Haddad (unclear: his CV
   says Data Analyst, his public profile says BI Developer, same employer and dates), Daniel Brooks (set aside, made-up
   CV), Anna Kowalska (set aside, applied again 3 days ago with another CV), Leon Fischer (set aside, same text as 11
-  other applications), Marco Silva (set aside, lives in Lisbon, job is on-site in Hamburg, no move planned).
+  other applications), Marco Silva (set aside, AI bot application: "Same AI-written cover letter sent to 40 jobs in one hour.").
 - Daniel Brooks, the same rows on both sides: Current job "Senior Data Analyst, a logistics group" vs "Junior
   Analyst, a retail chain"; 2019 to 2024 "Data Analyst, a logistics group" vs "Student, a university in Hamburg";
   Experience as analyst "6 years" vs "1 year"; Location "Hamburg" vs "Hamburg" (matches).
@@ -57,11 +57,11 @@ behind Claude, and the film ends in the ATS, on the job's list with a result and
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6.5 s | 1 Open | Kinetic title "Senior Data Analyst" / "Hamburg · 248 new applications this week"; the four checks as chips close above and below it, readable about 3.5 s | – |
+| 0–6.5 s | 1 Open | Kinetic title "Keep fake applicants out" / "Senior Data Analyst, Hamburg · 248 new applications"; sidebar chat "Fake applicants out"; the four checks as chips close above and below it, readable about 3.5 s | – |
 | 6–7 s | Transition | The chips fall into the empty prompt box as the Claude window appears, the ATS window behind it | – |
 | 6.8–9.3 s | 2 Ask | Typed: "Okay, now let's deal with the 248 new applications for Senior Data Analyst." (typing ends 9.0 s). Send click | the flood of applications |
-| 9.3–19.6 s | 2 Collect and check | Pill "Your ATS: reading 248 new applications and the job". Claude: "248 new applications for Senior Data Analyst, Hamburg, on-site." Pill "Checking each application against public profiles and the job". Frame "Checks · Senior Data Analyst, Hamburg" with the four checks, one row each: what it compares, a spinner, then the count set aside | the prompt |
-| 19.6–26.4 s | 3 Sort | The chat scrolls on to Claude's next card, "Screening result · Senior Data Analyst, Hamburg", inside the Claude window. Node "248 applications" splits along three equal lines into three groups: "Passed the first screening 143" (blue), "Unclear, for a recruiter 9", "Set aside, with the reason 96". Two or three example rows with a short reason each; Priya Nair "Unusual CV (a portfolio). Must-haves shown." stays in the passed group | the checks |
+| 9.3–19.6 s | 2 Collect and check | Pill "Your ATS: reading 248 new applications and the job". Claude: "248 new applications for Senior Data Analyst, Hamburg, on-site." Pill "Screening out fake CVs, bots and repeat applicants". Frame "Checks · Senior Data Analyst, Hamburg" with the four checks, one row each: what it compares, a spinner, then the count set aside | the prompt |
+| 19.6–26.4 s | 3 Sort | The chat scrolls on to Claude's next card, "Screening result · Senior Data Analyst, Hamburg", inside the Claude window. Node "248 applications" splits along three equal lines into three groups: "Passed the first screening 143" (blue), "Unclear, for a recruiter 9", "Set aside, with the reason 96". Two or three example rows with a short reason each; Priya Nair "Unusual CV (a portfolio). Matches her profiles." stays in the passed group | the checks |
 | 26.5 s | Click | The cursor clicks Daniel Brooks (set aside, "Made-up CV"); his row lights up | the reason "Made-up CV" |
 | 26.9–35.2 s | 4 Why | His case opens inside the Claude window, over the chat: title strip "Set aside · Daniel Brooks" with a close button, "Set aside: made-up CV" as plain text. Two columns "On his CV" and "On his public profiles", same rows. CV values that do not match turn red and struck through with "Does not match"; profile values in blue; location "Matches". Reason: "The work history on his CV does not match his public profiles." | the click |
 | 35.25 s | Close | The cursor clicks the close button; the case closes, the chat shows again | the recruiter has seen why |
@@ -92,3 +92,6 @@ behind Claude, and the film ends in the ATS, on the job's list with a result and
 - sengi.ai, "MCP", "connector", a price, a time claim or a clock (also none in the menu bar).
 - Invented skill or tool names, a model selector, pseudo links or buttons in an answer ("Open in your ATS ↗").
 - Any send action to applicants. Real names of people or companies; real ATS or CRM brands.
+- That applications are checked against the must-haves (Viktor, 6 Dec: "We are not checking them against must-haves.
+  We are checking them for fraud, fake applications"). The film screens for fake CVs, bots and repeat applicants only.
+  No "Clear misfit" wording and no location-misfit example.

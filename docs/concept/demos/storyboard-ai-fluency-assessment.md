@@ -45,7 +45,7 @@ Claude does. There is no menu clock: the third prompt says that days passed ("Si
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "Senior Marketing Manager / AI fluency for the role"; the five practices as chips above and below, readable about 3.5 s | – |
+| 0–6 s | 1 Open | Kinetic title "Prove candidates' AI fluency" / "Senior Marketing Manager · for a fintech client"; sidebar chat "Who uses AI well"; the five practices as chips above and below, readable about 3.5 s | – |
 | 6–7 s | Transition | The chips fold into the JD file tile in the Claude composer as the Claude window appears | – |
 | 7–17 s | 2 Expectations | File "Client_JD_Senior_Marketing_Manager.pdf"; typed "Here's the fintech's JD. What AI fluency should we expect for this role?"; pill "Reading the JD and the tools the role uses"; answer "From the JD: weekly reports from web analytics and a fixed campaign budget."; card "AI fluency expectations · Senior Marketing Manager" with five rows, "Expected" or "A plus", and JD notes on two rows | the client's job description |
 | 17–26 s | 3 Task | Typed "Looks right. Now build a task from this role's real work."; pill "Building a task from the work of the role"; card "Task for candidates": the task, the files, "Work in your own AI assistant (Claude or ChatGPT). Share the session when you finish.", and "What the task shows" with the five practices as tags | the expectations |
@@ -63,6 +63,7 @@ model selector. No answer has a pseudo link, file button or "Saved to …" line.
 
 | Agency | In-house |
 | --- | --- |
+| Title "Prove candidates' AI fluency" / "Senior Marketing Manager · for a fintech client" | "Who is proficient with AI" / "Senior Marketing Manager · for your marketing team" |
 | File "Client_JD_Senior_Marketing_Manager.pdf" | "JD_Senior_Marketing_Manager.pdf" |
 | "Here's the fintech's JD. What AI fluency should we expect for this role?" | "Here's the JD from our Head of Marketing. What AI fluency should we expect?" |
 | "Looks right. Now build a task from this role's real work." | "Looks right. Now build a task from our team's real work." |

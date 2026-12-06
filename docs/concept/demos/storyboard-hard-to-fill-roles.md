@@ -35,7 +35,7 @@ against her old record, and the film ends on the long list, ready for outreach.
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–7 s | 1 Open | Kinetic title "Head of Fraud Risk / Berlin · payments scale-up"; the five must-haves as chips close above and below it, readable about 3.5 s | – |
+| 0–7 s | 1 Open | Kinetic title "New people for hard roles" (in-house: "Hard roles, no agency fee") with the line "Head of Fraud Risk · Berlin payments scale-up" under it; sidebar chat "Fraud Risk long list"; the five must-haves as chips close above and below it, readable about 3.5 s | – |
 | 7–8 s | Transition | The chips fold into two file tiles in the Claude composer as the Claude window appears | – |
 | 8–18 s | 2 Intake | Meeting-app tile "Intake call with Paula" (meeting notes app transcript) and file "JD_draft_v3.docx"; typed: "Here's my call with our client Paula and her JD draft. What does she really need?" Pill "Comparing the call with the JD draft" (plain words: no real skill does this step). Answer "JD draft: 10+ years. On the call: 6+ is enough. One clear list:" and the card "Must-haves for Head of Fraud Risk" with notes "JD draft said 10+" and "Only on the call"; four tagged "Checked online", one "Ask in the interview" | the recruiter's real inputs |
 | 18–28 s | 3 Market map | Typed: "Good list. Now ask sengi.ai how many people match each one." Pill "sengi.ai: mapping the market". Map in a sengi.ai app frame inside Claude; "Has led a risk team" turns red (9 %); change row "Has led a risk team as a plus · If yes: 34 → 120 profiles" | the four online must-haves |
@@ -50,6 +50,7 @@ against her old record, and the film ends on the long list, ready for outreach.
 
 | Agency | In-house |
 | --- | --- |
+| Title "New people for hard roles" | "Hard roles, no agency fee" |
 | "Here's my call with our client Paula and her JD draft. What does she really need?" | "Here's my call with hiring manager Markus and his JD draft. What does he need?" |
 | "I called Paula. Team lead is fine as a plus. Build the long list, CRM too." | "I called Markus. Team lead is fine as a plus. Build the long list, ATS too." |
 | "Your CRM", "From your CRM", "Clients" | "Your ATS", "From your ATS", "Applications" |

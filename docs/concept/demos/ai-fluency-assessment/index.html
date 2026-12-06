@@ -27,7 +27,7 @@ body.rec #view{inset:0}
 #bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
 .glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0));}
 #title{left:0;right:0;top:330px;text-align:center}
-#title h1{position:static;font-size:124px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title h1{position:static;font-size:112px;font-weight:800;letter-spacing:-.03em;line-height:1}
 #title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
 .chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
 #menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
@@ -163,7 +163,7 @@ body.rec #ctl{display:none}
     <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
     <div id="win" class="L">
       <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
-      <div id="side"><div class="nt">Chats</div><div class="ni">Senior Marketing Manager</div></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni">Who uses AI well</div></div>
 
       <div id="p1" class="L">
         <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">PDF</span><span data-t="jd"></span></div></div><div class="bub"><span data-t="m1"></span></div></div>
@@ -200,7 +200,7 @@ body.rec #ctl{display:none}
     </div>
   </div>
 
-  <div id="title" class="L"><h1 id="h1">Senior Marketing Manager</h1><p id="h2">AI fluency for the role</p></div>
+  <div id="title" class="L"><h1 id="h1" data-t="h1">Prove candidates' AI fluency</h1><p id="h2" data-t="h2">Senior Marketing Manager · for a fintech client</p></div>
 
   <div id="flow" class="L">
     <svg id="rib" viewBox="0 0 1920 1080"></svg>
@@ -287,6 +287,7 @@ function inv(o) {
 }
 const TXT = {
   agency: {
+    h1: "Prove candidates' AI fluency", h2: "Senior Marketing Manager · for a fintech client",
     jd: "Client_JD_Senior_Marketing_Manager.pdf",
     m1: "Here's the fintech's JD. What AI fluency should we expect for this role?",
     m2: "Looks right. Now build a task from this role's real work.",
@@ -296,6 +297,7 @@ const TXT = {
     end: "Win clients with proven AI fluency"
   },
   inhouse: {
+    h1: "Who is proficient with AI", h2: "Senior Marketing Manager · for your marketing team",
     jd: "JD_Senior_Marketing_Manager.pdf",
     m1: "Here's the JD from our Head of Marketing. What AI fluency should we expect?",
     m2: "Looks right. Now build a task from our team's real work.",

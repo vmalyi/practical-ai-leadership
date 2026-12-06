@@ -55,8 +55,8 @@ section 3 and 4 (pills "Skill: …", no tag labels, no model picker, conversatio
 
 | Time | Step | What the viewer sees | Caused by |
 | --- | --- | --- | --- |
-| 0–6 s | 1 Open | Kinetic title "Maya's week / Recruiter · 3 open roles"; five weekly tasks as chips, readable about 3.5 s | – |
-| 6–10.5 s | 2 Ask | Chips fold into an empty Claude chat. Meeting-app tile "Client calls · week 48" and file `Candidates_by_stage.csv` attach in the composer; prompt 1 typed (7.3–10.0 s), sent at 10.5 s; the chat "Friday update, week 48" joins Recents | the weekly task |
+| 0–6 s | 1 Open | Kinetic title "Every recruiter using AI well" / "Maya, recruiter · 3 open roles · two Fridays"; five weekly tasks as chips, readable about 3.5 s | – |
+| 6–10.5 s | 2 Ask | Chips fold into an empty Claude chat. Meeting-app tile "Client calls · week 48" and file `Candidates_by_stage.csv` attach in the composer; prompt 1 typed (7.3–10.0 s), sent at 10.5 s; the chat "Week 48 update ready" joins Recents | the weekly task |
 | 10.5–15 s | 2 Answer | Claude: "Here is your update for week 48:" and the card "Friday update · week 48" with three roles (Payroll Specialist: 4 in interviews) | prompt 1 |
 | 15–22.5 s | 3 Correct | Prompt 2 typed (15.0–17.5 s), sent at 18.0 s; chat scrolls. Claude: "Updated: Payroll Specialist now has 3 in interviews." The 4 is struck through in red, the 3 is blue | she checks the result |
 | 22.6–33 s | 4 Skill | Prompt 3 typed (22.6–24.1 s), sent at 24.5 s; chat scrolls. Pill "Skill: create skill from conversation" (spinner, done at 27 s). Claude: "I made a skill from this conversation. Your correction is step 2:" Card "Skill · Friday role update" with four steps, step 2 in blue. Held about 5 s | prompt 3 |
