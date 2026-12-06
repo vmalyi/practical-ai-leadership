@@ -56,6 +56,12 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 
 ## Pending founder questions
 
+- QUEUED (ask at about 19:30 local): PostHog has 6 of 6 projects in use after "PAL website Stage" (385883). The production
+  project "PAL website" needs a slot. Options: A (recommended) Viktor deletes 230460 "PAL - For Recruiting" (old agent
+  data, last event 21 Sep 2026; cannot be undone); B delete the old-site project 104927 after the cutover; C buy a higher
+  limit. Blocks only P1-WP-11.
+- QUEUED: nameserver change at the registrar (P1-WP-10 prepares the values).
+
 - Film approval for recording (P1-WP-05): asked by the animated-demos tab in its own tab (his own approval rule).
 - All other questions come to this tab; it answers them or escalates only critical or blocking ones.
 
@@ -76,3 +82,5 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   them, rename them."). Consent conflict (approved privacy text "PostHog sets no cookie" vs 6 Dec "Same as sengi.ai"):
   coordinator chose the sengi.ai opt-in banner, the later founder decision; privacy section changes in WP-07/08.
   main: ahead 0 behind 0 files 0.
+- 2026-12-06 17:20Z: WP-06 design gaps decided (mobile menu, in-place video, footer button by WP-07). WP-07: Stage
+  project 385883 created; production slot queued for Viktor; public phc_ tokens + IDs in site/analytics/posthog-projects.json.
