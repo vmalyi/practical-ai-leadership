@@ -70,3 +70,9 @@ slots with silent animated demos that let a recruiter SEE the AI assistant doing
   slot markup; never edit css/pal.css without asking.
 - Artifact review: apply comments locally, reply; publish and resolve only when Viktor says "publish".
 - No voice tools, no ElevenLabs, no paid generation without asking.
+
+## Founder feedback on the first build (Viktor, 6 Dec)
+- A challenge demo may run up to 1 minute. Leave time between the actions, so the viewer sees what the assistant
+  does (working states, the result to read) before the next step starts. 30 s felt crowded.
+- Before each review round, check every frame for elements that do not serve the story, for layout slips and for
+  flows or connectors that do not join the element they lead to.

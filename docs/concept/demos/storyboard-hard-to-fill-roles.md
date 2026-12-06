@@ -99,4 +99,4 @@ two MP4 files from one animation, with these text swaps only:
 - Animation: `hard-to-fill-roles/index.html` (one page, fonts in `fonts/`). Review controls under the stage;
   `?v=inhouse` for the in-house words, `?rec=1` for recording (stage only, `window.seek(t)`).
 - Review artifact: https://claude.ai/artifact/YUtwNpZSP8anDqG3AcZ8bx
-- Length: 33 s (30 s film plus the end card).
+- Length: 56 s since the second build (holds after each action, per Viktor: up to 1 minute).

@@ -50,6 +50,7 @@ body.rec #view{inset:0}
 .pill{left:330px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
 .pill *{position:static}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin{border-color:var(--pb);background:var(--pb)}
 .txt{left:330px;width:1100px;font-size:29px;line-height:1.35}
 .card{left:330px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
 .card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
@@ -147,7 +148,7 @@ body.rec #ctl{display:none}
     <div id="menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="clock">Tue 14:05</span></div>
     <div id="win" class="L">
       <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
-      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px">Head of Fraud Risk</div><div class="ni" style="top:120px">Weekly pipeline</div><div class="ni" style="top:160px">Client call notes</div></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni" style="top:80px;color:var(--ink);font-weight:600">Head of Fraud Risk</div></div>
       <div id="tray" class="L"><b>Interview questions</b><span id="trayq">Has worked through a regulator audit?</span></div>
 
       <div id="p1" class="L">
@@ -178,8 +179,8 @@ body.rec #ctl{display:none}
 
   <div id="flow" class="L" style="left:0;top:0;width:1920px;height:1080px">
     <svg id="rib" viewBox="0 0 1920 1080"></svg>
-    <div class="src crm L" id="s1" style="left:420px" data-t="src"></div>
-    <div class="src L" id="s2" style="left:1170px">Open market</div>
+    <div class="src crm L" id="s1" style="left:0" data-t="src"></div>
+    <div class="src L" id="s2" style="left:0">Open market</div>
     <div id="list" class="L">
       <div class="frame">sengi.ai · Long list</div>
       <div class="tt">Head of Fraud Risk, Berlin</div>
@@ -224,7 +225,7 @@ body.rec #ctl{display:none}
 
 <div id="ctl">
   <button id="pp" type="button">Pause</button>
-  <input id="sc" type="range" min="0" max="33" step="0.01" value="0" aria-label="Time">
+  <input id="sc" type="range" min="0" max="58" step="0.01" value="0" aria-label="Time">
   <span id="tm">0.0 s</span>
   <button id="va" type="button" aria-pressed="true">Agency</button>
   <button id="vi" type="button" aria-pressed="false">In-house</button>
@@ -232,7 +233,20 @@ body.rec #ctl{display:none}
 
 <script>
 {
-const D = 33;
+const OLD_D = 33;
+const HOLDS = [[1.6,1.0],[5.3,0.6],[6.3,1.2],[8.7,2.5],[10.05,0.8],[11.5,0.4],[12.4,1.2],[13.9,2.0],[15.6,2.5],[18.1,0.4],[19.6,1.4],[20.6,1.2],[21.9,2.0],[23.6,1.5],[25.5,2.5],[26.5,1.0],[28.0,1.5],[30.0,1.0],[32.0,1.0]];
+const SLOW = 0.1;
+const D = OLD_D + HOLDS.reduce((a, h) => a + h[1] * (1 - SLOW), 0);
+function story(T) {
+  let to = 0, tn = 0;
+  for (const [h, d] of HOLDS) {
+    if (T < tn + (h - to)) return to + (T - tn);
+    tn += h - to; to = h;
+    if (T < tn + d) return to + (T - tn) * SLOW;
+    tn += d; to += d * SLOW;
+  }
+  return to + (T - tn);
+}
 const TXT = {
   agency: {
     m1: "Help me agree this role with the client. Here's the brief.",
@@ -249,7 +263,7 @@ const TXT = {
     c1h: "Must-haves to agree with your hiring manager",
     m3: "Hiring manager agreed: team lead is a plus. Build the long list, ATS included.",
     src: "Your ATS", pl3: "sengi.ai: searching your ATS and the open market",
-    known: "Applied before", crmName: "Your ATS", nav2: "Jobs and applications",
+    known: "Applied before", crmName: "Your ATS", nav2: "Applications",
     f1k: "Last application", f1v: "March 2024, Senior Fraud Analyst", f2k: "Result", f2v: "Strong final round, another hire chosen",
     f3v: "Strong on fraud models. Keep in touch for lead roles.",
     r2: "9 past applicants · 32 who never applied", end: "Fill hard-to-fill roles with your own team"
@@ -294,7 +308,7 @@ const mres = PEOPLE.slice(0, 4).map((p, i) => mk(res, "mr L", `<div class="cb"><
 
 /* ribbons */
 const rib = $("rib");
-const RIB = [[560,170,520,330,30],[600,170,760,330,20],[640,170,1010,330,12],[1300,170,1400,330,30],[1270,170,1150,330,22],[1240,170,880,330,14]];
+const RIB = [[610,160,480,360,30],[640,160,650,360,20],[670,160,820,360,12],[1310,160,1440,360,30],[1280,160,1270,360,20],[1250,160,1100,360,12]];
 rib.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5BFF" stop-opacity=".85"/><stop offset="1" stop-color="#2F5BFF" stop-opacity=".25"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".9"/><stop offset="1" stop-color="#8FA8FF" stop-opacity=".3"/></linearGradient></defs>` +
   RIB.map((r, i) => `<path d="M${r[0]} ${r[1]} C ${r[0]} ${r[1] + 90}, ${r[2]} ${r[3] - 90}, ${r[2]} ${r[3]}" fill="none" stroke="url(#${i < 3 ? "ga" : "gb"})" stroke-width="${r[4]}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join("");
 const paths = [...rib.querySelectorAll("path")];
@@ -303,6 +317,8 @@ function applyVariant(k) {
   V = TXT[k];
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = V[e.dataset.t]; });
   document.querySelectorAll("[data-k]").forEach(e => { e.textContent = e.dataset.k === "1" ? V.known : "New"; });
+  $("s1").style.left = (640 - $("s1").offsetWidth / 2) + "px";
+  $("s2").style.left = (1280 - $("s2").offsetWidth / 2) + "px";
 }
 
 /* timing helpers */
@@ -326,13 +342,14 @@ const SENDS = [5.6, 11.6, 18.2];
 const CUR = [[3.3,1300,700],[5.2,1550,935],[5.9,1550,935],[8.6,1120,640],[11.2,1550,935],[11.9,1550,935],[13.9,1180,780],[15.8,1240,830],[17.8,1550,935],[18.5,1550,935],[21.3,1500,720],[21.9,760,520],[27.8,1300,880],[28.4,476,566],[28.9,476,566],[29.2,476,630],[30.2,476,630]];
 function curAt(t) { let i = 0; while (i < CUR.length - 1 && CUR[i + 1][0] <= t) i++; const a = CUR[i], b = CUR[Math.min(i + 1, CUR.length - 1)]; const k = a === b ? 0 : eio(seg(t, a[0], b[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
-function render(t) {
+function render(t, T) {
+  const spin = el => { el.firstChild.style.transform = `rotate(${T * 400}deg)`; };
   /* background drift */
   st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
   st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
 
   /* 0: kinetic open */
-  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 2.4, 3.2));
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 2.2, 2.75));
   st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
   st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
   chips.forEach((c, i) => {
@@ -343,8 +360,8 @@ function render(t) {
   });
 
   /* desk + window */
-  const dk = eo(seg(t, 2.6, 3.4)), dOut = eio(seg(t, 18.2, 19.2));
-  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.12, y: -dOut * 40, o: dk * (1 - dOut * 0.94), b: (1 - dk) * 8});
+  const dk = eo(seg(t, 2.75, 3.4)), dOut = eio(seg(t, 18.2, 19.2));
+  st($("desk"), {s: lerp(1.05, 1, dk) - dOut * 0.12, y: -dOut * 40, o: dk * (1 - dOut), b: (1 - dk) * 8});
   st($("tray"), {o: eo(seg(t, 9.6, 10.0)), y: (1 - eo(seg(t, 9.6, 10.0))) * 20});
 
   /* prompt */
@@ -353,7 +370,7 @@ function render(t) {
   else if (t >= 10.1 && t < SENDS[1]) { ptxt = typed("Use sengi.ai. Map the market for this role.", t, 10.1, 33); typing = true; }
   else if (t >= 16.0 && t < SENDS[2]) { ptxt = typed(V.m3, t, 16.0, 36); typing = true; }
   $("pt").textContent = ptxt;
-  $("caret").style.opacity = typing && Math.floor(t * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  $("caret").style.opacity = typing && Math.floor(T * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
   const pc = t >= 3.0 && t < SENDS[0] ? eo(seg(t, 3.0, 3.3)) : (t >= 9.8 && t < SENDS[1] ? back(seg(t, 9.8, 10.2)) : 0);
   st($("pchip"), {s: 0.6 + 0.4 * cl(pc, 0, 1.2), o: cl(pc)});
   $("pchip").textContent = t < 6 ? "Client_brief.pdf" : "4 must-haves to check";
@@ -368,7 +385,7 @@ function render(t) {
   st($("m1"), {y: (1 - m1) * 60, o: m1});
   const pl1 = eo(seg(t, 5.9, 6.2));
   st($("pl1"), {o: pl1 * (1 - seg(t, 6.6, 6.9) * 0.4), x: (1 - pl1) * -20});
-  $("pl1").firstChild.style.transform = `rotate(${t * 400}deg)`;
+  spin($("pl1")); $("pl1").classList.toggle("done", t > 6.6);
   st($("i1"), {o: eo(seg(t, 6.6, 6.9)), y: (1 - eo(seg(t, 6.6, 6.9))) * 16});
   const c1k = eo(seg(t, 6.8, 7.2));
   st(c1, {o: c1k, y: (1 - c1k) * 30});
@@ -376,7 +393,7 @@ function render(t) {
   rows1.forEach((r, i) => {
     const k = eo(seg(t, 7.0 + i * 0.18, 7.4 + i * 0.18));
     const gone = i < 4 ? eio(seg(t, 9.0 + i * 0.08, 9.5 + i * 0.08)) : eio(seg(t, 9.0, 9.4));
-    st(r, {x: (1 - k) * -30, o: k * (i < 4 ? 1 - hl * 0.6 : 1) * (1 - gone * 0.75)});
+    st(r, {x: (1 - k) * -30, o: k * (i < 4 ? 1 - hl * 0.6 : 1) * (1 - cl(gone * 3) * 0.85)});
     r.style.background = i === 4 ? `rgba(47,91,255,${hl * 0.08 * (1 - gone)})` : "transparent";
   });
   /* flyers: card rows -> prompt chip, row 5 -> tray */
@@ -394,7 +411,7 @@ function render(t) {
   st($("m2"), {y: (1 - m2) * 60, o: m2});
   const pl2 = eo(seg(t, 11.95, 12.25));
   st($("pl2"), {o: pl2 * (1 - seg(t, 12.6, 12.9) * 0.4), x: (1 - pl2) * -20});
-  $("pl2").firstChild.style.transform = `rotate(${t * 400}deg)`;
+  spin($("pl2")); $("pl2").classList.toggle("done", t > 12.6);
   const mp = eo(seg(t, 12.5, 12.9));
   st(map, {o: mp, y: (1 - mp) * 30});
   const hl2 = eio(seg(t, 13.9, 14.3));
@@ -419,8 +436,8 @@ function render(t) {
   $("flow").style.transformOrigin = "960px 494px";
   st($("s1"), {y: (1 - eo(seg(t, 18.5, 18.9))) * -60, o: eo(seg(t, 18.5, 18.9)) * (1 - push)});
   st($("s2"), {y: (1 - eo(seg(t, 18.65, 19.05))) * -60, o: eo(seg(t, 18.65, 19.05)) * (1 - push)});
-  paths.forEach((p, i) => { const k = eio(seg(t, 18.9 + (i % 3) * 0.12, 19.9 + (i % 3) * 0.12)); p.setAttribute("stroke-dashoffset", 1 - k); p.style.opacity = 1 - push; });
-  const lk = eo(seg(t, 19.2, 19.7));
+  paths.forEach((p, i) => { const k = eio(seg(t, 19.15 + (i % 3) * 0.12, 20.0 + (i % 3) * 0.12)); p.setAttribute("stroke-dashoffset", 1 - k); p.style.opacity = 1 - push; });
+  const lk = eo(seg(t, 18.6, 19.1));
   st(list, {y: (1 - lk) * 80, o: lk});
   lrows.forEach((r, i) => {
     const k = ex(seg(t, 19.9 + i * 0.3, 20.4 + i * 0.3));
@@ -431,7 +448,7 @@ function render(t) {
   $("cm").textContent = Math.round(29 * eo(seg(t, 19.9, 21.6)));
   const pl3 = eo(seg(t, 19.0, 19.3));
   st($("pl3"), {x: (1 - pl3) * 20, o: pl3 * (1 - eio(seg(t, 21.5, 21.9)))});
-  $("pl3").firstChild.style.transform = `rotate(${t * 400}deg)`;
+  spin($("pl3")); $("pl3").classList.toggle("done", t > 21.5);
 
   /* CRM + proof */
   const cin = eio(seg(t, 23.0, 23.5)), cout = eio(seg(t, 26.6, 27.4));
@@ -442,7 +459,7 @@ function render(t) {
   prow.forEach((r, i) => { const k = eo(seg(t, 24.3 + i * 0.25, 24.7 + i * 0.25)); st(r, {x: (1 - k) * 30, o: k}); });
   st($("ask"), {o: eo(seg(t, 25.3, 25.6)), y: (1 - eo(seg(t, 25.3, 25.6))) * 20});
   st($("q1"), {o: eo(seg(t, 25.4, 25.7))});
-  { const k = eio(seg(t, 25.8, 26.4)); st($("q2"), {o: k, x: (1 - k) * -400, y: (1 - k) * 160, b: (1 - k) * 6}); $("q2").style.fontWeight = k > 0.98 ? 400 : 600; }
+  { const k = eio(seg(t, 25.8, 26.4)); st($("q2"), {o: k, x: (1 - k) * -40}); }
   $("crmw").querySelector(".old").style.textDecoration = t > 24.0 ? "line-through" : "none";
 
   /* result */
@@ -477,7 +494,7 @@ function fit() {
 const ro = new ResizeObserver(fit); ro.observe($("view"));
 let T = 0, playing = !rec, last = null;
 const sc = $("sc"), tm = $("tm"), pp = $("pp");
-function show(t) { T = cl(t, 0, D); render(T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
+function show(t) { T = cl(t, 0, D); render(story(T), T); sc.value = T; tm.textContent = T.toFixed(1) + " s"; }
 function loop(ts) {
   if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Replay"; } }
   last = ts; requestAnimationFrame(loop);
@@ -490,7 +507,7 @@ $("vi").addEventListener("click", () => setV("inhouse"));
 document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
 window.seek = t => { show(t); return true; };
 window.DURATION = D;
-document.fonts.ready.then(() => { window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
+document.fonts.ready.then(() => { applyVariant(V === TXT.inhouse ? "inhouse" : "agency"); window.READY = true; show(0); if (!rec) requestAnimationFrame(loop); });
 }
 </script>
 </body>
