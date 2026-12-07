@@ -118,38 +118,40 @@ results and the ICP name retained and executive search firms) or "Personalvermit
 
 ## Acceptance Criteria
 
-- [ ] `content/pages.json` holds the German address of all 16 pages; a unit test proves the table is one-to-one and
+- [x] `content/pages.json` holds the German address of all 16 pages; a unit test proves the table is one-to-one and
       every German address starts with `/de/`.
-- [ ] The 16 German pages are built under `out/de/` from the approved copy, with German titles, descriptions,
+- [x] The 16 German pages are built under `out/de/` from the approved copy, with German titles, descriptions,
       breadcrumbs, JSON-LD, header, footer, consent banner and skip link; no English UI string remains on a German page
       (test against the 40-string inventory from the review build).
-- [ ] Every page (both languages) has a self canonical, `hreflang` `en`, `de` and `x-default` (English) as absolute
+- [x] Every page (both languages) has a self canonical, `hreflang` `en`, `de` and `x-default` (English) as absolute
       URLs, `og:locale` `en_US` or `de_DE`, and `<html lang>` that matches its language.
-- [ ] The sitemap lists all 32 URLs, each with both alternates and `x-default`; `llms.txt` and `llms-full.txt` list the
+- [x] The sitemap lists all 32 URLs, each with both alternates and `x-default`; `llms.txt` and `llms-full.txt` list the
       German pages.
-- [ ] Each page shows an EN | DE switch in the header that leads to the paired page; EN carries `?lang=en`.
-- [ ] A browser with German first is sent from an English page to its German page before paint; query and hash carry
+- [x] Each page shows an EN | DE switch in the header that leads to the paired page; EN carries `?lang=en`.
+- [x] A browser with German first is sent from an English page to its German page before paint; query and hash carry
       over, the referring host rides along as `?from=`, and the analytics visit start reads `from` as the referrer and
       removes it from the address.
-- [ ] After the visitor clicks EN, English pages stay English for the visit; opening a German page ends that choice.
-- [ ] The language choice is stored only in `sessionStorage` (one key, value `en`); no cookie, no consent needed. The
+- [x] After the visitor clicks EN, English pages stay English for the visit; opening a German page ends that choice.
+- [x] The language choice is stored only in `sessionStorage` (one key, value `en`); no cookie, no consent needed. The
       privacy page names it in one sentence, in English and German, and `check-privacy-claims.mjs` passes.
-- [ ] German films play on German pages; `videos-sync.mjs` does not overwrite them.
-- [ ] `scripts/verify-languages.mjs` runs in the build and fails on: an alternate whose canonical is elsewhere, a wrong
+- [x] German films play on German pages; `videos-sync.mjs` does not overwrite them.
+- [x] `scripts/verify-languages.mjs` runs in the build and fails on: an alternate whose canonical is elsewhere, a wrong
       `html lang`, alternates that are not reciprocal, a missing or non-English `x-default`, a sitemap entry without
       alternates, an alternate to a noindex page, and a German page or switch link that is not in the table. Each
       failure is proven by a negative test.
-- [ ] The agency term is one constant as described above; changing it is a one-line change plus an OG render.
-- [ ] English pages are unchanged apart from the switch, the alternates and the `?from=` handling (golden master
+- [x] The agency term is one constant as described above; changing it is a one-line change plus an OG render.
+- [x] English pages are unchanged apart from the switch, the alternates and the `?from=` handling (golden master
       diff reviewed).
-- [ ] The local suite passes: `fmt-check`, `lint`, `typecheck`, `test`, the browser checks in Chrome, WebKit and iPhone
+- [x] The local suite passes: `fmt-check`, `lint`, `typecheck`, `test`, the browser checks in Chrome, WebKit and iPhone
       with an English locale, and the same switch and redirect tests with a German locale.
-- [ ] Stage: a fresh `curl` shows `/de/` 200 (no 301), all 16 German URLs 200, `/de/imprint/` 301 to `/de/impressum/`;
+- [x] Stage: a fresh `curl` shows `/de/` 200 (no 301), all 16 German URLs 200, `/de/imprint/` 301 to `/de/impressum/`;
       a German-locale and an English-locale browser run pass; a switch round trip on a challenge page lands on the
       paired slug. Evidence under `ops/releases/<release>/stage/`.
 - [ ] Production after Viktor's written go (relayed by the coordinator): the same checks on production, then the
       indexing steps of the search-visibility skill (`references/indexing.md`): sitemap re-read, IndexNow, Search
       Console requests for the German pages.
+      Done 2026-12-07 except the Search Console requests: production 8bb8dc9 live, checks and IndexNow (HTTP 200,
+      32 URLs) in `ops/releases/german-pages/record.md`. Open: the Search Console requests for the 16 German pages.
 
 ---
 
@@ -225,5 +227,11 @@ Medium: the mechanism exists on sengi.ai; the new parts are the slug table and m
 review patches into locale-aware components.
 
 ## Completion
+
+Status 2026-12-07: production live (SHA 8bb8dc9, version `9cc4b751-a752-48e3-bec2-3c3cbade6670`). Go: Viktor,
+"Sentence approved, go for production" (this session's tab) and "go to production" (coordinator's tab, about 13:45 UTC).
+Evidence: `ops/releases/german-pages/` (Stage rounds 1 to 4, production checks, IndexNow). Added on the way: the German
+film fit audit (`just films-fit`), the content and page parity tests. Open: Search Console requests for the 16 German
+pages.
 
 Record completion with a commit `feat(P1-WP-12): ...` and the release evidence paths.
