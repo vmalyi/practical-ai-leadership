@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "0a00a3d498cd92372f996d4df493baf237488d51",
+  "created_at": "2026-12-07T10:59:10.135Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/ops/releases/deployment-attempts/staging/20261207T104323Z-97951/release-attempt.json",
+    "sha256": "5b72f1ad782a517c2403b813f2febd6f62fb4e25deb65e2cced6b8428b98f4d2"
+  },
+  "checks": [
+    {
+      "id": "stage-command-checks-10-of-10",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/ops/releases/staging-verification/20261207T104323Z-97951/command-draft-20261207T104357Z.json",
+        "sha256": "51e859d57afc6e5961fafba932524c1e89ea838f8507a730ecee4bed21e35877"
+      }
+    },
+    {
+      "id": "stage-playwright-chrome-all-but-analytics-event-bodies",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/ops/releases/german-pages/stage-0a00a3d/playwright-chrome.txt",
+        "sha256": "16a2bd5b71543bad44127d0e3c590366720776d1626cdce169e973b18e9686bf"
+      }
+    },
+    {
+      "id": "stage-playwright-webkit-all-but-analytics-event-bodies",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/ops/releases/german-pages/stage-0a00a3d/playwright-webkit.txt",
+        "sha256": "30ee2dc954c116e63a1b72bbe13512c9953845b5325552e9b09a8f218b138d39"
+      }
+    },
+    {
+      "id": "stage-playwright-iphone-all-but-analytics-event-bodies",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/ops/releases/german-pages/stage-0a00a3d/playwright-iphone.txt",
+        "sha256": "57ab6d1242ef86746134b4258097a82d4058a96743c9c03d76b1116c7b78f261"
+      }
+    }
+  ]
+}
