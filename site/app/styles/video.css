@@ -52,6 +52,13 @@
     gap: 40px !important;
   }
 }
+/* One page width (Viktor, 2026-12-07): header, sections and footer use the hero width, so the logo, the hero
+   and the section titles share one left edge and the nav ends at the film's right edge. */
+@media (min-width: 901px) {
+  .container {
+    width: min(100% - 64px, 1360px) !important;
+  }
+}
 @media (min-width: 1200px) {
   .hero .hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, min(64%, 800px)) !important;
