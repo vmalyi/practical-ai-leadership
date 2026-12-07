@@ -34,3 +34,21 @@
 - Production: waits for Viktor's written go, relayed by the PAL session coordinator.
 - 2026-12-07: Viktor reviews Stage first ("I check Stage first"); no production go for 0a00a3d. His Stage comments,
   the agency word "Personalberatungen" and two layout fixes go into one new Stage round.
+
+## Stage round 3: SHA 8c39447 (PASS)
+
+- Contents: German films fit their boxes (DE-FIT blocks, `just films-fit` passes), the German home founder paragraph
+  (new sentence, waits for Viktor's approval), German home LinkedIn cards with role and text, "Personalberatungen",
+  German hero buttons inside 1280x800, language switch first in the phone menu, content and page parity tests.
+- Deployed 2026-12-07 13:07 UTC, version `13158ec3-7e85-4c05-a8bc-253306f3d702`, attempt
+  `deployment-attempts/staging/20261207T130715Z-71183/`. Guarded build: `just check` green, Lighthouse median
+  performance 93, accessibility 100, best practices 100, SEO 100. DNS 8 records, 5 mail, unchanged.
+- Command checks 10 of 10 PASS over 32 addresses and 6 redirects
+  (`staging-verification/20261207T130715Z-71183/command-draft-20261207T130816Z.json`).
+- Playwright against Stage, `--workers=2` (`stage-8c39447/playwright-*.txt`): chrome 238 passed, 1 failed, 2 skipped;
+  webkit 174 passed, 1 failed, 66 skipped; iphone 153 passed, 1 failed, 87 skipped. The one failure is the known
+  Stage `booking_link_opened` test (decision A, `../release-1/record.md`).
+- Stage serves the new German films (DE-FIT block present; Cloudflare adds its agent meta tags to the HTML).
+- Stage PASS manifest: `stage-pass-manifest-8c39447.json`, SHA-256
+  `6444360ea4c6e4b2e4bf04d5c67add68a67e846491219a0e0564e200c89b42fd`.
+- Production: waits for Viktor's written go, relayed by the PAL session coordinator.
