@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { type Page } from "@playwright/test";
 import { expect, test } from "./live-target";
 
 // P1-WP-12: the German pages, the EN | DE switch and the browser-language redirect with the remembered English
@@ -28,12 +29,28 @@ for (const item of pages) {
   });
 }
 
+async function closeConsentBanner(page: Page) {
+  const panel = page.getByRole("complementary", {
+    name: "Optional analytics settings",
+  });
+  try {
+    await panel.waitFor({ state: "visible", timeout: 3000 });
+  } catch {
+    return; // no banner on this target (analytics off)
+  }
+  await panel.getByRole("button", { name: "Reject analytics" }).click();
+  await expect(panel).toBeHidden();
+}
+
 test("an English browser stays on English pages and the DE switch leads to the paired German slug", async ({
   page,
   isMobile,
 }) => {
   await page.goto(win.address);
   await expect(page).toHaveURL(new RegExp(`${win.address}$`));
+  // On a live host with analytics the consent banner covers the lower part of a phone screen (and the open menu)
+  // until the visitor chooses; choose first, as a visitor would.
+  await closeConsentBanner(page);
   if (isMobile) await page.locator(".menu-btn").click();
   const scope = isMobile
     ? page.locator("#mobile-menu-panel")

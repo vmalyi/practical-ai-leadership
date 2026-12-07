@@ -2,6 +2,15 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { type Page, type Request } from "@playwright/test";
 import { analyticsOff, expect, live, liveRemote, test } from "./live-target";
+import {
+  CONSENT_COPY,
+  CONSENT_COPY_DE,
+  type ConsentCopy,
+} from "../../components/analytics-consent-copy";
+
+// German pages (/de/...) show the German consent text (P1-WP-12); the banner and its buttons are found by that text.
+const copyFor = (path: string): ConsentCopy =>
+  path === "/de/" || path.startsWith("/de/") ? CONSENT_COPY_DE : CONSENT_COPY;
 
 // Consent proof on every page: a request log, not a PostHog receipt. PostHog requests are answered here with a local
 // 200, so this test never sends real data. It needs a build with analytics on (NEXT_PUBLIC_PAL_DEPLOYMENT=local, a
@@ -87,16 +96,14 @@ test.beforeEach(() => {
   );
 });
 
-async function banner(page: Page) {
+async function banner(page: Page, copy: ConsentCopy = CONSENT_COPY) {
   // The banner is lazy-loaded after hydration. With the analytics variables set for this run it must appear; without
   // them every test skips, so a missing banner in an analytics build is a failure, never a silent skip.
   test.skip(
     !liveRemote && !process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN,
     "analytics build required (NEXT_PUBLIC_PAL_* variables)",
   );
-  const panel = page.getByRole("complementary", {
-    name: "Optional analytics settings",
-  });
+  const panel = page.getByRole("complementary", { name: copy.region });
   await panel.waitFor({ state: "visible", timeout: 15000 });
   return panel;
 }
@@ -105,16 +112,17 @@ for (const path of PAGES) {
   test(`no PostHog request before a choice or after Reject, and a capture after Accept: ${path}`, async ({
     browser,
   }) => {
+    const copy = copyFor(path);
     // Before a choice, and after Reject.
     const rejecting = await browser.newContext();
     const rejectPage = await rejecting.newPage();
     const rejectSeen = await watch(rejectPage);
     await rejectPage.goto(path);
-    const panel = await banner(rejectPage);
+    const panel = await banner(rejectPage, copy);
     await expect(panel).toBeVisible();
     await rejectPage.waitForTimeout(1500);
     expect(rejectSeen.map((r) => r.url())).toEqual([]);
-    await panel.getByRole("button", { name: "Reject analytics" }).click();
+    await panel.getByRole("button", { name: copy.reject }).click();
     await expect(panel).toBeHidden();
     await rejectPage.waitForTimeout(1500);
     expect(rejectSeen.map((r) => r.url())).toEqual([]);
@@ -133,14 +141,14 @@ for (const path of PAGES) {
     const acceptPage = await accepting.newPage();
     const acceptSeen = await watch(acceptPage);
     await acceptPage.goto(path);
-    const acceptPanel = await banner(acceptPage);
+    const acceptPanel = await banner(acceptPage, copy);
     await expect(acceptPanel).toBeVisible();
     expect(acceptSeen.map((r) => r.url())).toEqual([]);
     const capture = acceptPage.waitForRequest(
       (request) => isPostHog(request.url()) && request.method() === "POST",
       { timeout: 15000 },
     );
-    await acceptPanel.getByRole("button", { name: "Accept analytics" }).click();
+    await acceptPanel.getByRole("button", { name: copy.accept }).click();
     await capture;
     await expect(acceptPanel).toBeHidden();
     expect(acceptSeen.length).toBeGreaterThan(0);
@@ -361,9 +369,7 @@ test("withdrawal from the footer settings stops all requests: /", async ({
     "footer settings button not on the page yet",
   );
   await settings.click();
-  const panel = page.getByRole("complementary", {
-    name: "Optional analytics settings",
-  });
+  const panel = page.getByRole("complementary", { name: CONSENT_COPY.region });
   await panel.waitFor({ state: "visible", timeout: 15000 });
   await panel.getByRole("button", { name: "Reject analytics" }).click();
   await expect(panel).toBeHidden();

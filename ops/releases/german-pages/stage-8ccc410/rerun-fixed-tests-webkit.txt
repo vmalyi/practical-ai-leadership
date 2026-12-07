@@ -1,0 +1,108 @@
+
+Running 58 tests using 2 workers
+
+[1/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /
+[2/58] [webkit] › tests/browser/languages.spec.ts:15:1 › the content file pairs 16 English and German addresses
+[3/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/ answers 200 in German with one h1
+[4/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ answers 200 in German with one h1
+[5/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/ueber-mich/ answers 200 in German with one h1
+[6/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/impressum/ answers 200 in German with one h1
+[7/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/datenschutz/ answers 200 in German with one h1
+[8/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/ answers 200 in German with one h1
+[9/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/ answers 200 in German with one h1
+[10/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-kompetenz-nachweisen/ answers 200 in German with one h1
+[11/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ats-integration-mit-ki/ answers 200 in German with one h1
+[12/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/recruiting-crm-mit-ki/ answers 200 in German with one h1
+[13/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/active-sourcing-mit-ki/ answers 200 in German with one h1
+[14/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/ answers 200 in German with one h1
+[15/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/talent-mapping-und-research/ answers 200 in German with one h1
+[16/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/
+[17/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-skills-im-team/ answers 200 in German with one h1
+[18/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/neukunden-gewinnen/ answers 200 in German with one h1
+[19/58] [webkit] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/ answers 200 in German with one h1
+[20/58] [webkit] › tests/browser/languages.spec.ts:45:1 › an English browser stays on English pages and the DE switch leads to the paired German slug
+[21/58] [webkit] › tests/browser/languages.spec.ts:70:3 › a German browser › goes from an English page to its German page, keeping link tags and the hash
+[22/58] [webkit] › tests/browser/languages.spec.ts:80:3 › a German browser › keeps the referring site as ?from= and the page removes it from the address
+[23/58] [webkit] › tests/browser/languages.spec.ts:89:3 › a German browser › stays on English pages for the visit after choosing EN, until a German page opens
+[24/58] [webkit] › tests/browser/languages.spec.ts:106:1 › the old /de/imprint/ address leads to the German imprint
+[25/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /about/
+[26/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /imprint/
+[27/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /privacy/
+[28/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-application-screening/
+[29/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-ai-fluency-assessment/
+[30/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/proving-ai-fluency-to-clients/
+[31/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ats-integration-with-ai/
+[32/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/recruitment-crm-and-ai/
+[33/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-outreach/
+[34/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/hard-to-fill-roles/
+[35/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/hard-to-fill-roles-for-agencies/
+[36/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/team-ai-workflows/
+[37/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/win-clients-recruitment-agency/
+[38/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-training-for-recruiters/
+[39/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/
+[40/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/
+[41/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/ueber-mich/
+[42/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/impressum/
+[43/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/datenschutz/
+[44/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/
+[45/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/
+[46/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-kompetenz-nachweisen/
+[47/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ats-integration-mit-ki/
+[48/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/recruiting-crm-mit-ki/
+[49/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/active-sourcing-mit-ki/
+[50/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/
+[51/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/talent-mapping-und-research/
+[52/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-skills-im-team/
+[53/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/neukunden-gewinnen/
+[54/58] [webkit] › tests/browser/consent.spec.ts:112:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/
+[55/58] [webkit] › tests/browser/consent.spec.ts:243:1 › Accept persists across a reload: no banner, capture without a new click: /
+[56/58] [webkit] › tests/browser/consent.spec.ts:266:1 › event bodies carry only the allowed properties: /
+  1) [webkit] › tests/browser/consent.spec.ts:266:1 › event bodies carry only the allowed properties: / 
+
+    Error: no booking_link_opened event captured
+
+    no booking_link_opened event captured
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+      237 |       { message: `no ${name} event captured`, timeout: 15000 },
+      238 |     )
+    > 239 |     .toBe(true);
+          |      ^
+      240 |   return found as CapturedEvent;
+      241 | }
+      242 |
+        at waitForEvent (/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/site/tests/browser/consent.spec.ts:239:6)
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/site/tests/browser/consent.spec.ts:306:25
+
+    Error Context: test-results/consent-event-bodies-carry-only-the-allowed-properties--webkit/error-context.md
+
+
+[57/58] [webkit] › tests/browser/consent.spec.ts:342:1 › internal traffic: the pageview carries the marker: /
+[58/58] [webkit] › tests/browser/consent.spec.ts:358:1 › withdrawal from the footer settings stops all requests: /
+  2) [webkit] › tests/browser/consent.spec.ts:358:1 › withdrawal from the footer settings stops all requests: / 
+
+    ReferenceError: copy is not defined
+
+      370 |   );
+      371 |   await settings.click();
+    > 372 |   const panel = page.getByRole("complementary", { name: copy.region });
+          |                                                         ^
+      373 |   await panel.waitFor({ state: "visible", timeout: 15000 });
+      374 |   await panel.getByRole("button", { name: "Reject analytics" }).click();
+      375 |   await expect(panel).toBeHidden();
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/german-artifact/site/tests/browser/consent.spec.ts:372:57
+
+    Error Context: test-results/consent-withdrawal-from-th-c925a-ettings-stops-all-requests--webkit/error-context.md
+
+
+  2 failed
+    [webkit] › tests/browser/consent.spec.ts:266:1 › event bodies carry only the allowed properties: / 
+    [webkit] › tests/browser/consent.spec.ts:358:1 › withdrawal from the footer settings stops all requests: / 
+  56 passed (4.0m)
