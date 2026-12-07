@@ -159,3 +159,9 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   Test mail (2) from viktor@practical-ai-leadership.com to his private Gmail: SPF, DKIM, DMARC all PASS (Viktor read the headers).
   Gmail default send-as is viktor@sengi.ai; PAL mail needs the From picked. Tabs closed: mail, search and AI discovery, build.
   Open: German preview review (Viktor: later); 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
+- 2026-12-07 11:55Z: P1-WP-12 German pages (8ccc410, 0a00a3d) pass on Stage (version 06c7285d); Viktor: "I check Stage first",
+  agency word "Personalberatungen". One more Stage round after his comments (plus hero button above the fold at 1280x800,
+  phone banner over the EN | DE switch, ops hygiene test on bing-webmaster.md). P1-WP-16 Cloudflare AI agent access
+  (6029043, 2f4e6cb): Search for Agents, Crawler Hints on; Markdown rewrite rule on Stage only; production host, search
+  check and agent-readiness rescan wait for the German production release (session tab stays open). Browser collision
+  at ~09:30Z with a LinkedIn tab: Sengi check found no stray action.
