@@ -13,7 +13,12 @@ import { pageBooking } from "../../lib/page-booking";
 interface About {
   meta: { title: string; description: string };
   hero: { h1: string; leadHtml: string };
-  founder: { ariaLabel: string; alt: string; paragraphsHtml: string[] };
+  founder: {
+    ariaLabel: string;
+    alt: string;
+    paragraphsHtml: string[];
+    linkedin: { text: string; url: string };
+  };
   help: { h2: string; paragraphsHtml: string[] };
   final: { h2: string; leadHtml: string; button: string };
 }
@@ -57,6 +62,11 @@ export default function Page() {
               {data.founder.paragraphsHtml.map((paragraph) => (
                 <p key={paragraph} dangerouslySetInnerHTML={html(paragraph)} />
               ))}
+              <p className="founder-link">
+                <a href={data.founder.linkedin.url} rel="me noopener">
+                  {data.founder.linkedin.text} &rarr;
+                </a>
+              </p>
             </div>
           </div>
         </section>

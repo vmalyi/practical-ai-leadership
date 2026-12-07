@@ -35,8 +35,8 @@ export const ORGANIZATION_DESCRIPTION =
 export const ORGANIZATION_EMAIL = "viktor@practical-ai-leadership.com";
 export const PERSON_DESCRIPTION =
   "AI engineer and independent AI consultant for recruitment teams, with 18 years in tech, 8 of them building AI systems.";
-// Profile addresses for sameAs. Empty until the founder confirms them.
-export const SAME_AS: string[] = [];
+// Profile addresses for sameAs. Viktor confirmed LinkedIn only (2026-12-07).
+export const SAME_AS: string[] = ["https://www.linkedin.com/in/viktormalyi/"];
 
 const CONTEXT = "https://schema.org";
 const NAMED_ENTITIES: Record<string, string> = {

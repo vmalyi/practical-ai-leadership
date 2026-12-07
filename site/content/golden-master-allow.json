@@ -109,6 +109,13 @@
       "added": "footer.",
       "reason": "Privacy text after the consent decision of 2026-12-06 (opt-in analytics, choice kept in the browser): analytics section rewritten, new section Browser storage and cookies, booking-page sentence; short version per Viktor's answer of 2026-12-06.",
       "owner": "P1-WP-08"
+    },
+    {
+      "page": "about",
+      "op": "insert",
+      "added": "Viktor Malyi on LinkedIn →",
+      "reason": "Viktor, 2026-12-07: a visible LinkedIn link under the founder text on the About page; the same URL is the Person sameAs.",
+      "owner": "P1-WP-10"
     }
   ]
 }

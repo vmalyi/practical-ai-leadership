@@ -115,7 +115,10 @@ test("pageGraph for about: person linked to the organization, breadcrumb", () =>
   assert.equal(graph[0].worksFor["@id"], graph[1]["@id"]);
   assert.equal(graph[0].image, `${ORIGIN}/images/viktor-malyi.webp`);
   assert.match(graph[0].description, /18 years in tech/);
-  assert.ok(!("sameAs" in graph[0]), "no sameAs until the pages show it");
+  // The About page shows the LinkedIn link, so the graph may name it (Viktor, 2026-12-07: LinkedIn only).
+  assert.deepEqual(graph[0].sameAs, [
+    "https://www.linkedin.com/in/viktormalyi/",
+  ]);
   assert.deepEqual(graph[1]["@type"], ["Organization", "ProfessionalService"]);
 });
 
