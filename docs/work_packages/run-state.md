@@ -152,3 +152,10 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
 - 2026-12-06 22:30Z: mail DONE (11f27ee): SPF + DKIM read back on 1.1.1.1 and 8.8.8.8 at 22:27Z. Night run finished.
   Open for Viktor: end-to-end test mail (outside checker or private Gmail); sameAs links on About; German preview
   review (Sie, hero texts, 7 SEO ideas); close finished tabs. 8 Dec: analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
+- 2026-12-07 08:05Z: three production releases this morning, each Stage PASS then production (release session):
+  1. 6cf3ac8 home film iPhone Chrome crash (lite mode on touch devices; Viktor's Stage phone test "Both open, no crash"), live 07:10:48Z, record 212c105.
+  2. 17a4bad one page width 1360 px for header, sections, footer ("All 1360 px wide", local preview "approved"), live 07:39:53Z, record 94054de.
+  3. b91b21e LinkedIn link on /about/ + Person sameAs (LinkedIn only; "Good, go to production"), live 08:00:02Z, record 3a51917.
+  Test mail (2) from viktor@practical-ai-leadership.com to his private Gmail: SPF, DKIM, DMARC all PASS (Viktor read the headers).
+  Gmail default send-as is viktor@sengi.ai; PAL mail needs the From picked. Tabs closed: mail, search and AI discovery, build.
+  Open: German preview review (Viktor: later); 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
