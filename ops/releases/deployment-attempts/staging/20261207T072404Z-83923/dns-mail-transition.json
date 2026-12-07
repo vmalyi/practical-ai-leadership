@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment": "staging",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/staging/20261207T072404Z-83923/preflight.json",
+    "sha256": "5bd37363d75f94f273935a1454045f85cacc67098ecd9e1259f4e94652418e40"
+  },
+  "post_deploy": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-width/ops/releases/width-17a4bad/stage/staging-post-deploy-20261207T072442Z.json",
+    "sha256": "d09525e2a4d3e74b8c872b2c48c00c52deacde0fe4d7ede1a65df16e6ee26161",
+    "observed_at": "2026-12-07T07:24:42.925Z"
+  },
+  "expected_hosts": [],
+  "added_record_ids": [],
+  "approved_removed_record_ids": [],
+  "dns_preserved": true,
+  "protected_mail_preserved": true
+}

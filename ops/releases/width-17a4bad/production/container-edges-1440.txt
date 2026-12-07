@@ -1,0 +1,2 @@
+/ ["header 80-1360","header 0-0","hero ink 80-1360","problem 80-1360","method light 80-1360","problem challenges 80-1360","method light how 80-1360","founder 80-1360","home-faq light 80-1360","ask-ai 340-1100","final ink 80-1360","footer 80-1360"]
+/about/ ["header 80-1360","header 0-0","hero ink 80-1360","founder about-hist 80-1360","method light about-help 80-1360","final ink 80-1360","footer 80-1360"]

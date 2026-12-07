@@ -12,3 +12,8 @@ Gate: production written go for hotfix 6cf3ac802a2dc62d82f785f8fbda2915e971cb6e 
 Given by: Viktor Malyi, 2026-12-07 about 07:00 UTC, in writing (AskUserQuestion answer); relayed by the PAL session coordinator.
 Question: "...Please open both links in Chrome on your iPhone: staging.practical-ai-leadership.com/videos/home-film/ and staging.practical-ai-leadership.com/ . What happens?"
 Chosen option: "Both open, no crash", whose text was "I release the fix to production at once and tell you when it is live."
+
+---
+Gate: production written go for 17a4bad792ee5f961dbfd53b32a93a1712177009 (one page width: header, sections and footer match the hero)
+Given by: Viktor Malyi, 2026-12-07 about 07:30 UTC, typed in the "pal - session coordinator" tab; relayed by the PAL session coordinator.
+"go to production when stage passes"
