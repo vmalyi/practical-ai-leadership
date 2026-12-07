@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment": "staging",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/staging/20261207T065749Z-40704/preflight.json",
+    "sha256": "e05638fa4290fadb851c8c5e327526063cc08ffc5fb3fbbca3381db0ef4b0a41"
+  },
+  "post_deploy": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/hotfix-film/ops/releases/hotfix-film-6cf3ac8/stage/staging-post-deploy-20261207T065819Z.json",
+    "sha256": "d009350ff12643186660d6258831d5d0beb2a1287b5a3580b4fd996d1df7da5d",
+    "observed_at": "2026-12-07T06:58:20.283Z"
+  },
+  "expected_hosts": [],
+  "added_record_ids": [],
+  "approved_removed_record_ids": [],
+  "dns_preserved": true,
+  "protected_mail_preserved": true
+}

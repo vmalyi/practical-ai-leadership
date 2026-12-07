@@ -6,3 +6,9 @@ Given by: Viktor Malyi, 2026-12-06, in writing; relayed by the PAL session coord
 "End-to-end analytics. Pages have been submitted. Everything is taken care of."
 
 Coordinator confirmation for the exact release SHA: pending (recorded in ops/releases/release-1/record.md before the upload).
+
+---
+Gate: production written go for hotfix 6cf3ac802a2dc62d82f785f8fbda2915e971cb6e (home film crashes iPhone Chrome)
+Given by: Viktor Malyi, 2026-12-07 about 07:00 UTC, in writing (AskUserQuestion answer); relayed by the PAL session coordinator.
+Question: "...Please open both links in Chrome on your iPhone: staging.practical-ai-leadership.com/videos/home-film/ and staging.practical-ai-leadership.com/ . What happens?"
+Chosen option: "Both open, no crash", whose text was "I release the fix to production at once and tell you when it is live."

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "post_deploy",
+  "environment": "staging",
+  "account_id": "abfdbd6b13e6169830b74261d0cdb6e9",
+  "zone_id": "f358ef7dde95dc19cc7017e0e19d30b2",
+  "observed_at": "2026-12-07T06:58:20.283Z",
+  "site": {
+    "worker": "pal-site-staging",
+    "host": "staging.practical-ai-leadership.com",
+    "deployment_id": "f4247824-126a-4267-b72e-bdf227fc3c3c",
+    "version_id": "b06985cd-ddb6-4ffd-beac-dfb3364ef993"
+  },
+  "dns_after": {
+    "path": "ops/releases/hotfix-film-6cf3ac8/stage/staging-post-deploy-20261207T065819Z-dns.json",
+    "sha256": "afec71f39d1a7489ceabf68c03c362d5c304e06f4dbd8596fcfbe7c0b15e34c7"
+  },
+  "mail_after": {
+    "path": "ops/releases/hotfix-film-6cf3ac8/stage/staging-post-deploy-20261207T065819Z-mail.json",
+    "sha256": "047a6ef41bc91b7ff6c3f1d0cb1e759ef4cec02735357f462aac2c762a3cfc6d"
+  }
+}
