@@ -93,6 +93,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 [ACTIVE]
   +-- [P1-WP-12: German pages - In Progress]
         Started 2026-12-07: German copy approved by Viktor; release lane from the PAL session coordinator.
+  +-- [P1-WP-16: Cloudflare AI agent access - In Progress]
+        Started 2026-12-07: site code, Search for Agents, Crawler Hints and the Stage rule done; production rule host after the next production release.
 
 [DEFERRED]
   +-- [P1-WP-13: Resources section - Deferred]
@@ -124,6 +126,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | P1-WP-13 | Resources section with lead magnets | Deferred |
 | [P1-WP-14](../work_packages/p1_wp_14_post_launch_seo_and_ai_discovery_detailed.md) | Post-launch SEO and AI discovery: llms-full.txt, metadata audit, Search Console, Bing, Brave, AI-answer baseline (no directories, Viktor 2026-12-06) | In Progress: done 2026-12-06 except the 5 remaining indexing requests (7 Dec) and the 14- and 30-day checks |
 | P1-WP-15 | Blog, following the sengi.ai blog | Deferred |
+| [P1-WP-16](../work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md) | Cloudflare AI agent access: every free Cloudflare feature that helps AI agents read the site is on (Search for Agents, Crawler Hints, Markdown versions through a free Transform Rule), and the content rebuilds on every release. Pro features skipped (Viktor, 2026-12-07) | In Progress (started 2026-12-07): all free settings on; left: production rule host after the next production release, search index check, readiness rescan |
 
 ---
 
@@ -169,5 +172,6 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | P1-WP-10 | [`docs/work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md`](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) |
 | P1-WP-11 | [`docs/work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md`](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) |
 | P1-WP-12 | [`docs/work_packages/p1_wp_12_german_pages_detailed.md`](../work_packages/p1_wp_12_german_pages_detailed.md) |
+| P1-WP-16 | [`docs/work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md`](../work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md) |
 | Page addresses | [`docs/concept/2026-12-07_page-addresses.md`](../concept/2026-12-07_page-addresses.md) |
 | Sengi reuse map | [`docs/concept/2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reuse-map.md) |
