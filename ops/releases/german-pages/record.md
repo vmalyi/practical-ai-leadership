@@ -52,3 +52,32 @@
 - Stage PASS manifest: `stage-pass-manifest-8c39447.json`, SHA-256
   `6444360ea4c6e4b2e4bf04d5c67add68a67e846491219a0e0564e200c89b42fd`.
 - Production: waits for Viktor's written go, relayed by the PAL session coordinator.
+
+## Stage round 4: SHA 8bb8dc9ed18adc7f355e1a15c208681e7544143b (PASS), the production SHA
+
+- Why: the round-3 evidence commit 8bb8dc9 moved origin/main, and the production guard needs origin/main to equal the
+  release SHA and a Stage PASS for that same SHA. 8bb8dc9 has the same site and guard files as 8c39447.
+- Deployed 2026-12-07 13:37 UTC, version `fa3e9d7f-4d42-45a6-95af-23a99169aae2`, attempt
+  `deployment-attempts/staging/20261207T133724Z-1812/`. Guarded build green, Lighthouse median performance 94,
+  accessibility 100, best practices 100, SEO 100. Command checks 10 of 10 PASS. Playwright `--workers=2`
+  (`stage-8bb8dc9/playwright-*.txt`): chrome 238 passed, webkit 174 passed, iphone 153 passed; 1 failure each, the known
+  Stage `booking_link_opened` test (decision A).
+- Stage PASS manifest: `stage-pass-manifest-8bb8dc9.json`, SHA-256
+  `4b10eda229de8b29c3fc4bcc34f23ee5d546c30da847b3b4de1052adb8f5172e`.
+
+## Production: SHA 8bb8dc9 (live)
+
+- Go (in `../gates-production/written-go.txt`): Viktor, 2026-12-07, in this session's tab: "Sentence approved, go for
+  production"; and about 13:45 UTC in the coordinator's tab: "go to production". Both approve the new founder sentence.
+- Deployed 2026-12-07 13:56 UTC, version `9cc4b751-a752-48e3-bec2-3c3cbade6670`, attempt
+  `deployment-attempts/production/20261207T135658Z-15751/`. Lighthouse median performance 95, accessibility 100, best
+  practices 100, SEO 100. DNS 8 records, 5 mail, unchanged.
+- Command checks 10 of 10 PASS over 32 addresses and 6 redirects
+  (`production-verification/20261207T135658Z-15751/command-draft-20261207T135736Z.json`).
+- `production/http-checks.txt`: `/index.md` and `/de/index.md` 200 `text/markdown`; robots.txt allows the search and
+  AI crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Google-Extended and others); `/de/` has `lang="de"`,
+  hreflang de, en and x-default, the new founder sentence and the EN | DE switch; the German films carry their DE-FIT
+  block; the sitemap lists the /de/ pages.
+- Playwright against production, `--workers=2` (`production/playwright-*.txt`): chrome 135 passed, webkit 135 passed,
+  iphone 114 passed, 0 failed (analytics tests skip: analytics stay off on production until 8 December).
+- IndexNow: HTTP 200 for the 32 sitemap pages (`production/indexnow.txt`).

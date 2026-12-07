@@ -23,3 +23,10 @@ Gate: production written go for b91b21e6e4a80ec52c8deea69e250ba55b9af7d0 (Linked
 Given by: Viktor Malyi, 2026-12-07 about 07:45 UTC, in writing (AskUserQuestion answer); relayed by the PAL session coordinator.
 Question: "...Is it good, and may it go to production when the automatic Stage checks pass?"
 Chosen answer: "Good, go to production"
+
+---
+Gate: production written go for the German pages under /de/ (P1-WP-12), Stage round 3 site 8c39447, released from 8bb8dc9 (same site and guard files; the later commit adds only release evidence)
+Given by: Viktor Malyi, 2026-12-07, typed in the "P1-WP-12 German pages" session tab, after his Stage review and the coordinator's note on the new founder sentence.
+"Sentence approved, go for production"
+Also given by: Viktor Malyi, 2026-12-07 about 13:45 UTC, typed in the "pal - session coordinator" tab after the round-3 Stage links and the new founder sentence; relayed by the PAL session coordinator.
+"go to production"

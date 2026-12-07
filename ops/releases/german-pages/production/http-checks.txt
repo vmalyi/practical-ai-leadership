@@ -1,0 +1,22 @@
+/index.md 200 text/markdown; charset=utf-8
+/de/index.md 200 text/markdown; charset=utf-8
+Allow: /
+User-Agent: OAI-SearchBot
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+Allow: /
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Google-Extended
+User-Agent: CCBot
+Allow: /
+Allow: /
+Disallow: /
+Ich verbinde das ATS, das CRM und die anderen Tool
+Ich verbinde das ATS, das CRM und die anderen Tool
+Ich verbinde das ATS, das CRM und die anderen Tool
+lang="de"
+
+1
+48

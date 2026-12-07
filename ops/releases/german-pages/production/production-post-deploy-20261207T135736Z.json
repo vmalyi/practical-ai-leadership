@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "post_deploy",
+  "environment": "production",
+  "account_id": "abfdbd6b13e6169830b74261d0cdb6e9",
+  "zone_id": "f358ef7dde95dc19cc7017e0e19d30b2",
+  "observed_at": "2026-12-07T13:57:36.778Z",
+  "site": {
+    "worker": "pal-site-production",
+    "host": "practical-ai-leadership.com",
+    "deployment_id": "c8e559ed-2076-4721-8446-bce0c7ae2e66",
+    "version_id": "9cc4b751-a752-48e3-bec2-3c3cbade6670"
+  },
+  "dns_after": {
+    "path": "ops/releases/evidence/production-post-deploy-20261207T135736Z-dns.json",
+    "sha256": "afec71f39d1a7489ceabf68c03c362d5c304e06f4dbd8596fcfbe7c0b15e34c7"
+  },
+  "mail_after": {
+    "path": "ops/releases/evidence/production-post-deploy-20261207T135736Z-mail.json",
+    "sha256": "047a6ef41bc91b7ff6c3f1d0cb1e759ef4cec02735357f462aac2c762a3cfc6d"
+  }
+}
