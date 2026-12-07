@@ -46,13 +46,13 @@ Later, Viktor, 09:10 UTC: "For now, please activate and use everything which is 
 - [x] Bot settings read back, no change needed (API, 7 Dec 09:05 UTC).
 - [x] Site code 6029043 on main (Markdown versions, robots); `just check` green (121 tests, golden master 0 failures, Lighthouse 97/100/100/100).
 - [x] Search for Agents on (API `search_for_agents` = on, 10:48:05 UTC; 4 `agent:` meta tags on production).
-- [ ] `/.well-known/search` answers 200 with Markdown (10:57 UTC: 503 "Search is still getting set up. Try again in 3600 seconds.").
+- [x] `/.well-known/search` answers 200 `text/markdown` (14:07 UTC; at 10:57 UTC it was 503 "Search is still getting set up").
 - [x] Crawler Hints on (flag `crawlhints_enabled` true, 10:49 UTC).
 - [x] Transform Rule on the Stage host (deployed 10:56 UTC): `Accept: text/markdown` on `/`, `/about/`, `/de/` gets 200 `text/markdown`; without the header, HTML.
-- [ ] Transform Rule on the production host, after the production release that carries 6029043 (production `/index.md` is 404 today).
+- [x] Transform Rule on the production host (14:12 UTC), after release 8bb8dc9 (13:56 UTC) put the `index.md` files on production.
 - [x] Outside proof on production, 10:57 UTC: GPTBot, ClaudeBot, PerplexityBot, Google-Extended, meta-externalagent and CCBot get 200; `llms.txt`, `sitemap.xml` and `robots.txt` answer 200.
-- [ ] On production, `Accept: text/markdown` gets `text/markdown` (after the release and the production host change).
-- [ ] Agent-readiness scan (isitagentready.com) after the changes, compared to the baseline level 2 "Bot-Aware".
+- [x] On production, `Accept: text/markdown` on `/`, `/about/` and `/de/` gets 200 `text/markdown`; without the header, HTML (14:14 UTC, 15 of 15 requests after a 2-minute spread time).
+- [x] Agent-readiness scan (isitagentready.com), 14:15 UTC: level 3 "Agent-Readable" (baseline level 2 "Bot-Aware"). markdownNegotiation and searchForAgents now pass. The checks still failing are API, OAuth, MCP and agent-card files, out of scope because the site has no API.
 
 ## Deliverables
 
@@ -62,8 +62,8 @@ Later, Viktor, 09:10 UTC: "For now, please activate and use everything which is 
 | 2 | robots.txt change | AI crawlers allowed; SEO-tool and ad scrapers stay blocked | Done (6029043) |
 | 3 | Search for Agents on | Dashboard step by hand | Done (index building) |
 | 4 | Crawler Hints on | Dashboard step by hand | Done |
-| 5 | Transform Rule | Dashboard step by hand, Stage first (spec below) | Stage done; production host after the release |
-| 6 | Proof record | Outside checks and the agent-readiness scan | Partly done; rescan after the production release |
+| 5 | Transform Rule | Dashboard step by hand, Stage first (spec below) | Done (Stage 10:56 UTC, production 14:12 UTC) |
+| 6 | Proof record | Outside checks and the agent-readiness scan | Done |
 
 ## Transform Rule (by hand)
 
@@ -84,7 +84,10 @@ Later, Viktor, 09:10 UTC: "For now, please activate and use everything which is 
 - 10:48 UTC: Search for Agents on through Overview, Quick Actions. The dialog created the instance `search-for-agents-f358ef7dde95dc19cc7017e0e19d30b2` in namespace `default`. This is the step the API toggle skips.
 - 10:49 UTC: Crawler Hints on (Caching, Configuration).
 - 10:56 UTC: URL Rewrite rule deployed with the Stage host only. The first Stage request after deploy still got HTML; all later ones got Markdown (rule spread time).
-- Left: change the rule host test to both hosts after the production release; check `/.well-known/search` after the first crawl; rescan agent readiness.
+- 14:07 UTC: release 8bb8dc9 live; production `/index.md` and `/de/index.md` answer 200 `text/markdown`; `/.well-known/search` answers 200 `text/markdown`.
+- 14:11 UTC: declared one rule edit to the Sengi session coordinator (window 14:11 to 14:45 UTC).
+- 14:12 UTC: rule host test changed to `http.host in {"staging.practical-ai-leadership.com" "practical-ai-leadership.com"}` (dashboard, own tab, URL check before each click). For about 2 minutes some production requests still got HTML; from 14:14 UTC all got Markdown.
+- 14:15 UTC: agent-readiness level 3 "Agent-Readable".
 
 ## Earlier learnings
 

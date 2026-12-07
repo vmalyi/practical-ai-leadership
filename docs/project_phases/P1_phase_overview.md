@@ -93,8 +93,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 [ACTIVE]
   +-- [P1-WP-12: German pages - Complete]
         2026-12-07: 16 German pages live on production (8bb8dc9); Google indexing requests follow in a Todoist task (quota).
-  +-- [P1-WP-16: Cloudflare AI agent access - In Progress]
-        Started 2026-12-07: site code, Search for Agents, Crawler Hints and the Stage rule done; production rule host after the next production release.
+  +-- [P1-WP-16: Cloudflare AI agent access - Complete]
+        2026-12-07: free Cloudflare AI settings on; Markdown by Accept header; agent-readiness level 3.
 
 [DEFERRED]
   +-- [P1-WP-13: Resources section - Deferred]
@@ -126,7 +126,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | P1-WP-13 | Resources section with lead magnets | Deferred |
 | [P1-WP-14](../work_packages/p1_wp_14_post_launch_seo_and_ai_discovery_detailed.md) | Post-launch SEO and AI discovery: llms-full.txt, metadata audit, Search Console, Bing, Brave, AI-answer baseline (no directories, Viktor 2026-12-06) | In Progress: done 2026-12-06 except the 5 remaining indexing requests (7 Dec) and the 14- and 30-day checks |
 | P1-WP-15 | Blog, following the sengi.ai blog | Deferred |
-| [P1-WP-16](../work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md) | Cloudflare AI agent access: every free Cloudflare feature that helps AI agents read the site is on (Search for Agents, Crawler Hints, Markdown versions through a free Transform Rule), and the content rebuilds on every release. Pro features skipped (Viktor, 2026-12-07) | In Progress (started 2026-12-07): all free settings on; left: production rule host after the next production release, search index check, readiness rescan |
+| [P1-WP-16](../work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md) | Cloudflare AI agent access: every free Cloudflare feature that helps AI agents read the site is on (Search for Agents, Crawler Hints, Markdown versions through a free Transform Rule), and the content rebuilds on every release. Pro features skipped (Viktor, 2026-12-07) | Done 2026-12-07: all free settings on; Markdown by Accept header on Stage and production; site search answers; agent-readiness level 3 (from 2) |
 
 ---
 
