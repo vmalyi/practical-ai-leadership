@@ -15,10 +15,27 @@
 }
 .menu-panel nav .lang-switch {
   align-self: flex-start;
-  margin-top: 16px;
+  margin-bottom: 16px;
 }
 .menu-panel nav .lang-switch a.lang-option {
   padding: 0 var(--space-3);
   border-bottom: 0;
   color: var(--text-secondary);
+}
+
+/* German headlines and leads run longer than the English ones (P1-WP-12). On desktop the hero button must stay in
+   the first screen at 1280x800, as on the English pages: a smaller German hero type
+   and a slightly wider text column. Measured 2026-12-07: lowest German hero button bottom 728 px of 800 (was 1010). */
+@media (min-width: 901px) {
+  html[lang="de"] .hero h1 {
+    font-size: 38px !important;
+    margin-bottom: 16px !important;
+  }
+  html[lang="de"] .hero .lead {
+    font-size: 16.5px !important;
+    margin-bottom: 22px !important;
+  }
+  html[lang="de"] .hero-grid {
+    grid-template-columns: 1fr 1.1fr !important;
+  }
 }

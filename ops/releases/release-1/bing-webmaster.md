@@ -2,8 +2,8 @@
 
 - 2026-12-06 before go-live (between 20:55Z and 21:51Z), session "pal - website - search and AI discovery", own tab in the automation Chrome.
 - Signed in to Bing Webmaster Tools with Google as viktor@practical-ai-leadership.com (the account already held
-  sengi.ai). Add a site, Import from Google Search Console, Google consent (Bing already had read access from the
-  sengi.ai import), site list showed `https://practical-ai-leadership.com/` (role Administrator, 0 sitemaps), Import.
+  another site of Viktor's). Add a site, Import from Google Search Console, Google consent (Bing already had read
+  access from that earlier import), site list showed `https://practical-ai-leadership.com/` (role Administrator, 0 sitemaps), Import.
 - Result: the site opens in Bing Webmaster Tools (`/webmasters/sitemaps?siteUrl=https://practical-ai-leadership.com/`).
   No sitemap was known yet. The sitemap is submitted after production goes live (see below), so Bing does not read
   the old GitHub Pages sitemap.

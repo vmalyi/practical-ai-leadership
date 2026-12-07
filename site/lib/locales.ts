@@ -21,8 +21,8 @@ export const OG_LOCALE: Record<Locale, string> = { en: "en_US", de: "de_DE" };
 // {agencies}; fillAgencyTerm puts the word in at build time. Both candidate words are feminine and decline alike.
 // Fixed phrases that are not the audience label (a measured search phrase) are written out in the copy instead.
 export const AGENCY_TERM_DE = {
-  singular: "Personalvermittlung",
-  plural: "Personalvermittlungen",
+  singular: "Personalberatung",
+  plural: "Personalberatungen",
 };
 
 export function fillAgencyTerm(text: string): string {

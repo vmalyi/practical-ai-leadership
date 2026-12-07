@@ -23,7 +23,7 @@
 200 /challenges/ats-integration-with-ai/ bingbot/2.0
 ```
 
-PAL Cloudflare zone (read-only, `cf.sh read bot-management get`): `fight_mode: false`, AI bot, crawler and training protection all `disabled`, `is_robots_txt_managed: false`. So nothing at the edge stops assistant fetchers or training crawlers, unlike sengi.ai before 2026-11-28.
+PAL Cloudflare zone (read-only, `cf.sh read bot-management get`): `fight_mode: false`, AI bot, crawler and training protection all `disabled`, `is_robots_txt_managed: false`. So nothing at the edge stops assistant fetchers or training crawlers, unlike another site of Viktor's before 2026-11-28.
 
 ## Discovery files
 

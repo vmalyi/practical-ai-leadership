@@ -20,57 +20,57 @@
       {
         "initials": "LK",
         "name": "Lina K.",
-        "role": "Organisational Architect",
-        "text": "…they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.",
+        "roleHtml": "Organisational Architect",
+        "textHtml": "…<mark>they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.</mark>",
         "url": "https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon"
       },
       {
         "initials": "LG",
         "name": "Luci G.",
-        "role": "Global Talent Executive",
-        "text": "…I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.",
+        "roleHtml": "Global Talent Executive",
+        "textHtml": "…<mark>I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.</mark>",
         "url": "https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O"
       },
       {
         "initials": "IM",
         "name": "Indu M.",
-        "role": "HR Manager",
-        "text": "…Recruiters are expected to adopt AI, but many are still figuring out where to start, which tasks are actually worth automating and how to get useful results from AI…",
+        "roleHtml": "HR Manager",
+        "textHtml": "…<mark>Recruiters are expected to adopt AI, but many are still figuring out where to start, which tasks are actually worth automating and how to get useful results from AI</mark>…",
         "url": "https://www.linkedin.com/posts/indu-mamoria-82394512b_aiinrecruitment-recruitment-hr-activity-7496097469668368384-1K-Q"
       },
       {
         "initials": "MR",
         "name": "Matthew R.",
-        "role": "Talent Acquisition & Human Resources Leader",
-        "text": "Most recruiters are using AI like a faster Google search.",
+        "roleHtml": "Talent Acquisition &amp; Human Resources Leader",
+        "textHtml": "<mark>Most recruiters are using AI like a faster Google search.</mark>",
         "url": "https://www.linkedin.com/posts/msena90_taai-futureofwork-artificialintelligence-activity-7472313144057430016-bP2N"
       },
       {
         "initials": "UA",
         "name": "Uri A.",
-        "role": "Head of Talent Acquisition",
-        "text": "…It’s that the ATS was never designed to help recruiters think. It was designed to track activity.",
+        "roleHtml": "Head of Talent Acquisition",
+        "textHtml": "…<mark>It’s that the ATS was never designed to help recruiters think. It was designed to track activity.</mark>",
         "url": "https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg"
       },
       {
         "initials": "JE",
         "name": "Jeroen E.",
-        "role": "Founder @ Talent Business Partners",
-        "text": "…But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.",
+        "roleHtml": "Founder @ Talent Business Partners",
+        "textHtml": "…<mark>But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.</mark>",
         "url": "https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe"
       },
       {
         "initials": "BF",
         "name": "Brian F.",
-        "role": "Global Technology Recruiter",
-        "text": "…Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.",
+        "roleHtml": "Global Technology Recruiter",
+        "textHtml": "…<mark>Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.</mark>",
         "url": "https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP"
       },
       {
         "initials": "JA",
         "name": "James A.",
-        "role": "Recruiter & Talent Engineer",
-        "text": "…Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.",
+        "roleHtml": "Recruiter &amp; Talent Engineer",
+        "textHtml": "…<mark>Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.</mark>",
         "url": "https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE"
       }
     ]
@@ -181,7 +181,8 @@
     "h2": "Gebaut von einem KI-Ingenieur und Unternehmer mit 18 Jahren Erfahrung in der Tech-Branche",
     "alt": "Viktor Malyi",
     "paragraphsHtml": [
-      "Ich bin Viktor Malyi, praxisnah arbeitender KI-Ingenieur, Unternehmer und unabhängiger KI-Berater für Recruiting-Teams, mit 8 Jahren Erfahrung im Bau von KI-Systemen. Ich betreibe mein eigenes KI-Produkt, das für Recruiter Kandidaten findet, und arbeite eng mit Recruiting-Teams zusammen."
+      "Ich bin Viktor Malyi, praxisnah arbeitender KI-Ingenieur, Unternehmer und unabhängiger KI-Berater für Recruiting-Teams, mit 8 Jahren Erfahrung im Bau von KI-Systemen. Ich betreibe mein eigenes KI-Produkt, das für Recruiter Kandidaten findet, und arbeite eng mit Recruiting-Teams zusammen.",
+      "Ich verbinde das ATS, das CRM und die anderen Tools Ihres Teams mit dem KI-Assistenten, mit dem es jeden Tag arbeitet."
     ],
     "signature": {
       "name": "Viktor Malyi",

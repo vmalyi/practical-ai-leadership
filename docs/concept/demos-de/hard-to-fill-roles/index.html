@@ -168,6 +168,15 @@ body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #ctl button[aria-pressed=true]{background:var(--pb);border-color:var(--pb)}
 #ctl input{flex:1;accent-color:var(--pb)}
 #tm{font-variant-numeric:tabular-nums;width:92px}
+/* DE-FIT start: German words run longer than the English ones. These rules keep every German text inside its box and clear of other text; the film fit audit checks them (P1-WP-12). */
+#title{top:290px}
+#title h1{font-size:96px}
+.chip{font-size:25px;padding:13px 22px}
+#prompt:has(#ptext[style*="76px"]){top:670px;height:214px}
+#ptext{white-space:normal;font-size:27px;line-height:1.25}
+.lr .tag,.st,.lr .mh{font-size:19px}
+.lr .st{left:820px}
+/* DE-FIT end */
 </style>
 </head>
 <body>
@@ -257,7 +266,7 @@ body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button id="pp" type="button">Pause</button>
   <input id="sc" type="range" min="0" max="58" step="0.01" value="0" aria-label="Zeit">
   <span id="tm">0.0 s</span>
-  <button id="va" type="button" aria-pressed="true">Personalvermittlung</button>
+  <button id="va" type="button" aria-pressed="true">Personalberatung</button>
   <button id="vi" type="button" aria-pressed="false">Inhouse</button>
 </div>
 

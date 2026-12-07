@@ -56,9 +56,11 @@ export function MobileMenu({
       <div id="mobile-menu-panel" className="menu-panel" hidden={!open}>
         <div className="container">
           <nav aria-label={ui.menu}>
+            {/* First in the panel: the consent banner can cover the lower part of a phone screen until the visitor
+                chooses, and the switch must stay reachable (P1-WP-12). */}
+            <LangSwitch locale={locale} pageId={pageId} />
             <Link href={addressOf("challenges", locale)}>{ui.challenges}</Link>
             <Link href={addressOf("about", locale)}>{ui.about}</Link>
-            <LangSwitch locale={locale} pageId={pageId} />
           </nav>
           <BookingLink
             className="button"

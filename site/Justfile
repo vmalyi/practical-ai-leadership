@@ -63,6 +63,11 @@ lighthouse:
 videos-sync:
     node scripts/videos-sync.mjs
 
+# After a German film changes: play every English and German film through and fail on German-only text that is
+# cut, outside its card or over other text (scripts/film-fit-audit.mjs). Optional film names narrow the run.
+films-fit *films:
+    node scripts/film-fit-audit.mjs {{films}}
+
 serve:
     python3 scripts/serve_static.py
 
