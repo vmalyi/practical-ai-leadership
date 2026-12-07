@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment": "production",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/production/20261207T075944Z-38022/preflight.json",
+    "sha256": "d5f9370be26850be1c8406be9add91a0a0b91de37afece69ba239b66a15a892e"
+  },
+  "post_deploy": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/release-width/ops/releases/linkedin-b91b21e/production/production-post-deploy-20261207T080011Z.json",
+    "sha256": "f931d7fec072be224f03ecd6bf123bb2f3a3a548436ec123c110e51e7e987959",
+    "observed_at": "2026-12-07T08:00:12.654Z"
+  },
+  "expected_hosts": [],
+  "added_record_ids": [],
+  "approved_removed_record_ids": [],
+  "dns_preserved": true,
+  "protected_mail_preserved": true
+}

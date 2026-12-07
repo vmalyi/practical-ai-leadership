@@ -1,0 +1,209 @@
+
+Running 204 tests using 2 workers
+
+[1/204] [webkit] › tests/browser/consent-banner.spec.ts:24:1 › the footer Analytics settings control is a button
+[2/204] [webkit] › tests/browser/analytics-off.spec.ts:12:3 › analytics are off: /
+[3/204] [webkit] › tests/browser/consent-banner.spec.ts:36:1 › the banner has Accept and Reject buttons
+[4/204] [webkit] › tests/browser/consent-banner.spec.ts:46:1 › the banner does not overflow at 320 px
+[5/204] [webkit] › tests/browser/consent-banner.spec.ts:64:1 › the banner buttons are reachable by keyboard
+[6/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /
+[7/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/
+[8/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /about/
+[9/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /imprint/
+[10/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /privacy/
+[11/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-application-screening/
+[12/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-ai-fluency-assessment/
+[13/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/proving-ai-fluency-to-clients/
+[14/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ats-integration-with-ai/
+[15/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/recruitment-crm-and-ai/
+[16/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-outreach/
+[17/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/hard-to-fill-roles/
+[18/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/hard-to-fill-roles-for-agencies/
+[19/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/team-ai-workflows/
+[20/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/win-clients-recruitment-agency/
+[21/204] [webkit] › tests/browser/consent.spec.ts:105:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-training-for-recruiters/
+[22/204] [webkit] › tests/browser/consent.spec.ts:235:1 › Accept persists across a reload: no banner, capture without a new click: /
+[23/204] [webkit] › tests/browser/consent.spec.ts:258:1 › event bodies carry only the allowed properties: /
+[24/204] [webkit] › tests/browser/consent.spec.ts:334:1 › internal traffic: the pageview carries the marker: /
+[25/204] [webkit] › tests/browser/consent.spec.ts:350:1 › withdrawal from the footer settings stops all requests: /
+[26/204] [webkit] › tests/browser/hero-fold.spec.ts:19:3 › hero headline, video and button in the first screen at 1280x800
+[27/204] [webkit] › tests/browser/analytics-off.spec.ts:12:3 › analytics are off: /imprint/
+[28/204] [webkit] › tests/browser/hero-fold.spec.ts:19:3 › hero headline, video and button in the first screen at 1440x900
+[29/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › / (none) contacts and stores only what the privacy page names
+[30/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › / (reject) contacts and stores only what the privacy page names
+[31/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › / (accept) contacts and stores only what the privacy page names
+[32/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › / (withdraw) contacts and stores only what the privacy page names
+[33/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (none) contacts and stores only what the privacy page names
+[34/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (reject) contacts and stores only what the privacy page names
+[35/204] [webkit] › tests/browser/redirects.spec.ts:13:1 › the content file lists the 4 old addresses
+[36/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (accept) contacts and stores only what the privacy page names
+[37/204] [webkit] › tests/browser/redirects.spec.ts:22:1 › 8 redirect forms are checked
+[38/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (withdraw) contacts and stores only what the privacy page names
+[39/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /en/ answers 301 to /
+[40/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (none) contacts and stores only what the privacy page names
+[41/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (reject) contacts and stores only what the privacy page names
+[42/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (accept) contacts and stores only what the privacy page names
+[43/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (withdraw) contacts and stores only what the privacy page names
+[44/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (none) contacts and stores only what the privacy page names
+[45/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (reject) contacts and stores only what the privacy page names
+[46/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (accept) contacts and stores only what the privacy page names
+[47/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (withdraw) contacts and stores only what the privacy page names
+[48/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /en answers 301 to /
+[49/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (none) contacts and stores only what the privacy page names
+[50/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (reject) contacts and stores only what the privacy page names
+[51/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (accept) contacts and stores only what the privacy page names
+[52/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (withdraw) contacts and stores only what the privacy page names
+[53/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (none) contacts and stores only what the privacy page names
+[54/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (reject) contacts and stores only what the privacy page names
+[55/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (accept) contacts and stores only what the privacy page names
+[56/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (withdraw) contacts and stores only what the privacy page names
+[57/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (none) contacts and stores only what the privacy page names
+[58/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (reject) contacts and stores only what the privacy page names
+[59/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (accept) contacts and stores only what the privacy page names
+[60/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (withdraw) contacts and stores only what the privacy page names
+[61/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (none) contacts and stores only what the privacy page names
+[62/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (reject) contacts and stores only what the privacy page names
+[63/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (accept) contacts and stores only what the privacy page names
+[64/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /de/ answers 301 to /
+[65/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (withdraw) contacts and stores only what the privacy page names
+[66/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (none) contacts and stores only what the privacy page names
+[67/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (reject) contacts and stores only what the privacy page names
+[68/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (accept) contacts and stores only what the privacy page names
+[69/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (withdraw) contacts and stores only what the privacy page names
+[70/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (none) contacts and stores only what the privacy page names
+[71/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (reject) contacts and stores only what the privacy page names
+[72/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /de answers 301 to /
+[73/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (accept) contacts and stores only what the privacy page names
+[74/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (withdraw) contacts and stores only what the privacy page names
+[75/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (none) contacts and stores only what the privacy page names
+[76/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (reject) contacts and stores only what the privacy page names
+[77/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (accept) contacts and stores only what the privacy page names
+[78/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (withdraw) contacts and stores only what the privacy page names
+[79/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (none) contacts and stores only what the privacy page names
+[80/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /en/imprint/ answers 301 to /imprint/
+[81/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (reject) contacts and stores only what the privacy page names
+[82/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (accept) contacts and stores only what the privacy page names
+[83/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (withdraw) contacts and stores only what the privacy page names
+[84/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (none) contacts and stores only what the privacy page names
+[85/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (reject) contacts and stores only what the privacy page names
+[86/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (accept) contacts and stores only what the privacy page names
+[87/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (withdraw) contacts and stores only what the privacy page names
+[88/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (none) contacts and stores only what the privacy page names
+[89/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (reject) contacts and stores only what the privacy page names
+[90/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /en/imprint answers 301 to /imprint/
+[91/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (accept) contacts and stores only what the privacy page names
+[92/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (withdraw) contacts and stores only what the privacy page names
+[93/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (none) contacts and stores only what the privacy page names
+[94/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (reject) contacts and stores only what the privacy page names
+[95/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (accept) contacts and stores only what the privacy page names
+[96/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (withdraw) contacts and stores only what the privacy page names
+[97/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (none) contacts and stores only what the privacy page names
+[98/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /de/imprint/ answers 301 to /imprint/
+[99/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (reject) contacts and stores only what the privacy page names
+[100/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (accept) contacts and stores only what the privacy page names
+[101/204] [webkit] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (withdraw) contacts and stores only what the privacy page names
+[102/204] [webkit] › tests/browser/replay-masking.spec.ts:159:3 › session replay carries no personal value from the imprint: /imprint/
+[103/204] [webkit] › tests/browser/replay-masking.spec.ts:159:3 › session replay carries no personal value from the imprint: /privacy/
+[104/204] [webkit] › tests/browser/site.spec.ts:17:1 › the content file lists 16 pages
+[105/204] [webkit] › tests/browser/site.spec.ts:22:3 › / answers 200 and has one h1
+[106/204] [webkit] › tests/browser/redirects.spec.ts:28:3 › /de/imprint answers 301 to /imprint/
+[107/204] [webkit] › tests/browser/redirects.spec.ts:42:1 › / answers 200 with the new home page
+[108/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/ answers 200 and has one h1
+[109/204] [webkit] › tests/browser/site.spec.ts:22:3 › /about/ answers 200 and has one h1
+[110/204] [webkit] › tests/browser/site.spec.ts:22:3 › /imprint/ answers 200 and has one h1
+[111/204] [webkit] › tests/browser/site.spec.ts:22:3 › /privacy/ answers 200 and has one h1
+[112/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/ai-application-screening/ answers 200 and has one h1
+[113/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/candidate-ai-fluency-assessment/ answers 200 and has one h1
+[114/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/proving-ai-fluency-to-clients/ answers 200 and has one h1
+[115/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/ats-integration-with-ai/ answers 200 and has one h1
+[116/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/recruitment-crm-and-ai/ answers 200 and has one h1
+[117/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/candidate-outreach/ answers 200 and has one h1
+[118/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/hard-to-fill-roles/ answers 200 and has one h1
+[119/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/hard-to-fill-roles-for-agencies/ answers 200 and has one h1
+[120/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/team-ai-workflows/ answers 200 and has one h1
+[121/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/win-clients-recruitment-agency/ answers 200 and has one h1
+[122/204] [webkit] › tests/browser/site.spec.ts:22:3 › /challenges/ai-training-for-recruiters/ answers 200 and has one h1
+[123/204] [webkit] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 320px on all 16 pages
+[124/204] [webkit] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 390px on all 16 pages
+[125/204] [webkit] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 768px on all 16 pages
+[126/204] [webkit] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 1280px on all 16 pages
+[127/204] [webkit] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 1440px on all 16 pages
+[128/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /
+[129/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/
+[130/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /about/
+[131/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /imprint/
+[132/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /privacy/
+[133/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ai-application-screening/
+[134/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/candidate-ai-fluency-assessment/
+[135/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/proving-ai-fluency-to-clients/
+[136/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ats-integration-with-ai/
+[137/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/recruitment-crm-and-ai/
+[138/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/candidate-outreach/
+[139/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/hard-to-fill-roles/
+[140/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/hard-to-fill-roles-for-agencies/
+[141/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/team-ai-workflows/
+[142/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/win-clients-recruitment-agency/
+[143/204] [webkit] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ai-training-for-recruiters/
+[144/204] [webkit] › tests/browser/site.spec.ts:95:5 › keyboard use › mobile menu opens with Enter, shows links, Escape closes and returns focus
+[145/204] [webkit] › tests/browser/site.spec.ts:95:5 › keyboard use › mobile menu opens with Space, shows links, Escape closes and returns focus
+[146/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on / point to calendar.app.google
+[147/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ point to calendar.app.google
+[148/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /about/ point to calendar.app.google
+[149/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /imprint/ point to calendar.app.google
+[150/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /privacy/ point to calendar.app.google
+[151/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ai-application-screening/ point to calendar.app.google
+[152/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/candidate-ai-fluency-assessment/ point to calendar.app.google
+[153/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/proving-ai-fluency-to-clients/ point to calendar.app.google
+[154/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ats-integration-with-ai/ point to calendar.app.google
+[155/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/recruitment-crm-and-ai/ point to calendar.app.google
+[156/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/candidate-outreach/ point to calendar.app.google
+[157/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/hard-to-fill-roles/ point to calendar.app.google
+[158/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/hard-to-fill-roles-for-agencies/ point to calendar.app.google
+[159/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/team-ai-workflows/ point to calendar.app.google
+[160/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/win-clients-recruitment-agency/ point to calendar.app.google
+[161/204] [webkit] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ai-training-for-recruiters/ point to calendar.app.google
+[162/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › / shows its text and real links
+[163/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ shows its text and real links
+[164/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /about/ shows its text and real links
+[165/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /imprint/ shows its text and real links
+[166/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /privacy/ shows its text and real links
+[167/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ai-application-screening/ shows its text and real links
+[168/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/candidate-ai-fluency-assessment/ shows its text and real links
+[169/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/proving-ai-fluency-to-clients/ shows its text and real links
+[170/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ats-integration-with-ai/ shows its text and real links
+[171/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/recruitment-crm-and-ai/ shows its text and real links
+[172/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/candidate-outreach/ shows its text and real links
+[173/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/hard-to-fill-roles/ shows its text and real links
+[174/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/hard-to-fill-roles-for-agencies/ shows its text and real links
+[175/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/team-ai-workflows/ shows its text and real links
+[176/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/win-clients-recruitment-agency/ shows its text and real links
+[177/204] [webkit] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ai-training-for-recruiters/ shows its text and real links
+[178/204] [webkit] › tests/browser/site.spec.ts:186:1 › the video test covers home and 11 challenge pages
+[179/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on / plays on screen
+[180/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ai-application-screening/ plays on screen
+[181/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/candidate-ai-fluency-assessment/ plays on screen
+[182/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/proving-ai-fluency-to-clients/ plays on screen
+[183/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ats-integration-with-ai/ plays on screen
+[184/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/recruitment-crm-and-ai/ plays on screen
+[185/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/candidate-outreach/ plays on screen
+[186/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/hard-to-fill-roles/ plays on screen
+[187/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/hard-to-fill-roles-for-agencies/ plays on screen
+[188/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/team-ai-workflows/ plays on screen
+[189/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/win-clients-recruitment-agency/ plays on screen
+[190/204] [webkit] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ai-training-for-recruiters/ plays on screen
+[191/204] [webkit] › tests/browser/site.spec.ts:280:3 › home demo tiles › the home page has 8 demo tiles
+[192/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 1 (hard-to-fill-roles) opens on a click and plays
+[193/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 2 (candidate-outreach) starts when its item opens and plays
+[194/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 3 (application-screening) starts when its item opens and plays
+[195/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 4 (ai-fluency-assessment) starts when its item opens and plays
+[196/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 5 (ats-and-ai) starts when its item opens and plays
+[197/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 6 (team-ai-workflows) starts when its item opens and plays
+[198/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 7 (ai-upskilling) starts when its item opens and plays
+[199/204] [webkit] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 8 (winning-clients) starts when its item opens and plays
+[200/204] [webkit] › tests/browser/site.spec.ts:318:3 › home demo tiles › after the first switch every item starts its film at once, also the first item again
+[201/204] [webkit] › tests/browser/site.spec.ts:351:3 › navigation and hero feedback › a footer link opens the next page at its top, without a scroll animation
+[202/204] [webkit] › tests/browser/site.spec.ts:374:3 › navigation and hero feedback › the hero film is at least 20 percent wider than before (642 px) at 1280 and 1440
+[203/204] [webkit] › tests/browser/site.spec.ts:394:3 › navigation and hero feedback › the hero subheader is one paragraph per sentence on home and the 11 challenge pages
+[204/204] [webkit] › tests/browser/site.spec.ts:409:3 › navigation and hero feedback › the film is not selectable and shows a plain cursor
+  90 skipped
+  114 passed (2.1m)

@@ -17,3 +17,9 @@ Chosen option: "Both open, no crash", whose text was "I release the fix to produ
 Gate: production written go for 17a4bad792ee5f961dbfd53b32a93a1712177009 (one page width: header, sections and footer match the hero)
 Given by: Viktor Malyi, 2026-12-07 about 07:30 UTC, typed in the "pal - session coordinator" tab; relayed by the PAL session coordinator.
 "go to production when stage passes"
+
+---
+Gate: production written go for b91b21e6e4a80ec52c8deea69e250ba55b9af7d0 (LinkedIn link on the About page and Person sameAs)
+Given by: Viktor Malyi, 2026-12-07 about 07:45 UTC, in writing (AskUserQuestion answer); relayed by the PAL session coordinator.
+Question: "...Is it good, and may it go to production when the automatic Stage checks pass?"
+Chosen answer: "Good, go to production"

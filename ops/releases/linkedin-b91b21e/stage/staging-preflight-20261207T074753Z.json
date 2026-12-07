@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "preflight",
+  "environment": "staging",
+  "account_id": "abfdbd6b13e6169830b74261d0cdb6e9",
+  "zone_id": "f358ef7dde95dc19cc7017e0e19d30b2",
+  "observed_at": "2026-12-07T07:47:54.172Z",
+  "site": {
+    "worker": "pal-site-staging",
+    "host": "staging.practical-ai-leadership.com",
+    "custom_domain_present": true
+  },
+  "dns_before": {
+    "path": "ops/releases/linkedin-b91b21e/stage/staging-preflight-20261207T074753Z-dns.json",
+    "sha256": "afec71f39d1a7489ceabf68c03c362d5c304e06f4dbd8596fcfbe7c0b15e34c7"
+  },
+  "mail_before": {
+    "path": "ops/releases/linkedin-b91b21e/stage/staging-preflight-20261207T074753Z-mail.json",
+    "sha256": "047a6ef41bc91b7ff6c3f1d0cb1e759ef4cec02735357f462aac2c762a3cfc6d"
+  },
+  "host_collisions_clear": true
+}

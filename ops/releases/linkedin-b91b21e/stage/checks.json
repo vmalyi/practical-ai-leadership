@@ -1,0 +1,6 @@
+[
+  {"id": "stage-command-checks-10-of-10", "status": "PASS", "evidence": "ops/releases/staging-verification/20261207T074850Z-29975/command-draft-20261207T074916Z.json"},
+  {"id": "stage-playwright-chrome-all-but-analytics-event-bodies", "status": "PASS", "evidence": "ops/releases/linkedin-b91b21e/stage/playwright-chrome.txt"},
+  {"id": "stage-playwright-webkit-all-but-analytics-event-bodies", "status": "PASS", "evidence": "ops/releases/linkedin-b91b21e/stage/playwright-webkit.txt"},
+  {"id": "stage-playwright-iphone-all-but-analytics-event-bodies", "status": "PASS", "evidence": "ops/releases/linkedin-b91b21e/stage/playwright-iphone.txt"}
+]
