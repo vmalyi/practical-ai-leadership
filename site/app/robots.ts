@@ -22,11 +22,19 @@ const searchAndAnswerBots = [
 ];
 
 // Training crawlers and tokens: future models should know this site.
+// Decision by the PAL session coordinator on 2026-12-07, under Viktor's request to make the website accessible for
+// AI agents (P1-WP-16): meta-externalagent, CCBot, Bytespider, ElevenlabsCrawler and Reflectionbot moved here from
+// the blocked list.
 const trainingBots = [
   "GPTBot",
   "ClaudeBot",
   "Google-Extended",
   "Applebot-Extended",
+  "meta-externalagent",
+  "CCBot",
+  "Bytespider",
+  "ElevenlabsCrawler",
+  "Reflectionbot",
 ];
 
 // Link previews for shared posts.
@@ -34,12 +42,7 @@ const linkPreviewBots = ["LinkedInBot", "facebookexternalhit", "Twitterbot"];
 
 // Scrapers, ad crawlers and SEO tools that bring no visitors.
 const blockedBots = [
-  "meta-externalagent",
   "meta-externalads",
-  "Reflectionbot",
-  "ElevenlabsCrawler",
-  "Bytespider",
-  "CCBot",
   "AwarioSmartBot",
   "AwarioRssBot",
   "Barkrowler",

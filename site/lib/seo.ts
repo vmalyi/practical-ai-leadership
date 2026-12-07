@@ -21,7 +21,11 @@ export function pageMetadata(id: string): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: page.address },
+    alternates: {
+      canonical: page.address,
+      // The Markdown twin that scripts/markdown-twins.mjs writes at build time.
+      types: { "text/markdown": `${ORIGIN}${page.address}index.md` },
+    },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,

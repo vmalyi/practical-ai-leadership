@@ -61,6 +61,7 @@ export function linkedPages(llms) {
     /\]\((https:\/\/practical-ai-leadership\.com\/[^)\s]*)\)/g,
   )) {
     const path = new URL(url).pathname;
+    if (path.endsWith(".md")) continue; // the generated Markdown versions list
     if (!paths.includes(path)) paths.push(path);
   }
   return paths;

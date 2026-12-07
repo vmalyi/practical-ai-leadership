@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "postbuild": "node scripts/llms-full.mjs",
+    "postbuild": "node scripts/markdown-twins.mjs && node scripts/llms-full.mjs",
     "fmt": "prettier --write .",
     "fmt-check": "prettier --check .",
     "lint": "eslint .",

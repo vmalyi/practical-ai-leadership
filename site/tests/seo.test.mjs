@@ -89,6 +89,7 @@ test("built llms.txt lists all 16 page URLs and is served as text", () => {
       '/\n  Link: </llms.txt>; rel="describedby"; type="text/plain"',
       "/llms.txt\n  Content-Type: text/plain; charset=utf-8",
       "/llms-full.txt\n  Content-Type: text/plain; charset=utf-8",
+      "/*.md\n  Content-Type: text/markdown; charset=utf-8",
     ].join("\n\n"),
   );
 });
