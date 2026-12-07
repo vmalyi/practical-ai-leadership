@@ -81,3 +81,13 @@
 - Playwright against production, `--workers=2` (`production/playwright-*.txt`): chrome 135 passed, webkit 135 passed,
   iphone 114 passed, 0 failed (analytics tests skip: analytics stay off on production until 8 December).
 - IndexNow: HTTP 200 for the 32 sitemap pages (`production/indexnow.txt`).
+
+## Search Console (2026-12-07)
+
+- Property `sc-domain:practical-ai-leadership.com`, account viktor@practical-ai-leadership.com (`/u/1/` in the
+  automation Chrome), own tab through `sengi-bg-tab`, closed after.
+- Sitemap `https://practical-ai-leadership.com/sitemap.xml` resubmitted: the table shows Submitted 7 Dec 2026, status
+  Success (last read 6 Dec 2026, 16 pages, before Google re-reads it).
+- Indexing requests: `/de/` inspected ("URL is on Google", "Page is indexed": the old redirect), then "Quota exceeded"
+  at 14:10Z; the day's quota was already used. The 16 German URLs, in order, are in the Todoist task "PAL website:
+  request indexing in Search Console for the 16 German pages" (due 2026-12-08).

@@ -91,8 +91,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
         Depends on: P1-WP-02 deploy and verification skills, P1-WP-04 to P1-WP-10.
 
 [ACTIVE]
-  +-- [P1-WP-12: German pages - In Progress, production live]
-        2026-12-07: 16 German pages live on production (8bb8dc9); open: Search Console requests for the German pages.
+  +-- [P1-WP-12: German pages - Complete]
+        2026-12-07: 16 German pages live on production (8bb8dc9); Google indexing requests follow in a Todoist task (quota).
   +-- [P1-WP-16: Cloudflare AI agent access - In Progress]
         Started 2026-12-07: site code, Search for Agents, Crawler Hints and the Stage rule done; production rule host after the next production release.
 
@@ -122,7 +122,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | [P1-WP-09](../work_packages/p1_wp_09_seo_basics_detailed.md) | SEO basics: titles and descriptions from the SEO pass, canonical URLs, sitemap, robots.txt, llms.txt, FAQ structured data on pages with an FAQ and breadcrumb structured data on every page except home, both matching the visible text, social preview images | Not Started |
 | [P1-WP-10](../work_packages/p1_wp_10_cloudflare_dns_and_redirects_detailed.md) | Cloudflare: Stage site (no login since 2026-12-06); production on practical-ai-leadership.com; nameserver move from the registrar as a founder step, with every MX and TXT record (Google mail, site verification) copied first and a mail check after the move; redirect map for the 4 old addresses (`/` excluded); release scripts ported with the Sengi guard chain; GitHub Pages is switched off in P1-WP-11 after the cutover | Completed 2026-12-06 |
 | [P1-WP-11](../work_packages/p1_wp_11_release_1_test_go_and_cutover_detailed.md) | Release 1: Playwright suite on Stage, Viktor's written go, production deploy and cutover, live verification, Search Console property and sitemap, release evidence | In Progress: production live 2026-12-06 21:51:44 UTC (SHA b307f33); analytics round and Search Console open |
-| [P1-WP-12](../work_packages/p1_wp_12_german_pages_detailed.md) | German pages (release 2): 16 pages under `/de/` with German addresses, the sengi.ai language mechanism (switch, browser-language redirect, hreflang, sitemap, build check); replaces the `/de/` redirects | In Progress, production live 2026-12-07; Search Console requests open |
+| [P1-WP-12](../work_packages/p1_wp_12_german_pages_detailed.md) | German pages (release 2): 16 pages under `/de/` with German addresses, the sengi.ai language mechanism (switch, browser-language redirect, hreflang, sitemap, build check); replaces the `/de/` redirects | Complete (2026-12-07); Google indexing requests in a Todoist task (daily quota) |
 | P1-WP-13 | Resources section with lead magnets | Deferred |
 | [P1-WP-14](../work_packages/p1_wp_14_post_launch_seo_and_ai_discovery_detailed.md) | Post-launch SEO and AI discovery: llms-full.txt, metadata audit, Search Console, Bing, Brave, AI-answer baseline (no directories, Viktor 2026-12-06) | In Progress: done 2026-12-06 except the 5 remaining indexing requests (7 Dec) and the 14- and 30-day checks |
 | P1-WP-15 | Blog, following the sengi.ai blog | Deferred |

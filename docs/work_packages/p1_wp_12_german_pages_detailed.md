@@ -147,11 +147,13 @@ results and the ICP name retained and executive search firms) or "Personalvermit
 - [x] Stage: a fresh `curl` shows `/de/` 200 (no 301), all 16 German URLs 200, `/de/imprint/` 301 to `/de/impressum/`;
       a German-locale and an English-locale browser run pass; a switch round trip on a challenge page lands on the
       paired slug. Evidence under `ops/releases/<release>/stage/`.
-- [ ] Production after Viktor's written go (relayed by the coordinator): the same checks on production, then the
+- [x] Production after Viktor's written go (relayed by the coordinator): the same checks on production, then the
       indexing steps of the search-visibility skill (`references/indexing.md`): sitemap re-read, IndexNow, Search
       Console requests for the German pages.
-      Done 2026-12-07 except the Search Console requests: production 8bb8dc9 live, checks and IndexNow (HTTP 200,
-      32 URLs) in `ops/releases/german-pages/record.md`. Open: the Search Console requests for the 16 German pages.
+      Done 2026-12-07: production 8bb8dc9 live, checks, IndexNow (HTTP 200, 32 URLs) and the sitemap resubmit in
+      `ops/releases/german-pages/record.md`. The Google indexing requests hit the daily quota; the 16 German URLs
+      are carried in the Todoist task "PAL website: request indexing in Search Console for the 16 German pages"
+      (due 2026-12-08), as the indexing reference prescribes for leftovers.
 
 ---
 
@@ -209,9 +211,9 @@ N/A — binary pass/fail checks.
 ### Completion Gate
 
 Work is NOT complete until:
-- [ ] Every acceptance criterion above is checked
-- [ ] Stage and production evidence are committed
-- [ ] The phase overview shows the final status
+- [x] Every acceptance criterion above is checked
+- [x] Stage and production evidence are committed
+- [x] The phase overview shows the final status
 
 ### Escalation Protocol
 
@@ -233,5 +235,6 @@ Status 2026-12-07: production live (SHA 8bb8dc9, version `9cc4b751-a752-48e3-bec
 Evidence: `ops/releases/german-pages/` (Stage rounds 1 to 4, production checks, IndexNow). Added on the way: the German
 film fit audit (`just films-fit`), the content and page parity tests. Open: Search Console requests for the 16 German
 pages.
+Complete 2026-12-07; the Google indexing requests run from the Todoist task after the quota resets.
 
 Record completion with a commit `feat(P1-WP-12): ...` and the release evidence paths.
