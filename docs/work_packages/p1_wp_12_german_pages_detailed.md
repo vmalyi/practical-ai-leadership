@@ -75,27 +75,27 @@ every page.
 
 ## German addresses
 
-The slugs come from the German target phrase of each page (SEO pass, 2026-12-06). No slug carries the agency term
+The slugs come from the German target phrase of each page (SEO pass, 2026-12-06). Viktor, 2026-12-07 (relayed by the coordinator): "Please make them name not only \"Herausforderung,\" but \"Recruiting-Herausforderung.\"" The other addresses stand. German nav and breadcrumb labels use "Recruiting-Herausforderungen". No slug carries the agency term
 ("Personalberatungen" or "Personalvermittlungen"), so that decision cannot force an address change.
 
 | Page | English address | German address |
 |---|---|---|
 | Home | `/` | `/de/` |
-| Challenges list | `/challenges/` | `/de/herausforderungen/` |
+| Challenges list | `/challenges/` | `/de/recruiting-herausforderungen/` |
 | About | `/about/` | `/de/ueber-mich/` |
 | Imprint | `/imprint/` | `/de/impressum/` |
 | Privacy | `/privacy/` | `/de/datenschutz/` |
-| Application screening | `/challenges/ai-application-screening/` | `/de/herausforderungen/bewerbungsbetrug-erkennen/` |
-| Candidate AI fluency (in-house) | `/challenges/candidate-ai-fluency-assessment/` | `/de/herausforderungen/ki-kompetenz-von-bewerbern-pruefen/` |
-| Proving AI fluency (agencies) | `/challenges/proving-ai-fluency-to-clients/` | `/de/herausforderungen/ki-kompetenz-nachweisen/` |
-| ATS integration (in-house) | `/challenges/ats-integration-with-ai/` | `/de/herausforderungen/ats-integration-mit-ki/` |
-| Recruitment CRM (agencies) | `/challenges/recruitment-crm-and-ai/` | `/de/herausforderungen/recruiting-crm-mit-ki/` |
-| Candidate outreach | `/challenges/candidate-outreach/` | `/de/herausforderungen/active-sourcing-mit-ki/` |
-| Hard-to-fill roles (in-house) | `/challenges/hard-to-fill-roles/` | `/de/herausforderungen/schwer-zu-besetzende-stellen/` |
-| Hard-to-fill roles (agencies) | `/challenges/hard-to-fill-roles-for-agencies/` | `/de/herausforderungen/talent-mapping-und-research/` |
-| Team AI workflows | `/challenges/team-ai-workflows/` | `/de/herausforderungen/ki-skills-im-team/` |
-| Win clients (agencies) | `/challenges/win-clients-recruitment-agency/` | `/de/herausforderungen/neukunden-gewinnen/` |
-| AI training for recruiters | `/challenges/ai-training-for-recruiters/` | `/de/herausforderungen/ki-schulung-fuer-recruiter/` |
+| Application screening | `/challenges/ai-application-screening/` | `/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/` |
+| Candidate AI fluency (in-house) | `/challenges/candidate-ai-fluency-assessment/` | `/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/` |
+| Proving AI fluency (agencies) | `/challenges/proving-ai-fluency-to-clients/` | `/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/` |
+| ATS integration (in-house) | `/challenges/ats-integration-with-ai/` | `/de/recruiting-herausforderungen/ats-integration-mit-ki/` |
+| Recruitment CRM (agencies) | `/challenges/recruitment-crm-and-ai/` | `/de/recruiting-herausforderungen/recruiting-crm-mit-ki/` |
+| Candidate outreach | `/challenges/candidate-outreach/` | `/de/recruiting-herausforderungen/active-sourcing-mit-ki/` |
+| Hard-to-fill roles (in-house) | `/challenges/hard-to-fill-roles/` | `/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/` |
+| Hard-to-fill roles (agencies) | `/challenges/hard-to-fill-roles-for-agencies/` | `/de/recruiting-herausforderungen/talent-mapping-und-research/` |
+| Team AI workflows | `/challenges/team-ai-workflows/` | `/de/recruiting-herausforderungen/ki-skills-im-team/` |
+| Win clients (agencies) | `/challenges/win-clients-recruitment-agency/` | `/de/recruiting-herausforderungen/neukunden-gewinnen/` |
+| AI training for recruiters | `/challenges/ai-training-for-recruiters/` | `/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/` |
 
 Redirects after the change: `/de` → `/de/` (trailing slash), `/de/imprint/` and `/de/imprint` → `/de/impressum/`. The
 `/en/` redirects stay.
