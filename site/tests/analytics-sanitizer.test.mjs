@@ -197,11 +197,11 @@ test("markInternalTraffic marks only a flagged browser, once, with no other prop
   assert.equal(calls.length, 1);
 });
 
-test("the autocapture URL allow-list matches exactly the 16 pages on the two hosts", () => {
+test("the autocapture URL allow-list matches exactly the 16 pages in both languages on the two hosts", () => {
   const paths = Object.keys(
     read("../analytics/acquisition-value-registry.json").route_map,
   ).filter((p) => p.startsWith("/"));
-  assert.equal(paths.length, 16);
+  assert.equal(paths.length, 32);
   const [remote, localPattern] = analytics.autocaptureUrlAllowlist(true);
   for (const host of [
     "https://practical-ai-leadership.com",

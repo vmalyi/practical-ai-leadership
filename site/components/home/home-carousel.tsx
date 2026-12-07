@@ -4,7 +4,8 @@
 // and highlighted quotes (`<mark>`), which the shared component does not render. Text fields end in
 // `Html` and are trusted build-time content.
 import { useRef } from "react";
-import { LABELS } from "../labels";
+import type { Locale } from "@/lib/locales";
+import { uiStrings } from "@/lib/ui-strings";
 
 export interface HomePost {
   initials: string;
@@ -21,12 +22,15 @@ export function HomeCarousel({
   leadHtml,
   carouselAriaLabel,
   posts,
+  locale = "en",
 }: {
   h2: string;
   leadHtml: string;
   carouselAriaLabel: string;
   posts: HomePost[];
+  locale?: Locale;
 }) {
+  const LABELS = uiStrings(locale);
   const car = useRef<HTMLDivElement>(null);
   const step = () => {
     const post = car.current?.querySelector(".post");

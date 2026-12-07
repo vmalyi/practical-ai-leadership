@@ -15,7 +15,8 @@ const referrerHosts = acquisitionRegistry.referrer_hosts as Record<
   string
 >;
 
-// The 16 page addresses, each with its closing slash (docs/concept/2026-12-07_page-addresses.md).
+// The 16 page addresses in English and German (P1-WP-12), each with its closing slash
+// (docs/concept/2026-12-07_page-addresses.md, content/pages.json addressDe). German route keys start with "de_".
 export const PAGE_PATHS: readonly string[] = Object.keys(routeMap).filter(
   (path) => path.startsWith("/"),
 );
@@ -120,13 +121,35 @@ export function registeredReferrerHost(
 type VisitStart = { referrer: string; pathname: string; search: string };
 let start: VisitStart | null = null;
 
+// The browser-language redirect (lib/locales.ts) hides the referring site, so it passes the site's host name as
+// ?from=. That host stands in for the referrer (P1-WP-12); dropFromParam takes ?from= out of the address after the
+// page has hydrated (an earlier history change is overwritten by the router's own first entry).
 export function rememberVisitStart(): void {
   if (start !== null || typeof window === "undefined") return;
+  const from = new URLSearchParams(window.location.search).get("from");
   start = {
-    referrer: typeof document === "undefined" ? "" : document.referrer,
+    referrer:
+      from !== null && /^[a-z0-9.-]+$/i.test(from)
+        ? `https://${from}/`
+        : typeof document === "undefined"
+          ? ""
+          : document.referrer,
     pathname: window.location.pathname,
     search: window.location.search,
   };
+}
+
+export function dropFromParam(): void {
+  if (typeof window === "undefined") return;
+  const query = new URLSearchParams(window.location.search);
+  if (!query.has("from")) return;
+  query.delete("from");
+  const rest = query.toString();
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`,
+  );
 }
 
 function visitStart(): VisitStart | null {

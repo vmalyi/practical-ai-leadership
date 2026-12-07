@@ -135,6 +135,30 @@
       "occurrences": 1,
       "value": "ph-mask",
       "pages": ["content/privacy.html"]
+    },
+    {
+      "id": "language-choice",
+      "claim": "An English choice from the language switch is kept in session storage only (P1-WP-12).",
+      "source": "lib/locales.ts",
+      "pattern": "export const LANGUAGE_CHOICE_KEY = \"([^\"]+)\";",
+      "occurrences": 1,
+      "value": "pal.lang",
+      "pages": ["content/privacy.html"],
+      "requires": [
+        "your browser keeps this choice in its session storage until you close the tab"
+      ]
+    },
+    {
+      "id": "language-choice-de",
+      "claim": "The German privacy page says the same about the language choice (P1-WP-12).",
+      "source": "lib/locales.ts",
+      "pattern": "try\\{s=window\\.(sessionStorage)\\}",
+      "occurrences": 1,
+      "value": "sessionStorage",
+      "pages": ["content/de/privacy.html"],
+      "requires": [
+        "speichert ihr browser diese wahl im sitzungsspeicher, bis sie den tab schließen"
+      ]
     }
   ]
 }

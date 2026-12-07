@@ -21,7 +21,7 @@ Evidence references are `evidence` (path) plus `evidence_sha256` of that file.
 ## Command draft (written by the verifier)
 
 `{schema_version: 1, kind: "command_draft", environment, commit, attempt_id, attempt_record: {path, sha256},
-stage_pass: null | {path, sha256}, base_url, generated_at, page_count: 16, checks: [{id, status: PASS|FAIL|BLOCKED, observations: [string]}], verdict}`
+stage_pass: null | {path, sha256}, base_url, generated_at, page_count: 32 (16 pages in English and German), checks: [{id, status: PASS|FAIL|BLOCKED, observations: [string]}], verdict}`
 
 `base_url` must be the environment's own host for finalize (a local test URL is refused). Production needs `stage_pass`.
 Command check IDs: `pages-200-html`, `missing-path-404`, `redirects-301`, `home-200-new-h1`, `no-hash-links`,

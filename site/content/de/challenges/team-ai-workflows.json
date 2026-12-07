@@ -1,0 +1,301 @@
+{
+  "id": "team-ai-workflows",
+  "sourceFile": "06-team-ai-workflows.html",
+  "finalAddress": "/challenges/team-ai-workflows/",
+  "meta": {
+    "title": "KI-Skills fürs Recruiting-Team in Claude und ChatGPT",
+    "description": "So nutzt Ihr Team KI gemeinsam: Machen Sie Ihre besten Arbeitsweisen zu KI-Skills und sehen Sie, wie viel Zeit jeder Skill spart und was er bringt."
+  },
+  "headerButton": "Gemeinsame KI-Skills aufbauen",
+  "hero": {
+    "crumbLabel": "Wie Ihr Team mit KI arbeitet",
+    "h1": "Machen Sie die besten Arbeitsweisen Ihres Teams zu gemeinsamen KI-Skills und sehen Sie, was jeder einbringt.",
+    "leadHtml": "Wenn ein Recruiter einen guten Weg für eine Aufgabe findet, machen wir daraus einen KI-Skill, den das ganze Team nutzt und weiter verbessert. Jeder Skill behält die Schritte bei, die gleich bleiben müssen, und lässt Raum für die jeweilige Stelle. Bei jedem Durchlauf sehen Sie die Zeit, die er gespart hat.",
+    "button": "Gemeinsame KI-Skills aufbauen",
+    "audience": "Für Inhouse-Recruiting-Teams und {agencies}, die eine einheitliche, wiederholbare Arbeitsweise mit KI wollen und sehen möchten, was sie einbringt.",
+    "videoAriaLabel": "Demo-Video abspielen: wie Ihr Team mit KI arbeitet"
+  },
+  "problem": {
+    "h2": "Führungskräfte fordern den Einsatz von KI, und jeder Recruiter muss allein herausfinden, wie er gelingt",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "LK",
+        "name": "Lina K.",
+        "role": "Organisational Architect",
+        "text": "…they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.",
+        "url": "https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon"
+      },
+      {
+        "initials": "LG",
+        "name": "Luci G.",
+        "role": "Global Talent Executive",
+        "text": "…I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.",
+        "url": "https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O"
+      },
+      {
+        "initials": "JE",
+        "name": "Jeroen E.",
+        "role": "Founder @ Talent Business Partners",
+        "text": "…But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.",
+        "url": "https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe"
+      },
+      {
+        "initials": "BF",
+        "name": "Brian F.",
+        "role": "Global Technology Recruiter",
+        "text": "…Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.",
+        "url": "https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP"
+      },
+      {
+        "initials": "DM",
+        "name": "Dhiraj M.",
+        "role": "Global TA Manager",
+        "text": "…A recruiter on a team I once worked with quietly stopped using the AI screening tool the company had rolled out. Not because it didn't work.",
+        "url": "https://www.linkedin.com/posts/dhiraj-mishra-_talentacquisition-recruitment-aiadoption-activity-7508044711765504000-XlvM"
+      },
+      {
+        "initials": "CC",
+        "name": "Chris C.",
+        "role": "Global Talent Acquisition Architect",
+        "text": "…They say nothing about whether a new Talent Partner can produce a strong brief, shortlist or candidate summary in their first month without help from the one colleague who knows the trick.",
+        "url": "https://www.linkedin.com/posts/cfriendta_most-ai-adoption-plans-measure-tool-usage-activity-7513504720829968384-YQcz"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Ihr Team löst dieselben Aufgaben immer wieder, und niemand kann zeigen, was KI einbringt",
+    "leadHtml": "Ein Recruiter findet einen guten Weg für eine Aufgabe, und die anderen erarbeiten ihn weiter von Grund auf neu.",
+    "steps": [
+      {
+        "h3": "Gute Arbeitsweisen bleiben bei einer Person",
+        "html": "Der beste Prompt liegt im Chatverlauf eines einzelnen Recruiters. Dort veraltet er, und der Rest des Teams sieht ihn nie."
+      },
+      {
+        "h3": "Allgemeine KI-Werkzeuge kennen Ihren Prozess nicht",
+        "html": "ChatGPT hat Ihren Prozess und Ihr Berichtsformat nie gesehen, deshalb erklärt jeder Recruiter beides in jedem neuen Chat erneut."
+      },
+      {
+        "h3": "Feste Vorlagen scheitern an ungewöhnlichen Stellen",
+        "html": "Eine starre Vorlage passt nicht auf die erste ungewöhnliche Stelle, und die Recruiter kehren zu ihrer eigenen Arbeitsweise zurück."
+      },
+      {
+        "h3": "Niemand kann zeigen, was KI einbringt",
+        "html": "Es gibt keine Zahlen dazu, welche Aufgaben KI übernimmt und wie viel Zeit sie spart. Darum lässt sich das KI-Budget schwer begründen."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von den eigenen Prompts jedes Einzelnen zu gemeinsamen Skills, die zeigen, was sie einbringen",
+    "rows": [
+      {
+        "before": "Jeder Recruiter schreibt seine eigenen Prompts.",
+        "afterHtml": "Alle Recruiter arbeiten mit denselben getesteten KI-Skills und passen sie an die jeweilige Stelle an."
+      },
+      {
+        "before": "Ein guter Weg, eine Aufgabe zu lösen, bleibt im Kopf eines Recruiters.",
+        "afterHtml": "Jeder Recruiter kann eine gute Arbeitsweise zu einem Skill machen, und das Team verbessert ihn gemeinsam."
+      },
+      {
+        "before": "Neue Ideen warten darauf, dass eine einzelne Person sie umsetzt.",
+        "afterHtml": "Mehrere Recruiter bauen und verbessern Skills gleichzeitig."
+      },
+      {
+        "before": "Niemand weiß, was KI dem Team bringt.",
+        "afterHtml": "Jeder Durchlauf eines Skills hält die gesparte Zeit fest, sodass Sie den Ertrag jedes Skills sehen."
+      },
+      {
+        "before": "Wiederkehrende Aufgaben werden jedes Mal von Hand erledigt.",
+        "afterHtml": "KI-Agenten übernehmen einen Teil der wiederkehrenden Aufgaben, und Ihre Recruiter beurteilen die Ergebnisse."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Gemeinsame KI-Skills, auf denen Ihr ganzes Team aufbaut",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Finden",
+        "html": "Wir finden die Aufgaben, die Ihr Team wiederholt, und die Recruiter, die sie schon jetzt am besten erledigen."
+      },
+      {
+        "h3": "Bauen",
+        "html": "Wir machen ihre Arbeitsweise zu gemeinsamen KI-Skills mit festen Schritten und Raum für die jeweilige Stelle und testen sie an Ihren echten Aufgaben."
+      },
+      {
+        "h3": "Messen",
+        "html": "Wir legen für jeden Skill einen Wert fest, zum Beispiel die Minuten, die er spart. So trägt jeder Durchlauf zu dem Ertrag bei, den Sie nachweisen können."
+      },
+      {
+        "h3": "Wachsen",
+        "html": "Ihre Recruiter schlagen neue Skills vor und bauen sie parallel, und wir testen sie und nehmen sie für das ganze Team auf. Aus den Skills kann eine vollständige Lösung werden, etwa die <a href=\"/de/recruiting-herausforderungen/active-sourcing-mit-ki/\">persönliche Kandidatenansprache</a> im Stil jedes Recruiters."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Die gemeinsamen Skills Ihres Teams und ihr Ertrag liegen im KI-Assistenten, den es bereits nutzt",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Das Know-how Ihres Teams",
+        "subtitle": "Chats, Telefonate und Dokumente",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "Gemeinsame, getestete KI-Skills",
+          "Ein Weg für jeden Recruiter, Skills hinzuzufügen",
+          "Ertrag jedes Skill-Durchlaufs",
+          "Team-Schulung an Ihren eigenen Aufgaben"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Gemeinsame Skills",
+        "subtitle": "Und der Ertrag jedes Durchlaufs",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zu seiner bisherigen Arbeitsweise",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir verbringen Zeit mit Ihren Recruitern, sehen uns Beispiele ihrer besten Arbeit an und finden die Aufgaben, die sie am häufigsten wiederholen."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bauen gemeinsame KI-Skills, abgestimmt auf Ihre Stellen, Märkte und Regeln, geben jedem Recruiter einen einfachen Weg, Skills hinzuzufügen und zu verbessern, und halten fest, was jeder Skill-Durchlauf einbringt."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihren Recruitern, wie sie die Skills täglich nutzen, jedes Ergebnis beurteilen und neue Skills hinzufügen. Sie sehen, welche Skills am häufigsten laufen und was sie einbringen, und wir halten die Skills aktuell."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Ihr Team arbeitet auf eine wiederholbare Weise, und Sie sehen, was jeder KI-Skill einbringt",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie nutzen die beste Arbeitsweise des Teams und passen sie an die jeweilige Stelle an."
+      },
+      {
+        "h3": "Ein Recruiter mit einer guten Idee",
+        "html": "Er macht daraus einen Skill, den das ganze Team nutzt."
+      },
+      {
+        "h3": "Sie als Head of TA oder Inhaber einer {agency}",
+        "html": "Sie sehen die Zeit, die jeder Skill spart, und den Ertrag Ihrer KI-Investition."
+      },
+      {
+        "h3": "Ein Recruiter, der einen Kollegen vertritt",
+        "html": "Er übernimmt die Arbeit mit denselben Skills."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen Recruiting-Teams gearbeitet hatte, fiel mir auf, dass die meisten Recruiter einen KI-Assistenten hatten, ihn aber jeder auf seine eigene Weise nutzte. Wenn ein Recruiter einen guten Weg für eine Aufgabe fand, blieb er in seinen Chats, und niemand konnte sagen, was KI dem Team brachte.",
+      "Deshalb habe ich zusammen mit Recruiting-Teams gemeinsame KI-Skills entwickelt. Jeder Recruiter kann dazu beitragen, jeder Skill behält feste Schritte und lässt Raum für die jeweilige Stelle, und jeder Durchlauf zeigt, was er gespart hat. So sehen Sie den Ertrag der KI-Arbeit Ihres Teams."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Recruiting-Verantwortliche fragen, bevor sie ihrem ganzen Team eine einheitliche Arbeitsweise mit KI geben",
+    "items": [
+      {
+        "q": "Unsere Recruiter nutzen bereits ChatGPT. Warum brauchen wir das?",
+        "aHtml": "Jeder Recruiter nutzt ChatGPT auf seine eigene Weise, oft mit einem privaten Konto, und die besten Prompts bleiben in den Chats einer einzelnen Person. Gemeinsame Skills geben jedem Recruiter für jede Aufgabe dieselben getesteten Schritte, auf Firmenkonten, und Sie sehen, was jeder einzelne einbringt."
+      },
+      {
+        "q": "Wie gelangt ein Skill, den ein Recruiter baut, zum Rest des Teams?",
+        "aHtml": "Wir richten in Ihrem KI-Assistenten einen gemeinsamen Ort für Skills ein. Wenn ein Recruiter einen Skill verbessert, erhält das ganze Team die neue Version, sodass niemand wochenlang warten muss, um die Idee eines Kollegen auszuprobieren."
+      },
+      {
+        "q": "Führen gemeinsame Skills dazu, dass alle Recruiter starr auf dieselbe Weise arbeiten?",
+        "aHtml": "Jeder Skill legt nur die Schritte fest, die gleich bleiben müssen, etwa Ihr Berichtsformat. Den Rest passt der Recruiter weiterhin an die Stelle an, und er beurteilt jedes Ergebnis."
+      },
+      {
+        "q": "Wie messen Sie den Ertrag eines KI-Skills?",
+        "aHtml": "Gemeinsam legen wir für jeden Skill einen Wert fest, etwa die Minuten, die er im Vergleich zur Erledigung der Aufgabe von Hand spart. Jeder Durchlauf zählt, und Sie sehen die Summe pro Skill, pro Recruiter und pro Monat."
+      },
+      {
+        "q": "Unser Team kann noch nicht gut mit KI umgehen. Müssen wir alles auf einmal ändern?",
+        "aHtml": "Nein. Wir beginnen mit einem Bereich Ihrer Arbeit und den Recruitern, die KI am meisten nutzen, nehmen weitere hinzu, sobald dieser Bereich funktioniert, und <a href=\"/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/\">schulen den Rest des Teams</a> an seinen eigenen Aufgaben."
+      },
+      {
+        "q": "Wem gehören die Skills, wenn das Projekt endet?",
+        "aHtml": "Ihrem Team. Die Skills liegen in Ihrem KI-Assistenten, und wir zeigen einigen Ihrer Recruiter, wie sie diese verbessern und neue bauen."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Gefälschte Bewerbungen fernhalten",
+        "textHtml": "Nur echte Bewerber, die zur Stelle passen, erreichen Ihr TA-Team.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Ihr ATS oder CRM als Kontextspeicher für Ihre KI",
+        "textHtml": "Ihr KI-Assistent liest und aktualisiert Ihr ATS oder CRM.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ats-integration-mit-ki/",
+            "label": "Für Inhouse-Teams →"
+          },
+          {
+            "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "KI-Weiterbildung für Ihre Recruiter",
+        "textHtml": "Jeder Recruiter lernt, KI an seinen eigenen Aufgaben einzusetzen, und einige bauen Skills für das Team.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihres Teams passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich bereits. Er sammelt, was er darüber finden kann, wie Ihr Team KI im Arbeitsalltag nutzt, und sagt Ihnen dann, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde, jeweils mit Belegen.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/team-ai-workflows",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt gemeinsame KI-Skills, die die besten Arbeitsweisen des Teams in wiederholbare Schritte verwandeln, mit einer Aufzeichnung dessen, was jeder Durchlauf einbringt. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie unser Team KI heute im Arbeitsalltag nutzt: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Machen Sie die besten Arbeitsweisen Ihres Teams zu KI-Skills, die zeigen, was sie einbringen",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns die Arbeit an, die Ihr Team am häufigsten wiederholt. Gemeinsam entscheiden wir, ob gemeinsame KI-Skills zu Ihrem Team passen und wie sie in Ihrem KI-Assistenten funktionieren würden.",
+    "button": "Gemeinsame KI-Skills aufbauen"
+  }
+}

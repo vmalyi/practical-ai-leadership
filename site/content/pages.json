@@ -5,51 +5,71 @@
       "name": "Home",
       "designFile": "index.html",
       "address": "/",
-      "breadcrumb": []
+      "addressDe": "/de/",
+      "breadcrumb": [],
+      "breadcrumbDe": []
     },
     {
       "id": "challenges",
       "name": "Recruitment challenges (list)",
       "designFile": "challenges.html",
       "address": "/challenges/",
-      "breadcrumb": ["Recruitment challenges"]
+      "addressDe": "/de/recruiting-herausforderungen/",
+      "breadcrumb": ["Recruitment challenges"],
+      "breadcrumbDe": ["Recruiting-Herausforderungen"]
     },
     {
       "id": "about",
       "name": "About",
       "designFile": "about.html",
       "address": "/about/",
-      "breadcrumb": ["About"]
+      "addressDe": "/de/ueber-mich/",
+      "breadcrumb": ["About"],
+      "breadcrumbDe": ["Über mich"]
     },
     {
       "id": "imprint",
       "name": "Imprint",
       "designFile": "imprint.html",
       "address": "/imprint/",
-      "breadcrumb": ["Imprint"]
+      "addressDe": "/de/impressum/",
+      "breadcrumb": ["Imprint"],
+      "breadcrumbDe": ["Impressum"]
     },
     {
       "id": "privacy",
       "name": "Privacy",
       "designFile": "privacy.html",
       "address": "/privacy/",
-      "breadcrumb": ["Privacy"]
+      "addressDe": "/de/datenschutz/",
+      "breadcrumb": ["Privacy"],
+      "breadcrumbDe": ["Datenschutz"]
     },
     {
       "id": "application-screening",
       "name": "Inbound application screening (in-house and agencies)",
       "designFile": "01-application-screening.html",
       "address": "/challenges/ai-application-screening/",
-      "breadcrumb": ["Recruitment challenges", "Inbound application screening"]
+      "addressDe": "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/",
+      "breadcrumb": ["Recruitment challenges", "Inbound application screening"],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "Screening eingehender Bewerbungen"
+      ]
     },
     {
       "id": "candidate-ai-fluency-in-house",
       "name": "Candidate AI fluency assessment (in-house)",
       "designFile": "02-candidate-ai-fluency-in-house.html",
       "address": "/challenges/candidate-ai-fluency-assessment/",
+      "addressDe": "/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/",
       "breadcrumb": [
         "Recruitment challenges",
         "Candidate AI fluency assessment"
+      ],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "KI-Kompetenz von Kandidaten einschätzen"
       ]
     },
     {
@@ -57,58 +77,89 @@
       "name": "Proving AI fluency to clients (agencies)",
       "designFile": "02-candidate-ai-fluency-assessment.html",
       "address": "/challenges/proving-ai-fluency-to-clients/",
-      "breadcrumb": ["Recruitment challenges", "Proving AI fluency to clients"]
+      "addressDe": "/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/",
+      "breadcrumb": ["Recruitment challenges", "Proving AI fluency to clients"],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "KI-Kompetenz gegenüber Kunden nachweisen"
+      ]
     },
     {
       "id": "ats-integration-in-house",
       "name": "ATS integration with AI (in-house)",
       "designFile": "03-ats-and-ai-in-house.html",
       "address": "/challenges/ats-integration-with-ai/",
-      "breadcrumb": ["Recruitment challenges", "ATS integration with AI"]
+      "addressDe": "/de/recruiting-herausforderungen/ats-integration-mit-ki/",
+      "breadcrumb": ["Recruitment challenges", "ATS integration with AI"],
+      "breadcrumbDe": ["Recruiting-Herausforderungen", "ATS-Integration mit KI"]
     },
     {
       "id": "recruitment-crm-agencies",
       "name": "Recruitment CRM and AI (agencies)",
       "designFile": "03-ats-and-ai.html",
       "address": "/challenges/recruitment-crm-and-ai/",
-      "breadcrumb": ["Recruitment challenges", "Recruitment CRM and AI"]
+      "addressDe": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+      "breadcrumb": ["Recruitment challenges", "Recruitment CRM and AI"],
+      "breadcrumbDe": ["Recruiting-Herausforderungen", "Recruiting-CRM und KI"]
     },
     {
       "id": "candidate-outreach",
       "name": "Candidate outreach (in-house and agencies)",
       "designFile": "04-candidate-outreach.html",
       "address": "/challenges/candidate-outreach/",
-      "breadcrumb": ["Recruitment challenges", "Candidate outreach"]
+      "addressDe": "/de/recruiting-herausforderungen/active-sourcing-mit-ki/",
+      "breadcrumb": ["Recruitment challenges", "Candidate outreach"],
+      "breadcrumbDe": ["Recruiting-Herausforderungen", "Kandidatenansprache"]
     },
     {
       "id": "hard-to-fill-roles-in-house",
       "name": "Hard-to-fill roles (in-house)",
       "designFile": "05-candidate-sourcing-in-house.html",
       "address": "/challenges/hard-to-fill-roles/",
-      "breadcrumb": ["Recruitment challenges", "Hard-to-fill roles"]
+      "addressDe": "/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/",
+      "breadcrumb": ["Recruitment challenges", "Hard-to-fill roles"],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "Schwer zu besetzende Stellen"
+      ]
     },
     {
       "id": "hard-to-fill-roles-agencies",
       "name": "Hard-to-fill roles (agencies)",
       "designFile": "05-candidate-sourcing.html",
       "address": "/challenges/hard-to-fill-roles-for-agencies/",
-      "breadcrumb": ["Recruitment challenges", "Hard-to-fill roles"]
+      "addressDe": "/de/recruiting-herausforderungen/talent-mapping-und-research/",
+      "breadcrumb": ["Recruitment challenges", "Hard-to-fill roles"],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "Schwer zu besetzende Stellen"
+      ]
     },
     {
       "id": "team-ai-workflows",
       "name": "How your team works with AI (in-house and agencies)",
       "designFile": "06-team-ai-workflows.html",
       "address": "/challenges/team-ai-workflows/",
-      "breadcrumb": ["Recruitment challenges", "How your team works with AI"]
+      "addressDe": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+      "breadcrumb": ["Recruitment challenges", "How your team works with AI"],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "Wie Ihr Team mit KI arbeitet"
+      ]
     },
     {
       "id": "win-clients-agencies",
       "name": "Winning new clients for recruitment agencies",
       "designFile": "07-winning-clients-for-agencies.html",
       "address": "/challenges/win-clients-recruitment-agency/",
+      "addressDe": "/de/recruiting-herausforderungen/neukunden-gewinnen/",
       "breadcrumb": [
         "Recruitment challenges",
         "Winning new clients for recruitment agencies"
+      ],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "Neue Kunden für {agencies} gewinnen"
       ]
     },
     {
@@ -116,9 +167,14 @@
       "name": "AI upskilling for your recruiters (in-house and agencies)",
       "designFile": "08-ai-upskilling-for-recruiters.html",
       "address": "/challenges/ai-training-for-recruiters/",
+      "addressDe": "/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/",
       "breadcrumb": [
         "Recruitment challenges",
         "AI upskilling for your recruiters"
+      ],
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "KI-Weiterbildung für Ihre Recruiter"
       ]
     }
   ],
@@ -129,18 +185,13 @@
       "status": 301
     },
     {
-      "from": "/de/",
-      "to": "/",
-      "status": 301
-    },
-    {
       "from": "/en/imprint/",
       "to": "/imprint/",
       "status": 301
     },
     {
       "from": "/de/imprint/",
-      "to": "/imprint/",
+      "to": "/de/impressum/",
       "status": 301
     }
   ]

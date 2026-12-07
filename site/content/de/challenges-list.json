@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Recruiting-Herausforderungen, die Ihr Team mit KI löst",
+    "description": "Acht Herausforderungen, die TA-Teams und {agencies} mit KI lösen, von Fake-Bewerbungen und schwer zu besetzenden Stellen bis zu Active Sourcing."
+  },
+  "hero": {
+    "h1": "Die Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "leadHtml": "Jede Herausforderung hat eine eigene KI-Lösung. Alle laufen in dem KI-Assistenten, den Ihr Team bereits nutzt, und sind mit dem Rest Ihres Recruiting-Stacks verbunden."
+  },
+  "groups": [
+    {
+      "id": "g0",
+      "light": false,
+      "h2": "Kandidaten finden",
+      "items": [
+        {
+          "h3": "Schwer zu besetzende Stellen mit einer nach Eignung sortierten Longlist und Belegen zu jeder Person besetzen",
+          "textHtml": "Sie erhalten Personen aus Ihrem ATS oder CRM und vom offenen Markt, mit Belegen nach Eignung sortiert und innerhalb einer Stunde fertig.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/",
+              "label": "Für Inhouse-Teams →"
+            },
+            {
+              "href": "/de/recruiting-herausforderungen/talent-mapping-und-research/",
+              "label": "Für {agencies} →"
+            }
+          ]
+        },
+        {
+          "h3": "Jeden Kandidaten mit einer persönlichen Nachricht erreichen",
+          "textHtml": "Jede Nachricht baut auf der Arbeit und den Interessen des Kandidaten auf und ist im eigenen Stil Ihres Recruiters geschrieben. So behält Ihr Team die persönliche Note, während es mehr Nachrichten versendet.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/active-sourcing-mit-ki/",
+              "label": "Für Inhouse-Teams und {agencies} →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "light": true,
+      "h2": "Passende Kandidaten erkennen",
+      "items": [
+        {
+          "h3": "Nur echte Bewerber, die zur Stelle passen, erreichen Ihr Team",
+          "textHtml": "Gefälschte Lebensläufe, Bot-Bewerbungen und Mehrfachbewerber werden aussortiert, und jedes Ergebnis wird mit seiner Begründung in Ihrem ATS oder CRM gespeichert.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/",
+              "label": "Für Inhouse-Teams und {agencies} →"
+            }
+          ]
+        },
+        {
+          "h3": "Herausfinden, welche Kandidaten sicher mit KI umgehen",
+          "textHtml": "Kandidaten lösen eine echte Aufgabe in ihrem eigenen KI-Assistenten, und Sie sehen, wie ihre Arbeit mit KI zu den Erwartungen der Stelle passt.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/",
+              "label": "Für Inhouse-Teams →"
+            },
+            {
+              "href": "/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/",
+              "label": "Für {agencies} →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "light": false,
+      "h2": "Das KI-Fundament Ihres Teams aufbauen",
+      "items": [
+        {
+          "h3": "Die richtigen Personen in Ihrem ATS oder CRM finden, indem Sie in natürlicher Sprache suchen",
+          "textHtml": "Ihr ATS oder CRM wird zum Kontextspeicher für Ihren KI-Assistenten, sodass Sie Stellen mit Personen besetzen, die Sie bereits kennen, und Ihre gesamte Pipeline ohne Dashboard sehen.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/ats-integration-mit-ki/",
+              "label": "Für Inhouse-Teams →"
+            },
+            {
+              "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+              "label": "Für {agencies} →"
+            }
+          ]
+        },
+        {
+          "h3": "Die besten Arbeitsweisen Ihres Teams in gemeinsame KI-Skills verwandeln",
+          "textHtml": "Das ganze Team arbeitet nach einer wiederholbaren Arbeitsweise mit KI, und jede Ausführung eines Skills zeigt die gesparte Zeit.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+              "label": "Für Inhouse-Teams und {agencies} →"
+            }
+          ]
+        },
+        {
+          "h3": "Jeden Recruiter dazu bringen, KI im Arbeitsalltag gut zu nutzen",
+          "textHtml": "Jeder Recruiter beginnt mit einem kostenlosen KI-Kompetenz-Check und lernt dann Schritt für Schritt ein System für die Arbeit mit KI und wendet es auf die eigene Arbeit an.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/",
+              "label": "Für Inhouse-Teams und {agencies} →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "light": true,
+      "h2": "Ihre {agency} wachsen lassen",
+      "items": [
+        {
+          "h3": "Mehr Kunden gewinnen, die Ihre Expertise brauchen und wertschätzen",
+          "textHtml": "Ihr Team sieht, welche Unternehmen jetzt einen Grund haben, Personal einzustellen, und spricht die für die Besetzung verantwortliche Person gezielt mit genau diesem Grund an.",
+          "links": [
+            {
+              "href": "/de/recruiting-herausforderungen/neukunden-gewinnen/",
+              "label": "Für {agencies} →"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "h2": "Finden Sie heraus, welche Herausforderung Sie zuerst lösen",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, wie Ihr Team heute arbeitet und welche Herausforderung zuerst den größten Nutzen bringt.",
+    "button": "KI im Team zum Laufen bringen"
+  }
+}

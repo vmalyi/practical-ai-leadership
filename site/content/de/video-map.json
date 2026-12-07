@@ -1,0 +1,137 @@
+{
+  "_comment": "Hero film per page (docs/concept/demos/page-map.md). The films are HTML animations in public/videos/<film>/ (copied by `just videos-sync`); `src` is the iframe address, `cut` is agency, inhouse or one, `title` is the iframe title. Keys: address slug per challenge page, `home` for the home hero, `home-tiles` for the 8 demo tiles in their page order.",
+  "ai-application-screening": {
+    "pageId": "application-screening",
+    "film": "application-screening",
+    "cut": "one",
+    "src": "/videos-de/application-screening/?embed=1",
+    "title": "Demovideo: Bewerbungs-Screening"
+  },
+  "candidate-ai-fluency-assessment": {
+    "pageId": "candidate-ai-fluency-in-house",
+    "film": "ai-fluency-assessment",
+    "cut": "inhouse",
+    "src": "/videos-de/ai-fluency-assessment/?embed=1&v=inhouse",
+    "title": "Demovideo: KI-Kompetenz-Check für Kandidaten"
+  },
+  "proving-ai-fluency-to-clients": {
+    "pageId": "proving-ai-fluency-agencies",
+    "film": "ai-fluency-assessment",
+    "cut": "agency",
+    "src": "/videos-de/ai-fluency-assessment/?embed=1",
+    "title": "Demovideo: KI-Kompetenz von Kandidaten gegenüber Kunden nachweisen"
+  },
+  "ats-integration-with-ai": {
+    "pageId": "ats-integration-in-house",
+    "film": "ats-and-ai",
+    "cut": "inhouse",
+    "src": "/videos-de/ats-and-ai/?embed=1&v=inhouse",
+    "title": "Demovideo: ATS-Integration mit Claude oder ChatGPT für Inhouse-Teams"
+  },
+  "recruitment-crm-and-ai": {
+    "pageId": "recruitment-crm-agencies",
+    "film": "ats-and-ai",
+    "cut": "agency",
+    "src": "/videos-de/ats-and-ai/?embed=1",
+    "title": "Demovideo: Recruiting-CRM und KI"
+  },
+  "candidate-outreach": {
+    "pageId": "candidate-outreach",
+    "film": "candidate-outreach",
+    "cut": "one",
+    "src": "/videos-de/candidate-outreach/?embed=1",
+    "title": "Demovideo: Kandidatenansprache"
+  },
+  "hard-to-fill-roles": {
+    "pageId": "hard-to-fill-roles-in-house",
+    "film": "hard-to-fill-roles",
+    "cut": "inhouse",
+    "src": "/videos-de/hard-to-fill-roles/?embed=1&v=inhouse",
+    "title": "Demovideo: Kandidaten-Sourcing"
+  },
+  "hard-to-fill-roles-for-agencies": {
+    "pageId": "hard-to-fill-roles-agencies",
+    "film": "hard-to-fill-roles",
+    "cut": "agency",
+    "src": "/videos-de/hard-to-fill-roles/?embed=1",
+    "title": "Demovideo: Kandidaten-Sourcing"
+  },
+  "team-ai-workflows": {
+    "pageId": "team-ai-workflows",
+    "film": "team-ai-workflows",
+    "cut": "one",
+    "src": "/videos-de/team-ai-workflows/?embed=1",
+    "title": "Demovideo: Wie Ihr Team mit KI arbeitet"
+  },
+  "win-clients-recruitment-agency": {
+    "pageId": "win-clients-agencies",
+    "film": "winning-clients",
+    "cut": "one",
+    "src": "/videos-de/winning-clients/?embed=1",
+    "title": "Demovideo: Neue Kunden gewinnen"
+  },
+  "ai-training-for-recruiters": {
+    "pageId": "ai-upskilling-recruiters",
+    "film": "ai-upskilling",
+    "cut": "one",
+    "src": "/videos-de/ai-upskilling/?embed=1",
+    "title": "Demovideo: KI-Weiterbildung für Recruiter"
+  },
+  "home": {
+    "pageId": "home",
+    "film": "home-film",
+    "cut": "one",
+    "src": "/videos-de/home-film/?embed=1",
+    "title": "Demovideo: Ein Recruiting-Team arbeitet mit KI, 2 Minuten"
+  },
+  "home-tiles": [
+    {
+      "film": "hard-to-fill-roles",
+      "cut": "agency",
+      "src": "/videos-de/hard-to-fill-roles/?embed=1",
+      "title": "Demovideo: Sourcing"
+    },
+    {
+      "film": "candidate-outreach",
+      "cut": "agency",
+      "src": "/videos-de/candidate-outreach/?embed=1",
+      "title": "Demovideo: Ansprache"
+    },
+    {
+      "film": "application-screening",
+      "cut": "agency",
+      "src": "/videos-de/application-screening/?embed=1",
+      "title": "Demovideo: Bewerbungs-Screening"
+    },
+    {
+      "film": "ai-fluency-assessment",
+      "cut": "agency",
+      "src": "/videos-de/ai-fluency-assessment/?embed=1",
+      "title": "Demovideo: KI-Kompetenz-Check"
+    },
+    {
+      "film": "ats-and-ai",
+      "cut": "agency",
+      "src": "/videos-de/ats-and-ai/?embed=1",
+      "title": "Demovideo: ATS- oder CRM-Suche"
+    },
+    {
+      "film": "team-ai-workflows",
+      "cut": "agency",
+      "src": "/videos-de/team-ai-workflows/?embed=1",
+      "title": "Demovideo: KI-Skills im Team"
+    },
+    {
+      "film": "ai-upskilling",
+      "cut": "agency",
+      "src": "/videos-de/ai-upskilling/?embed=1",
+      "title": "Demovideo: KI-Weiterbildung"
+    },
+    {
+      "film": "winning-clients",
+      "cut": "agency",
+      "src": "/videos-de/winning-clients/?embed=1",
+      "title": "Demovideo: Kunden gewinnen"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+/* The EN | DE switch in the header and the mobile menu (P1-WP-12, components/lang-switch.tsx). The switch itself
+   uses .lang-switch and .lang-option from site2.css; these rules undo the nav link styles of pal.css and menu.css. */
+.pal-nav {
+  align-items: center;
+}
+.pal-nav .lang-switch a.lang-option {
+  color: var(--text-secondary) !important;
+}
+.pal-nav .lang-switch a.lang-option:hover {
+  color: var(--text-primary) !important;
+}
+.pal-nav .lang-switch a.lang-option[aria-current="page"],
+.menu-panel .lang-switch a.lang-option[aria-current="page"] {
+  color: var(--text-on-dark) !important;
+}
+.menu-panel nav .lang-switch {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+.menu-panel nav .lang-switch a.lang-option {
+  padding: 0 var(--space-3);
+  border-bottom: 0;
+  color: var(--text-secondary);
+}

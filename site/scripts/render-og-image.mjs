@@ -1,11 +1,13 @@
 // Renders the favicon set and one 1200x630 social card per page.
 // Run after changing a page title or the brand: node scripts/render-og-image.mjs
-// Cards go to public/og/<id>.png, icons to app/ (Next.js file conventions).
+// Cards go to public/og/<id>.png (German: public/og/de/<id>.png, P1-WP-12), icons to app/ (Next.js file
+// conventions).
 // SVG sources stay in memory; only PNG, ICO and the icon SVG are written.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { fillAgencyTerm } from "../lib/locales.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BLUE = "#2F5BFF"; // --pb in app/styles/pal.css
@@ -13,6 +15,7 @@ const TINT = "#E8EDFF"; // light blue used for the accent rule and domain
 const BRAND = "Practical AI Leadership";
 const DOMAIN = "practical-ai-leadership.com";
 const HOME_HEADLINE = "AI consulting for recruitment teams";
+const HOME_HEADLINE_DE = "KI-Beratung für Recruiting-Teams";
 
 const pages = JSON.parse(
   readFileSync(join(root, "content/pages.json"), "utf8"),
@@ -22,6 +25,10 @@ const headlineFor = (page) =>
   page.id === "home"
     ? HOME_HEADLINE
     : page.breadcrumb[page.breadcrumb.length - 1];
+const headlineForDe = (page) =>
+  page.id === "home"
+    ? HOME_HEADLINE_DE
+    : fillAgencyTerm(page.breadcrumbDe[page.breadcrumbDe.length - 1]);
 
 const fontFile = (weight) => {
   const dir = join(root, "public/fonts");
@@ -179,6 +186,16 @@ try {
       1200,
       630,
       join(root, `public/og/${entry.id}.png`),
+    );
+  }
+  mkdirSync(join(root, "public/og/de"), { recursive: true });
+  for (const entry of pages) {
+    const { lines, size } = await layout(headlineForDe(entry));
+    await render(
+      cardSvg(lines, size),
+      1200,
+      630,
+      join(root, `public/og/de/${entry.id}.png`),
     );
   }
 

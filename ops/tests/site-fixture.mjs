@@ -1,4 +1,4 @@
-// Test fixture: a local static server that serves the 16 pages of the real site content, built the way the site builds
+// Test fixture: a local static server that serves the 16 pages of the real site content in English and German (32), built the way the site builds
 // them (same structured-data builders), so the command verifier can run against it. No network beyond 127.0.0.1.
 import { execFile } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
@@ -11,16 +11,18 @@ export const run = promisify(execFile);
 const SITE = join(OPS, "../site");
 const { faqPage, breadcrumbList } = await import(join(SITE, "lib/structured-data.ts"));
 export const readSite = (path) => readFileSync(join(SITE, path), "utf8");
-export const pages = JSON.parse(readSite("content/pages.json")).pages;
+const { withGermanPages } = await import(join(OPS, "scripts/verify_environment.mjs"));
+export const pages = withGermanPages(JSON.parse(readSite("content/pages.json")).pages);
 export const homeH1 = JSON.parse(readSite("content/home.json")).hero.h1;
 export const indexNowKey = readdirSync(join(SITE, "public")).find((name) => /^[0-9a-f]{32}\.txt$/.test(name)).replace(".txt", "");
 const redirects = readSite("public/_redirects").trim().split("\n").map((line) => line.split(/\s+/));
 const ORIGIN = "https://practical-ai-leadership.com";
-const data = { origin: ORIGIN, pages, faq: {} };
+const dataFor = (locale) => ({ origin: ORIGIN, pages: pages.filter((page) => page.locale === locale), faq: {}, locale });
 const script = (object) => `<script type="application/ld+json">${JSON.stringify(object).replace(/</g, "\\u003c")}</script>`;
-const hasFaq = (page) => page.id === "home" || (page.address.startsWith("/challenges/") && page.address !== "/challenges/");
+const hasFaq = (page) => page.id === "home" || (page.enAddress.startsWith("/challenges/") && page.enAddress !== "/challenges/");
 
 export function pageHtml(page) {
+  const data = dataFor(page.locale);
   const faq = hasFaq(page) ? [{ q: `Question for ${page.id}?`, aHtml: "An <strong>answer</strong> &amp; more." }] : [];
   const crumb = breadcrumbList(page.id, data);
   const trail = crumb ? crumb.itemListElement.map((item) => `<li>${item.name}</li>`).join("") : "";

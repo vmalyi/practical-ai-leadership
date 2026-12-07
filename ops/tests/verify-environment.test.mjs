@@ -27,10 +27,11 @@ async function verify(site, extra = {}, { record, env = {} } = {}) {
 }
 const statusOf = (draft, id) => draft.checks.find((check) => check.id === id).status;
 
-test("the real site content lists 16 pages, 8 redirects and one IndexNow key", () => {
+test("the real site content lists 16 pages in 2 languages (32 addresses), 6 redirects and one IndexNow key", () => {
   const facts = readSiteFacts();
-  assert.equal(facts.pages.length, 16);
-  assert.equal(facts.redirects.length, 8);
+  assert.equal(facts.pages.length, 32);
+  assert.equal(facts.pages.filter((page) => page.address.startsWith("/de/")).length, 16);
+  assert.equal(facts.redirects.length, 6);
   assert.match(facts.indexNowKey, /^[0-9a-f]{32}$/);
 });
 
@@ -48,7 +49,7 @@ test("a correct Stage site passes every command check and stops at AWAITING_MANU
     assert.equal(result.draft.commit, SHA);
     assert.equal(result.draft.attempt_id, "att-1");
     assert.equal(result.draft.base_url, site.url);
-    assert.equal(result.draft.page_count, 16);
+    assert.equal(result.draft.page_count, 32);
     assert.equal(result.draft.stage_pass, null);
   } finally {
     await site.close();
@@ -189,5 +190,5 @@ test("empty input sets are errors: no pages, no redirects, no key", () => {
   writeFileSync(join(dir, "public/_redirects"), "");
   assert.throws(() => readSiteFacts(dir), /exactly 16 pages/);
   assert.throws(() => readSiteFacts(join(dir, "missing")));
-  assert.equal(pages.length, 16);
+  assert.equal(pages.length, 32);
 });

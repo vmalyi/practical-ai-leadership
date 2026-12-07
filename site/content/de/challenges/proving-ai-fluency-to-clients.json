@@ -1,0 +1,311 @@
+{
+  "id": "proving-ai-fluency-to-clients",
+  "sourceFile": "02-candidate-ai-fluency-assessment.html",
+  "finalAddress": "/challenges/proving-ai-fluency-to-clients/",
+  "meta": {
+    "title": "KI-Kompetenz von Kandidaten gegenüber Kunden nachweisen",
+    "description": "Schicken Sie Kunden einen Nachweis der KI-Kompetenz jedes Kandidaten für die Stelle. Kandidaten lösen dafür eine Aufgabe in Claude oder ChatGPT."
+  },
+  "headerButton": "KI-Kompetenz nachweisen",
+  "hero": {
+    "crumbLabel": "KI-Kompetenz gegenüber Kunden nachweisen",
+    "h1": "Heben Sie sich von anderen {agencies} ab, indem Sie die KI-Kompetenz von Kandidaten verlässlich nachweisen.",
+    "leadHtml": "Kunden fragen immer häufiger nach KI-Kompetenz. Ihre Kandidaten bearbeiten eine Aufgabe für die Stelle in ihrem eigenen KI-Assistenten, und unsere Prüfung bewertet jede Sitzung anhand dessen, was die Stelle des Kunden erwartet. Ihre {agency} sendet mit jedem Kandidaten einen echten Nachweis.",
+    "button": "Kunden mit KI-Kompetenz überzeugen",
+    "audience": "Für {agencies}, deren Kunden jetzt Kandidaten verlangen, die sicher mit KI umgehen.",
+    "videoAriaLabel": "Demo-Video abspielen: KI-Kompetenz von Kandidaten gegenüber Kunden belegen"
+  },
+  "problem": {
+    "h2": "Kunden fragen jetzt nach KI-Kompetenz, und ein Lebenslauf kann sie nicht belegen",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "JL",
+        "name": "Juliette L.",
+        "role": "Helping startups hire @ Omna Search",
+        "text": "…Many of our clients have started getting us to inquire about a candidate's level of AI proficiency when we first screen them.",
+        "url": "https://www.linkedin.com/posts/juliettelim_if-youre-trying-to-interview-for-startups-activity-7445477359522230274-ixIS"
+      },
+      {
+        "initials": "TB",
+        "name": "Tomek B.",
+        "role": "Executive Search That Delivers: 350+ Placements",
+        "text": "…I've never seen a shift like this in hiring. AI fluency is now required in both sales and marketing. And brilliant people are declined because of it.",
+        "url": "https://www.linkedin.com/posts/headhunter-executive-search_ive-never-seen-a-shift-like-this-in-hiring-activity-7507720314563215360-opsX"
+      },
+      {
+        "initials": "GH",
+        "name": "Greg H.",
+        "role": "Executive Search",
+        "text": "…More and more clients are asking for AI fluency in finance hires. It usually comes up on the call. Sometimes it's in the job description.",
+        "url": "https://www.linkedin.com/posts/ghoulihan_one-of-our-clients-dropped-power-bi-to-run-activity-7534647757958115328-PB06"
+      },
+      {
+        "initials": "BP",
+        "name": "Barry P.",
+        "role": "Co Founder & Chair @ Rent a Recruiter and Propel Consult",
+        "text": "…Almost every company I met is hiring for \"AI skills\" but are struggling to define what that actually means for the role.",
+        "url": "https://www.linkedin.com/posts/barryprost_middle-east-visit-activity-7480225064949465091-azNi"
+      },
+      {
+        "initials": "LJ",
+        "name": "Louis J.",
+        "role": "Building tech teams that last",
+        "text": "…The bar isn't \"uses AI\". It's \"uses it every day, and can tell me where not to use it\".",
+        "url": "https://www.linkedin.com/posts/techhiringexpert_engineeringleadership-techhiring-ai-activity-7533824871286464512-_Pc6"
+      },
+      {
+        "initials": "KE",
+        "name": "Kaylee E.",
+        "role": "Founder, Estes Group",
+        "text": "…The companies that are indexing highly on AI proficiency, particularly for technical roles in engineering and product, are the ones rejecting candidates because they use AI but do not use it well.",
+        "url": "https://www.linkedin.com/posts/kaylee-estes_in-addition-to-running-estes-group-the-business-activity-7462864772095479809-vFLV"
+      },
+      {
+        "initials": "ES",
+        "name": "Elena S.",
+        "role": "Head of Recruitment at Agile Fuel",
+        "text": "…Most companies I worked with still don’t allow candidates to use AI during technical interviews. At the same time, more job descriptions explicitly list AI proficiency as a required skill.",
+        "url": "https://www.linkedin.com/posts/elena-agile_ai-proficiency-required-using-ai-during-activity-7490442957440045057-uGGD"
+      },
+      {
+        "initials": "MP",
+        "name": "Martin P.",
+        "role": "Recruiter, Partner at Four Nines",
+        "text": "…Everyone's CV says AI now, so I've stopped taking it as evidence of much.",
+        "url": "https://www.linkedin.com/posts/martin-petoe_what-ai-skills-to-look-for-activity-7533439801270665216-Hd_X"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Jeder Lebenslauf verspricht KI-Kompetenz, und Ihr Kunde hat keine Möglichkeit, sie zu prüfen",
+    "leadHtml": "Kunden fragen jetzt nach Menschen, die sicher mit KI umgehen, doch es gibt keinen gemeinsamen Maßstab, sie einzuschätzen. Verlässlich lässt sie sich nur einschätzen, wenn man prüft, wie ein Kandidat mit KI arbeitet und welche Techniken er einsetzt. Wir betrachten viele davon, zum Beispiel ob die Person der KI vor der ersten Frage Kontext gibt, Ziel und Grenzen nennt, die passenden Werkzeuge (MCPs) für die Aufgabe anbindet, die Daten prüft, die Antworten der KI hinterfragt, eine zweite Prüfung anfordert und die Schritte für das nächste Mal speichert.",
+    "steps": [
+      {
+        "h3": "Schlagwörter im Lebenslauf sagen nichts aus",
+        "html": "Fast jeder Lebenslauf nennt inzwischen KI, und Ihr Kunde kann tägliche Nutzung nicht von einem einmaligen Versuch unterscheiden."
+      },
+      {
+        "h3": "Im Screening-Gespräch bleibt es bei Worten",
+        "html": "Ein Kandidat kann gut über KI sprechen, ohne sie gut zu nutzen, und ein Screening-Gespräch zeigt die Arbeit selbst nie."
+      },
+      {
+        "h3": "Standardtests erfassen die Stelle nicht",
+        "html": "Ein Standardtest prüft Allgemeinwissen. Er zeigt nicht, wie jemand die Arbeit der Stelle angeht."
+      },
+      {
+        "h3": "Jeder Kunde meint etwas anderes",
+        "html": "Jeder Kunde hat eine eigene Vorstellung von „gut mit KI“, und jeder Ihrer Recruiter schätzt dies anders ein."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von der Aussage gegenüber Kunden, ein Kandidat sei gut mit KI, zu einem Nachweis darüber, wie er sie nutzt",
+    "rows": [
+      {
+        "before": "Sie sagen dem Kunden, der Kandidat sei gut mit KI.",
+        "afterHtml": "Ihr Kunde sieht, wie der Kandidat bei einer echten Aufgabe aus der Stelle mit KI arbeitet."
+      },
+      {
+        "before": "Ihr Screening-Gespräch fragt: „Nutzen Sie KI?“",
+        "afterHtml": "Sie sehen, ob sie die branchenweit anerkannten Praktiken für die Arbeit mit KI befolgen, vom Context Engineering bis zu den passenden Werkzeugen für die Stelle."
+      },
+      {
+        "before": "Jeder Kunde versteht unter „gut mit KI“ etwas anderes.",
+        "afterHtml": "Ihr Kunde erhält einen Nachweis, gemessen an dem, was die Stelle erwartet."
+      },
+      {
+        "before": "Ihre Shortlist sieht aus wie die Shortlist jeder anderen {agency}.",
+        "afterHtml": "Ihre Shortlist kommt mit einem Nachweis der KI-Kompetenz für die Stelle, der dem Kunden einen Grund gibt, sich für Sie zu entscheiden."
+      },
+      {
+        "before": "Wenn der Kunde die Stelle erneut besetzt, fangen Sie von vorn an.",
+        "afterHtml": "Die Erwartungen an die KI-Kompetenz für die Stelle bleiben bei Ihnen, bereit für die nächste Einstellung des Kunden."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Ein Nachweis der KI-Kompetenz für die Stelle Ihres Kunden",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Erwartungen an die KI-Kompetenz festlegen",
+        "html": "Unsere Werkzeuge helfen Ihnen, sie für die Stelle des Kunden aus der echten Stellenbeschreibung abzuleiten, auf Grundlage der Werkzeuge und Anbindungen, die die Stelle nutzt."
+      },
+      {
+        "h3": "Die Aufgabe erstellen",
+        "html": "Unsere Werkzeuge helfen Ihnen auch, die Arbeit der Stelle des Kunden in eine Aufgabe zu verwandeln. Nur ein Kandidat, der bewährte Praktiken befolgt, von der Angabe des Kontexts bis zum Speichern der Schritte, kann sie gut lösen."
+      },
+      {
+        "h3": "Der Kandidat bearbeitet die Aufgabe in seinem eigenen KI-Assistenten",
+        "html": "Er nutzt Claude oder ChatGPT, wie er es im Beruf täte, und teilt die Sitzung mit Ihrem Team."
+      },
+      {
+        "h3": "Ein Nachweis für jeden Kandidaten",
+        "html": "Ihr KI-Assistent, der unsere Prüfung ausführt, bewertet die Sitzung anhand branchenweit anerkannter Praktiken für die Arbeit mit KI, vom Context Engineering und der Einarbeitung der KI in die Aufgabe bis zu den passenden Werkzeugen für die Stelle. Er zeigt, welche Praktiken der Kandidat befolgt und welche er ausgelassen hat und warum jede davon für die Stelle wichtig ist, sodass Ihr Kunde einen Nachweis erhält, dem er vertrauen kann."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Mit jeder Shortlist, die Sie senden, geht ein Nachweis der KI-Kompetenz für die Stelle mit",
+    "modifier": "main-last",
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Die Stelle des Kunden",
+        "subtitle": "Erwartungen an die KI-Kompetenz und Aufgabe, festgelegt mit unseren Werkzeugen",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Eigener KI-Assistent des Kandidaten",
+        "subtitle": "Claude oder ChatGPT; die Sitzung wird mit Ihrem Team geteilt",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent mit unserer Prüfung",
+        "subtitle": "Prüft jede geteilte Sitzung und zeigt, welche Praktiken der Kandidat befolgt oder ausgelassen hat und warum jede davon für die Stelle wichtig ist",
+        "bullets": [
+          "Werkzeuge, um Erwartungen an die KI-Kompetenz je Stelle festzulegen",
+          "Werkzeuge, um eine Aufgabe für die Stelle zu erstellen",
+          "Auswertung der geteilten Sitzung",
+          "Automatische Prüfung, angebunden an Ihr CRM"
+        ],
+        "main": true
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zu den Stellen Ihrer Kunden",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir sehen uns an, welche Stellen Ihre Kunden besetzen und was jeder Kunde von KI erwartet. Mit unseren Werkzeugen legen Sie dann die Erwartungen an die KI-Kompetenz für jede Stelle fest und erstellen die Aufgabe."
+      },
+      {
+        "h3": "Wir stellen die Werkzeuge und die Prüfung bereit",
+        "html": "Wir stellen eine Prüfung bereit, die in Ihrem KI-Assistenten läuft und an Ihr <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">CRM</a> angebunden ist. Sie bewertet jede eingehende Sitzung automatisch anhand der Praktiken, die die Stelle verlangt, und wir stimmen sie auf die Stellen Ihrer Kunden, Ihre Märkte und Ihre Regeln ab."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihren Recruitern, wie sie Kandidaten einladen und die Ergebnisse an Kunden weitergeben. Wir helfen Ihnen, die Erwartungen im Lauf der Zeit auf Grundlage des Feedbacks Ihrer Kunden und Ihrer Vermittlungen zu verfeinern."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Ein Nachweis der KI-Kompetenz für die Stelle gibt Kunden einen Grund, sich für Ihre {agency} zu entscheiden",
+    "leadHtml": "Jede Prüfung beginnt bei der echten Stellenbeschreibung Ihres Kunden und den Werkzeugen und Anbindungen, die die Stelle braucht.",
+    "steps": [
+      {
+        "h3": "Sie als Inhaber einer {agency}",
+        "html": "Sie heben sich von anderen {agencies} ab, weil Sie KI-Kompetenz belegen."
+      },
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie geben Kunden einen echten Nachweis, dass jeder Kandidat sicher mit KI umgeht."
+      },
+      {
+        "h3": "Die Hiring Manager Ihrer Kunden",
+        "html": "Sie müssen nicht mehr raten, wer sicher mit KI umgeht."
+      },
+      {
+        "h3": "Starke Kandidaten",
+        "html": "Sie zeigen an echter Arbeit, was sie mit KI können."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen {agencies} gearbeitet hatte, fiel mir auf, dass deren Kunden immer wieder Menschen verlangten, die sicher mit KI umgehen, jeder Lebenslauf aber KI nannte und keine {agency} zeigen konnte, welche Kandidaten sie gut einsetzen und welche nur die richtigen Worte kannten.",
+      "Deshalb habe ich diese Prüfung entwickelt. Sie bewertet, wie jeder Kandidat bei einer echten Aufgabe für die Stelle mit KI arbeitet, misst das an den Erwartungen, die für die Stelle Ihres Kunden festgelegt wurden, und ermöglicht es Ihrer {agency}, mit jeder Shortlist einen Nachweis zu senden."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Inhaber von {agencies} fragen, bevor sie Kunden die KI-Kompetenz von Kandidaten nachweisen",
+    "items": [
+      {
+        "q": "Kandidaten sagen, sie bauen mit KI. Wie unterscheiden Sie echtes Können von Schlagwörtern?",
+        "aHtml": "Wir betrachten, wie sie tatsächlich arbeiten. Der Kandidat bearbeitet in seinem eigenen KI-Assistenten eine echte Aufgabe für die Stelle Ihres Kunden, und die Prüfung bewertet, wie er der KI Kontext gegeben, ihre Antworten hinterfragt und das Ergebnis geprüft hat. Die Erwartungen, die Sie für jede Stelle festlegen, bestimmen, wie streng das Urteil ausfällt."
+      },
+      {
+        "q": "Werden Kandidaten damit einverstanden sein, ihre KI-Sitzung zu teilen?",
+        "aHtml": "Jeder Kandidat stimmt zu, bevor die Aufgabe beginnt, und teilt ausschließlich die Sitzung für diese Aufgabe. Den eigenen Chatverlauf teilt er nie. Ein Kandidat, der nicht teilen möchte, kann ablehnen, und wir gehen mit jeder geteilten Sitzung sorgfältig um."
+      },
+      {
+        "q": "Kann ein Kandidat die ganze Aufgabe einfach von der KI erledigen lassen?",
+        "aHtml": "Er kann es versuchen, doch die Prüfung betrachtet, wie er mit der KI gearbeitet hat: ob er ihr Kontext gegeben, ihre Antworten hinterfragt und eine zweite Prüfung angefordert hat. Das Endergebnis ist nur ein Teil des Urteils."
+      },
+      {
+        "q": "Wie sieht die Aufgabe aus?",
+        "aHtml": "Es ist eine echte Aufgabe für die Stelle Ihres Kunden, erstellt mit unseren Werkzeugen. Der Kandidat bearbeitet sie in seinem eigenen KI-Assistenten und teilt die Sitzung mit Ihrem Team und Ihrem Kunden."
+      },
+      {
+        "q": "Was ist, wenn nur wenige Kandidaten stark mit KI sind?",
+        "aHtml": "Das ist zu erwarten. Starke KI-Kompetenz ist noch selten, und die Methode dient genau dazu, diese Kandidaten zu finden, sodass die Kandidaten, die Sie senden, hervorstechen."
+      },
+      {
+        "q": "Können wir die Prüfung auch für unsere eigenen Recruiter nutzen?",
+        "aHtml": "Ja. Dieselbe Prüfung gibt jedem Ihrer Recruiter eine Ausgangsbasis, und unsere <a href=\"/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/\">KI-Weiterbildung für Recruiter</a> baut darauf auf."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Herausforderungen, die {agencies} mit KI lösen",
+    "cards": [
+      {
+        "h3": "Kandidaten, die Ihr Kunde noch nicht gesehen hat",
+        "textHtml": "Menschen, die andere Werkzeuge übersehen, mit Nachweis und mit einer ersten Shortlist innerhalb einer Stunde.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/talent-mapping-und-research/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Vermittlungen aus Ihrer eigenen Datenbank",
+        "textHtml": "Besetzen Sie Stellen mit den Menschen, die bereits in Ihrem CRM sind.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Kunden gewinnen, die Ihre Expertise wertschätzen",
+        "textHtml": "Neue Mandate von den Unternehmen und Personen, die Sie bereits vermittelt haben.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/neukunden-gewinnen/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihrer {agency} passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihre {agency} höchstwahrscheinlich bereits. Er sammelt, was er darüber finden kann, wie Sie die KI-Kompetenz von Kandidaten einschätzen und Ihren Kunden präsentieren, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-ai-fluency-for-agencies",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt eine Prüfung, mit der eine {agency} ihren Kunden die KI-Kompetenz jedes Kandidaten belegen kann, mit einem Nachweis aus einer echten Aufgabe für die Stelle. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir die KI-Kompetenz von Kandidaten heute einschätzen und unseren Kunden präsentieren: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Senden Sie Ihre nächste Shortlist mit einem Nachweis der KI-Kompetenz für die Stelle",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, was Ihre Kunden von einer Prüfung der KI-Kompetenz brauchen. Gemeinsam entscheiden wir, ob dieser Ansatz zu Ihrer {agency} passt und wie er mit Ihrem CRM zusammenarbeiten würde.",
+    "button": "Kunden mit KI-Kompetenz überzeugen"
+  }
+}

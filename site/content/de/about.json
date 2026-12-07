@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Viktor Malyi: KI-Berater für Recruiting-Teams",
+    "description": "Viktor Malyi ist KI-Ingenieur mit 18 Jahren Erfahrung in der Tech-Branche und unabhängiger KI-Berater. Er hilft Inhouse-TA-Teams und {agencies}, KI einzuführen."
+  },
+  "hero": {
+    "h1": "Viktor Malyi",
+    "leadHtml": "Unabhängiger KI-Berater für Recruiting-Teams"
+  },
+  "founder": {
+    "ariaLabel": "Über Viktor Malyi",
+    "alt": "Viktor Malyi",
+    "paragraphsHtml": [
+      "Ich bin praxisnah arbeitender KI-Ingenieur und Unternehmer mit 18 Jahren Erfahrung in der Tech-Branche, davon 8 Jahre im Bau von KI-Systemen. Bei einem Lernunternehmen mit einer Million monatlicher Nutzer habe ich das KI-Team gegründet und zu 5 Live-Systemen geführt, die den Umsatz gesteigert und Kosten gesenkt haben. Apple hat meine Fitness-App, die auf meinen eigenen Machine-Learning-Modellen beruht, während der WWDC vorgestellt.",
+      "Ich baue KI am liebsten selbst, und ich habe Recruiting gewählt, weil ich es für die Arbeit halte, die sich mit KI am schwersten richtig umsetzen lässt. Ich habe viel Zeit mit Recruiting-Teams verbracht und dabei Herausforderungen kennengelernt, die es nur in ihrer Arbeit gibt. Ich glaube, dass sich alles, was ein Recruiting-Team nutzt, rund um den KI-Assistenten verbinden lässt, in dem es ohnehin arbeitet. Das ist die Zukunft, und darauf konzentriere ich mich, wenn ich Recruiting-Teams als unabhängiger KI-Berater helfe."
+    ],
+    "linkedin": {
+      "text": "Viktor Malyi auf LinkedIn",
+      "url": "https://www.linkedin.com/in/viktormalyi/"
+    }
+  },
+  "help": {
+    "h2": "Wie ich Recruiting-Teams helfe",
+    "paragraphsHtml": [
+      "Ihr Recruiting-Team probiert bereits KI-Werkzeuge für Sourcing, Screening, Kandidatenansprache und die Gewinnung neuer Kunden aus.",
+      "Viele davon liefern schwache Ergebnisse oder lassen sich nicht mit dem Rest Ihres Recruiting-Stacks verbinden. Ihre Recruiter tragen Arbeit daher weiterhin von Hand von einem Werkzeug ins nächste, und die erhoffte Zeitersparnis bleibt aus.",
+      "Ich arbeite mit Heads of Talent Acquisition und ihren Inhouse-Teams sowie mit Inhabern und Partnern von {agencies} und Executive-Search-Firmen. Gemeinsam sorgen wir dafür, dass sich der Aufwand endlich auszahlt, KI in Ihre Prozesse zu bringen und Ihre Teams so weiterzubilden, dass sie KI im Alltag wirksam nutzen.",
+      "Der richtige Weg dorthin ist ein eigenes Set von Werkzeugen, die für Ihr Recruiting-Team gemacht sind und in dem KI-Assistenten laufen, den es höchstwahrscheinlich ohnehin jeden Tag nutzt.",
+      "Zuerst untersuche ich jeden Schritt der Arbeit Ihrer Teams. Dann verbinde ich die Werkzeuge, für die Sie bereits bezahlen, oder baue neue, wo etwas fehlt. Zum Schluss schule ich Ihre Teams darin, sie zu nutzen und eigene zu bauen.",
+      "sengi.ai ist ein Beispiel: Jedes Recruiting-Team, mit dem ich gearbeitet habe, hat mich zuerst nach einer KI gefragt, die Kandidaten findet. Deshalb habe ich daraus ein eigenes Produkt gemacht. Alle <a href=\"/de/recruiting-herausforderungen/\">Recruiting-Herausforderungen, bei deren Lösung ich Teams helfe</a>, finden Sie hier."
+    ]
+  },
+  "final": {
+    "h2": "Finden Sie heraus, wo KI Ihrem Team zuerst den größten Nutzen bringt",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, wie Ihr Team heute arbeitet. Gemeinsam entscheiden wir, wo KI zuerst den größten Nutzen bringt und wie sie funktionieren würde.",
+    "button": "Sehen, was KI für Ihr Team leisten kann"
+  }
+}

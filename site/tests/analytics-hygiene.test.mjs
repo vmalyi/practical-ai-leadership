@@ -115,13 +115,22 @@ test("the footer settings control is a button and the consent actions are button
   );
 });
 
-test("the consent copy names practical-ai-leadership.com and is English only", () => {
+test("the consent copy names practical-ai-leadership.com in English and German (P1-WP-12)", () => {
   const copy = readFileSync(
     join(site, "components/analytics-consent-copy.ts"),
     "utf8",
   );
   assert.match(copy, /practical-ai-leadership\.com/);
-  assert.doesNotMatch(copy, /\bde\b:|Datenschutz|Analytics erlauben/);
+  const [english, german] = copy.split("export const CONSENT_COPY_DE");
+  assert.ok(german, "no German consent copy");
+  assert.doesNotMatch(english, /Datenschutz|Analyse/);
+  for (const label of [
+    "Analyse akzeptieren",
+    "Analyse ablehnen",
+    "Analyse-Einstellungen",
+    "Optionale Analyse-Einstellungen",
+  ])
+    assert.ok(german.includes(label), label);
   for (const label of [
     "Accept analytics",
     "Reject analytics",

@@ -1,0 +1,305 @@
+{
+  "id": "ai-training-for-recruiters",
+  "sourceFile": "08-ai-upskilling-for-recruiters.html",
+  "finalAddress": "/challenges/ai-training-for-recruiters/",
+  "meta": {
+    "title": "KI-Schulung für Recruiter an ihren eigenen Aufgaben",
+    "description": "KI-Schulung für Recruiter an ihren eigenen Aufgaben: ein kostenloser KI-Kompetenz-Check pro Recruiter, ein System für die Arbeit mit KI und Anleitung."
+  },
+  "headerButton": "KI an der eigenen Arbeit nutzen",
+  "hero": {
+    "crumbLabel": "KI-Weiterbildung für Ihre Recruiter",
+    "h1": "Bringen Sie jeden Recruiter dazu, KI im Arbeitsalltag gut zu nutzen.",
+    "leadHtml": "Wir geben Ihrem Team ein vollständiges System für die Arbeit mit KI: KI-Projekte, Aufgabenstruktur und KI-Skills für wiederkehrende Arbeit. Jeder Recruiter beginnt mit unserem kostenlosen KI-Kompetenz-Check, der seine Lücken aufzeigt. Danach schulen wir jeden Recruiter Schritt für Schritt an seiner eigenen Arbeit, bis das System zum Alltag gehört.",
+    "button": "Jeden Recruiter fit für KI machen",
+    "audience": "Für Inhouse-TA-Teams und {agencies}, die wollen, dass jeder Recruiter KI bei seinen täglichen Aufgaben nutzt.",
+    "videoAriaLabel": "Demo-Video abspielen: KI-Weiterbildung für Recruiter"
+  },
+  "problem": {
+    "h2": "Von Recruitern wird erwartet, KI zu nutzen, und die meisten suchen noch nach einem Einstieg",
+    "carouselAriaLabel": "LinkedIn-Beiträge von Recruitern und TA-Verantwortlichen",
+    "posts": [
+      {
+        "initials": "VS",
+        "name": "Vikrant S.",
+        "role": "Senior Manager, Talent Acquisition at Publicis Sapient",
+        "text": "…Most recruiters (and, honestly, most teams) are still figuring out AI tools, and that’s perfectly okay.",
+        "url": "https://www.linkedin.com/posts/vikrantsingh0_ai-tools-matter-the-advantage-lies-elsewhere-activity-7408753759117279232-Nlog"
+      },
+      {
+        "initials": "IM",
+        "name": "Indu M.",
+        "role": "HR Manager",
+        "text": "…Recruiters are expected to adopt AI, but many are still figuring out: • Where to start • Which tasks are actually worth automating • How to get useful results from AI…",
+        "url": "https://www.linkedin.com/posts/indu-mamoria-82394512b_aiinrecruitment-recruitment-hr-activity-7496097469668368384-1K-Q"
+      },
+      {
+        "initials": "RP",
+        "name": "Renu P.",
+        "role": "IT Recruitment Consultant - Onsite & Offshore",
+        "text": "…The real skill isn't knowing every AI tool. It's knowing where to use it — and where not to. And I'm still figuring that out.",
+        "url": "https://www.linkedin.com/posts/renu-pandey-a40443a_aiinrecruitment-recruitment-talentacquisition-activity-7508791928503750657-RO1w"
+      },
+      {
+        "initials": "JA",
+        "name": "Jan A.",
+        "role": "Talent Acquisition Strategy",
+        "text": "…Still figuring this out as I go. Curious how others are handling it.",
+        "url": "https://www.linkedin.com/posts/jan-michael-adamos-b2409098_ive-been-thinking-a-lot-about-ai-and-how-activity-7449260103335120896-6jQU"
+      },
+      {
+        "initials": "MW",
+        "name": "Mike W.",
+        "role": "Talent Strategy & AI Recruiting Innovation",
+        "text": "…I can see the potential, but I’m still figuring out where to start and what’s realistic to automate without losing the human side of recruiting.",
+        "url": "https://www.linkedin.com/posts/mike-willcox_ive-been-following-my-youtube-feed-and-now-activity-7429916287038025728-C5z0"
+      },
+      {
+        "initials": "MR",
+        "name": "Matthew R.",
+        "role": "Talent Acquisition & Human Resources Leader",
+        "text": "…Most recruiters are using AI like a faster Google search.",
+        "url": "https://www.linkedin.com/posts/msena90_taai-futureofwork-artificialintelligence-activity-7472313144057430016-bP2N"
+      },
+      {
+        "initials": "SH",
+        "name": "Spencer H.",
+        "role": "Senior Technical Recruiter @ onX",
+        "text": "…We’re still figuring out what the right structure looks like for us, and I’d love to hear how other talent teams are approaching this.",
+        "url": "https://www.linkedin.com/posts/spencer-houskeeper_talentacquisition-recruitingoperations-aiinrecruiting-activity-7478531274454835200-xXPu"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Ihre Recruiter probieren KI hin und wieder aus und erledigen die meisten Aufgaben trotzdem von Hand",
+    "leadHtml": "Die meisten Schulungen vermitteln KI in allgemeiner Form, und danach kehren Ihre Recruiter zu ihrer früheren Arbeitsweise zurück.",
+    "steps": [
+      {
+        "h3": "Allgemeine KI-Kurse zeigen keine Recruiting-Arbeit",
+        "html": "Die Beispiele stammen aus anderen Bereichen, daher erkennen Ihre Recruiter darin weder ihre eigenen Stellen noch ihre Kandidaten oder ihre täglichen Aufgaben."
+      },
+      {
+        "h3": "Ein Schulungstag, danach nichts mehr",
+        "html": "Wenn eine Woche später eine Frage auftaucht, ist niemand da, der sie beantwortet."
+      },
+      {
+        "h3": "Recruiter lernen nur, Fragen in die KI zu tippen",
+        "html": "Niemand zeigt ihnen, wie sie eine Aufgabe, die sie jede Woche wiederholen, zu einem KI-Skill machen."
+      },
+      {
+        "h3": "Jeder Recruiter hat ein anderes Niveau an KI-Kompetenz",
+        "html": "Einige Recruiter nutzen KI jeden Tag, andere haben sie kaum ausprobiert, und niemand hat ein klares Bild davon, wer wo steht. Deshalb passt eine Schulung für die ganze Gruppe nur für wenige."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Vom gelegentlichen Ausprobieren von KI zur täglichen Nutzung an den eigenen Aufgaben",
+    "rows": [
+      {
+        "before": "Recruiter nutzen KI nur gelegentlich für einzelne Aufgaben und erledigen den Rest selbst.",
+        "afterHtml": "Jeder Recruiter nutzt KI jeden Tag, an seinen eigenen Aufgaben."
+      },
+      {
+        "before": "Niemand weiß, wo jeder Recruiter mit KI steht.",
+        "afterHtml": "Jeder Recruiter erhält unseren KI-Kompetenz-Check kostenlos. Er zeigt ohne Wertung, wo die Person im Vergleich zu dem steht, was Ihre Arbeit verlangt, und die Schulung beginnt dort."
+      },
+      {
+        "before": "Die Schulung nutzt Beispiele aus anderen Arbeitsbereichen.",
+        "afterHtml": "Recruiter lernen an ihren eigenen Stellen, Kandidaten und Aufgaben."
+      },
+      {
+        "before": "Nach einem Schulungstag ist niemand mehr da, den man fragen kann.",
+        "afterHtml": "Die Begleitung geht über Wochen weiter, während das Team übt."
+      },
+      {
+        "before": "Recruiter nutzen KI, aber niemand baut etwas damit.",
+        "afterHtml": "Einige Recruiter bauen und verbessern KI-Skills für das ganze Team."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Jeder Recruiter nutzt KI an den eigenen Aufgaben",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Prüfen",
+        "html": "Jeder Recruiter erhält unseren <a href=\"/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/\">KI-Kompetenz-Check</a> kostenlos: ein klares, auf Ihre Arbeit abgestimmtes Bild, das zur Ausgangsbasis für die Schulung wird."
+      },
+      {
+        "h3": "Lernen",
+        "html": "In Workshops, die von der jeweiligen Ausgangsbasis ausgehen, üben Ihre Recruiter an den eigenen Stellen, Kandidaten und täglichen Aufgaben Ihres Teams."
+      },
+      {
+        "h3": "Bauen",
+        "html": "Angeleitet durch das System bauen und verbessern Ihre Recruiter KI-Skills für ihre eigenen Aufgaben, und einige bauen und testen darüber hinaus Skills für das ganze Team."
+      },
+      {
+        "h3": "Begleiten",
+        "html": "Über Wochen beantworten wir die Fragen Ihrer Recruiter und helfen ihnen, ihre Skills zu verbessern, während sie sie nutzen."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihre Recruiter nutzen KI an den eigenen Aufgaben in dem Assistenten, den Ihr Team bereits verwendet",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Die Arbeit Ihres Teams",
+        "subtitle": "Aufgaben, Suchen und das ATS oder CRM",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt, mit den KI-Skills Ihres Teams",
+        "bullets": [
+          "Kostenloser KI-Kompetenz-Check pro Recruiter",
+          "Ein System für die Arbeit mit KI",
+          "Workshops an Ihrer eigenen Arbeit",
+          "Schulung zum Bauen von KI-Skills",
+          "Begleitung über Wochen"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Der Tag jedes Recruiters",
+        "subtitle": "KI bei echten Aufgaben im Einsatz",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Ihre Recruiter lernen KI an der Arbeit, die sie jede Woche machen",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Jeder Recruiter macht den kostenlosen KI-Kompetenz-Check. Wir untersuchen die Ergebnisse, die Stellen, an denen Ihre Recruiter arbeiten, und die Aufgaben und Suchen, die sie jede Woche wiederholen."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bringen ein vollständiges System für die Arbeit mit KI mit, von der Projekteinrichtung über die Aufgabenstruktur bis zum Erstellen von KI-Skills. Außerdem führen wir Workshops durch, die auf dem KI-Kompetenz-Check jedes Recruiters beruhen. Beides stimmen wir auf Ihre Stellen, Märkte und Regeln ab und nehmen die bisherige Arbeit Ihres Teams als Beispiele."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Ihre Recruiter nutzen KI in ihrer täglichen Arbeit, und ihre Fragen zeigen uns, welche Aufgaben wir als Nächstes trainieren. Wir begleiten das Team über Wochen."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Jeder Recruiter zieht im Arbeitsalltag echten Nutzen aus KI",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie nutzen KI jeden Tag an ihren eigenen Aufgaben."
+      },
+      {
+        "h3": "Recruiter, die weiter gehen wollen",
+        "html": "Sie bauen KI-Skills, die das ganze Team nutzen kann."
+      },
+      {
+        "h3": "Sie als Head of TA oder Inhaber einer {agency}",
+        "html": "Sie sehen die Ausgangsbasis jedes Recruiters aus dem kostenlosen KI-Kompetenz-Check."
+      },
+      {
+        "h3": "Ihr ganzes Team",
+        "html": "Es hat über Wochen des Übens jemanden, den es fragen kann."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen Recruiting-Teams gearbeitet hatte, fiel mir auf, dass die KI-Kompetenz in den meisten niedrig war. Die Schulung, die sie bekamen, war ein allgemeiner Kurs mit allgemeinen Beispielen, an einem einzigen Tag und ohne Begleitung danach. Die Recruiter lernten, sich durch ein paar Werkzeuge zu klicken, doch nur wenige nutzten KI an ihren eigenen Aufgaben, und niemand lernte, etwas für das Team zu bauen.",
+      "Deshalb habe ich dieses System und die Schulung dazu entwickelt. Jeder Recruiter erhält zuerst unseren kostenlosen KI-Kompetenz-Check, sodass die Schulung jeden dort abholt, wo er steht. Ihre Recruiter üben dann in Workshops an der eigenen Arbeit Ihres Teams, lernen, KI-Skills für ihre Aufgaben zu bauen und zu verbessern, und werden über Wochen begleitet. So zieht jeder im Arbeitsalltag Nutzen aus KI, und einige bauen Skills für das ganze Team."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Recruiting-Verantwortliche fragen, bevor sie eine KI-Schulung für jeden Recruiter starten",
+    "items": [
+      {
+        "q": "Unsere Recruiter haben schon einen KI-Kurs besucht. Warum noch mehr?",
+        "aHtml": "Viele Kurse zeigen die Werkzeuge einmal, mit allgemeinen Beispielen. Wir schulen Ihre Recruiter an der eigenen Arbeit Ihres Teams und bleiben über Wochen an Ihrer Seite, sodass die Praxis in ihrem Arbeitsalltag weitergeht."
+      },
+      {
+        "q": "Unsere Recruiter haben keine Zeit, KI zu lernen. Wie passt das in ihre Woche?",
+        "aHtml": "Sie lernen an ihrer eigenen täglichen Arbeit. Das Üben ersetzt also einen Teil der Arbeit, die sie ohnehin erledigen, und fügt keine zusätzlichen Kurstage hinzu. Außerdem bleiben wir mehrere Wochen beim Team."
+      },
+      {
+        "q": "Muss jeder Recruiter KI-Skills für das ganze Team bauen?",
+        "aHtml": "Nein. Jeder Recruiter lernt, KI zu nutzen und kleine Skills für die eigenen Aufgaben zu bauen, und nur einige bauen darüber hinaus Skills für das ganze Team."
+      },
+      {
+        "q": "Unsere Recruiter sind beim Thema KI auf unterschiedlichen Niveaus. Funktioniert das?",
+        "aHtml": "Ja. Jeder Recruiter erhält zuerst unseren KI-Kompetenz-Check kostenlos (den Check gibt es für <a href=\"/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/\">Inhouse-Teams</a> und für <a href=\"/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/\">{agencies}</a>). Er zeigt ohne Wertung, wo jeder im Vergleich zu dem steht, was Ihre Arbeit verlangt, sodass jeder von seiner eigenen Ausgangsbasis startet."
+      },
+      {
+        "q": "Was bleibt unseren Recruitern, wenn KI mehr Arbeit übernimmt?",
+        "aHtml": "Das Urteilsvermögen: entscheiden, wer passt, mit Kandidaten und Hiring Managern sprechen und ihr Vertrauen gewinnen. KI übernimmt das wiederkehrende Suchen und Tippen, und Ihre Recruiter prüfen ihre Ergebnisse."
+      },
+      {
+        "q": "Hilft das bei der Pflicht zur KI-Kompetenz nach der EU-KI-Verordnung (AI Act)?",
+        "aHtml": "Es kann ein Teil Ihrer Antwort auf diese Pflicht sein, weil Ihre Recruiter an der eigenen Arbeit lernen und Sie einen Nachweis darüber erhalten, wer was gelernt hat. Wir können nicht zusichern, dass das allein dem Gesetz genügt. Bitte klären Sie die Einzelheiten mit Ihrem Anwalt."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Persönliche Kandidatenansprache",
+        "textHtml": "Eine persönliche Nachricht an jeden Kandidaten, im eigenen Stil Ihres Recruiters.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/active-sourcing-mit-ki/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Gefälschte Bewerbungen fernhalten",
+        "textHtml": "Nur echte Bewerber, die zur Stelle passen, erreichen Ihr TA-Team.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihres Teams passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich bereits. Er sammelt, was er über die KI-Nutzung Ihrer Recruiter und Ihre bisherigen Schulungen finden kann, und sagt Ihnen dann, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde, jeweils mit Belegen.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/ai-upskilling-for-recruiters",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt einen kostenlosen KI-Kompetenz-Check für jeden Recruiter und danach ein System und Workshops, die jedem Recruiter beibringen, KI an der eigenen Arbeit zu nutzen. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie unsere Recruiter heute KI nutzen und wie wir sie heute schulen: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Machen Sie KI zum festen Bestandteil im Arbeitstag jedes Recruiters",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, wie Ihr Team heute KI nutzt. Gemeinsam entscheiden wir, ob eine Schulung an Ihrer eigenen Arbeit zu Ihrem Team passt, und jeder Recruiter erhält dann als ersten Schritt unseren kostenlosen KI-Kompetenz-Check.",
+    "button": "Jeden Recruiter fit für KI machen"
+  }
+}

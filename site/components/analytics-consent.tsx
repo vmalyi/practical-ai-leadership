@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { analyticsAvailable } from "@/lib/analytics-config";
 import { ANALYTICS_SETTINGS_EVENT } from "@/lib/analytics-events";
-import { useConsentCopy } from "./analytics-consent-copy";
+import { pageLanguage, useConsentCopy } from "./analytics-consent-copy";
 
 type ConsentState =
   | "loading"
@@ -137,7 +137,10 @@ export default function AnalyticsConsent() {
           <strong>{copy.heading}</strong>
           <p>
             {copy.body}{" "}
-            <Link data-analytics-control="privacy_link" href="/privacy/">
+            <Link
+              data-analytics-control="privacy_link"
+              href={pageLanguage() === "de" ? "/de/datenschutz/" : "/privacy/"}
+            >
               {copy.privacy}
             </Link>
           </p>

@@ -6,7 +6,7 @@ import {
   attachControlClickTracking,
   attachVideoPlayTracking,
 } from "@/lib/analytics-events";
-import { rememberVisitStart } from "@/lib/analytics-registry";
+import { dropFromParam, rememberVisitStart } from "@/lib/analytics-registry";
 
 // Read where the visit started on the first page, before any lazy code.
 rememberVisitStart();
@@ -17,6 +17,7 @@ const AnalyticsConsent = lazy(() => import("@/components/analytics-consent"));
 // PostHog until the visitor accepts and the analytics client runs.
 export function AnalyticsConsentLoader() {
   useEffect(() => {
+    dropFromParam();
     const detachVideo = attachVideoPlayTracking();
     const detachBooking = attachBookingClickTracking();
     const detachControls = attachControlClickTracking();

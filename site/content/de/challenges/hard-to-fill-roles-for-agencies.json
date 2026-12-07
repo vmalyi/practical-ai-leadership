@@ -1,0 +1,322 @@
+{
+  "id": "hard-to-fill-roles-for-agencies",
+  "sourceFile": "05-candidate-sourcing.html",
+  "finalAddress": "/challenges/hard-to-fill-roles-for-agencies/",
+  "meta": {
+    "title": "Research für Personalberatungen: neue Kandidaten für Kunden",
+    "description": "Research und Talent Mapping vor der Zusage: Ermitteln Sie den Markt und bringen Sie Kunden in einer Stunde neue Kandidaten für schwer besetzbare Stellen."
+  },
+  "headerButton": "Neue Kandidaten finden",
+  "hero": {
+    "crumbLabel": "Schwer zu besetzende Stellen",
+    "h1": "Bringen Sie Ihrem Kunden innerhalb einer Stunde eine erste Shortlist mit Personen, die er noch nicht kennt, und mit Nachweisen.",
+    "leadHtml": "Wir verbinden <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">sengi.ai</a>, das von uns entwickelte Sourcing-Tool, mit Ihrem Recruiting-CRM und richten es im KI-Assistenten Ihres Teams ein. Es sortiert die Personen, die Sie bereits kennen, mit denselben Nachweisprüfungen wie auf dem offenen Markt nach Eignung und ermittelt die Größe des Marktes, bevor die Suche beginnt.",
+    "button": "Kunden neue Kandidaten zeigen",
+    "audience": "Für {agencies}, die für ihre Kunden schwer zu besetzende Stellen besetzen.",
+    "videoAriaLabel": "Demo-Video abspielen: Kandidaten-Sourcing"
+  },
+  "problem": {
+    "h2": "Bei schwer zu besetzenden Stellen finden jetzt alle Recruiter dieselben wenigen Personen",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "KD",
+        "name": "Keva D.",
+        "role": "Founder & CEO",
+        "text": "…You've got a list of 27 requirements, and I promise you at least four of them are shrinking your talent pool to about 2%.",
+        "url": "https://www.linkedin.com/posts/kevadine_your-unrealistic-job-description-is-why-activity-7458176787903053824-VVXW"
+      },
+      {
+        "initials": "NM",
+        "name": "Nivedita M.",
+        "role": "Head People and Culture at Robotto.ai",
+        "text": "…Or are you mostly finding the same people you would eventually find on LinkedIn anyway?",
+        "url": "https://www.linkedin.com/posts/mishranivedita_ta-partners-sourcers-recruiters-and-ta-activity-7499882457115209728-tGaa"
+      },
+      {
+        "initials": "DK",
+        "name": "David K.",
+        "role": "Matching Technical Talent with Top-Tier Startups",
+        "text": "…And guess what? We're all finding the same damn people.",
+        "url": "https://www.linkedin.com/posts/david-kimball_theres-a-lot-of-great-tools-that-make-finding-activity-7522773658520408064-7VW3"
+      },
+      {
+        "initials": "BT",
+        "name": "Blair T.",
+        "role": "Partner, Head of Search @ Asymmetric Talent Solutions",
+        "text": "…The people those filters miss are the ones you actually need.",
+        "url": "https://www.linkedin.com/posts/blairdturner_i-was-up-north-this-week-watching-a-countertop-activity-7488937958939713537-3M1g"
+      },
+      {
+        "initials": "MQ",
+        "name": "Marcus Q.",
+        "role": "Legal Recruiter",
+        "text": "…But here's the problem. Everyone can find the same people now.",
+        "url": "https://www.linkedin.com/posts/marcus-quigley-a7146ba1_marcus-what-can-you-do-that-we-cant-activity-7508601398566117377-F4q6"
+      },
+      {
+        "initials": "AM",
+        "name": "Arnold M.",
+        "role": "Helping South Florida Accounting & Finance Leaders Build High-Performing Teams",
+        "text": "…Every recruiter in the pool reaches those same people within the first week or two. Then the active market dries up and they go silent.",
+        "url": "https://www.linkedin.com/posts/arnoldmolina_arnoldishiring-hirelogicsearch-activity-7504157836298366976-3KSt"
+      },
+      {
+        "initials": "AL",
+        "name": "Ai-Mei L.",
+        "role": "SaaSy Fractional Talent Leader",
+        "text": "…When a hiring team builds a wish list that doesn't exist in the market, the search stalls. Candidates get passed on. Months go by.",
+        "url": "https://www.linkedin.com/posts/aimei_sometimes-the-most-valuable-thing-i-can-do-activity-7476360593948737536-syxl"
+      },
+      {
+        "initials": "HM",
+        "name": "Helena M.",
+        "role": "Talent Acquisition Specialist, Lead & Senior Recruiter 360",
+        "text": "…That means separating the must-haves from the wish list early, before weeks are lost chasing a profile that doesn't exist.",
+        "url": "https://www.linkedin.com/posts/helena-moellmann-8a912630_i-came-across-an-article-recently-that-resonated-activity-7460322923086536704-Mg7j"
+      },
+      {
+        "initials": "NF",
+        "name": "Nanette F.",
+        "role": "Headhunter for the Power Industry",
+        "text": "…for a job spec that, let’s face it, reads like a wish list for three different people.",
+        "url": "https://www.linkedin.com/posts/nanetteault_i-am-a-recruiter-not-a-magician-i-know-activity-7529239558534717440-2ibB"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Wochen fließen in Suchen, die genau die Namen liefern, die Ihr Kunde schon kennt",
+    "leadHtml": "Bei einer schwierigen Stelle liefert jede Suche eine Handvoll bekannter Profile, und das Team verspricht dem Kunden oft eine Liste, bevor es weiß, ob es solche Personen überhaupt gibt.",
+    "steps": [
+      {
+        "h3": "Alle finden dieselben Profile",
+        "html": "Jeder Recruiter schöpft aus demselben LinkedIn-Pool, daher ähnelt eine Suche der nächsten stark."
+      },
+      {
+        "h3": "Kein Nachweis",
+        "html": "Ein Profil zeigt eine Berufsbezeichnung, aber nicht, ob die Person jedes Muss-Kriterium erfüllt."
+      },
+      {
+        "h3": "Keine Marktprüfung vorab",
+        "html": "Die Suche beginnt, bevor jemand weiß, wie viele Personen am Markt zur Stelle passen."
+      },
+      {
+        "h3": "Recruiting-CRM und offener Markt werden getrennt durchsucht",
+        "html": "Personen, die Sie bereits kennen, und neue Namen landen in zwei getrennten Listen."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von denselben wenigen Namen zu neuen Personen für Ihren Kunden",
+    "rows": [
+      {
+        "before": "Das Briefing wird geschrieben, bevor das Stellenprofil mit dem Kunden abgestimmt ist.",
+        "afterHtml": "Sie stimmen zuerst das Stellenprofil mit dem Kunden ab, und das Briefing ergibt sich daraus."
+      },
+      {
+        "before": "Sie versprechen eine Liste, bevor Sie wissen, ob es die Personen gibt.",
+        "afterHtml": "Bevor die Suche beginnt, wissen Sie, wie viele Personen zu jedem online prüfbaren Muss-Kriterium passen."
+      },
+      {
+        "before": "Ihr Kunde kennt die meisten Namen auf der Liste bereits.",
+        "afterHtml": "Die Liste bringt Ihrem Kunden neue Namen aus Ihrem Recruiting-CRM und vom offenen Markt."
+      },
+      {
+        "before": "Niemand kann zeigen, warum eine Person passt.",
+        "afterHtml": "Zu jedem Namen auf der Liste gehört ein Nachweis, warum die Person passt."
+      },
+      {
+        "before": "Die erste Shortlist dauert Wochen.",
+        "afterHtml": "Die erste Shortlist steht innerhalb einer Stunde."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Eine erste Shortlist innerhalb einer Stunde",
+    "layout": "three",
+    "steps": [
+      {
+        "h3": "Stellenprofil abstimmen",
+        "html": "Bevor jemand das Briefing schreibt, stimmen Sie und Ihr Kunde das Stellenprofil ab, und das Briefing kennzeichnet jedes Muss-Kriterium, das sich online nicht belegen lässt."
+      },
+      {
+        "h3": "Markt vermessen",
+        "html": "Die Marktkarte zeigt, wie viele Personen zu jedem online prüfbaren Muss-Kriterium passen, sodass Sie und Ihr Kunde eines hinzufügen, streichen oder lockern können, bevor die Suche beginnt."
+      },
+      {
+        "h3": "Longlist aufbauen",
+        "html": "sengi.ai durchsucht <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">Ihr Recruiting-CRM</a> und den offenen Markt gemeinsam, sodass die Longlist auch Personen enthält, die Ihr Kunde noch nie gesehen hat, jeweils mit Nachweis. Ihre Recruiter sprechen jede Person anschließend mit <a href=\"/de/recruiting-herausforderungen/active-sourcing-mit-ki/\">persönlicher Kandidatenansprache</a> im eigenen Stil an."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihre Recruiter erhalten in dem KI-Assistenten, den sie bereits nutzen, eine Longlist aus Ihrem Recruiting-CRM und vom offenen Markt",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "CRM",
+            "subtitle": "Personen, die Sie bereits kennen",
+            "main": false
+          },
+          {
+            "title": "Offener Markt",
+            "subtitle": "Berufliche Netzwerke, offenes Web",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent mit sengi.ai",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "sengi.ai in Ihrem KI-Assistenten",
+          "Verbindung zu Ihrem CRM",
+          "Skill zur Abstimmung des Stellenprofils"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Longlist",
+        "subtitle": "Personen mit Nachweis, warum sie passen",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Wir richten sengi.ai in Ihrem Recruiting-Stack ein, in jedem KI-Assistenten, den Ihr Team nutzt",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir untersuchen Ihre offenen Stellen, Ihr Recruiting-CRM und die Muss-Kriterien, die Ihre Kunden verlangen, und finden heraus, wo das Sourcing Ihr Team am meisten Zeit kostet."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir richten sengi.ai in jedem KI-Assistenten ein, den Ihr Team nutzt, und verbinden es mit Ihrem Recruiting-CRM, sodass das Sourcing Teil Ihres Recruiting-Stacks wird. Außerdem ergänzen wir einen <a href=\"/de/recruiting-herausforderungen/ki-skills-im-team/\">KI-Skill</a>, gespeicherte Anweisungen, die das ganze Team teilt und die Ihnen helfen, das Stellenprofil mit einem Kunden abzustimmen. Unsere Beratungskunden erhalten sengi.ai zu Sonderkonditionen."
+      },
+      {
+        "h3": "Wir unterstützen Ihr Team",
+        "html": "Ihre Recruiter führen Suchen selbstständig durch, aus dem KI-Assistenten, in dem sie ohnehin arbeiten, und wir helfen, wenn Fragen auftauchen."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Ihre Kunden erhalten neue Kandidaten und sehen, warum jeder passt",
+    "leadHtml": "Wenn kaum jemand zur Wunschliste eines Kunden passt, zeigen die Marktzahlen Ihrem Kunden, woran es liegt.",
+    "steps": [
+      {
+        "h3": "Sie als Inhaber einer {agency}",
+        "html": "Mit Research und Talent Mapping prüfen Sie, ob es die Personen gibt, bevor Sie eine Liste versprechen."
+      },
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie starten jede schwierige Suche mit den Marktzahlen in der Hand."
+      },
+      {
+        "h3": "Ihre Kunden",
+        "html": "Sie entdecken Personen, die sie noch nicht gesehen haben, jeweils mit Nachweis."
+      },
+      {
+        "h3": "Die Hiring Manager Ihrer Kunden",
+        "html": "Sie prüfen die ersten Kandidaten noch am selben Tag."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen {agencies} gearbeitet hatte, fiel mir auf, dass ihre Recruiter bei jeder schwierigen Stelle immer wieder dieselben wenigen Profile fanden, die jede andere {agency} bereits geschickt hatte, und dass {agencies} ihren Kunden eine Liste versprachen, bevor sie wussten, ob es diese Personen gibt. Die erste Shortlist dauerte Wochen, und jede {agency}, die ich beraten habe, bat mich um einen besseren Weg, mit KI Kandidaten zu finden.",
+      "Deshalb habe ich sengi.ai als eigenständiges Sourcing-Produkt gebaut. Wir richten es im KI-Assistenten Ihres Teams ein, wo es die Größe des Marktes zeigt, bevor die Suche beginnt, Ihr Recruiting-CRM und den offenen Markt gemeinsam durchsucht und jede Person mit einem Nachweis belegt, sodass Ihre Kunden noch am selben Tag Personen erhalten, die sie noch nicht gesehen haben."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<span><a href=\"/de/ueber-mich/\">Über Viktor</a> · <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">sengi.ai ansehen</a></span>"
+    }
+  },
+  "faq": {
+    "h2": "Was Inhaber von {agencies} fragen, bevor sie ändern, wie ihr Team nach Kandidaten für schwer zu besetzende Stellen sucht",
+    "items": [
+      {
+        "q": "Ist das nur ein weiteres Werkzeug, das dieselben LinkedIn-Profile findet?",
+        "aHtml": "sengi.ai durchsucht Ihr Recruiting-CRM gemeinsam mit beruflichen Netzwerken und dem offenen Web und zeigt den Nachweis hinter jeder Person, sodass Sie sehen, warum jede passt."
+      },
+      {
+        "q": "Woher stammen die Kandidatendaten, und sind sie aktuell?",
+        "aHtml": "sengi.ai verbindet Ihr Recruiting-CRM mit mehreren Datenanbietern und dem offenen Web, etwa Teamseiten von Unternehmen, Konferenzvorträgen und Verbandslisten. Für Suchen in Europa nutzt es Anbieter, die nach DSGVO arbeiten, und es zeigt die Quelle hinter jedem Nachweis, sodass Sie beurteilen können, wie aktuell er ist."
+      },
+      {
+        "q": "Können LinkedIn-Konten unserer Recruiter dadurch gesperrt werden?",
+        "aHtml": "Nein. sengi.ai nutzt die LinkedIn-Konten Ihrer Recruiter nie, daher kann eine Suche sie nicht gefährden."
+      },
+      {
+        "q": "Was, wenn die Muss-Kriterien unseres Kunden nicht realistisch sind?",
+        "aHtml": "Bevor die Suche beginnt, liefert die Marktkarte eine Anzahl für jedes online prüfbare Muss-Kriterium. Mit diesen Zahlen entscheiden Sie gemeinsam mit Ihrem Kunden, ob Sie eines hinzufügen, streichen oder lockern."
+      },
+      {
+        "q": "Einige Muss-Kriterien lassen sich online nicht prüfen. Was dann?",
+        "aHtml": "Das Briefing kennzeichnet sie gleich zu Beginn, sodass Ihr Team weiß, welche Fragen es im Interview stellen muss. Gehört KI-Kompetenz dazu, belegt ein aufgabenbasierter <a href=\"/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/\">KI-Kompetenz-Check</a> sie vor dem Interview."
+      },
+      {
+        "q": "Worin unterscheiden sich sengi.ai und unsere Beratung?",
+        "aHtml": "sengi.ai ist das Sourcing-Tool. Jeder kann es auf <a href=\"https://sengi.ai\" target=\"_blank\" rel=\"noopener\">der Website von sengi.ai</a> ausprobieren, und es rechnet pro Suche ab, ohne Abonnement. Wenn wir mit Ihrem Team arbeiten, richten wir es in Ihrem KI-Assistenten ein, verbinden es mit Ihrem Recruiting-CRM und ergänzen den Skill zur Abstimmung des Stellenprofils."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Vermittlungen aus Ihrer eigenen Datenbank",
+        "textHtml": "Besetzen Sie Stellen mit Personen, die Ihr Team bereits kennt.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Persönliche Kandidatenansprache",
+        "textHtml": "Eine persönliche Nachricht an jeden Kandidaten, im eigenen Stil Ihres Recruiters.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/active-sourcing-mit-ki/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihrer {agency} passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihre {agency} höchstwahrscheinlich bereits. Er sammelt, was er darüber finden kann, wie Sie Kandidaten für die schwer zu besetzenden Stellen Ihrer Kunden suchen, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-sourcing-for-agencies",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt sengi.ai, eingerichtet in unserem KI-Assistenten und verbunden mit unserem Recruiting-CRM, um neue Personen für schwer zu besetzende Stellen zu finden, mit einem Nachweis für jede Person. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir heute Kandidaten für die schwer zu besetzenden Stellen unserer Kunden suchen: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Erfahren Sie, wer auf dem Markt ist, bevor Sie Ihrem Kunden eine Liste versprechen",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns eine schwierige Stelle an, an der Sie gerade arbeiten, und wie Ihr Team heute dafür sucht. Gemeinsam entscheiden wir, ob diese Art des Sourcings zu Ihrer {agency} passt und wie sie für diese Stelle funktionieren würde.",
+    "button": "Kunden neue Kandidaten zeigen"
+  }
+}

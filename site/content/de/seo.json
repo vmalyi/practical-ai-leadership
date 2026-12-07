@@ -1,0 +1,84 @@
+{
+  "pages": {
+    "home": {
+      "title": "KI im Recruiting für TA-Teams und {agencies}",
+      "description": "KI im Recruiting für Inhouse-TA-Teams und {agencies}: Wir helfen Ihrem Team, KI mit eigenen KI-Lösungen in Claude oder ChatGPT zu nutzen.",
+      "source": "seo-pass-de"
+    },
+    "challenges": {
+      "title": "Recruiting-Herausforderungen, die Ihr Team mit KI löst",
+      "description": "Acht Herausforderungen, die TA-Teams und {agencies} mit KI lösen, von Fake-Bewerbungen und schwer zu besetzenden Stellen bis zu Active Sourcing.",
+      "source": "seo-pass-de"
+    },
+    "about": {
+      "title": "Viktor Malyi: KI-Berater für Recruiting-Teams",
+      "description": "Viktor Malyi ist KI-Ingenieur mit 18 Jahren in der Tech-Branche und unabhängiger KI-Berater für Inhouse-TA-Teams und {agencies}.",
+      "source": "seo-pass-de"
+    },
+    "application-screening": {
+      "title": "Bewerbungsbetrug stoppen: Fake-Bewerber mit KI aussortieren",
+      "description": "Unsere Prüfungen sortieren Fake-, Bot- und Mehrfachbewerbungen aus, bevor Ihr Team sie sieht. Unklare Fälle gehen mit Begründung an einen Recruiter.",
+      "source": "seo-pass-de"
+    },
+    "candidate-ai-fluency-in-house": {
+      "title": "KI-Kompetenz von Bewerbern prüfen: AI Fluency Assessment",
+      "description": "Jeder Kandidat löst eine Aufgabe aus Ihrem Arbeitsalltag in seinem KI-Assistenten. Vor der Einstellung haben Sie einen Nachweis seiner KI-Kompetenz.",
+      "source": "seo-pass-de"
+    },
+    "proving-ai-fluency-agencies": {
+      "title": "KI-Kompetenz von Kandidaten gegenüber Kunden nachweisen",
+      "description": "Schicken Sie Kunden einen Nachweis der KI-Kompetenz jedes Kandidaten für die Stelle. Kandidaten lösen dafür eine Aufgabe in Claude oder ChatGPT.",
+      "source": "seo-pass-de"
+    },
+    "ats-integration-in-house": {
+      "title": "ATS-Integration mit KI: Claude oder ChatGPT anbinden",
+      "description": "ATS-Integration mit Claude oder ChatGPT: Ihre Recruiter finden frühere Bewerber in natürlicher Sprache, und Sie fragen die Pipeline ohne Dashboard ab.",
+      "source": "seo-pass-de"
+    },
+    "recruitment-crm-agencies": {
+      "title": "Recruiting-CRM mit KI: an Claude oder ChatGPT anbinden",
+      "description": "Verbinden Sie Ihr Recruiting-CRM mit Claude oder ChatGPT. Finden Sie Kandidaten und Kunden, die Ihr Team kennt, und lesen Sie die Pipeline ohne Dashboard.",
+      "source": "seo-pass-de"
+    },
+    "candidate-outreach": {
+      "title": "Active Sourcing mit KI im Stil jedes Recruiters",
+      "description": "Active Sourcing in Claude oder ChatGPT: Jede Nachricht beruht auf der Arbeit und den Interessen des Kandidaten und klingt wie Ihr Recruiter.",
+      "source": "seo-pass-de"
+    },
+    "hard-to-fill-roles-in-house": {
+      "title": "Talent Sourcing für schwer zu besetzende Stellen im Team",
+      "description": "Sourcing für schwer zu besetzende Stellen mit Ihrem Team: Personen aus Ihrem ATS und vom Markt, mit Nachweisen gereiht, und eine Shortlist in einer Stunde.",
+      "source": "seo-pass-de"
+    },
+    "hard-to-fill-roles-agencies": {
+      "title": "Research für Personalberatungen: neue Kandidaten für Kunden",
+      "description": "Research und Talent Mapping vor der Zusage: Ermitteln Sie den Markt und bringen Sie Kunden in einer Stunde neue Kandidaten für schwer besetzbare Stellen.",
+      "source": "seo-pass-de"
+    },
+    "team-ai-workflows": {
+      "title": "KI-Skills fürs Recruiting-Team in Claude und ChatGPT",
+      "description": "So nutzt Ihr Team KI gemeinsam: Machen Sie Ihre besten Arbeitsweisen zu KI-Skills und sehen Sie, wie viel Zeit jeder Skill spart und was er bringt.",
+      "source": "seo-pass-de"
+    },
+    "win-clients-agencies": {
+      "title": "Akquise für {agencies}: Neukunden mit KI gewinnen",
+      "description": "Akquise für {agencies}: Sehen Sie, welche Unternehmen jetzt einstellen wollen, und sprechen Sie die verantwortliche Person in Ihrem Stil an.",
+      "source": "seo-pass-de"
+    },
+    "ai-upskilling-recruiters": {
+      "title": "KI-Schulung für Recruiter an ihren eigenen Aufgaben",
+      "description": "KI-Schulung für Recruiter an ihren eigenen Aufgaben: ein kostenloser KI-Kompetenz-Check pro Recruiter, ein System für die Arbeit mit KI und Anleitung.",
+      "source": "seo-pass-de"
+    },
+    "imprint": {
+      "title": "Impressum",
+      "description": "Impressum von Practical AI Leadership: Viktor Malyi, Kontaktdaten und verantwortliche Person.",
+      "source": "seo-pass-de"
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "description": "Wie Practical AI Leadership personenbezogene Daten auf dieser Website verarbeitet: Analyse, Einwilligung, Buchungslinks und Ihre Rechte.",
+      "source": "seo-pass-de"
+    }
+  }
+}

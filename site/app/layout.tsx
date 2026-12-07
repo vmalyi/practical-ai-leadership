@@ -5,6 +5,7 @@ import "./styles/pal.css";
 import "./styles/menu.css";
 import "./styles/video.css";
 import "./styles/consent.css";
+import "./styles/lang.css";
 import { AnalyticsConsentLoader } from "@/components/analytics-consent-loader";
 
 export const metadata: Metadata = {
@@ -25,9 +26,6 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <a className="skip-link" href="#main">
-          Skip to main content
-        </a>
         {children}
         {/* P1-WP-07: the analytics consent loader, last child of <body>. */}
         <AnalyticsConsentLoader />

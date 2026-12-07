@@ -21,7 +21,12 @@ export type SiteData = {
   origin: string;
   pages: PageInfo[];
   faq: Record<string, FaqItem[] | undefined>;
+  // The page language (P1-WP-12). Pages, breadcrumbs and FAQ are then that language's; default English.
+  locale?: "en" | "de";
 };
+
+const HOME_CRUMB = { en: "Home", de: "Startseite" } as const;
+const homeAddress = (data: SiteData) => (data.locale === "de" ? "/de/" : "/");
 
 export const SITE_NAME = "Practical AI Leadership";
 export const PERSON_NAME = "Viktor Malyi";
@@ -90,7 +95,7 @@ export function breadcrumbList(id: string, data: SiteData): JsonLd | null {
     )?.address;
   const last = page.breadcrumb.length - 1;
   const trail = [
-    { name: "Home", address: "/" },
+    { name: HOME_CRUMB[data.locale ?? "en"], address: homeAddress(data) },
     ...page.breadcrumb.map((name, index) => ({
       name,
       address: index === last ? page.address : labelAddress(name),
@@ -163,10 +168,10 @@ export function homeGraph(data: SiteData): JsonLd[] {
     {
       "@context": CONTEXT,
       "@type": "WebSite",
-      "@id": idWebsite(origin),
-      url: `${origin}/`,
+      "@id": data.locale === "de" ? `${origin}/de/#website` : idWebsite(origin),
+      url: `${origin}${homeAddress(data)}`,
       name: SITE_NAME,
-      inLanguage: "en",
+      inLanguage: data.locale ?? "en",
       publisher: { "@id": idOrganization(origin) },
     },
     organization(origin),

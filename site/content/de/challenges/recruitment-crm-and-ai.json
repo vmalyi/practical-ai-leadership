@@ -1,0 +1,298 @@
+{
+  "id": "recruitment-crm-and-ai",
+  "sourceFile": "03-ats-and-ai.html",
+  "finalAddress": "/challenges/recruitment-crm-and-ai/",
+  "meta": {
+    "title": "Recruiting-CRM mit KI: an Claude oder ChatGPT anbinden",
+    "description": "Verbinden Sie Ihr Recruiting-CRM mit Claude oder ChatGPT. Finden Sie Kandidaten und Kunden, die Ihr Team kennt, und lesen Sie die Pipeline ohne Dashboard."
+  },
+  "headerButton": "Ihr CRM mit KI arbeiten lassen",
+  "hero": {
+    "crumbLabel": "Recruiting-CRM und KI",
+    "h1": "Machen Sie Ihr Recruiting-CRM zum Kontextspeicher Ihres KI-Assistenten.",
+    "leadHtml": "Wir verbinden Ihr Recruiting-CRM mit dem KI-Assistenten Ihres Teams. Ihre Recruiter finden die Personen und Unternehmen, die sie bereits kennen, indem sie in natürlicher Sprache suchen, und ihre Notizen gehen direkt zurück ins CRM. Denselben Assistenten fragen Sie nach der Pipeline Ihrer {agency} und erhalten die Antwort ohne Dashboard.",
+    "button": "Ihr CRM mit KI arbeiten lassen",
+    "audience": "Für {agencies}, deren CRM nicht mit der Zeit gegangen ist und viel Handarbeit verlangt.",
+    "videoAriaLabel": "Demo-Video abspielen: Recruiting-CRM und KI"
+  },
+  "problem": {
+    "h2": "Das CRM wird zum Friedhof, den Recruiter von Hand füllen und den niemand durchsucht",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "CF",
+        "name": "Carlos F.",
+        "role": "Sr Recruiter",
+        "text": "…You interview great candidates… and then they just sit there. Months later, a new role opens and we go back to LinkedIn like we have nothing.",
+        "url": "https://www.linkedin.com/posts/carlosforerolozano_talent-recruiting-sourcing-activity-7477709079285485568-i9zW"
+      },
+      {
+        "initials": "MF",
+        "name": "Matt F.",
+        "role": "I help Recruitment Business Owners Sell & Exit, Grow, Scale or Improve",
+        "text": "…Like having THOUSANDS of candidates in a CRM system, but a team who take new jobs and go straight to Job Boards, LinkedIn and paid ads on Indeed without even searching the database first.",
+        "url": "https://www.linkedin.com/posts/matt-fox-50b10311_profitleaks-recruitment-activity-7422907691863293954-WaZj"
+      },
+      {
+        "initials": "AL",
+        "name": "Adam L.",
+        "role": "CEO",
+        "text": "…Automation is aggressively taking over the parts we hate anyway - the endless ATS data entry, scheduling nightmares, and basic keyword matching.",
+        "url": "https://www.linkedin.com/posts/adamlyko_adam-arent-you-afraid-your-recruiter-activity-7477309284851126272-Zbm_"
+      },
+      {
+        "initials": "JA",
+        "name": "James A.",
+        "role": "Recruiter & Talent Engineer",
+        "text": "…Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.",
+        "url": "https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE"
+      },
+      {
+        "initials": "LT",
+        "name": "Lyall T.",
+        "role": "Search @ NVIDIA",
+        "text": "…The ATS search is essentially lexical. Boolean logic, keyword proximity, field matching. Fast and deterministic, but brittle. If a candidate wrote “brand lift measurement” and your search string says “ad effectiveness,” you’re probably missing them.",
+        "url": "https://www.linkedin.com/posts/lyalltimmons_last-week-i-connected-claude-to-the-gmail-activity-7434956813189607424-Agxp"
+      },
+      {
+        "initials": "OM",
+        "name": "Omar M.",
+        "role": "Talent Acquisition Manager (Volume / Professional / Executive)",
+        "text": "…if they don't really match, the team will work around the system ant the ATS becomes a graveyard to candidates.",
+        "url": "https://www.linkedin.com/posts/iciomar_if-your-ats-isnt-helping-you-hire-faster-activity-7404854655375224832-XYSC"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Die Kandidaten und Kunden, die Ihr Team bereits kennt, liegen im CRM, und niemand findet sie",
+    "leadHtml": "Jede Aktualisierung im CRM ist Handarbeit, deshalb meiden Recruiter sie, und dem System fehlen bald die Gesprächsnotizen, die Ihr KI-Assistent braucht. Sobald Ihr Team mit KI arbeitet, muss das CRM die ganze Geschichte jedes Kandidaten und jedes Kunden enthalten, weil die Arbeit Ihrer {agency} zwischen beiden stattfindet. Für einen klaren Überblick über die Pipeline braucht es eine eigene Reporting-Plattform und Dashboards, die jemand bauen und aktuell halten muss.",
+    "steps": [
+      {
+        "h3": "Die CRM-Suche findet nur exakte Wörter",
+        "html": "Wenn ein Lebenslauf dieselbe Erfahrung mit anderen Worten beschreibt, übersieht die Suche die Person."
+      },
+      {
+        "h3": "Jede neue Frage zur Pipeline braucht einen neuen Bericht",
+        "html": "Die Dashboards beantworten die Fragen, die jemand eingeplant hat, und eine neue Frage wartet, bis jemand einen weiteren Bericht baut."
+      },
+      {
+        "h3": "Recruiter kopieren Inhalte von Tab zu Tab",
+        "html": "Ein Profil geht in einen KI-Chat in einem anderen Tab, und die Antwort kommt von Hand zurück ins CRM."
+      },
+      {
+        "h3": "Klassische Recruiting-CRMs wurden nicht für KI gebaut",
+        "html": "Sie lassen sich nur schlecht oder gar nicht an einen KI-Assistenten anbinden, und der Wechsel auf ein neues System wirkt beängstigend."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von einem veralteten CRM, das niemand pflegt, zu einem Ort, der jeden Kandidaten und jeden Kunden enthält",
+    "rows": [
+      {
+        "before": "Recruiter aktualisieren das CRM von Hand oder gar nicht.",
+        "afterHtml": "Ihr KI-Assistent speichert Gesprächsnotizen und Aktualisierungen im CRM."
+      },
+      {
+        "before": "Die CRM-Suche findet nur exakte Wörter.",
+        "afterHtml": "Recruiter suchen in natürlicher Sprache, und der KI-Assistent durchsucht Lebensläufe, Notizen und frühere Bewerbungen."
+      },
+      {
+        "before": "Die Kundenhistorie liegt in Postfächern und in den Köpfen der Recruiter.",
+        "afterHtml": "Jedes Kundengespräch und jede Notiz liegt im CRM neben den Kandidaten."
+      },
+      {
+        "before": "Ihre Pipeline sehen Sie nur in Dashboards, die jemand bauen muss.",
+        "afterHtml": "Sie fragen Ihren KI-Assistenten nach Kunden, Quellen und Recruitern, und die Antwort kommt im selben Chat."
+      },
+      {
+        "before": "Alte Profile sind veraltet.",
+        "afterHtml": "Passt eine Person zu einer Stelle, an der Sie arbeiten, aktualisiert der KI-Assistent ihr Profil."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Ein CRM für Kandidaten und Kunden, das Ihr KI-Assistent durchsuchen und erklären kann",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Auswählen",
+        "html": "Wir prüfen, ob sich Ihr CRM an einen KI-Assistenten anbinden lässt. Wenn nicht, helfen wir Ihnen, aus einigen Systemen, die wir gut kennen, eines auszuwählen, das sich anbinden lässt."
+      },
+      {
+        "h3": "Migrieren",
+        "html": "Wenn Sie sich für ein neues CRM entscheiden, übertragen wir Ihre Kandidaten, Kunden und Notizen dorthin und richten es so ein, wie Ihr Team arbeitet."
+      },
+      {
+        "h3": "Anbinden",
+        "html": "Wir verknüpfen Ihr CRM mit dem KI-Assistenten Ihres Teams und fügen KI-Skills hinzu, gespeicherte Anweisungen, die die CRM-Arbeit Ihres Teams übernehmen, etwa eine Suche in natürlicher Sprache oder einen Bericht über Ihre Pipeline."
+      },
+      {
+        "h3": "Anreichern",
+        "html": "Gesprächsnotizen und Kundennotizen fließen zurück ins CRM, und wenn eine Person zu einer Stelle passt, an der Sie arbeiten, aktualisiert der KI-Assistent ihr altes Profil."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihr Team findet und aktualisiert Kandidaten und Kunden und liest die Pipeline in dem KI-Assistenten, den es bereits nutzt",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "CRM",
+        "subtitle": "Kandidaten, Kunden, Notizen",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "Anbindung des CRM an Ihren KI-Assistenten",
+          "KI-Skills für Ihre CRM-Arbeit",
+          "Profilaktualisierung bei Bedarf",
+          "Pipeline-Berichte auf Anfrage",
+          "Auswahl des CRM und Umzug"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "CRM",
+        "subtitle": "Gesprächsnotizen und aktuelle Profile",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zur Art, wie es seine Datensätze bereits führt",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir untersuchen Ihr CRM, Ihre offenen Stellen und die Art, wie Ihre Recruiter suchen und Notizen machen, und finden heraus, wo der KI-Assistent ihnen am meisten Zeit spart."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bauen die Anbindung und die KI-Skills für Ihr Team und stimmen sie auf Ihre Stellen, Ihre Märkte und Ihre Regeln für Notizen und Datensätze ab. Wir testen sie an früheren Suchen in Ihrem CRM und vergleichen die Ergebnisse mit den Personen, die Ihre Recruiter ausgewählt haben."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihren Recruitern, wie sie mit dem KI-Assistenten suchen, Notizen speichern und Profile aktualisieren. Was sie behalten oder ändern, hilft uns, die Skills abzustimmen, und wir halten die Skills auf dem aktuellen Stand."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Ihr Recruiting-CRM enthält die ganze Geschichte der Arbeit Ihrer {agency}",
+    "leadHtml": "Dasselbe CRM speist auch das <a href=\"/de/recruiting-herausforderungen/talent-mapping-und-research/\">Sourcing für schwer zu besetzende Stellen</a>. Sobald das CRM jeden Kandidaten, jeden Kunden und jedes frühere Gespräch an einem Ort enthält, sieht Ihr KI-Assistent das ganze Bild der Arbeit Ihrer {agency} und kann Fragen dazu beantworten: welche Kunden Vermittlungen bringen, welche Quellen funktionieren und was jeder Recruiter beiträgt. Auch die anderen <a href=\"/de/recruiting-herausforderungen/ki-skills-im-team/\">KI-Skills</a> Ihres Teams können darauf zugreifen. Es zeigt außerdem, welche früheren Kunden einen Grund haben, erneut einzustellen, und ist damit der Ausgangspunkt für die <a href=\"/de/recruiting-herausforderungen/neukunden-gewinnen/\">Gewinnung neuer Kunden</a>.",
+    "steps": [
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie suchen in natürlicher Sprache und finden Personen, die sie bereits kennen."
+      },
+      {
+        "h3": "Sie als Inhaber einer {agency}",
+        "html": "Sie besetzen Stellen aus Ihrer eigenen Datenbank und sehen Ihre gesamte Pipeline ohne Dashboard."
+      },
+      {
+        "h3": "Ein Recruiter, der einen Kunden übernimmt",
+        "html": "Er sieht die früheren Gespräche und Notizen zum Kunden und zu dessen Kandidaten."
+      },
+      {
+        "h3": "Ihre Kunden",
+        "html": "Sie sprechen mit Recruitern, die sich an die früheren Gespräche erinnern."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen {agencies} gearbeitet hatte, fiel mir auf, dass deren CRM mit den heutigen Möglichkeiten von KI nicht Schritt gehalten hatte. Recruiter vermieden es, das CRM zu aktualisieren, weil jede Änderung Handarbeit war. Deshalb enthielt es nie, was ihr KI-Assistent über Kandidaten oder Kunden wissen musste, und Kandidaten, die das Team früher kennengelernt hatte, blieben unsichtbar.",
+      "Deshalb habe ich die Anbindung und die KI-Skills entwickelt, die Ihr CRM zu dem einen Ort machen, an dem Ihr KI-Assistent die vollständige Geschichte jedes Kandidaten und jedes Kunden findet und Ihre Fragen zur Pipeline beantwortet."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Inhaber von {agencies} fragen, bevor sie ihr CRM zum Kontextspeicher für ihren KI-Assistenten machen",
+    "items": [
+      {
+        "q": "Funktioniert das mit unserem CRM?",
+        "aHtml": "Wenn sich Ihr CRM über einen Konnektor oder eine offene API an einen KI-Assistenten anbinden lässt, ja. Wir prüfen Ihr CRM zuerst. Wenn es sich nicht anbinden lässt, sagen wir Ihnen das, helfen Ihnen, ein System zu wählen, das sich anbinden lässt, und übertragen Ihre Datensätze für Sie dorthin."
+      },
+      {
+        "q": "Unser CRM ist voller Dubletten und alter Datensätze. Müssen wir es zuerst aufräumen?",
+        "aHtml": "Nein. Wir aktualisieren ein Profil nur, wenn die Person zu einer Stelle passt, an der Sie arbeiten, und der KI-Assistent prüft, ob die Person bereits in Ihrem CRM steht, bevor er jemanden hinzufügt, sodass die Aktualisierung in den bereits vorhandenen Datensatz geht."
+      },
+      {
+        "q": "Unser CRM hat bereits KI eingebaut. Warum sollten wir das ergänzen?",
+        "aHtml": "Nutzen Sie sie dort, wo sie gut funktioniert. CRM-Anbieter bauen ihre KI für das durchschnittliche Team, und sie sieht nur, was in ihrem eigenen System steckt. In Ihrem KI-Assistenten kann dieselbe Frage auf Ihr CRM, Ihr Postfach und den offenen Markt zugreifen, passend zur Arbeitsweise Ihres Teams."
+      },
+      {
+        "q": "Brauchen wir weiterhin ein Reporting-Tool und Dashboards?",
+        "aHtml": "Nicht für die Fragen, die Ihr Team im Alltag stellt. Sie fragen Ihren KI-Assistenten, er liest die Daten in Ihrem CRM und antwortet im selben Chat, und Sie können sofort eine Folgefrage stellen."
+      },
+      {
+        "q": "Verkaufen Sie ein CRM?",
+        "aHtml": "Nein. Wir helfen Ihnen, aus einigen Systemen zu wählen, die wir gut kennen, und wir sind mit keinem CRM-Anbieter verbunden."
+      },
+      {
+        "q": "Dürfen unsere Kandidatendaten in Claude oder ChatGPT fließen?",
+        "aHtml": "Ja, mit einem Business-Tarif, etwa Claude Team oder Enterprise, ChatGPT Business oder Microsoft Copilot. Dort werden Ihre Daten nicht zum Training der Modelle verwendet. Bevor wir beginnen, prüfen wir den Auftragsverarbeitungsvertrag des Tarifs und den Speicherort Ihrer Daten, und jeder Recruiter arbeitet mit einem Firmenkonto statt mit einem privaten."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Kandidaten, die Ihr Kunde noch nicht gesehen hat",
+        "textHtml": "Menschen, die andere Werkzeuge übersehen, mit Nachweis und mit einer ersten Shortlist innerhalb einer Stunde.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/talent-mapping-und-research/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Kunden gewinnen, die Ihre Expertise wertschätzen",
+        "textHtml": "Neue Mandate von den Unternehmen und Personen, die Sie bereits vermittelt haben.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/neukunden-gewinnen/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihrer {agency} passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihre {agency} höchstwahrscheinlich bereits. Er sammelt, was er über die Nutzung Ihres CRM und dessen Zusammenspiel mit KI finden kann, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/recruitment-crm-and-ai",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt, wie unser CRM an unseren KI-Assistenten angebunden wird, sodass Recruiter im Assistenten suchen, Notizen speichern und Profile aktualisieren. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir unser CRM nutzen und wie es heute mit KI zusammenarbeitet: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Beginnen Sie jede Suche mit den Kandidaten, die Ihr Team kennt",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns das CRM an, das Sie nutzen, und wie Ihr Team damit arbeitet. Gemeinsam finden wir heraus, ob es sich an Ihren KI-Assistenten anbinden lässt und was Ihr Team davon hätte.",
+    "button": "Ihr CRM mit KI arbeiten lassen"
+  }
+}

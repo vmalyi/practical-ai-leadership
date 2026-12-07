@@ -67,6 +67,7 @@ test("the product domain appears only in files under content/ and the host allow
     if (
       rel.startsWith("content/") ||
       rel.startsWith("public/videos/") ||
+      rel.startsWith("public/videos-de/") ||
       PRODUCT_DOMAIN_FILES.has(rel)
     )
       continue;

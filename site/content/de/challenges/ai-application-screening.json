@@ -1,0 +1,298 @@
+{
+  "id": "ai-application-screening",
+  "sourceFile": "01-application-screening.html",
+  "finalAddress": "/challenges/ai-application-screening/",
+  "meta": {
+    "title": "Bewerbungsbetrug stoppen: Fake-Bewerber mit KI aussortieren",
+    "description": "Unsere Prüfungen sortieren Fake-, Bot- und Mehrfachbewerbungen aus, bevor Ihr Team sie sieht. Unklare Fälle gehen mit Begründung an einen Recruiter."
+  },
+  "headerButton": "Gefälschte Bewerbungen aussortieren",
+  "hero": {
+    "crumbLabel": "Screening eingehender Bewerbungen",
+    "h1": "Lassen Sie nur echte, passende Bewerber zu Ihrem Team durch.",
+    "leadHtml": "Unsere Prüfungen sortieren gefälschte Lebensläufe, Bot-Bewerbungen und Mehrfachbewerber mit wechselnden Lebensläufen aus, bevor Ihr Team die Liste ansieht. Ist ein Fall unklar, geht er gemeinsam mit der Begründung an einen Recruiter.",
+    "button": "Gefälschte Bewerbungen aussortieren",
+    "audience": "Für Inhouse-Recruiting-Teams und {agencies}, die auf ihre Stellenanzeigen viele Bewerbungen erhalten.",
+    "videoAriaLabel": "Demo-Video abspielen: Bewerbungs-Screening"
+  },
+  "problem": {
+    "h2": "KI-geschriebene Lebensläufe und Massenbewerbungen überfluten heute jedes Recruiting-Team",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "A",
+        "name": "Anja K.",
+        "role": "Personalreferentin / Recruiting / Einblicke in Bewerberprozesse & Lebensläufe / Fachkraft",
+        "text": "„Das klingt zu perfekt, um echt zu sein.“ Dieser Gedanke kommt mir inzwischen immer öfter beim Lesen von Bewerbungen. KI-generierte Lebensläufe werden immer besser.",
+        "url": "https://www.linkedin.com/posts/anja-k-441869222_recruiting-ki-bewerbungsverfahren-activity-7476183034892050433-TjJE"
+      },
+      {
+        "initials": "DG",
+        "name": "David G.",
+        "role": "Head of Talent Acquisition",
+        "text": "…Mehr Bewerbungen im Postfach als je zuvor, aber nicht automatisch mehr passende Talente.",
+        "url": "https://www.linkedin.com/posts/david-gisler_nzzjobsforum-recruiting-futureofwork-activity-7533442554982461440-GPjG"
+      },
+      {
+        "initials": "TE",
+        "name": "Till E.",
+        "role": "Talent Acquisition Leader & Builder",
+        "text": "…Bewerbungen lesen sich zunehmend gleich. Sie sind gut formuliert und überzeugend. Aber immer weniger lässt sich daraus tatsächlich über die Fähigkeiten eines Menschen ableiten.",
+        "url": "https://www.linkedin.com/posts/till-ebinger-86212ab_im-recruiting-gewinnt-bald-nicht-mehr-der-activity-7534211452686065665-W1dC"
+      },
+      {
+        "initials": "SF",
+        "name": "Shira F.",
+        "role": "IT-Recruiterin",
+        "text": "KI-Bots fluten IT-Stellenanzeigen - und machen Recruiter damit wichtiger denn je.",
+        "url": "https://www.linkedin.com/posts/shira-fahrenberg_ki-bots-fluten-it-stellenanzeigen-und-machen-activity-7437010605624123392-rhmG"
+      },
+      {
+        "initials": "CF",
+        "name": "Christian F.",
+        "role": "Executive & Talent Search",
+        "text": "…KI flutet das System mit Bewerbungsrauschen - was es paradoxerweise schwieriger macht, relevante Kandidaten überhaupt zu erkennen.",
+        "url": "https://www.linkedin.com/posts/christianfinke_jcfinch-datahiring-aitalent-activity-7450112477406633985-LQfI"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Die Flut gefälschter und KI-geschriebener Bewerbungen lässt Ihrem Team keine Zeit für Personen, die zur Stelle passen",
+    "leadHtml": "Ihre Recruiter verbringen Stunden damit, gefälschte Bewerbungen zu lesen, und haben kaum Zeit, die stärksten Bewerber anzurufen und jedem von ihnen persönliche Aufmerksamkeit zu schenken.",
+    "steps": [
+      {
+        "h3": "Der Filter im ATS lässt Fälschungen durch",
+        "html": "Bots und erfundene Lebensläufe landen weiterhin auf der Liste, und jemand in Ihrem Team muss jeden einzelnen lesen."
+      },
+      {
+        "h3": "Wer passt, wird aussortiert",
+        "html": "Ein Stichwortfilter überspringt gute Bewerber, deren Lebenslauf ungewöhnlich geschrieben oder aufgebaut ist."
+      },
+      {
+        "h3": "ChatGPT antwortet jedes Mal anders",
+        "html": "Wer dieselben Lebensläufe zweimal einfügt, erhält zwei verschiedene Listen."
+      },
+      {
+        "h3": "Ihr ATS prüft nicht, ob der Lebenslauf stimmt",
+        "html": "Ein erfundener Werdegang wirkt auf dem Papier so überzeugend wie ein echter, und ein zweiter Lebenslauf derselben Person ebenso."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Vom Durchwühlen KI-generierter Bewerbungen zum Gespräch mit den richtigen Personen",
+    "rows": [
+      {
+        "before": "Recruiter lesen Hunderte Bewerbungen von Hand.",
+        "afterHtml": "Recruiter sehen echte Bewerber, die zur Stelle passen, und einige unklare Fälle zur Prüfung."
+      },
+      {
+        "before": "Ein erfundener Lebenslauf sieht so gut aus wie ein echter.",
+        "afterHtml": "Jeder Lebenslauf wird mit dem verglichen, was die öffentlichen Profile der Person zeigen."
+      },
+      {
+        "before": "Dieselbe Person bewirbt sich immer wieder mit neuen Lebensläufen.",
+        "afterHtml": "Wiederholte Bewerbungen derselben Person werden markiert, auch wenn sie mit einem anderen Lebenslauf kommen."
+      },
+      {
+        "before": "Der Filter sortiert Personen aus, die passen, aber ungewöhnliche Lebensläufe haben.",
+        "afterHtml": "Wer passt, bleibt auch mit ungewöhnlichem Lebenslauf dabei, und nur Fälschungen und eindeutig Ungeeignete werden aussortiert."
+      },
+      {
+        "before": "Niemand weiß, warum jemand ausgeschlossen wurde.",
+        "afterHtml": "Jedes Ergebnis und seine Begründung werden in Ihrem <a href=\"/de/recruiting-herausforderungen/ats-integration-mit-ki/\">ATS</a> oder <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">Recruiting-CRM</a> gespeichert."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Jede Bewerbung wird geprüft, bevor Ihr Team sie liest",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Sammeln",
+        "html": "Ihr KI-Assistent holt neue Bewerbungen aus Ihrem ATS, zusammen mit der Stelle, auf die sich die jeweilige Person beworben hat."
+      },
+      {
+        "h3": "Prüfen",
+        "html": "Die Prüfungen vergleichen jede Bewerbung mit den öffentlichen Profilen der Person, mit früheren Bewerbungen und mit ähnlich aussehenden Bewerbungen. Anschließend prüfen sie die Muss-Kriterien der Stelle."
+      },
+      {
+        "h3": "Sortieren",
+        "html": "Wer passt, geht direkt an Ihr Team, während Fälschungen und eindeutig Ungeeignete aussortiert werden und unklare Fälle an einen Recruiter gehen."
+      },
+      {
+        "h3": "Speichern",
+        "html": "Jedes Ergebnis und seine Begründung gehen zurück in Ihr <a href=\"/de/recruiting-herausforderungen/ats-integration-mit-ki/\">ATS</a> oder <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">Recruiting-CRM</a>, sodass Ihre Recruiter vor dem ersten Gespräch mehr über jeden echten Bewerber wissen."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihre Recruiter erhalten die echten Bewerber in den Werkzeugen, die sie bereits nutzen",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "ATS",
+        "subtitle": "Neue Bewerbungen",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "Prüfung auf gefälschte Lebensläufe",
+          "Prüfung auf Mehrfachbewerber",
+          "Prüfung auf ähnlich aussehende Bewerbungen",
+          "Filter für eindeutig Ungeeignete"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "ATS oder CRM",
+        "subtitle": "Ergebnisse und Begründungen",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zur Art, wie es bereits einstellt",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir untersuchen Ihre offenen Stellen, Ihr ATS, Ihre eigenen Regeln dafür, wer passt, und die gefälschten Bewerbungen, die Sie bereits gesehen haben, und finden heraus, wo Prüfungen Ihren Recruitern am meisten Zeit sparen."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bauen Prüfungen für Ihr Team, stimmen sie auf Ihre Stellen, Märkte und Regeln ab und testen sie an Ihren früheren Bewerbungen, bis sie so entscheiden wie Ihre Recruiter."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihren Recruitern, wie sie die unklaren Fälle prüfen, und ihre Entscheidungen helfen uns, die Prüfungen weiter abzustimmen. Wir halten die Prüfungen aktuell, wenn neue Arten von Fälschungen auftauchen."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Ihr Team verschwendet keine Zeit mehr mit Personen, die Lebensläufe und Erfahrung erfunden haben",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie verbringen ihren Tag mit echten Kandidaten."
+      },
+      {
+        "h3": "Ihre Hiring Manager",
+        "html": "Sie begegnen deutlich weniger gefälschten Kandidaten."
+      },
+      {
+        "h3": "Sie als Head of TA oder Inhaber einer {agency}",
+        "html": "Sie bewältigen die Flut gefälschter und KI-geschriebener Bewerbungen mit dem Team, das Sie haben."
+      },
+      {
+        "h3": "Ihr Betriebsrat und Ihre Juristen",
+        "html": "Sie können jede Entscheidung auf ihre Begründung zurückführen."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen Recruiting-Teams gearbeitet hatte, fiel mir auf, dass jede ausgeschriebene Stelle eine Flut von Bewerbungen brachte, viele davon mit erfundenen Lebensläufen oder von Bots geschickt, und dass die ATS-Filter zu wenige Fälschungen erkannten, während sie gute Personen mit ungewöhnlich aussehenden Lebensläufen aussortierten. Wer ChatGPT von Hand fragte, bekam jedes Mal eine andere Antwort, sodass Recruiter die Liste weiterhin selbst sortierten und Zeit mit Personen verloren, die es gar nicht gab.",
+      "Deshalb habe ich dieses erste Screening gebaut. Es vergleicht jede Bewerbung mit den öffentlichen Profilen und früheren Bewerbungen der Person, prüft sie anhand der Muss-Kriterien der Stelle und schickt jeden unklaren Fall an einen Recruiter, sodass nur echte Bewerber, die zur Stelle passen, die Zeit Ihres Teams beanspruchen."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Recruiting-Verantwortliche fragen, bevor sie Fake-Bewerbungen und Bewerbungsbetrug herausfiltern",
+    "items": [
+      {
+        "q": "Unser ATS prüft Bewerber bereits. Was bringt das zusätzlich?",
+        "aHtml": "Die meisten ATS-Filter prüfen Stichwörter und harte Kriterien wie den Standort. Diese Prüfungen vergleichen zusätzlich jeden Lebenslauf mit dem, was die öffentlichen Profile der Person zeigen, und erkennen Personen, die sich mit einem anderen Lebenslauf erneut bewerben. Zu jedem Bewerber, der auf der Liste bleibt, gehört außerdem die Begründung."
+      },
+      {
+        "q": "Sortiert das Personen aus, die passen, aber ungewöhnliche Lebensläufe haben?",
+        "aHtml": "Die Prüfungen sind darauf ausgelegt, sie zu behalten. Nur Fälschungen und eindeutig Ungeeignete, etwa jemand, der für eine Stelle vor Ort zu weit entfernt wohnt, werden aussortiert, und alles Unklare geht an einen Recruiter."
+      },
+      {
+        "q": "Kann ein gefälschter Bewerber trotzdem durchkommen?",
+        "aHtml": "Eine Fälschung mit sauberer öffentlicher Spur kann die Prüfungen bestehen, daher bleibt das Interview Ihre letzte Prüfung, und jeder unklare Fall erreicht einen Recruiter mit der angehängten Begründung."
+      },
+      {
+        "q": "Lehnt die KI Bewerber selbstständig ab?",
+        "aHtml": "Nein. Die Prüfungen sortieren Fälschungen und eindeutig Ungeeignete aus, und ein Recruiter sieht jeden unklaren Fall mit der Begründung. Die EU-KI-Verordnung (AI Act) stuft KI-Systeme, die Stellenbewerber auswählen, als Hochrisiko-Systeme ein, daher kann eine Person jedes Ergebnis jederzeit prüfen, und wir richten es so ein, dass Aufzeichnungen geführt und Kandidaten informiert werden."
+      },
+      {
+        "q": "Können wir die Regeln selbst ändern?",
+        "aHtml": "Ja. Die Muss-Kriterien und die Frage, was als unklar gilt, sind in natürlicher Sprache formuliert, sodass Ihr Team sie für jede Stelle ändern kann, und wir testen jede Änderung an Bewerbungen, über die Ihr Team bereits entschieden hat."
+      },
+      {
+        "q": "Dürfen unsere Kandidatendaten in Claude oder ChatGPT fließen?",
+        "aHtml": "Ja, mit einem Business-Tarif, etwa Claude Team oder Enterprise, ChatGPT Business oder Microsoft Copilot. Dort werden Ihre Daten nicht zum Training der Modelle verwendet. Bevor wir beginnen, prüfen wir den Auftragsverarbeitungsvertrag des Tarifs und den Speicherort Ihrer Daten, und jeder Recruiter arbeitet mit einem Firmenkonto statt mit einem privaten."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Menschen einstellen, die sicher mit KI umgehen",
+        "textHtml": "Finden Sie heraus, wie jeder Kandidat mit KI arbeitet, mit Nachweis aus echter Arbeit.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/",
+            "label": "Für Inhouse-Teams →"
+          },
+          {
+            "href": "/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Ihr ATS oder CRM als Kontextspeicher für Ihre KI",
+        "textHtml": "Ihr KI-Assistent liest und aktualisiert Ihr ATS oder CRM.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ats-integration-mit-ki/",
+            "label": "Für Inhouse-Teams →"
+          },
+          {
+            "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihres Teams passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich bereits. Er sammelt, was er über Ihre Bewerbungsprüfung finden kann, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/application-screening",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt KI-Prüfungen, die gefälschte Bewerbungen und eindeutig Ungeeignete aussortieren, bevor Recruiter sie lesen. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir heute Bewerbungen prüfen: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Investieren Sie die Zeit Ihres Teams in echte Kandidaten",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, wie viele Bewerbungen Ihre Stellen erhalten und wie Ihr Team sie heute bearbeitet. Gemeinsam entscheiden wir, ob das Herausfiltern gefälschter Bewerbungen zu Ihrem Team passt und wie es mit Ihrem ATS funktionieren würde.",
+    "button": "Gefälschte Bewerbungen aussortieren"
+  }
+}

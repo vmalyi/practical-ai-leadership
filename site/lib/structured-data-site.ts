@@ -1,6 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import pagesData from "@/content/pages.json";
+import {
+  PAGES,
+  breadcrumbOf,
+  fillAgencyTerm,
+  type Locale,
+} from "@/lib/locales";
 import { ORIGIN } from "@/lib/seo";
 import {
   pageGraph,
@@ -15,7 +20,9 @@ const siteRoot = process.cwd();
 
 function readJson(relative: string): unknown {
   const path = join(siteRoot, relative);
-  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : undefined;
+  return existsSync(path)
+    ? JSON.parse(fillAgencyTerm(readFileSync(path, "utf8")))
+    : undefined;
 }
 
 function faqOf(file: string): FaqItem[] | undefined {
@@ -26,15 +33,23 @@ function faqOf(file: string): FaqItem[] | undefined {
 
 // The id in content/pages.json for a page address, e.g. "/challenges/ai-training-for-recruiters/".
 export function pageIdForAddress(address: string): string {
-  const page = pagesData.pages.find((entry) => entry.address === address);
+  const page = PAGES.find((entry) => entry.address === address);
   if (!page) throw new Error(`no page in content/pages.json at ${address}`);
   return page.id;
 }
 
-export function loadSiteData(): SiteData {
-  const pages = pagesData.pages;
-  const faq: SiteData["faq"] = { home: faqOf("content/home.json") };
-  for (const page of pages) {
+// One language's view of the site (P1-WP-12): German pages carry their German address and breadcrumb, and the
+// FAQ comes from content/de/.
+export function loadSiteData(locale: Locale = "en"): SiteData {
+  const dir = locale === "de" ? "content/de" : "content";
+  const pages = PAGES.map((page) => ({
+    id: page.id,
+    name: page.name,
+    address: locale === "de" ? page.addressDe : page.address,
+    breadcrumb: breadcrumbOf(page.id, locale),
+  }));
+  const faq: SiteData["faq"] = { home: faqOf(`${dir}/home.json`) };
+  for (const page of PAGES) {
     if (
       page.address.startsWith("/challenges/") &&
       page.address !== "/challenges/"
@@ -43,7 +58,7 @@ export function loadSiteData(): SiteData {
       // pages.json id. Its own `id` field is that same segment; a mismatch
       // (a renamed file or address) stops the build instead of dropping markup.
       const slug = page.address.split("/").filter(Boolean).pop() as string;
-      const file = `content/challenges/${slug}.json`;
+      const file = `${dir}/challenges/${slug}.json`;
       const json = readJson(file) as { id?: string } | undefined;
       if (!json || json.id !== slug)
         throw new Error(
@@ -52,9 +67,9 @@ export function loadSiteData(): SiteData {
       faq[page.id] = faqOf(file);
     }
   }
-  return { origin: ORIGIN, pages, faq };
+  return { origin: ORIGIN, pages, faq, locale };
 }
 
-export function sitePageGraph(id: string): JsonLd[] {
-  return pageGraph(id, loadSiteData());
+export function sitePageGraph(id: string, locale: Locale = "en"): JsonLd[] {
+  return pageGraph(id, loadSiteData(locale));
 }

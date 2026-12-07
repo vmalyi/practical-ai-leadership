@@ -45,14 +45,17 @@ test("titles are at most 60 characters, descriptions at most 155, all unique", (
   assert.equal(new Set(descriptions).size, 16);
 });
 
-test("built sitemap.xml lists exactly the 16 page addresses", () => {
+test("built sitemap.xml lists exactly the 16 page addresses in both languages (P1-WP-12)", () => {
   const urls = sitemapUrls(
     readFileSync(new URL("../out/sitemap.xml", import.meta.url), "utf8"),
   );
-  assert.equal(urls.length, 16);
+  assert.equal(urls.length, 32);
   assert.deepEqual(
     [...urls].sort(),
-    pages.map((page) => `${ORIGIN}${page.address}`).sort(),
+    pages
+      .flatMap((page) => [page.address, page.addressDe])
+      .map((path) => `${ORIGIN}${path}`)
+      .sort(),
   );
 });
 
@@ -139,10 +142,13 @@ test("built llms-full.txt starts with llms.txt and has one Source entry per page
     ),
   ];
   assert.ok(sources.length > 0, "no Source entries");
-  assert.equal(sources.length, 16);
+  assert.equal(sources.length, 32);
   assert.deepEqual(
     sources.map((m) => m[1]).sort(),
-    pages.map((page) => `${ORIGIN}${page.address}`).sort(),
+    pages
+      .flatMap((page) => [page.address, page.addressDe])
+      .map((path) => `${ORIGIN}${path}`)
+      .sort(),
   );
 });
 

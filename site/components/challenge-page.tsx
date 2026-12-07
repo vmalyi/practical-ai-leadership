@@ -10,7 +10,8 @@ import type { ChallengePage, Shared, Step, StackBox } from "../content/types";
 import { AskAi } from "./ask-ai";
 import { BookingLink } from "./booking-link";
 import { PageJsonLd } from "@/components/page-json-ld";
-import { pageIdForAddress } from "@/lib/structured-data-site";
+import type { Locale } from "@/lib/locales";
+import { uiStrings } from "@/lib/ui-strings";
 import { PostCarousel } from "./post-carousel";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -77,7 +78,11 @@ export function ChallengePageView({
   booking,
   video,
   pageUrl,
+  pageId,
+  locale = "en",
 }: {
+  pageId: string;
+  locale?: Locale;
   page: ChallengePage;
   shared: Shared;
   booking: { area: string; url: string };
@@ -85,6 +90,7 @@ export function ChallengePageView({
   pageUrl: string;
 }) {
   const C = shared.constants;
+  const ui = uiStrings(locale);
   const {
     hero,
     problem,
@@ -102,6 +108,8 @@ export function ChallengePageView({
   return (
     <>
       <SiteHeader
+        locale={locale}
+        pageId={pageId}
         buttonLabel={page.headerButton}
         bookingHref={booking.url}
         bookingArea={booking.area}
@@ -110,7 +118,7 @@ export function ChallengePageView({
         <section className="hero ink" aria-labelledby="hero-title">
           <div className="container hero-grid">
             <div>
-              <nav className="crumbs" aria-label="Breadcrumb">
+              <nav className="crumbs" aria-label={ui.breadcrumb}>
                 <ol>
                   {C.crumbPrefix.map(([label, href]) => (
                     <li key={href}>
@@ -145,6 +153,7 @@ export function ChallengePageView({
           h2={problem.h2}
           carouselAriaLabel={problem.carouselAriaLabel}
           posts={problem.posts}
+          locale={locale}
         />
 
         <section className="method light" aria-labelledby="why-title">
@@ -157,7 +166,7 @@ export function ChallengePageView({
         <section className="ba-sec" aria-labelledby="ba-title">
           <div className="container">
             <h2 id="ba-title">{ba.h2}</h2>
-            <div className="ba" role="table" aria-label="Before and after">
+            <div className="ba" role="table" aria-label={ui.beforeAfter}>
               <div className="ba-row ba-head" role="row">
                 <span role="columnheader">{C.baHeadBefore}</span>
                 <span role="columnheader">{C.baHeadAfter}</span>
@@ -300,6 +309,7 @@ export function ChallengePageView({
           textHtml={ask.textHtml}
           prompt={ask.prompt}
           pageUrl={pageUrl}
+          locale={locale}
         />
 
         <section className="final ink" aria-labelledby="final-title">
@@ -318,9 +328,9 @@ export function ChallengePageView({
               {page.final.button}
             </BookingLink>
           </div>
-          <SiteFooter />
+          <SiteFooter locale={locale} />
         </section>
-        <PageJsonLd id={pageIdForAddress(page.finalAddress)} />
+        <PageJsonLd id={pageId} locale={locale} />
       </main>
     </>
   );

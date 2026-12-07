@@ -16,7 +16,12 @@ export default defineConfig({
         port,
         reuseExistingServer: false,
       },
-  use: { baseURL: live ? live.origin : `http://127.0.0.1:${port}` },
+  // English browser locale for every spec: this Mac's system locale is German, and English pages send German
+  // browsers to the German page (P1-WP-12). tests/browser/languages.spec.ts sets German where it tests that.
+  use: {
+    baseURL: live ? live.origin : `http://127.0.0.1:${port}`,
+    locale: "en-US",
+  },
   projects: [
     {
       name: "chrome",

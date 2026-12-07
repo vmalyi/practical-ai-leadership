@@ -62,7 +62,7 @@ node ops/scripts/record_cloudflare_identity.mjs "$ATTEMPT" "$POST" \
 ## 5. Live checks and the Stage PASS manifest
 
 ```sh
-# The command verifier: all 16 pages, 8 redirects, 404, no "#" links, canonical and sitemap, SEO files, structured
+# The command verifier: all 16 pages in English and German (32 addresses), 6 redirects, 404, no "#" links, canonical and sitemap, SEO files, structured
 # data, noindex, robots.txt allows crawling and names the sitemap, server: cloudflare + cf-ray. No login and no secrets are needed. It writes a
 # draft under ops/releases/staging-verification/ and stops at AWAITING_MANUAL_EVIDENCE (exit 0); FAIL exits 1.
 # An Access login in place of the site is BLOCKED (exit 3).

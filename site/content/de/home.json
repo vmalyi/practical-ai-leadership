@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "title": "KI im Recruiting für TA-Teams und {agencies}",
+    "description": "KI im Recruiting für Inhouse-TA-Teams und {agencies}: Wir helfen Ihrem Team, KI mit eigenen KI-Lösungen in Claude oder ChatGPT zu nutzen."
+  },
+  "headerButton": "KI im Team zum Laufen bringen",
+  "hero": {
+    "h1": "Bessere Neueinstellungen und weniger Handarbeit mit KI, die zur Arbeitsweise Ihres Recruiting-Teams passt.",
+    "leadHtml": "Recruiter suchen heute Kandidaten, schreiben Ansprachen, prüfen Bewerbungen und informieren Hiring Manager direkt in KI-Assistenten wie Claude und ChatGPT. Wir helfen Ihrem Recruiting-Team, diese Arbeit in dem KI-Assistenten zu erledigen, den es bereits nutzt, und geben dafür jeder Aufgabe eine maßgeschneiderte KI-Lösung.",
+    "button": "KI im Team zum Laufen bringen",
+    "audience": "Für Inhouse-TA-Teams und {agencies}. Der Einstieg ist ein kurzes Erstgespräch.",
+    "videoAriaLabel": "Video abspielen: Ein Recruiting-Team arbeitet mit KI, 2 Minuten",
+    "playLabel": "Ansehen: 2 Min."
+  },
+  "problem": {
+    "h2": "Die meisten Recruiting-Teams nutzen KI ohne Struktur, ohne Know-how und ohne die passenden Werkzeuge",
+    "leadHtml": "KI-Funktionen in Ihrem ATS und in den Plattformen großer Anbieter sind für alle Teams gleichzeitig gemacht und nicht miteinander verbunden. Den meisten Recruitern hat nie jemand gezeigt, wie sie KI für ihre eigene Arbeit einsetzen können. Deshalb probiert es jeder auf eigene Faust aus.",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "LK",
+        "name": "Lina K.",
+        "role": "Organisational Architect",
+        "text": "…they push for AI use and productivity, and people are left to figure it out on their own, often with their own private ChatGPT account.",
+        "url": "https://www.linkedin.com/posts/lina-kuklyte-98691a21_ai-hr-leadership-activity-7530911746946076675-fbon"
+      },
+      {
+        "initials": "LG",
+        "name": "Luci G.",
+        "role": "Global Talent Executive",
+        "text": "…I rolled out an AI sourcing tool across my recruiting team. I expected it to level the playing field. What it actually did was widen the gap.",
+        "url": "https://www.linkedin.com/posts/lucigomes_a-few-years-ago-i-rolled-out-an-ai-sourcing-activity-7445107717196677120-Ho0O"
+      },
+      {
+        "initials": "IM",
+        "name": "Indu M.",
+        "role": "HR Manager",
+        "text": "…Recruiters are expected to adopt AI, but many are still figuring out where to start, which tasks are actually worth automating and how to get useful results from AI…",
+        "url": "https://www.linkedin.com/posts/indu-mamoria-82394512b_aiinrecruitment-recruitment-hr-activity-7496097469668368384-1K-Q"
+      },
+      {
+        "initials": "MR",
+        "name": "Matthew R.",
+        "role": "Talent Acquisition & Human Resources Leader",
+        "text": "Most recruiters are using AI like a faster Google search.",
+        "url": "https://www.linkedin.com/posts/msena90_taai-futureofwork-artificialintelligence-activity-7472313144057430016-bP2N"
+      },
+      {
+        "initials": "UA",
+        "name": "Uri A.",
+        "role": "Head of Talent Acquisition",
+        "text": "…It’s that the ATS was never designed to help recruiters think. It was designed to track activity.",
+        "url": "https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg"
+      },
+      {
+        "initials": "JE",
+        "name": "Jeroen E.",
+        "role": "Founder @ Talent Business Partners",
+        "text": "…But you can roll out the best agent on the market; if your recruiters don’t trust it, don’t use it, or don’t change how they spend their day, the productivity gain stays on a slide.",
+        "url": "https://www.linkedin.com/posts/jeroenvanermen_invited-a-few-staffing-recruitment-executives-activity-7466036549416189952-MlLe"
+      },
+      {
+        "initials": "BF",
+        "name": "Brian F.",
+        "role": "Global Technology Recruiter",
+        "text": "…Validating AI outputs, catching errors, coaching teams on tools nobody trained them on. Same delivery pressure. Zero added support.",
+        "url": "https://www.linkedin.com/posts/brianfink_whos-actually-winning-the-ai-adoption-race-activity-7483861856961404928-aEtP"
+      },
+      {
+        "initials": "JA",
+        "name": "James A.",
+        "role": "Recruiter & Talent Engineer",
+        "text": "…Then somebody would say, “We need to improve candidate experience,” while asking a recruiter to manage 40 open roles and spend half the day updating systems.",
+        "url": "https://www.linkedin.com/posts/jamesarnold4_everybody-is-talking-about-ai-replacing-recruiters-activity-7509011347150667776-XnZE"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Der KI-Assistent wird zu dem Ort, an dem Ihre Recruiter arbeiten",
+    "leadHtml": "Für Inhouse-TA-Teams und {agencies} bedeutet das: Sourcing, Screening, Kandidatenansprache und Updates für Hiring Manager können an einem Ort stattfinden. Die Zahlen und die neuen Funktionen, die Anthropic und OpenAI im vergangenen Jahr veröffentlicht haben, zeigen, wie schnell das geschieht.",
+    "cards": [
+      {
+        "h3": "9 von 10 Recruiting-Teams nutzen KI",
+        "textHtml": "In einer Studie vom Juni 2026 setzten mehr als 90 % der Unternehmen KI bei der Einstellung ein, doch weniger als 5 % sahen eine Veränderung ihrer Ergebnisse. In einer Umfrage von 2026 unter mehr als 1.000 Recruitern in {agencies} nutzen 81 % KI für Verwaltung und Dateneingabe und 62 % für die Kandidatenansprache.",
+        "srcHtml": "<a href=\"https://www.manpowergroup.com/en/news-releases/news/90-of-companies-use-ai-in-hiring-fewer-than-5-are-seeing-it-work\" target=\"_blank\" rel=\"noopener\">ManpowerGroup und Everest Group, Juni 2026</a> · <a href=\"https://recruitwithatlas.com/wp-content/uploads/2026/03/Atlas-Report-The-State-of-Agency-Recruitment-2026-Benchmark.pdf\" target=\"_blank\" rel=\"noopener\">Atlas-Benchmark für {agencies}, 2026</a>"
+      },
+      {
+        "h3": "Etwa jeder zweite Job",
+        "textHtml": "Bei etwa der Hälfte aller Jobs in den USA wird inzwischen mindestens ein Viertel der Aufgaben mit Claude erledigt. In früheren Berichten lag der Anteil bei 36 %.",
+        "srcHtml": "<a href=\"https://www.anthropic.com/research/anthropic-economic-index-january-2026-report\" target=\"_blank\" rel=\"noopener\">Anthropic Economic Index, Januar 2026</a>"
+      },
+      {
+        "h3": "Ein Assistent für jede Aufgabe",
+        "textHtml": "Im September 2026 hat Anthropic Chat und Agentenarbeit zu einem einzigen Claude zusammengeführt, der Dokumente und Präsentationen schreibt und über verbundene Apps hinweg arbeitet. Im Juli hat OpenAI ChatGPT Work gestartet, das über die Apps und Dateien eines Nutzers hinweg handelt.",
+        "srcHtml": "<a href=\"https://fortune.com/2026/09/16/anthropic-merges-its-claude-chat-and-agentic-cowork-products-into-a-single-ai-assistant-as-part-of-a-push-to-build-an-ai-superapp/\" target=\"_blank\" rel=\"noopener\">Fortune, 16. September 2026</a>"
+      }
+    ]
+  },
+  "challenges": {
+    "h2": "Wählen Sie das Ergebnis, das Ihr Recruiting-Team am dringendsten braucht",
+    "leadHtml": "Jede Lösung funktioniert für sich allein. Beginnen Sie mit der, die Ihr Team am meisten braucht, und ergänzen Sie die anderen später.",
+    "ariaLabel": "Recruiting-Herausforderungen",
+    "playLabel": "Demo ansehen",
+    "items": [
+      {
+        "label": "Schwer zu besetzende Stellen mit einer nach Eignung sortierten Longlist und Belegen zu jeder Person besetzen",
+        "demoLabel": "Demo: Sourcing",
+        "demoAria": "Demo abspielen: Sourcing",
+        "textHtml": "Sie erhalten Personen aus Ihrem ATS oder CRM und vom offenen Markt, mit Belegen nach Eignung sortiert und innerhalb einer Stunde fertig. Das läuft auf sengi.ai, dem Sourcing-Tool, das wir gebaut haben.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/\">Für Inhouse-Teams →</a><a href=\"/de/recruiting-herausforderungen/talent-mapping-und-research/\">Für {agencies} →</a>"
+      },
+      {
+        "label": "Jeden Kandidaten mit einer persönlichen Nachricht erreichen",
+        "demoLabel": "Demo: Ansprache",
+        "demoAria": "Demo abspielen: Ansprache",
+        "textHtml": "Jede Nachricht baut auf der Arbeit und den Interessen des Kandidaten auf und ist im eigenen Stil Ihres Recruiters geschrieben. So behält Ihr Team die persönliche Note, während es mehr Nachrichten versendet.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/active-sourcing-mit-ki/\">Für Inhouse-Teams und {agencies} →</a>"
+      },
+      {
+        "label": "Nur echte Bewerber, die zur Stelle passen, erreichen Ihr Team",
+        "demoLabel": "Demo: Bewerbungs-Screening",
+        "demoAria": "Demo abspielen: Bewerbungs-Screening",
+        "textHtml": "Gefälschte Lebensläufe, Bot-Bewerbungen und Mehrfachbewerber werden aussortiert, bevor Ihr Team sie sieht. Unklare Fälle gehen mit der Begründung an einen Recruiter, und jedes Ergebnis wird in Ihrem ATS oder CRM gespeichert.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/\">Für Inhouse-Teams und {agencies} →</a>"
+      },
+      {
+        "label": "Herausfinden, welche Kandidaten sicher mit KI umgehen",
+        "demoLabel": "Demo: KI-Kompetenz-Check",
+        "demoAria": "Demo abspielen: KI-Kompetenz-Check",
+        "textHtml": "Kandidaten lösen eine echte Aufgabe in ihrem eigenen KI-Assistenten, und Sie sehen, wie ihre Arbeit mit KI zu den Erwartungen der Stelle passt.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/\">Für Inhouse-Teams →</a><a href=\"/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/\">Für {agencies} →</a>"
+      },
+      {
+        "label": "Die richtigen Personen in Ihrem ATS oder CRM finden, indem Sie in natürlicher Sprache suchen",
+        "demoLabel": "Demo: ATS- oder CRM-Suche",
+        "demoAria": "Demo abspielen: ATS- oder CRM-Suche",
+        "textHtml": "Fragen Sie Ihren KI-Assistenten, wer in Ihrem ATS oder CRM zu einer Stelle passt, und sehen Sie Ihre gesamte Pipeline ohne Dashboard. Sie besetzen Stellen mit Personen, die Sie bereits kennen.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/ats-integration-mit-ki/\">Für Inhouse-Teams →</a><a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">Für {agencies} →</a>"
+      },
+      {
+        "label": "Die besten Arbeitsweisen Ihres Teams in gemeinsame KI-Skills verwandeln",
+        "demoLabel": "Demo: KI-Skills im Team",
+        "demoAria": "Demo abspielen: KI-Skills im Team",
+        "textHtml": "Das ganze Team arbeitet nach einer wiederholbaren Arbeitsweise mit KI, und jede Ausführung eines Skills zeigt die gesparte Zeit.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/ki-skills-im-team/\">Für Inhouse-Teams und {agencies} →</a>"
+      },
+      {
+        "label": "Jeden Recruiter dazu bringen, KI im Arbeitsalltag gut zu nutzen",
+        "demoLabel": "Demo: KI-Weiterbildung",
+        "demoAria": "Demo abspielen: KI-Weiterbildung",
+        "textHtml": "Jeder Recruiter beginnt mit einem kostenlosen KI-Kompetenz-Check und lernt dann Schritt für Schritt ein System für die Arbeit mit KI und wendet es auf die eigene Arbeit an.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/\">Für Inhouse-Teams und {agencies} →</a>"
+      },
+      {
+        "label": "Mehr Kunden gewinnen, die Ihre Expertise brauchen und wertschätzen",
+        "demoLabel": "Demo: Kunden gewinnen",
+        "demoAria": "Demo abspielen: Kunden gewinnen",
+        "textHtml": "Ihr Team sieht, welche Unternehmen jetzt einen Grund haben, Personal einzustellen, und spricht die für die Besetzung verantwortliche Person gezielt mit genau diesem Grund an.",
+        "linksHtml": "<a href=\"/de/recruiting-herausforderungen/neukunden-gewinnen/\">Für {agencies} →</a>"
+      }
+    ]
+  },
+  "how": {
+    "h2": "Ihr Team schafft mehr, mit KI dort, wo sie sich auszahlt",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir sehen uns die aktuelle Recruiting-Arbeit Ihres Teams an und finden die Schritte, bei denen KI die meiste Zeit und das meiste Geld spart. Wo sich KI nicht lohnt, ändern wir nichts."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bringen KI in die Abläufe, die Ihr Team bereits hat, etwa Sourcing, Kandidatenansprache und Screening. Wir verbinden Ihren KI-Assistenten mit Ihrem ATS oder CRM und den anderen Werkzeugen, für die Sie bezahlen, und bauen, was fehlt."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Ihre Recruiter arbeiten weiter in ihrem gewohnten KI-Assistenten. Wir schulen sie, zeigen die Zeit, die jeder Ablauf spart, und verbessern ihn, wenn sich die Arbeit Ihres Teams verändert."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Gebaut von einem KI-Ingenieur und Unternehmer mit 18 Jahren Erfahrung in der Tech-Branche",
+    "alt": "Viktor Malyi",
+    "paragraphsHtml": [
+      "Ich bin Viktor Malyi, praxisnah arbeitender KI-Ingenieur, Unternehmer und unabhängiger KI-Berater für Recruiting-Teams, mit 8 Jahren Erfahrung im Bau von KI-Systemen. Ich betreibe mein eigenes KI-Produkt, das für Recruiter Kandidaten findet, und arbeite eng mit Recruiting-Teams zusammen."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linkLabel": "Über Viktor"
+    }
+  },
+  "faq": {
+    "h2": "Was Heads of TA und Inhaber von {agencies} uns zu KI im Recruiting fragen",
+    "items": [
+      {
+        "q": "Wir nutzen bereits ChatGPT oder Claude. Was würde sich ändern?",
+        "aHtml": "Die meisten Recruiting-Teams beginnen dort, aber die Werkzeuge sind selten verbunden. Deshalb kopieren Recruiter Daten von Hand von einem Werkzeug ins andere, und jeder Recruiter formuliert seine Prompts anders. Wir verbinden Ihren KI-Assistenten mit Ihrem ATS oder CRM und bauen ihn so, wie gute KI-Systeme gebaut werden: mit dem passenden Kontext für jede Aufgabe, Regeln dafür, welche Daten die KI nutzen darf, und Tests, die jedes Ergebnis prüfen. Ihr Team erzielt mit KI bereits Ergebnisse. Wir machen sie besser, stabiler und messbar."
+      },
+      {
+        "q": "Unser ATS oder CRM hat bereits KI. Warum brauchen wir mehr?",
+        "aHtml": "Nutzen Sie sie dort, wo sie gut funktioniert. Anbieter von ATS und CRM bauen ihre KI für das durchschnittliche Team, und sie sieht nur die Daten im eigenen System. Wir verbinden sie mit Ihren anderen Werkzeugen und passen sie daran an, wie Ihr Team einstellt, damit sie mit Ihren Stellen, Ihren Kandidaten und Ihren Regeln arbeitet."
+      },
+      {
+        "q": "Müssen wir alle Herausforderungen auf einmal angehen?",
+        "aHtml": "Nein. Wir beginnen mit dem Problem, das Ihr Team am meisten kostet, als Pilot mit einigen Recruitern, und jede KI-Lösung funktioniert für sich allein. Wenn sich die erste auszahlt, ergänzt Ihr Team die nächste."
+      },
+      {
+        "q": "Woran erkennen wir, dass es sich auszahlt?",
+        "aHtml": "Bevor wir etwas bauen, vereinbaren wir mit Ihnen die Kennzahlen, die wir beobachten, etwa Stunden pro Stelle, Zeit bis zur Shortlist oder Antwortquote, und messen, wo sie heute stehen. Nach dem Start zeigt jeder Ablauf die Zeit, die er gespart hat, sodass Sie den Ertrag in Ihren eigenen Zahlen sehen."
+      },
+      {
+        "q": "Wie bringen wir unsere Recruiter dazu, es wirklich zu nutzen?",
+        "aHtml": "Die Einführung von KI im Recruiting stockt meistens, weil Recruiter bei ihrer alten Arbeitsweise bleiben. Wir beginnen mit der Arbeit, die Ihre Recruiter am liebsten abgeben würden, schulen sie an ihren eigenen Stellen und Kandidaten und halten alles in den Werkzeugen, die sie bereits nutzen."
+      },
+      {
+        "q": "Dürfen unsere Kandidatendaten in Claude oder ChatGPT fließen?",
+        "aHtml": "Ja, mit einem Business-Tarif, etwa Claude Team oder Enterprise, ChatGPT Business oder Microsoft Copilot. Dort werden Ihre Daten nicht zum Training der Modelle verwendet. Bevor wir beginnen, prüfen wir den Auftragsverarbeitungsvertrag des Tarifs und den Speicherort Ihrer Daten, und jeder Recruiter arbeitet mit einem Firmenkonto statt mit einem privaten."
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, welche Lösungen zur individuellen Situation Ihres Teams passen",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich schon. Er sammelt, was er über die Rekrutierung in Ihrem Team finden kann, und sagt Ihnen dann, welche Herausforderungen relevant sind, welche Probleme Sie tatsächlich haben und was sich ändern würde, mit Belegen.",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt maßgeschneiderte KI-Lösungen für Recruiting-Teams und {agencies}, die in dem KI-Assistenten laufen, den das Team bereits nutzt. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie unser Team heute rekrutiert: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Welche dieser Herausforderungen sind für uns relevant? Haben wir diese Probleme heute? Was würden die passenden Lösungen für uns verändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das für uns relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Finden Sie heraus, wo KI Ihren Recruitern die meiste Zeit spart",
+    "leadHtml": "In einem kurzen Erstgespräch gehen wir die aktuelle Recruiting-Arbeit Ihres Teams durch und wählen die erste Aufgabe, die wir an KI übergeben. Die gesparte Zeit kommt Kandidaten, Hiring Managern und Kunden zugute.",
+    "button": "KI im Team zum Laufen bringen"
+  }
+}

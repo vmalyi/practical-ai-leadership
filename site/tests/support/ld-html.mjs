@@ -28,10 +28,10 @@ export function extractVisibleFaq(html) {
 }
 
 // ADAPT HERE: the visible breadcrumb, read from the <li> texts of
-// nav[aria-label="Breadcrumb"] (as in docs/concept/design/imprint.html).
+// nav[aria-label="Breadcrumb"] (as in docs/concept/design/imprint.html; German pages: aria-label="Pfad", P1-WP-12).
 export function extractVisibleBreadcrumb(html) {
   const nav = html.match(
-    /<nav\b[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/,
+    /<nav\b[^>]*aria-label="(?:Breadcrumb|Pfad)"[^>]*>([\s\S]*?)<\/nav>/,
   );
   if (!nav) return null;
   return [...nav[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((li) =>

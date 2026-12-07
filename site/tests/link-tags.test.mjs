@@ -58,10 +58,15 @@ test("short names pass for campaign and content only; anything else becomes othe
     assert.equal(registry.normalCampaignValue("utm_campaign", bad), "other");
 });
 
-test("the registry route map is exactly the 16 page addresses of content/pages.json, each with a closing slash", () => {
-  const listed = pages.map((page) => page.address);
+test("the registry route map is exactly the 16 page addresses of content/pages.json in both languages, each with a closing slash", () => {
+  const listed = pages.flatMap((page) => [page.address, page.addressDe]);
   const mapped = Object.keys(data.route_map).filter((p) => p.startsWith("/"));
-  assert.equal(listed.length, 16);
+  assert.equal(listed.length, 32);
+  for (const page of pages)
+    assert.equal(
+      data.route_map[page.addressDe],
+      `de_${data.route_map[page.address]}`,
+    );
   assert.deepEqual([...mapped].sort(), [...listed].sort());
   assert.ok(mapped.every((p) => p.endsWith("/")));
   assert.equal(

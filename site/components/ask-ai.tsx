@@ -6,19 +6,23 @@
 // Click behaviour of the design: the Claude link tries the app (claude://) and falls back to the web link
 // after 1.5 s if the page kept focus; "Copy the prompt" copies the prompt and shows "Copied" for 1.8 s.
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { LABELS } from "./labels";
+import type { Locale } from "@/lib/locales";
+import { uiStrings } from "@/lib/ui-strings";
 
 export function AskAi({
   h2,
   textHtml,
   prompt,
   pageUrl,
+  locale = "en",
 }: {
   h2: string;
   textHtml: string;
   prompt: string;
   pageUrl: string;
+  locale?: Locale;
 }) {
+  const LABELS = uiStrings(locale);
   const text = prompt.replaceAll("{{PAGE_URL}}", pageUrl);
   const query = encodeURIComponent(text);
   const claudeWeb = `https://claude.ai/new?q=${query}`;

@@ -17,6 +17,7 @@ import { VideoSlot } from "./video-slot";
 import { VideoTile } from "./video-tile";
 import type { FilmRef } from "../lib/films";
 import { SITE_ORIGIN } from "./labels";
+import { addressOf, type Locale } from "@/lib/locales";
 
 interface Step {
   h3: string;
@@ -75,7 +76,9 @@ export function HomePageView({
   page,
   booking,
   videos,
+  locale = "en",
 }: {
+  locale?: Locale;
   page: HomePage;
   booking: { area: string; url: string };
   videos: { hero: FilmRef; tiles: FilmRef[] };
@@ -84,6 +87,8 @@ export function HomePageView({
   return (
     <>
       <SiteHeader
+        locale={locale}
+        pageId="home"
         buttonLabel={page.headerButton}
         bookingHref={booking.url}
         bookingArea={booking.area}
@@ -118,6 +123,7 @@ export function HomePageView({
           leadHtml={problem.leadHtml}
           carouselAriaLabel={problem.carouselAriaLabel}
           posts={problem.posts}
+          locale={locale}
         />
 
         <section className="method light" aria-labelledby="why-title">
@@ -232,7 +238,9 @@ export function HomePageView({
               <div className="signature">
                 <strong>{founder.signature.name}</strong>
                 <span>{founder.signature.role}</span>
-                <a href="/about/">{founder.signature.linkLabel}</a>
+                <a href={addressOf("about", locale)}>
+                  {founder.signature.linkLabel}
+                </a>
               </div>
             </div>
           </div>
@@ -256,7 +264,8 @@ export function HomePageView({
           h2={ask.h2}
           textHtml={ask.textHtml}
           prompt={ask.prompt}
-          pageUrl={`${SITE_ORIGIN}/`}
+          pageUrl={`${SITE_ORIGIN}${addressOf("home", locale)}`}
+          locale={locale}
         />
 
         <section className="final ink" aria-labelledby="final-title">
@@ -275,9 +284,9 @@ export function HomePageView({
               {page.final.button}
             </BookingLink>
           </div>
-          <SiteFooter />
+          <SiteFooter locale={locale} />
         </section>
-        <PageJsonLd id="home" />
+        <PageJsonLd id="home" locale={locale} />
       </main>
     </>
   );

@@ -7,17 +7,25 @@
 // Styles: app/styles/menu.css.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { addressOf, type Locale } from "@/lib/locales";
+import { uiStrings } from "@/lib/ui-strings";
 import { BookingLink } from "./booking-link";
+import { LangSwitch } from "./lang-switch";
 
 export function MobileMenu({
+  locale = "en",
+  pageId,
   buttonLabel,
   bookingHref,
   bookingArea,
 }: {
+  locale?: Locale;
+  pageId: string;
   buttonLabel: string;
   bookingHref: string;
   bookingArea: string;
 }) {
+  const ui = uiStrings(locale);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -43,13 +51,14 @@ export function MobileMenu({
         aria-controls="mobile-menu-panel"
         onClick={() => setOpen((value) => !value)}
       >
-        Menu
+        {ui.menu}
       </button>
       <div id="mobile-menu-panel" className="menu-panel" hidden={!open}>
         <div className="container">
-          <nav aria-label="Menu">
-            <Link href="/challenges/">Recruitment challenges</Link>
-            <Link href="/about/">About</Link>
+          <nav aria-label={ui.menu}>
+            <Link href={addressOf("challenges", locale)}>{ui.challenges}</Link>
+            <Link href={addressOf("about", locale)}>{ui.about}</Link>
+            <LangSwitch locale={locale} pageId={pageId} />
           </nav>
           <BookingLink
             className="button"

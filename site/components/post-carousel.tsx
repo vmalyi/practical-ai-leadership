@@ -3,7 +3,8 @@
 //   <PostCarousel h2="..." carouselAriaLabel="..." posts={problem.posts} />
 // Prev/next buttons scroll by one post (width + 16 px); ArrowLeft/ArrowRight do the same when the strip has focus.
 import { useRef } from "react";
-import { LABELS } from "./labels";
+import type { Locale } from "@/lib/locales";
+import { uiStrings } from "@/lib/ui-strings";
 
 export interface CarouselPost {
   initials: string;
@@ -17,11 +18,14 @@ export function PostCarousel({
   h2,
   carouselAriaLabel,
   posts,
+  locale = "en",
 }: {
   h2: string;
   carouselAriaLabel: string;
   posts: CarouselPost[];
+  locale?: Locale;
 }) {
+  const LABELS = uiStrings(locale);
   const car = useRef<HTMLDivElement>(null);
   const step = () => {
     const post = car.current?.querySelector(".post");

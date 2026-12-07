@@ -1,43 +1,39 @@
 // SiteFooter: the footer of the design, without the Resources link.
-//   <section className="final ink" ...> ... <SiteFooter /> </section>
+//   <section className="final ink" ...> ... <SiteFooter locale="en" /> </section>
 // It must be rendered INSIDE `section.final`, after `div.final-inner` (the CSS depends on it).
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/analytics-settings-button";
+import { addressOf, type Locale } from "@/lib/locales";
+import { uiStrings } from "@/lib/ui-strings";
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
+  const ui = uiStrings(locale);
+  const links = [
+    ["challenges", ui.challenges],
+    ["about", ui.about],
+    ["imprint", ui.imprint],
+    ["privacy", ui.privacy],
+  ] as const;
   return (
     <footer className="site-footer ink">
       <div className="container footer-inner">
         <div className="footer-top">
           <div className="footer-brand">
-            <Link className="pal-logo" href="/">
+            <Link className="pal-logo" href={addressOf("home", locale)}>
               <span>
                 Viktor Malyi<small>PRACTICAL AI LEADERSHIP</small>
               </span>
             </Link>
           </div>
-          <nav aria-label="Footer">
+          <nav aria-label={ui.navFooter}>
             <ul className="foot-links">
-              <li>
-                <Link className="fl" href="/challenges/">
-                  Recruitment challenges
-                </Link>
-              </li>
-              <li>
-                <Link className="fl" href="/about/">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link className="fl" href="/imprint/">
-                  Imprint
-                </Link>
-              </li>
-              <li>
-                <Link className="fl" href="/privacy/">
-                  Privacy
-                </Link>
-              </li>
+              {links.map(([id, label]) => (
+                <li key={id}>
+                  <Link className="fl" href={addressOf(id, locale)}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <AnalyticsSettingsButton />
               </li>
@@ -45,7 +41,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Viktor Malyi. All rights reserved.</span>
+          <span>© 2026 Viktor Malyi. {ui.rights}</span>
         </div>
       </div>
     </footer>

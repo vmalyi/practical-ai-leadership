@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Serve out/ with scripts/serve_static.py and check status codes: 16 pages 200, old addresses 301, unknown path 404."""
+"""Serve out/ with scripts/serve_static.py and check status codes: 16 pages 200 in English and German (P1-WP-12), old
+addresses 301, unknown path 404."""
 import json
 import os
 import subprocess
@@ -35,11 +36,12 @@ try:
     pages = content["pages"]
     assert len(pages) == 16, len(pages)
     for page in pages:
-        response = urllib.request.urlopen(f"{BASE}{page['address']}")
-        assert response.status == 200, (page["address"], response.status)
-        assert "text/html" in response.headers["Content-Type"], page["address"]
+        for address in (page["address"], page["addressDe"]):
+            response = urllib.request.urlopen(f"{BASE}{address}")
+            assert response.status == 200, (address, response.status)
+            assert "text/html" in response.headers["Content-Type"], address
     redirects = content["redirects"]
-    assert len(redirects) == 4, len(redirects)
+    assert len(redirects) == 3, len(redirects)
     forms = 0
     for item in redirects:
         for old in (item["from"], item["from"].rstrip("/")):
@@ -51,8 +53,8 @@ try:
                 forms += 1
             else:
                 raise AssertionError(f"{old} did not return 301")
-    assert forms == 8, forms
-    for route in ("/missing-path/", "/challenges/missing/"):
+    assert forms == 6, forms
+    for route in ("/missing-path/", "/challenges/missing/", "/de/recruiting-herausforderungen/missing/"):
         try:
             urllib.request.urlopen(f"{BASE}{route}")
         except urllib.error.HTTPError as response:
@@ -60,7 +62,7 @@ try:
             assert "Page not found." in response.read().decode(), route
         else:
             raise AssertionError(f"{route} did not return 404")
-    print(f"route verification: pass ({len(pages)} pages, {forms} redirect forms, 404)")
+    print(f"route verification: pass ({len(pages)} pages in 2 languages, {forms} redirect forms, 404)")
 finally:
     server.terminate()
     server.wait(timeout=5)

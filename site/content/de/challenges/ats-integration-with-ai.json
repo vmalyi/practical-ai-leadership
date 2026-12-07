@@ -1,0 +1,305 @@
+{
+  "id": "ats-integration-with-ai",
+  "sourceFile": "03-ats-and-ai-in-house.html",
+  "finalAddress": "/challenges/ats-integration-with-ai/",
+  "meta": {
+    "title": "ATS-Integration mit KI: Claude oder ChatGPT anbinden",
+    "description": "ATS-Integration mit Claude oder ChatGPT: Ihre Recruiter finden frühere Bewerber in natürlicher Sprache, und Sie fragen die Pipeline ohne Dashboard ab."
+  },
+  "headerButton": "Ihr ATS mit KI arbeiten lassen",
+  "hero": {
+    "crumbLabel": "ATS-Integration mit KI",
+    "h1": "Machen Sie Ihr ATS zum Kontextspeicher Ihres KI-Assistenten.",
+    "leadHtml": "Wir verbinden Ihr ATS mit dem KI-Assistenten Ihres Teams. Ihre Recruiter finden frühere Bewerber für eine neue Stelle, indem sie in natürlicher Sprache suchen, und ihre Gesprächsnotizen gehen ohne Kopieren direkt zurück ins ATS. Denselben Assistenten fragen Sie nach Ihrer Pipeline, etwa woher Ihre Einstellungen kommen, was jeder Recruiter beiträgt oder was starke Kandidaten gemeinsam haben, und Sie erhalten die Antwort ohne Dashboard und ohne weitere Plattform.",
+    "button": "Ihr ATS mit KI arbeiten lassen",
+    "audience": "Für Inhouse-Recruiting-Teams, deren ATS nicht mit der Zeit gegangen ist und viel Handarbeit verlangt.",
+    "videoAriaLabel": "Demo-Video abspielen: ATS-Anbindung an Claude oder ChatGPT für Inhouse-Teams"
+  },
+  "problem": {
+    "h2": "Starke Kandidaten haben sich früher bei Ihnen beworben, und jetzt liegen sie in einem ATS, das niemand durchsucht",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "MT",
+        "name": "Mariana T.",
+        "role": "Senior Talent Acquisition Partner",
+        "text": "…Too often, talented finalists disappear into an ATS, never to hear from the company again, while recruiters start sourcing the same profiles from scratch months later.",
+        "url": "https://www.linkedin.com/posts/feliumariana_most-companies-say-they-have-a-talent-pool-activity-7478588422664941568-HVZi"
+      },
+      {
+        "initials": "HS",
+        "name": "Harshit S.",
+        "role": "Ex TA Leader",
+        "text": "…Those candidates were already in our ATS, marked rejected.",
+        "url": "https://www.linkedin.com/posts/harshitsri88_ats-rejected-him-in-four-minutes-twice-activity-7523934626286088192-Q4RV"
+      },
+      {
+        "initials": "LV",
+        "name": "Luc V.",
+        "role": "Talent Acquisition",
+        "text": "…As Talent professionals, we spend so much time chasing new applicants that we forget about the incredible people who already raised their hands.",
+        "url": "https://www.linkedin.com/posts/vangrootel_one-of-the-biggest-misses-i-see-in-recruiting-activity-7434644817315364864-SpeQ"
+      },
+      {
+        "initials": "UA",
+        "name": "Uri A.",
+        "role": "Head of Talent Acquisition",
+        "text": "…It’s that the ATS was never designed to help recruiters think. It was designed to track activity.",
+        "url": "https://www.linkedin.com/posts/uriasayag_the-biggest-problem-with-the-ats-isnt-that-activity-7513137060208144384-JcUg"
+      },
+      {
+        "initials": "OM",
+        "name": "Omar M.",
+        "role": "Talent Acquisition Manager (Volume / Professional / Executive)",
+        "text": "…if they don't really match, the team will work around the system ant the ATS becomes a graveyard to candidates.",
+        "url": "https://www.linkedin.com/posts/iciomar_if-your-ats-isnt-helping-you-hire-faster-activity-7404854655375224832-XYSC"
+      },
+      {
+        "initials": "EP",
+        "name": "Erica P.",
+        "role": "Talent Acquisition Partner @ Capstone Logistics",
+        "text": "…recruiters are sourcing candidates, coordinating schedules, negotiating compensation, coaching candidates, chasing hiring-manager feedback, updating the ATS, managing expectations, and putting out fires, all before the next meeting.",
+        "url": "https://www.linkedin.com/posts/ericaprescottrecruiter_thehiringculture-recruiterlife-talentacquisition-activity-7508153903096573953-mAfq"
+      },
+      {
+        "initials": "SV",
+        "name": "Sonny V.",
+        "role": "Director Talent Acquisition (EMEA/APAC) at EdgeConneX",
+        "text": "…But the biggest time losses usually happen in admin work that nobody sees.",
+        "url": "https://www.linkedin.com/posts/sonnyverbeet_talentacquisition-aiinrecruiting-recruitment-activity-7513878102419226624-GrbG"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Ihre Recruiter verlieren Zeit, weil sie um ein ATS herumarbeiten, das die darin gespeicherten Menschen verbirgt",
+    "leadHtml": "Jede Aktualisierung im ATS ist Handarbeit, deshalb meiden Recruiter sie, und dem System fehlen bald die Gesprächsnotizen, die Ihr KI-Assistent braucht. Für einen klaren Überblick über die Pipeline braucht es eine eigene Reporting-Plattform und Dashboards, die jemand bauen und aktuell halten muss.",
+    "steps": [
+      {
+        "h3": "Die ATS-Suche findet nur exakte Wörter",
+        "html": "Wenn ein Lebenslauf dieselbe Erfahrung mit anderen Worten beschreibt, übersieht die Suche die Person."
+      },
+      {
+        "h3": "Jede neue Frage zur Pipeline braucht einen neuen Bericht",
+        "html": "Die Dashboards beantworten die Fragen, die jemand eingeplant hat, und eine neue Frage wartet, bis jemand einen weiteren Bericht baut."
+      },
+      {
+        "h3": "Recruiter kopieren Inhalte von Tab zu Tab",
+        "html": "Ein Profil geht in einen KI-Chat in einem anderen Tab, und die Antwort kommt von Hand zurück ins ATS."
+      },
+      {
+        "h3": "Klassische ATS wurden nicht für KI gebaut",
+        "html": "Sie lassen sich nur schlecht oder gar nicht an einen KI-Assistenten anbinden, und der Wechsel auf ein neues System wirkt beängstigend."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von einem veralteten ATS, das Ihr Team meidet, zu einem Talentpool, den es bei jeder neuen Stelle zuerst prüft",
+    "rows": [
+      {
+        "before": "Recruiter aktualisieren das ATS von Hand oder gar nicht.",
+        "afterHtml": "Ihr KI-Assistent speichert Gesprächsnotizen und Aktualisierungen im ATS."
+      },
+      {
+        "before": "Die ATS-Suche findet nur exakte Wörter.",
+        "afterHtml": "Recruiter suchen in natürlicher Sprache, und der KI-Assistent durchsucht Lebensläufe, Notizen und frühere Bewerbungen."
+      },
+      {
+        "before": "Alte Profile sind veraltet.",
+        "afterHtml": "Passt eine Person zu einer Stelle, an der Sie arbeiten, aktualisiert der KI-Assistent ihr Profil."
+      },
+      {
+        "before": "Ihre Pipeline sehen Sie nur in Dashboards, die jemand bauen muss.",
+        "afterHtml": "Sie fragen Ihren KI-Assistenten nach Quellen, Recruitern und Kandidaten, und die Antwort kommt im selben Chat."
+      },
+      {
+        "before": "Wenn ein Recruiter geht, geht auch sein Wissen über Kandidaten.",
+        "afterHtml": "Seine Gesprächsnotizen bleiben im ATS, wo der nächste Recruiter sie findet."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Ein Talentpool, den Ihr KI-Assistent durchsuchen kann, und eine Pipeline, die er erklären kann",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Auswählen",
+        "html": "Wir prüfen, ob sich Ihr ATS an einen KI-Assistenten anbinden lässt. Wenn nicht, helfen wir Ihnen, aus einigen Systemen, die wir gut kennen, eines auszuwählen, das sich anbinden lässt."
+      },
+      {
+        "h3": "Migrieren",
+        "html": "Wenn Sie sich für ein neues ATS entscheiden, übertragen wir Ihre Kandidaten, Bewerbungen und Notizen dorthin und richten es so ein, wie Ihr Team arbeitet."
+      },
+      {
+        "h3": "Anbinden",
+        "html": "Wir verknüpfen Ihr ATS mit dem KI-Assistenten Ihres Teams und fügen KI-Skills hinzu, gespeicherte Anweisungen, die die ATS-Arbeit Ihres Teams übernehmen, etwa eine Suche in natürlicher Sprache oder einen Bericht über Ihre Pipeline."
+      },
+      {
+        "h3": "Anreichern",
+        "html": "Gesprächsnotizen fließen zurück ins ATS, und wenn eine Person zu einer Stelle passt, an der Sie arbeiten, aktualisiert der KI-Assistent ihr altes Profil."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihr Team findet Kandidaten, aktualisiert sie und liest die Pipeline in dem KI-Assistenten, den es bereits nutzt",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "box",
+        "title": "ATS",
+        "subtitle": "Kandidaten, Bewerbungen, Notizen",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "Anbindung des ATS an Ihren KI-Assistenten",
+          "KI-Skills für Ihre ATS-Arbeit",
+          "Profilaktualisierung bei Bedarf",
+          "Pipeline-Berichte auf Anfrage",
+          "Auswahl des ATS und Umzug"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "ATS",
+        "subtitle": "Gesprächsnotizen und aktuelle Profile",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zur Art, wie es seine Datensätze bereits führt",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir untersuchen Ihr ATS, Ihre offenen Stellen und die Art, wie Ihre Recruiter suchen und Notizen machen, und finden heraus, wo der KI-Assistent ihnen am meisten Zeit spart."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bauen die Anbindung und die KI-Skills für Ihr Team und stimmen sie auf Ihre Stellen, Ihre Märkte und Ihre Regeln für Notizen und Datensätze ab. Wir testen sie an früheren Suchen in Ihrem ATS und vergleichen die Ergebnisse mit den Personen, die Ihre Recruiter ausgewählt haben."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihren Recruitern, wie sie mit dem KI-Assistenten suchen, Notizen speichern und Profile aktualisieren. Was sie behalten oder ändern, hilft uns, die Skills abzustimmen, und wir halten die Skills auf dem aktuellen Stand."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Die ganze Geschichte jedes Kandidaten und Ihre gesamte Pipeline liegen an einem Ort, bereit für jede Frage",
+    "leadHtml": "Dasselbe ATS speist auch das <a href=\"/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/\">Sourcing für schwer zu besetzende Stellen</a>. Sobald das ATS jeden Kandidaten, jede Stelle und jedes frühere Gespräch enthält, kann Ihr KI-Assistent Fragen zu allen beantworten: woher Ihre Einstellungen kommen, was jeder Recruiter beiträgt und was erfolgreiche Kandidaten gemeinsam haben. Auch die anderen <a href=\"/de/recruiting-herausforderungen/ki-skills-im-team/\">KI-Skills</a> Ihres Teams können darauf zugreifen.",
+    "steps": [
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie suchen in natürlicher Sprache und finden Personen, die sich früher beworben haben."
+      },
+      {
+        "h3": "Sie als Head of TA",
+        "html": "Sie besetzen Stellen schneller aus früheren Bewerbern und sehen Ihre gesamte Pipeline ohne Dashboard."
+      },
+      {
+        "h3": "Ein Recruiter, der in Ihr Team kommt",
+        "html": "Er sieht die früheren Gespräche und Notizen zu jedem Kandidaten."
+      },
+      {
+        "h3": "Ihre Hiring Manager",
+        "html": "Sie arbeiten mit Recruitern, die die Geschichte jedes Kandidaten kennen."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen Inhouse-Recruiting-Teams gearbeitet hatte, fiel mir auf, dass deren ATS mit den heutigen Möglichkeiten von KI nicht Schritt gehalten hatte. Recruiter vermieden es, das ATS zu aktualisieren, weil jede Änderung Handarbeit war. Deshalb enthielt es nie, was ihr KI-Assistent wissen musste, und starke Kandidaten, die sich früher beworben hatten, blieben unsichtbar.",
+      "Deshalb habe ich die Anbindung und die KI-Skills entwickelt, die Ihr ATS zu dem Ort machen, an dem Ihr KI-Assistent die vollständige Geschichte jedes früheren Bewerbers findet und Ihre Fragen zur Pipeline beantwortet."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Recruiting-Verantwortliche fragen, bevor sie Stellen aus dem eigenen Talentpool besetzen",
+    "items": [
+      {
+        "q": "Funktioniert das mit unserem ATS?",
+        "aHtml": "Wenn sich Ihr ATS über einen Konnektor oder eine offene API an einen KI-Assistenten anbinden lässt, ja. Wir prüfen Ihr ATS zuerst. Wenn es sich nicht anbinden lässt, sagen wir Ihnen das, helfen Ihnen, ein System zu wählen, das sich anbinden lässt, und übertragen Ihre Datensätze für Sie dorthin."
+      },
+      {
+        "q": "Unser ATS ist voller Dubletten und alter Datensätze. Müssen wir es zuerst aufräumen?",
+        "aHtml": "Nein. Wir aktualisieren ein Profil nur, wenn die Person zu einer Stelle passt, an der Sie arbeiten, und der KI-Assistent prüft, ob die Person bereits in Ihrem ATS steht, bevor er jemanden hinzufügt, sodass die Aktualisierung in den bereits vorhandenen Datensatz geht."
+      },
+      {
+        "q": "Unser ATS hat bereits KI eingebaut. Warum sollten wir das ergänzen?",
+        "aHtml": "Nutzen Sie sie dort, wo sie gut funktioniert. ATS-Anbieter bauen ihre KI für das durchschnittliche Team, und sie sieht nur, was in ihrem eigenen System steckt. In Ihrem KI-Assistenten kann dieselbe Frage auf Ihr ATS, Ihr Postfach und den offenen Markt zugreifen, passend zur Arbeitsweise Ihres Teams."
+      },
+      {
+        "q": "Brauchen wir weiterhin ein Reporting-Tool und Dashboards?",
+        "aHtml": "Nicht für die Fragen, die Ihr Team im Alltag stellt. Sie fragen Ihren KI-Assistenten, er liest die Daten in Ihrem ATS und antwortet im selben Chat, und Sie können sofort eine Folgefrage stellen."
+      },
+      {
+        "q": "Was passiert mit dem Wissen eines Recruiters, wenn er geht?",
+        "aHtml": "Seine Gesprächsnotizen und Aktualisierungen bleiben im ATS. Der KI-Assistent speichert sie dort, während Recruiter arbeiten, sodass der nächste Recruiter sie an einem Ort findet."
+      },
+      {
+        "q": "Dürfen unsere Kandidatendaten in Claude oder ChatGPT fließen?",
+        "aHtml": "Ja, mit einem Business-Tarif, etwa Claude Team oder Enterprise, ChatGPT Business oder Microsoft Copilot. Dort werden Ihre Daten nicht zum Training der Modelle verwendet. Bevor wir beginnen, prüfen wir den Auftragsverarbeitungsvertrag des Tarifs und den Speicherort Ihrer Daten, und jeder Recruiter arbeitet mit einem Firmenkonto statt mit einem privaten."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Kandidaten finden wie die besten {agencies}",
+        "textHtml": "Durchsuchen Sie für schwer zu besetzende Stellen den gesamten Markt, ohne dafür das Honorar einer {agency} zu zahlen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/",
+            "label": "Für Inhouse-Teams →"
+          }
+        ]
+      },
+      {
+        "h3": "Gefälschte Bewerbungen fernhalten",
+        "textHtml": "Nur echte Bewerber, die zur Stelle passen, erreichen Ihr TA-Team.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihres Teams passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich bereits. Er sammelt, was er über die Nutzung Ihres ATS und dessen Zusammenspiel mit KI finden kann, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/ats-and-ai",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt, wie unser ATS an unseren KI-Assistenten angebunden wird, sodass Recruiter im Assistenten suchen, Notizen speichern und Profile aktualisieren. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir unser ATS nutzen und wie es heute mit KI zusammenarbeitet: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Beginnen Sie jede Suche mit den Kandidaten, die sich früher bei Ihnen beworben haben",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns das ATS an, das Sie nutzen, und wie Ihr Team damit arbeitet. Gemeinsam finden wir heraus, ob es sich an Ihren KI-Assistenten anbinden lässt und was Ihr Team davon hätte.",
+    "button": "Ihr ATS mit KI arbeiten lassen"
+  }
+}

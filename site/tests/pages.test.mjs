@@ -27,9 +27,12 @@ test("every page has an id, name, design file and breadcrumb", () => {
   );
 });
 
-test("the 4 old addresses redirect with 301 to a listed page", () => {
-  assert.equal(content.redirects.length, 4);
-  const addresses = new Set(content.pages.map((page) => page.address));
+// P1-WP-12: /de/ is the German home page now; the old /de/imprint/ goes to the German imprint.
+test("the 3 old addresses redirect with 301 to a listed page", () => {
+  assert.equal(content.redirects.length, 3);
+  const addresses = new Set(
+    content.pages.flatMap((page) => [page.address, page.addressDe]),
+  );
   for (const redirect of content.redirects) {
     assert.equal(redirect.status, 301);
     assert.ok(addresses.has(redirect.to), redirect.to);

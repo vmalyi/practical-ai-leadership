@@ -1,0 +1,333 @@
+{
+  "id": "candidate-outreach",
+  "sourceFile": "04-candidate-outreach.html",
+  "finalAddress": "/challenges/candidate-outreach/",
+  "meta": {
+    "title": "Active Sourcing mit KI im Stil jedes Recruiters",
+    "description": "Active Sourcing in Claude oder ChatGPT: Jede Nachricht beruht auf der Arbeit und den Interessen des Kandidaten und klingt wie Ihr Recruiter."
+  },
+  "headerButton": "Persönliche Nachrichten schneller schreiben",
+  "hero": {
+    "crumbLabel": "Kandidatenansprache",
+    "h1": "Sprechen Sie jeden Kandidaten mit einer persönlichen Nachricht an, im Stil Ihres Recruiters.",
+    "leadHtml": "Für Ihr Active Sourcing bauen wir eine Lösung für persönliche Ansprache, die auf die Schreibweise jedes Recruiters abgestimmt ist. Sie liest, was jeder Kandidat öffentlich teilt, bestätigt dessen aktuelle Stelle und entwirft die versandfertige Nachricht. Jede Änderung Ihres Recruiters verbessert die nächste.",
+    "button": "Persönliche Ansprache einrichten",
+    "audience": "Für Inhouse-Recruiting-Teams und {agencies}, denen der persönliche Ton wichtig ist und die ihn behalten möchten, während sie mehr Ansprachen versenden.",
+    "videoAriaLabel": "Demo-Video abspielen: Kandidatenansprache"
+  },
+  "problem": {
+    "h2": "Kandidaten ignorieren heute Recruiter-Nachrichten, die nach KI klingen oder falsche Fakten nennen",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "EK",
+        "name": "Emily K.",
+        "role": "Founder & CEO, The Talent Boom™",
+        "text": "…Candidates aren't ignoring recruiters. They're ignoring what looks and sounds like AI.",
+        "url": "https://www.linkedin.com/posts/emilykeyes_this-candidate-told-me-to-get-lost-instant-activity-7489311568329859072-qZcL"
+      },
+      {
+        "initials": "RF",
+        "name": "Rebecca F.",
+        "role": "TA Leadership & RPO",
+        "text": "…Cold sourcing response rates continue to plummet because top-tier candidates can immediately spot a robotic, copy-and-pasted message.",
+        "url": "https://www.linkedin.com/posts/rebecca-ferguson-mba_sourcing-talentacquisition-recruitingtech-activity-7512548985505738752-bym7"
+      },
+      {
+        "initials": "MZ",
+        "name": "Michael Z.",
+        "role": "Team Architect",
+        "text": "…Recruiters will spend days or weeks mapping a market… Identifying the exact right people… And then send the same generic message they’ve used for every other role.",
+        "url": "https://www.linkedin.com/posts/michael-elespuru-zeibak-3071b7234_anyone-else-tired-of-the-same-copypasted-activity-7429900583936880640-eTFT"
+      },
+      {
+        "initials": "LC",
+        "name": "Luiza C.",
+        "role": "Automation & Integration Engineer",
+        "text": "…I've been getting recruiter messages for roles like \"backend developer, strong knowledge of Java.\" I am an automation engineer, low code developer. I have never touched Java IN MY LIFE. Not once.",
+        "url": "https://www.linkedin.com/posts/luizapcampos_we-need-to-talk-sorry-folks-it-sounds-activity-7438559155893993472-Fd5q"
+      },
+      {
+        "initials": "AD",
+        "name": "Abuzar D.",
+        "role": "Strategic Talent Acquisition",
+        "text": "…AI made volume cheap, so teams scaled volume. Candidates learned to filter all of it. Not just the bad messages. All of it.",
+        "url": "https://www.linkedin.com/posts/abuzard_talentacquisition-candidateexperience-recruiteroutreach-activity-7470122845801631745-qh7j"
+      },
+      {
+        "initials": "LG",
+        "name": "Luis G.",
+        "role": "Board Chair & Independent Director",
+        "text": "…At the bottom of the message, still there, were the instructions he'd given his AI: \"Above is his response — acknowledge it and let him know that I am an independent recruiter.\" He forgot to delete the prompt.",
+        "url": "https://www.linkedin.com/posts/luisgarma_ai-leadership-technology-activity-7511020973870170112-GFIy"
+      },
+      {
+        "initials": "IS",
+        "name": "Irina S.",
+        "role": "Attorney Headhunter @ Douglas Scott Global Recruitment",
+        "text": "…If your recruitment message could be sent to 100 people, don't be surprised when nobody replies.",
+        "url": "https://www.linkedin.com/posts/irinastelmaka_recruitment-recruitmentlife-candidateexperience-activity-7493675975675777024-8UGO"
+      },
+      {
+        "initials": "LB",
+        "name": "Lorenz B.",
+        "role": "AlBab Group",
+        "text": "…My LinkedIn inbox keeps filling up with recruitment messages for positions that have absolutely nothing to do with my professional profile. The irony? My profile clearly states my current employment, professional background, experience, languages and areas of expertise.",
+        "url": "https://www.linkedin.com/posts/lorenzreuae_recruitment-hr-professionalism-activity-7521518335742689282-sTAC"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Dieselbe Nachricht für alle kostet Sie Antworten von Personen, die passen",
+    "leadHtml": "Bei einer langen Liste von Personen, die jede Woche angesprochen werden sollen, erhalten die meisten Kandidaten denselben Text, und viele, die passen, antworten nie.",
+    "steps": [
+      {
+        "h3": "KI-Nachrichten klingen nach KI",
+        "html": "Kandidaten erkennen den KI-Ton in der ersten Zeile und hören auf zu lesen."
+      },
+      {
+        "h3": "Niemand hat Zeit, sich in jede Person einzulesen",
+        "html": "Das Ergebnis ist eine Nachricht, die nichts über die Person sagt, die sie liest."
+      },
+      {
+        "h3": "Veraltete oder falsche Fakten ruinieren die Nachricht",
+        "html": "Eine Nachricht, die eine Stelle erwähnt, die die Person längst verlassen hat, beendet das Gespräch, bevor es begonnen hat."
+      },
+      {
+        "h3": "Jede Nachricht von Hand zu schreiben dauert zu lange",
+        "html": "Unter diesem Zeitdruck greifen Recruiter auf eine einzige Vorlage zurück."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von derselben Nachricht für alle zu einer persönlichen Nachricht für jeden Kandidaten",
+    "rows": [
+      {
+        "before": "Jeder Kandidat erhält dieselbe Nachricht.",
+        "afterHtml": "Jede Nachricht verbindet die Arbeit, die Interessen und aktuelle Ereignisse des Kandidaten, etwa einen Vortrag oder einen Jobwechsel, mit der Stelle."
+      },
+      {
+        "before": "KI-Entwürfe klingen nach KI.",
+        "afterHtml": "Jeder Entwurf klingt wie der Recruiter, der ihn versendet."
+      },
+      {
+        "before": "Niemand hat Zeit, die Beiträge jeder Person zu lesen.",
+        "afterHtml": "Jeder Entwurf greift auf, was die Person öffentlich teilt, und nennt seine Quellen."
+      },
+      {
+        "before": "Eine Nachricht nennt eine Stelle, die die Person bereits verlassen hat.",
+        "afterHtml": "Die Lösung bestätigt die aktuelle Stelle der Person, bevor sie den Entwurf schreibt."
+      },
+      {
+        "before": "Recruiter korrigieren in jedem Entwurf dieselben Dinge.",
+        "afterHtml": "Ein Recruiter korrigiert einen Punkt einmal, und die nächsten Entwürfe berücksichtigen ihn bereits."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Jeder Entwurf verbindet den Stil Ihres Recruiters mit der eigenen Arbeit des Kandidaten",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Den Stil lernen",
+        "html": "Wir untersuchen die Nachrichten, die jeder Recruiter früher verschickt hat, um zu erfassen, wie er schreibt."
+      },
+      {
+        "h3": "Die Person recherchieren",
+        "html": "Die Lösung liest, was jeder Kandidat öffentlich teilt, etwa Beiträge, Videos und Open-Source-Code, und bestätigt, wo er jetzt arbeitet."
+      },
+      {
+        "h3": "Entwerfen",
+        "html": "Ihr Recruiter erhält zwei Entwürfe in seinem eigenen Stil, jeweils mit Quellen, und wählt den passenden aus."
+      },
+      {
+        "h3": "Aus Änderungen lernen",
+        "html": "Wenn Ihr Recruiter eine Nachricht ändert, bringt die Änderung die nächsten Nachrichten näher an seine Schreibweise."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihre Recruiter erhalten persönliche Entwürfe in den Werkzeugen, die sie bereits nutzen",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "Social-Media-Spuren des Kandidaten",
+            "subtitle": "Beiträge, Videos und Projekte",
+            "main": false
+          },
+          {
+            "title": "ATS oder CRM",
+            "subtitle": "Ihre Shortlist",
+            "main": false
+          },
+          {
+            "title": "Frühere Nachrichten des Recruiters",
+            "subtitle": "Sein Stil",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "Der eigene Stil jedes Recruiters",
+          "Recherche zur Person, mit Prüfung der aktuellen Stelle",
+          "Versandfertige Nachrichten mit Quellen",
+          "Lernt aus Änderungen"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Ihr Recruiter",
+        "subtitle": "Eine versandfertige Nachricht, mit Quellen",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zur Schreibweise jedes Recruiters",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir untersuchen Nachrichten, die Ihre Recruiter früher verschickt haben, sowie Ihre offenen Stellen und Ihr ATS oder <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">Recruiting-CRM</a>, und lernen, wie jeder Recruiter schreibt."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bauen eine Lösung für die Kandidatenansprache, die auf den Stil jedes Recruiters zugeschnitten ist. Wir passen sie an Ihre Stellen, Märkte und Regeln an und testen sie an Ihren früheren Nachrichten, bis die Entwürfe wie Ihre Recruiter klingen."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen jedem Recruiter, wie er die Nachrichten vor dem Versand prüft, und die Lösung lernt aus seinen Änderungen. Wir halten sie aktuell."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Active Sourcing mit persönlichem Ton, ohne viel Zeit dafür aufzuwenden",
+    "leadHtml": null,
+    "steps": [
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie senden persönliche Nachrichten, ohne jede einzelne neu zu schreiben."
+      },
+      {
+        "h3": "Ihre Kandidaten",
+        "html": "Sie erhalten eine relevante Nachricht, die auf ihrer Arbeit und ihren Interessen beruht und im Stil eines echten Recruiters geschrieben ist."
+      },
+      {
+        "h3": "Sie als Head of TA oder Inhaber einer {agency}",
+        "html": "Sie steigern die Qualität jeder Nachricht Ihres Teams mit dem Team, das Sie haben."
+      },
+      {
+        "h3": "Jeder Recruiter in Ihrem Team",
+        "html": "Er behält in jeder Nachricht seinen eigenen Stil."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen Recruiting-Teams gearbeitet hatte, fiel mir auf, dass das Schreiben einer persönlichen Nachricht an jeden Kandidaten Recruiter zu viel Zeit kostete, und wenn sie die KI schreiben ließen, klang die Nachricht nach KI oder nannte eine Stelle, die die Person bereits verlassen hatte. Am Ende erhielten die meisten Kandidaten dieselbe Nachricht, ganz gleich, womit sie selbst arbeiteten.",
+      "Deshalb habe ich diese Ansprache-Lösung gebaut. Sie lernt aus den früher verschickten Nachrichten, wie jeder Recruiter schreibt, liest, was jeder Kandidat öffentlich teilt, und bestätigt, wo die Person jetzt arbeitet, sodass Ihre Recruiter Nachrichten mit persönlichem Ton versenden, ohne viel Zeit auf jede einzelne zu verwenden."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Recruiting-Verantwortliche fragen, bevor sie persönliche Nachrichten an Kandidaten senden",
+    "items": [
+      {
+        "q": "Klingen die Nachrichten trotzdem nach KI?",
+        "aHtml": "Wir stimmen die Entwürfe anhand der früher verschickten Nachrichten auf den Stil jedes Recruiters ab, und Ihre Recruiter prüfen jede Nachricht vor dem Versand."
+      },
+      {
+        "q": "Verschickt die KI Nachrichten von selbst?",
+        "aHtml": "Nein. Sie entwirft jede Nachricht, und Ihr Recruiter prüft, bearbeitet und verschickt sie. Jede Änderung Ihres Recruiters verbessert den nächsten Entwurf."
+      },
+      {
+        "q": "Was, wenn ein Kandidat den Job gewechselt hat?",
+        "aHtml": "Die Lösung bestätigt die aktuelle Stelle jeder Person, bevor sie den Entwurf schreibt, sodass die Nachricht nennt, wo die Person jetzt arbeitet."
+      },
+      {
+        "q": "Was, wenn ein Kandidat online fast nichts zeigt?",
+        "aHtml": "Der Entwurf bleibt kurz und hält sich an die Fakten in seinem Profil, und Ihr Recruiter ergänzt den Rest."
+      },
+      {
+        "q": "Dürfen wir öffentliche Beiträge von Kandidaten nutzen, und dürfen wir per E-Mail schreiben?",
+        "aHtml": "Das hängt von Ihren Datenbedingungen, dem Tarif Ihres KI-Assistenten und den Regeln in Ihrem Land ab. Kandidaten in manchen Märkten, etwa in Deutschland und der Schweiz, reagieren schlecht auf Kaltansprache per E-Mail, daher prüfen wir die Regeln und wählen mit Ihnen den Kanal, bevor wir beginnen."
+      },
+      {
+        "q": "Wir sind eine {agency}. Können wir das auch nutzen, um Kunden anzusprechen?",
+        "aHtml": "Ja. Dieselbe Lösung hilft Ihrem Team, Hiring Manager in Unternehmen anzusprechen, die Ihre Expertise brauchen, als Teil der <a href=\"/de/recruiting-herausforderungen/neukunden-gewinnen/\">Kundengewinnung für {agencies}</a>."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Kandidaten finden wie die besten {agencies}",
+        "textHtml": "Finden Sie die Personen, die passen, mit Nachweis.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/",
+            "label": "Für Inhouse-Teams →"
+          },
+          {
+            "href": "/de/recruiting-herausforderungen/talent-mapping-und-research/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Ihr ATS oder CRM als Kontextspeicher für Ihre KI",
+        "textHtml": "Ihr KI-Assistent liest und aktualisiert Ihr ATS oder CRM.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ats-integration-mit-ki/",
+            "label": "Für Inhouse-Teams →"
+          },
+          {
+            "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihres Teams passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich bereits. Er sammelt, was er über Ihre Kandidatenansprache finden kann, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-outreach",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt persönliche Nachrichten im eigenen Stil jedes Recruiters, die auf dem beruhen, was jeder Kandidat öffentlich teilt, und versandfertig sind. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir heute Nachrichten an Kandidaten schreiben: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Lassen Sie jeden Recruiter Kandidaten im eigenen Stil ansprechen",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, wie Ihr Team Kandidaten heute anspricht. Gemeinsam entscheiden wir, ob persönliche Ansprache im eigenen Stil jedes Recruiters zu Ihrem Team passt und wie sie funktionieren würde.",
+    "button": "Persönliche Ansprache einrichten"
+  }
+}

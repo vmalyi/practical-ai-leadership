@@ -65,3 +65,52 @@ test("every iframe in content/video-map.json points to a delivered film", () => 
     assert.ok(entry.title.startsWith("Demo video: "));
   }
 });
+
+// P1-WP-12: the German films (docs/concept/demos-de/ -> public/videos-de/) and the German video map.
+test("public/videos-de holds a byte-identical copy of every German film", () => {
+  const sourceDe = join(siteRoot, "..", "docs", "concept", "demos-de");
+  const targetDe = join(siteRoot, "public", "videos-de");
+  const filmsDe = readdirSync(sourceDe).filter((name) =>
+    existsSync(join(sourceDe, name, "index.html")),
+  );
+  assert.deepEqual(filmsDe.slice().sort(), films.slice().sort());
+  for (const film of filmsDe) {
+    for (const rel of ["index.html"].concat(
+      files(join(sourceDe, film), "fonts"),
+    ))
+      assert.ok(
+        readFileSync(join(sourceDe, film, rel)).equals(
+          readFileSync(join(targetDe, film, rel)),
+        ),
+        `${film}/${rel} differs from docs/concept/demos-de`,
+      );
+    assert.match(
+      readFileSync(join(targetDe, film, "index.html"), "utf8"),
+      /<html lang="de"/,
+    );
+  }
+  assert.deepEqual(readdirSync(targetDe).sort(), filmsDe.slice().sort());
+});
+
+test("every iframe in content/de/video-map.json points to a German film", () => {
+  const en = JSON.parse(
+    readFileSync(join(siteRoot, "content", "video-map.json"), "utf8"),
+  );
+  const de = JSON.parse(
+    readFileSync(join(siteRoot, "content", "de", "video-map.json"), "utf8"),
+  );
+  const list = (map) =>
+    Object.entries(map)
+      .filter(([key]) => !key.startsWith("_"))
+      .flatMap(([, value]) => (Array.isArray(value) ? value : [value]));
+  const [enEntries, deEntries] = [list(en), list(de)];
+  assert.equal(deEntries.length, enEntries.length);
+  deEntries.forEach((entry, index) => {
+    assert.equal(
+      entry.src,
+      enEntries[index].src.replace("/videos/", "/videos-de/"),
+    );
+    assert.equal(entry.film, enEntries[index].film);
+    assert.ok(entry.title.startsWith("Demovideo: "), entry.title);
+  });
+});

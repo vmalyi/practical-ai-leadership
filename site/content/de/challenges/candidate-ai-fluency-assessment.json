@@ -1,0 +1,289 @@
+{
+  "id": "candidate-ai-fluency-assessment",
+  "sourceFile": "02-candidate-ai-fluency-in-house.html",
+  "finalAddress": "/challenges/candidate-ai-fluency-assessment/",
+  "meta": {
+    "title": "KI-Kompetenz von Bewerbern prüfen: AI Fluency Assessment",
+    "description": "Jeder Kandidat löst eine Aufgabe aus Ihrem Arbeitsalltag in seinem KI-Assistenten. Vor der Einstellung haben Sie einen Nachweis seiner KI-Kompetenz."
+  },
+  "headerButton": "KI-kompetente Kandidaten einstellen",
+  "hero": {
+    "crumbLabel": "KI-Kompetenz von Kandidaten einschätzen",
+    "h1": "Finden Sie heraus, welche Ihrer Kandidaten sicher mit KI umgehen.",
+    "leadHtml": "Jeder Kandidat bearbeitet eine Aufgabe aus der Arbeit Ihres Teams in seinem eigenen KI-Assistenten und teilt die Sitzung mit Ihrem Team. Wir legen fest, was für jede Stelle zu erwarten ist, und unsere Prüfung bewertet jede Sitzung daran. Sie erhalten einen Nachweis darüber, wie jede Person arbeitet, und die Sicherheit, die richtige einzustellen.",
+    "button": "KI-kompetente Kandidaten einstellen",
+    "audience": "Für Inhouse-Recruiting-Teams, die Stellen besetzen, in denen KI inzwischen zum Berufsalltag gehört.",
+    "videoAriaLabel": "Demo-Video abspielen: Prüfung der KI-Kompetenz von Kandidaten"
+  },
+  "problem": {
+    "h2": "Jeder Lebenslauf nennt inzwischen KI, und ein Interview kann nicht zeigen, wer sie gut einsetzt",
+    "carouselAriaLabel": "Beiträge von Recruiting- und HR-Verantwortlichen auf LinkedIn",
+    "posts": [
+      {
+        "initials": "VD",
+        "name": "Varun D.",
+        "role": "Head of Talent Acquisition",
+        "text": "…“Do you use AI?” The most useless signal. Everyone says yes.",
+        "url": "https://www.linkedin.com/posts/varundadlani_do-you-use-ai-is-the-most-useless-interview-activity-7521122368245895168-Hx39"
+      },
+      {
+        "initials": "MP",
+        "name": "Melissa P.",
+        "role": "Director of AI & Data Solutions at ESG (Customer Success as a Service®)",
+        "text": "…One of my goals is to tell the difference between a candidate who can use AI and one who can only talk about AI?",
+        "url": "https://www.linkedin.com/posts/melissa-langworthy_customersuccess-artificialintelligence-hiring-activity-7526321077044629504--hjr"
+      },
+      {
+        "initials": "KN",
+        "name": "Kamini N.",
+        "role": "Talent Acquisition Leader",
+        "text": "…Hiring managers now expect candidates to have “AI exposure” — which is fair. The challenge? Almost every resume today mentions AI in some form.",
+        "url": "https://www.linkedin.com/posts/kamini-verma-nagpal-she-her-84020817_talentacquisition-hiring-aiinrecruitment-activity-7455858995019505664-AoUs"
+      },
+      {
+        "initials": "MP",
+        "name": "Martin P.",
+        "role": "Recruiter, Partner at Four Nines",
+        "text": "…Everyone's CV says AI now, so I've stopped taking it as evidence of much.",
+        "url": "https://www.linkedin.com/posts/martin-petoe_what-ai-skills-to-look-for-activity-7533439801270665216-Hd_X"
+      },
+      {
+        "initials": "RB",
+        "name": "Roberto B.",
+        "role": "Head of Talent Acquisition, Americas",
+        "text": "…The problem is almost nobody I talk to can tell me what it means for that specific job. Or how the interview checks for it. So in practice it turns into a keyword.",
+        "url": "https://www.linkedin.com/posts/robertobonito_talentacquisition-ai-futureofwork-activity-7534625523986210816-c2-Q"
+      },
+      {
+        "initials": "JR",
+        "name": "Jeff R.",
+        "role": "CEO of Qbiz, Data and AI Thought Leader",
+        "text": "…How do you distinguish someone who deeply understands the technology and uses AI well from someone who uses AI to look like they understand it? Our offline technical test increasingly can't answer that.",
+        "url": "https://www.linkedin.com/posts/jeffprosen_the-last-five-candidates-who-took-our-technical-activity-7510422725644009472-mHdw"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Ein Lebenslauf und ein Werdegang können nicht zeigen, ob jemand mit KI kompetent umgeht",
+    "leadHtml": "Immer mehr Stellen verlangen KI-Kompetenz, doch es gibt keinen gemeinsamen Maßstab, sie einzuschätzen. Verlässlich lässt sie sich nur einschätzen, wenn man prüft, wie ein Kandidat mit KI arbeitet und welche Techniken er einsetzt. Wir betrachten viele davon, zum Beispiel ob die Person der KI vor der ersten Frage Kontext gibt, Ziel und Grenzen nennt, die passenden Werkzeuge (MCPs) für die Aufgabe anbindet, die Daten prüft, die Antworten der KI hinterfragt, eine zweite Prüfung anfordert und die Schritte für das nächste Mal speichert.",
+    "steps": [
+      {
+        "h3": "Schlagwörter im Lebenslauf sagen nichts aus",
+        "html": "Fast jeder Lebenslauf nennt inzwischen KI, ganz gleich, ob die Person sie täglich nutzt oder einmal ausprobiert hat."
+      },
+      {
+        "h3": "Im Interview bleibt es bei Worten",
+        "html": "Ein Kandidat kann gut über KI sprechen, ohne sie gut zu nutzen, und ein Interview zeigt die Arbeit selbst nie."
+      },
+      {
+        "h3": "Standardtests erfassen Ihre Arbeit nicht",
+        "html": "Ein Standardtest prüft Allgemeinwissen. Er zeigt nicht, wie jemand eine Aufgabe aus Ihrem Team angeht."
+      },
+      {
+        "h3": "Jeder Hiring Manager urteilt anders",
+        "html": "Jeder Hiring Manager hat eine eigene Vorstellung von guter KI-Nutzung, daher können zwei Interviews mit derselben Person zu zwei verschiedenen Ergebnissen führen."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von Kandidaten, die sagen, dass sie KI nutzen, zu einem Nachweis darüber, wie sie sie nutzen",
+    "rows": [
+      {
+        "before": "Jeder Kandidat sagt, er sei gut mit KI.",
+        "afterHtml": "Sie sehen, wie jeder Kandidat bei einer echten Aufgabe aus Ihrem Team mit KI arbeitet."
+      },
+      {
+        "before": "Im Interview lautet die Frage: „Nutzen Sie KI?“",
+        "afterHtml": "Sie sehen, ob sie die branchenweit anerkannten Praktiken für die Arbeit mit KI befolgen, vom Context Engineering bis zu den passenden Werkzeugen für die Stelle."
+      },
+      {
+        "before": "Jeder Hiring Manager hat eine eigene Vorstellung von „gut mit KI“.",
+        "afterHtml": "Jeder Hiring Manager sieht für jeden Kandidaten denselben Nachweis, gemessen an dem, was die Stelle erwartet."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Ein klares Urteil über die KI-Kompetenz (AI Fluency) jedes Kandidaten für die Stelle",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Erwartungen an die KI-Kompetenz festlegen",
+        "html": "Unsere Werkzeuge helfen Ihnen, sie für jede Stelle aus der echten Stellenbeschreibung abzuleiten, auf Grundlage der Werkzeuge und Anbindungen, die die Stelle nutzt."
+      },
+      {
+        "h3": "Die Aufgabe erstellen",
+        "html": "Unsere Werkzeuge helfen Ihnen auch, echte Arbeit aus Ihrem Team in eine Aufgabe zu verwandeln. Nur ein Kandidat, der bewährte Praktiken befolgt, von der Angabe des Kontexts bis zum Speichern der Schritte, kann sie gut lösen."
+      },
+      {
+        "h3": "Der Kandidat bearbeitet die Aufgabe in seinem eigenen KI-Assistenten",
+        "html": "Er nutzt Claude oder ChatGPT, wie er es im Beruf täte, und teilt die Sitzung mit Ihrem Team."
+      },
+      {
+        "h3": "Ein Nachweis für jeden Kandidaten",
+        "html": "Ihr KI-Assistent, der unsere Prüfung ausführt, bewertet die Sitzung anhand branchenweit anerkannter Praktiken für die Arbeit mit KI, vom Context Engineering und der Einarbeitung der KI in die Aufgabe bis zu den passenden Werkzeugen für die Stelle. Er zeigt, welche Praktiken der Kandidat befolgt und welche er ausgelassen hat, warum jede davon für diese Stelle wichtig ist und ob der Kandidat die von Ihnen festgelegten Erwartungen erfüllt."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihre Hiring Manager erhalten vor ihrer Entscheidung einen Nachweis der KI-Kompetenz für die Stelle",
+    "modifier": "main-last",
+    "nodes": [
+      {
+        "type": "box",
+        "title": "Ihre Stelle",
+        "subtitle": "Erwartungen an die KI-Kompetenz und Aufgabe, festgelegt mit unseren Werkzeugen",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Eigener KI-Assistent des Kandidaten",
+        "subtitle": "Claude oder ChatGPT; die Sitzung wird mit Ihrem Team geteilt",
+        "main": false
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent mit unserer Prüfung",
+        "subtitle": "Prüft jede geteilte Sitzung und zeigt, welche Praktiken der Kandidat befolgt oder ausgelassen hat und warum jede davon für die Stelle wichtig ist",
+        "bullets": [
+          "Werkzeuge, um Erwartungen an die KI-Kompetenz je Stelle festzulegen",
+          "Werkzeuge, um aus Ihrer Arbeit eine Aufgabe zu erstellen",
+          "Auswertung der geteilten Sitzung",
+          "Automatische Prüfung, angebunden an Ihr ATS"
+        ],
+        "main": true
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zu den Stellen, die Sie besetzen",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir sehen uns Ihre offenen Stellen und echte Beispiele aus der Arbeit Ihres Teams an. Mit unseren Werkzeugen legen Sie dann die Erwartungen an die KI-Kompetenz für jede Stelle fest und erstellen die Aufgabe."
+      },
+      {
+        "h3": "Wir stellen die Werkzeuge und die Prüfung bereit",
+        "html": "Wir stellen eine Prüfung bereit, die in Ihrem KI-Assistenten läuft und an Ihr <a href=\"/de/recruiting-herausforderungen/ats-integration-mit-ki/\">ATS</a> angebunden ist. Sie bewertet jede eingehende Sitzung automatisch anhand der Praktiken, die die Stelle verlangt, und wir stimmen sie auf Ihre Stellen, Ihre Märkte und Ihre Regeln ab."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihren Recruitern, wie sie Kandidaten einladen und die Ergebnisse mit den Hiring Managern teilen. Wir helfen Ihnen, die Erwartungen im Lauf der Zeit auf Grundlage der Einstellungsentscheidungen Ihrer Hiring Manager zu verfeinern."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Finden Sie die wenigen Kandidaten, die sicher mit KI umgehen, mit einem Maßstab für jede Einstellung",
+    "leadHtml": "Jede Prüfung beginnt bei Ihrer echten Stellenbeschreibung und den Werkzeugen und Anbindungen, die die Stelle braucht.",
+    "steps": [
+      {
+        "h3": "Ihre Hiring Manager",
+        "html": "Sie müssen nicht mehr raten, wer sicher mit KI umgeht."
+      },
+      {
+        "h3": "Ihre Recruiter",
+        "html": "Sie sehen für jeden Kandidaten einer Stelle denselben klaren Nachweis."
+      },
+      {
+        "h3": "Sie als Head of TA",
+        "html": "Sie legen bei jeder Einstellung denselben Maßstab an, über alle Hiring Manager hinweg."
+      },
+      {
+        "h3": "Starke Kandidaten",
+        "html": "Sie zeigen an echter Arbeit, was sie mit KI können."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Nachdem ich mit vielen Inhouse-Recruiting-Teams gearbeitet hatte, fiel mir auf, dass jeder Lebenslauf KI nannte, die Hiring Manager aber keine Möglichkeit hatten, die Kandidaten, die sie gut einsetzen, von denen zu unterscheiden, die nur die richtigen Worte kannten, und dass jedes Interview das Thema anders einschätzte.",
+      "Deshalb habe ich diese Prüfung entwickelt. Sie bewertet, wie jeder Kandidat bei einer echten Aufgabe aus Ihrem Team mit KI arbeitet, misst das an den Erwartungen, die Sie für die Stelle festlegen, und gibt Ihren Hiring Managern vor der Entscheidung einen Nachweis, auf den sie sich verlassen können."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Recruiting-Verantwortliche fragen, bevor sie die KI-Kompetenz von Kandidaten einschätzen",
+    "items": [
+      {
+        "q": "Kandidaten sagen, sie bauen mit KI. Wie unterscheiden Sie echtes Können von Schlagwörtern?",
+        "aHtml": "Wir betrachten, wie sie tatsächlich arbeiten. Der Kandidat bearbeitet in seinem eigenen KI-Assistenten eine echte Aufgabe aus der Arbeit Ihres Teams für die Stelle, und die Prüfung bewertet, wie er der KI Kontext gegeben, ihre Antworten hinterfragt und das Ergebnis geprüft hat. Die Erwartungen, die Sie für jede Stelle festlegen, bestimmen, wie streng das Urteil ausfällt."
+      },
+      {
+        "q": "Werden Kandidaten damit einverstanden sein, ihre KI-Sitzung zu teilen?",
+        "aHtml": "Jeder Kandidat stimmt zu, bevor die Aufgabe beginnt, und teilt ausschließlich die Sitzung für diese Aufgabe. Den eigenen Chatverlauf teilt er nie. Ein Kandidat, der nicht teilen möchte, kann ablehnen, und wir gehen mit jeder geteilten Sitzung sorgfältig um."
+      },
+      {
+        "q": "Kann ein Kandidat die ganze Aufgabe einfach von der KI erledigen lassen?",
+        "aHtml": "Er kann es versuchen, doch die Prüfung betrachtet, wie er mit der KI gearbeitet hat: ob er ihr Kontext gegeben, ihre Antworten hinterfragt und eine zweite Prüfung angefordert hat. Das Endergebnis ist nur ein Teil des Urteils."
+      },
+      {
+        "q": "Wie sieht die Aufgabe aus?",
+        "aHtml": "Es ist eine echte Aufgabe aus der Arbeit Ihres Teams für die Stelle, erstellt mit unseren Werkzeugen. Der Kandidat bearbeitet sie in seinem eigenen KI-Assistenten und teilt die Sitzung mit Ihrem Team."
+      },
+      {
+        "q": "Was ist, wenn nur wenige Kandidaten stark mit KI sind?",
+        "aHtml": "Das ist zu erwarten. Starke KI-Kompetenz ist noch selten, und die Methode dient genau dazu, diese Kandidaten zu finden."
+      },
+      {
+        "q": "Können wir die Prüfung auch für unsere eigenen Recruiter nutzen?",
+        "aHtml": "Ja. Dieselbe Prüfung gibt jedem Ihrer Recruiter eine Ausgangsbasis, und unsere <a href=\"/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/\">KI-Weiterbildung für Recruiter</a> baut darauf auf."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Gefälschte Bewerbungen fernhalten",
+        "textHtml": "Nur echte Bewerber, die zur Stelle passen, erreichen Ihr TA-Team.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Wie Ihr Team mit KI arbeitet",
+        "textHtml": "Die besten Arbeitsweisen Ihres Teams, gespeichert als gemeinsame KI-Skills, die zeigen, was sie einbringen.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-skills-im-team/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "KI-Weiterbildung für Ihre Recruiter",
+        "textHtml": "Jeder Recruiter lernt, KI an seinen eigenen Aufgaben einzusetzen, und einige bauen Skills für das Team.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihres Teams passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihr Unternehmen höchstwahrscheinlich bereits. Er sammelt, was er über Ihre Einschätzung der KI-Kompetenz von Kandidaten finden kann, und sagt Ihnen dann mit Belegen, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/candidate-ai-fluency",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt eine Prüfung, die zeigt, wie jeder Kandidat mit KI arbeitet, mit einem Nachweis aus einer echten Aufgabe für die Stelle. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir die KI-Kompetenz von Kandidaten heute einschätzen: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Erfahren Sie, welche Ihrer nächsten Kandidaten sicher mit KI umgehen",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns an, was Sie von einer Prüfung der KI-Kompetenz brauchen. Gemeinsam entscheiden wir, ob dieser Ansatz zu Ihrem Team passt und wie er mit Ihrem ATS zusammenarbeiten würde.",
+    "button": "KI-kompetente Kandidaten einstellen"
+  }
+}

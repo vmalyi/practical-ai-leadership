@@ -30,14 +30,28 @@ import {
 import { validateManifest } from "./stage-pass-manifest.mjs";
 
 export const STAGE_ORIGIN = `https://${TARGETS.staging.host}`;
+// 16 pages in content/pages.json, each built in English and German (P1-WP-12): 32 addresses to check.
 const PAGE_COUNT = 16;
-const REDIRECT_COUNT = 8;
+const REDIRECT_COUNT = 6;
 const SITE = join(REPO_ROOT, "site");
 const FETCH_TIMEOUT_MS = 20_000;
 
 export const releaseOrigin = (environment) => (environment === "production" ? PRODUCTION_ORIGIN : STAGE_ORIGIN);
 
 // ---- site facts (read from the site's own files, so the verifier cannot drift from the site) ----
+
+// Every page in both languages: the English entries as they are, then a German entry per page with its German address
+// and breadcrumb. `enAddress` keeps the English address, so a rule that reads it (which pages carry an FAQ) holds for
+// both copies of a page.
+export function withGermanPages(pages) {
+  const english = pages.map((page) => ({ ...page, locale: "en", enAddress: page.address }));
+  const german = pages.map((page) => {
+    if (!page.addressDe || !Array.isArray(page.breadcrumbDe))
+      throw new Error(`site/content/pages.json: page "${page.id}" has no German address or breadcrumb`);
+    return { ...page, locale: "de", enAddress: page.address, address: page.addressDe, breadcrumb: page.breadcrumbDe };
+  });
+  return [...english, ...german];
+}
 
 export function readSiteFacts(siteDir = SITE) {
   const pages = JSON.parse(readFileSync(join(siteDir, "content/pages.json"), "utf8")).pages;
@@ -60,7 +74,7 @@ export function readSiteFacts(siteDir = SITE) {
   const indexNowKey = keyFiles[0].replace(/\.txt$/, "");
   if (readFileSync(join(siteDir, "public", keyFiles[0]), "utf8").trim() !== indexNowKey)
     throw new Error("the IndexNow key file does not contain its own name");
-  return { pages, homeH1, redirects, indexNowKey };
+  return { pages: withGermanPages(pages), homeH1, redirects, indexNowKey };
 }
 
 // ---- HTTP ----
@@ -111,7 +125,10 @@ const canonicalUrls = (html) =>
     .filter(([tag]) => attribute(tag, "rel")?.toLowerCase() === "canonical")
     .map(([tag]) => attribute(tag, "href"));
 const sitemapLocs = (xml) => [...xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map((match) => match[1]);
-const isFaqPage = (page) => page.id === "home" || (page.address.startsWith("/challenges/") && page.address !== "/challenges/");
+const isFaqPage = (page) => {
+  const en = page.enAddress ?? page.address;
+  return page.id === "home" || (en.startsWith("/challenges/") && en !== "/challenges/");
+};
 
 // True when the group for "User-agent: *" holds "Disallow: /" (the whole site).
 export function robotsDisallowsAll(body) {

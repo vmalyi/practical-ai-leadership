@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: KI-Kompetenz-Check für Kandidaten</title>
+<style>
+/* VOICE  calm product film, silent, for a hiring manager or agency owner
+   IDEA   a recruiter's real week in Claude: expectations, task, sessions, proof
+   PICTURE one 1920x1080 stage; every beat morphs into the next
+   COLOUR PAL blue #2F5BFF, tint #F2F5FF, white, ink; blue only, red for the one missed practice
+   TYPE   Archivo 400-800 (the site's own font)
+   LAYOUT stage scaled to fit; review controls under it (hidden when recording) */
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-400.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-600.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-700.woff2)format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-800.woff2)format("woff2")}
+:root{--pb:#2F5BFF;--pp:#2348E6;--tint:#F2F5FF;--line:#E3E6EE;--grey:#F6F7F9;--ink:#0E1525;--mut:#5B6478;--soft:#DCE4FF;--red:#D92D3A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0E1525;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 64px 0;display:grid;place-items:center}
+body.rec #view{inset:0}
+#holder{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+:where(#stage *){position:absolute}
+.L{will-change:transform,opacity}
+#bg{inset:0;background:linear-gradient(160deg,#fff 0%,var(--tint) 55%,#E6ECFF 100%)}
+.glow{width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,255,.20),rgba(47,91,255,0));}
+#title{left:0;right:0;top:330px;text-align:center}
+#title h1{position:static;font-size:112px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#title p{position:static;margin-top:26px;font-size:48px;font-weight:600;color:var(--pb)}
+.chip{padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-size:30px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(14,21,37,.08)}
+#menu{left:0;top:0;width:1920px;height:44px;background:rgba(255,255,255,.75);font-size:21px;display:flex;align-items:center;gap:30px;padding:0 28px}
+#menu span,#menu b{position:static}
+#win{left:160px;top:96px;width:1600px;height:920px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+#p1,#p2,#p3,#p4{left:0;top:0;width:1600px;height:920px}
+#bar{left:0;top:0;width:1600px;height:52px;border-bottom:1px solid var(--line);background:#FBFBFD}
+#bar i{top:18px;width:16px;height:16px;border-radius:50%}
+#bar b{left:0;right:0;top:13px;text-align:center;font-size:21px;font-weight:600;color:var(--mut)}
+#side{left:0;top:52px;width:270px;height:868px;background:var(--grey);border-right:1px solid var(--line)}
+#side .nt{left:28px;top:30px;font-size:22px;font-weight:700;color:var(--mut)}
+#side .ni{left:28px;top:80px;width:220px;font-size:21px;color:var(--ink);font-weight:600;line-height:1.3}
+/* user turn: file tile above the bubble, both right-aligned, as Claude shows them */
+.ublk{left:385px;width:1100px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ublk>*{position:static!important}
+.ftile{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:21px;font-weight:600;white-space:nowrap}
+.ftile>*{position:static!important}
+.ftile .bd{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--tint);color:var(--pp);font-size:13px;font-weight:800}
+.wbar{left:0;top:0;right:0;height:46px;border-bottom:1px solid var(--line);background:#FBFBFD;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wbar i{top:15px;width:14px;height:14px;border-radius:50%}
+.wbar b{left:0;right:0;top:12px;text-align:center;font-size:19px;font-weight:600;color:var(--mut)}
+.bub{max-width:900px;padding:22px 28px;border-radius:22px;background:var(--grey);font-size:29px;line-height:1.35}
+.bub span,#pt{position:static}
+.pill{left:385px;display:flex;white-space:nowrap;width:max-content;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:23px;font-weight:600;color:var(--pp)}
+.pill *{position:static}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pb)}
+.pill.done .spin{border-color:var(--pb);background:var(--pb)}
+.txt{left:385px;width:1100px;font-size:29px;line-height:1.35}
+.card{left:385px;width:1100px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 34px rgba(14,21,37,.06)}
+.card .hd{left:28px;top:20px;font-size:25px;font-weight:700}
+.row{left:0;width:1100px;height:50px;background:transparent;border-top:1px solid var(--line)}
+.row .lb{left:28px;top:11px;font-size:26px}
+.row .nt{left:575px;top:15px;font-size:20px;color:var(--mut);white-space:nowrap}
+.tag{top:9px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:600;white-space:nowrap}
+.tag.on{background:var(--tint);color:var(--pp)}
+.tag.plus{background:#fff;color:var(--mut);border:2px solid #C9CFDB;padding:3px 14px}
+#prompt{left:385px;top:708px;width:1100px;height:176px;border-radius:22px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 6px 20px rgba(14,21,37,.06)}
+#pfile{left:16px;top:14px;display:flex;gap:10px}
+#pfile>*,.frow>*{position:static!important}
+.frow{display:flex;gap:10px}
+#ptext{left:24px;right:24px;top:22px;font-size:29px;line-height:1.3;white-space:normal}
+#plus{left:16px;bottom:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--mut)}
+#caret{display:inline-block;position:static!important;width:3px;height:32px;background:var(--pb);vertical-align:-5px;margin-left:2px}
+/* send as in Claude: small rounded square with a thin up arrow, faded while the box is empty; no model picker */
+#send{right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;background:var(--pb);transition:none}
+#send svg{left:10px;top:10px;width:20px;height:20px}
+.sh{left:28px;font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+/* task card */
+#task .tq{left:28px;right:28px;top:64px;font-size:30px;font-weight:700;line-height:1.3}
+#task .tf{left:28px;top:124px}
+#task .tw{left:28px;right:28px;top:200px;font-size:24px;color:var(--mut)}
+#task .tt{left:28px;top:282px;display:flex;gap:10px}
+#task .tt>*{position:static!important}
+/* the check: an app frame with its own title strip, so it does not look like Claude's own answer card */
+.frame{left:0;right:0;top:0;height:46px;padding:12px 28px 0;font-size:18px;font-weight:700;color:var(--mut);background:#FBFBFD;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+.cr{left:0;width:1100px;height:72px;border-top:1px solid var(--line)}
+.cr .nm{left:28px;top:20px;font-size:28px;font-weight:700}
+.vd{top:18px;right:24px;padding:5px 16px;border-radius:999px;font-size:21px;font-weight:700;white-space:nowrap}
+.vd.y{background:var(--pb);color:#fff}
+.vd.p{background:var(--tint);color:var(--pp)}
+.vd.n{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:3px 14px}
+.vd.w{background:#fff;color:var(--mut);border:2px solid var(--line);padding:3px 14px;display:flex;gap:10px;align-items:center}
+.vd.w>*{position:static!important}
+.vd.w .spin{width:18px;height:18px}
+/* candidate sessions: a neutral chat window, no brand */
+#flow{left:0;top:0;width:1920px;height:1080px}
+#rib{left:0;top:0;width:1920px;height:1080px}
+#tchip{left:0;top:78px;padding:18px 34px;border-radius:999px;background:var(--pb);color:#fff;font-size:32px;font-weight:700;box-shadow:0 12px 30px rgba(47,91,255,.25);white-space:nowrap}
+.sw{top:250px;width:840px;height:720px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
+.sw .wbar b{font-size:24px;top:9px;color:var(--ink)}
+.sw .sbody{left:32px;right:32px;top:78px;display:flex;flex-direction:column;gap:18px}
+.sw .sbody>*{position:static!important}
+.sb{align-self:flex-end;max-width:700px;padding:16px 22px;border-radius:18px;background:var(--grey);font-size:29px;line-height:1.35}
+.sa{align-self:flex-start;max-width:700px;font-size:24px;line-height:1.4;color:#2A3346}
+.sp{align-self:flex-start;display:flex;gap:10px;align-items:center;padding:8px 18px 8px 12px;border-radius:999px;background:var(--tint);border:1px solid var(--soft);font-size:21px;font-weight:600;color:var(--pp)}
+.sp>*{position:static!important}
+.sp .spin{width:18px;height:18px;border-color:var(--pb);background:var(--pb)}
+.shd{left:0;right:0;bottom:28px;text-align:center}
+.shd span{position:static;display:inline-block;padding:12px 26px;border-radius:999px;background:var(--pb);color:#fff;font-size:24px;font-weight:700}
+/* proof: CRM record left, Claude right */
+#pf{left:0;top:0;width:1920px;height:1080px}
+#crmw{left:50px;top:90px;width:820px;height:900px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.14),0 0 0 1px var(--line);overflow:hidden}
+#crmw .nav{left:0;top:46px;width:210px;height:854px;background:#F1F2F5;border-right:1px solid var(--line)}
+#crmw .nav span{left:28px;font-size:23px;color:var(--mut)}
+#crmw .crumb,#proof .pcrumb{top:76px;font-size:22px;color:var(--mut)}
+#crmw .crumb{left:250px}
+#crmw .who,#proof .pn{top:116px;font-size:46px;font-weight:800}
+#crmw .who{left:250px}
+.fld{left:250px;width:540px;font-size:24px}
+.fld *{position:static!important}
+.fld>b,.fld>span{display:block}
+.fld>b{font-weight:600;color:var(--mut);font-size:20px;margin-bottom:4px}
+.fld .new{display:inline-block;color:var(--pp);font-weight:700;padding:0 8px;margin-left:-8px;border-radius:6px}
+#proof{left:900px;top:90px;width:970px;height:900px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(14,21,37,.18),0 0 0 1px var(--line);overflow:hidden}
+#proof .pcrumb,#proof .pn{left:34px}
+#proof .pv{left:34px;top:190px;display:flex;gap:16px;align-items:center}
+#proof .pv>*{position:static!important}
+#proof .pv .vd{font-size:26px;padding:7px 20px}
+#proof .pv i{font-style:normal;font-size:23px;color:var(--mut)}
+.psec{left:34px;font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.pr{left:34px;width:902px;height:112px}
+.pr .q{left:0;top:7px;width:18px;height:18px;border-radius:4px;background:var(--pb)}
+.pr .lb{left:32px;top:0;font-size:25px;font-weight:700}
+.pr .s{right:0;top:2px;font-size:21px;font-weight:700;color:var(--pp)}
+.pr .r{left:32px;width:870px;font-size:21px;color:#3A4358;white-space:nowrap}
+.pr .r b{position:static;font-weight:600;color:var(--mut)}
+/* the one missed practice: red, so the viewer sees what the candidate did not do */
+.pr.miss .q{background:#fff;border:2px solid var(--red)}
+.pr.miss .lb,.pr.miss .s{color:var(--red)}
+#sl .big{left:28px;top:66px;font-size:48px;font-weight:800;letter-spacing:-.02em}
+#sl .l2{left:28px;top:132px;font-size:26px;font-weight:600;color:var(--pp)}
+.rr{left:28px;width:1044px;height:100px;border-top:1px solid var(--line)}
+.rr .nm{left:0;top:18px;font-size:30px;font-weight:700}
+.rr .sb2{left:0;top:60px;font-size:22px;color:var(--mut)}
+#end{left:0;top:0;width:1920px;height:1080px;background:var(--pb);color:#fff}
+#end h2{left:260px;right:260px;top:380px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+#end p{left:0;right:0;top:900px;text-align:center;font-size:32px;font-weight:700;letter-spacing:.01em;opacity:.9}
+#cur{left:0;top:0;width:34px;height:46px}
+#ring{left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid var(--pb)}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#0E1525;color:#fff;font:15px Archivo,system-ui,sans-serif}
+body.rec #ctl{display:none}
+body.embed #ctl{display:none}
+body.embed #view{inset:0}
+body.embed,html:has(body.embed){background:linear-gradient(160deg,#fff 0%,#F2F5FF 55%,#E6ECFF 100%)}
+body.embed,body.embed #stage,body.embed #stage *{-webkit-user-select:none;user-select:none;cursor:default}
+#emb{display:none}
+body.embed #emb{display:flex;position:fixed;right:14px;bottom:14px;z-index:9;min-width:44px;height:44px;padding:0 14px;align-items:center;justify-content:center;border-radius:22px;border:0;background:rgba(14,21,37,.72);color:#fff;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+body.embed #emb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ctl button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #3A4258;background:#1A2236;color:#fff;font:inherit;cursor:pointer}
+#ctl button[aria-pressed=true]{background:var(--pb);border-color:var(--pb)}
+#ctl input{flex:1;accent-color:var(--pb)}
+#tm{font-variant-numeric:tabular-nums;width:92px}
+</style>
+</head>
+<body>
+<div id="view"><div id="holder"><div id="stage">
+  <div id="bg"><div class="glow" id="g1" style="left:-200px;top:-300px"></div><div class="glow" id="g2" style="left:1200px;top:500px"></div></div>
+
+  <div id="desk" class="L">
+    <div id="menu"><b>Claude</b><span>Ablage</span><span>Bearbeiten</span><span>Darstellung</span><span>Fenster</span><span>Hilfe</span></div>
+    <div id="win" class="L">
+      <div id="bar"><i style="left:22px;background:#ff5f57"></i><i style="left:48px;background:#febc2e"></i><i style="left:74px;background:#28c840"></i><b>Claude</b></div>
+      <div id="side"><div class="nt">Chats</div><div class="ni">Wer KI gut nutzt</div></div>
+
+      <div id="p1" class="L">
+        <div class="ublk L" id="m1" style="top:72px"><div class="frow"><div class="ftile"><span class="bd">PDF</span><span data-t="jd"></span></div></div><div class="bub"><span data-t="m1"></span></div></div>
+        <div class="pill L" id="pl1" style="top:278px"><span class="spin"></span><span>Lese die Stellenbeschreibung und die Werkzeuge der Rolle</span></div>
+        <div class="txt L" id="i1" style="top:332px">Laut Ausschreibung: wöchentliche Web-Analytics-Reports, festes Kampagnenbudget.</div>
+        <div class="card L" id="c1" style="top:382px;height:314px"><div class="hd">Erwartete KI-Kompetenz · Senior Marketing Manager</div></div>
+      </div>
+
+      <div id="p2" class="L">
+        <div class="ublk L" id="m2" style="top:72px"><div class="bub"><span data-t="m2"></span></div></div>
+        <div class="pill L" id="pl2" style="top:182px"><span class="spin"></span><span>Erstelle eine Aufgabe aus dem Arbeitsalltag der Rolle</span></div>
+        <div class="card L" id="task" style="top:240px;height:350px">
+          <div class="hd">Aufgabe für Kandidaten · Senior Marketing Manager</div>
+          <div class="tq L" id="tq">Anmeldungen im August −18 %. Finden Sie den Grund und planen Sie den September.</div>
+          <div class="tf frow L" id="tf"><div class="ftile"><span class="bd">CSV</span><span>Kampagnendaten_August.csv</span></div><div class="ftile"><span class="bd">CSV</span><span>Web-Analytics_Export.csv</span></div></div>
+          <div class="tw L" id="tw">Arbeiten Sie mit Ihrem eigenen KI-Assistenten (Claude oder ChatGPT). Teilen Sie danach die Sitzung.</div>
+          <div class="sh" style="top:252px">Das zeigt die Aufgabe</div>
+          <div class="tt" id="tt"></div>
+        </div>
+      </div>
+
+      <div id="p3" class="L">
+        <div class="ublk L" id="m3" style="top:72px"><div class="bub"><span id="m3t"></span></div></div>
+        <div class="pill L" id="pl3" style="top:222px"><span class="spin"></span><span>Prüfe die 4 geteilten Sitzungen</span></div>
+        <div class="card L" id="chk" style="top:280px;height:312px"><div class="frame">Prüfung der geteilten Sitzungen · Senior Marketing Manager</div></div>
+      </div>
+
+      <div id="p4" class="L">
+        <div class="ublk L" id="m4" style="top:72px"><div class="bub"><span data-t="m4"></span></div></div>
+        <div class="card L" id="sl" style="top:190px;height:386px"><div class="hd">Shortlist · Senior Marketing Manager</div><div class="big">2 Kandidaten erfüllen die Erwartungen</div><div class="l2">Jeweils mit Nachweis der KI-Kompetenz für die Rolle</div></div>
+      </div>
+
+      <div id="prompt"><div id="pfile" class="L"><div class="ftile"><span class="bd">PDF</span><span data-t="jd"></span></div></div><div id="ptext"><span id="pt"></span><span id="caret"></span></div><div id="plus">+</div><div id="send" class="L"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <div id="title" class="L"><h1 id="h1" data-t="h1">Kandidaten-KI-Kompetenz belegen</h1><p id="h2" data-t="h2">Senior Marketing Manager · für einen Fintech-Kunden</p></div>
+
+  <div id="flow" class="L">
+    <svg id="rib" viewBox="0 0 1920 1080"></svg>
+    <div id="tchip" class="L">Aufgabe · Senior Marketing Manager</div>
+    <div class="sw L" id="sw1" style="left:90px"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Mira Okafor · ihr eigener KI-Assistent</b></div>
+      <div class="sbody">
+        <div class="sb L">Ich leite Growth Marketing bei einem Fintech. Ziel: den Rückgang der Anmeldungen im August erklären. Grenzen: nur die angehängten Daten, gleiches Budget.</div>
+        <div class="sp L"><span class="spin"></span><span>Verbunden: Web-Analytics</span></div>
+        <div class="sa L">Die Anmeldungen sanken nach der Anzeigenänderung am 12. August. Die bezahlte Suche verlor 40 % ihrer Klicks.</div>
+        <div class="sb L">Woche 33 fehlt im Export. Prüfe die Daten noch einmal.</div>
+        <div class="sa L">Du hast recht. Mit Woche 33 beginnt der Rückgang am 9. August, nach der Landingpage-Änderung.</div>
+      </div>
+      <div class="shd L"><span>Sitzung mit deinem Team geteilt</span></div>
+    </div>
+    <div class="sw L" id="sw2" style="left:990px"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Tobias Lenz · sein eigener KI-Assistent</b></div>
+      <div class="sbody">
+        <div class="sb L">warum sind die anmeldungen im august gefallen</div>
+        <div class="sa L">Häufige Gründe sind saisonale Schwankungen, nachlassende Anzeigenwirkung und Tracking-Fehler. Hier ist ein allgemeiner Plan für September.</div>
+        <div class="sb L">ok danke</div>
+      </div>
+      <div class="shd L"><span>Sitzung mit deinem Team geteilt</span></div>
+    </div>
+  </div>
+
+  <div id="pf" class="L">
+    <div id="crmw" class="L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b data-t="crmName"></b></div>
+      <div class="nav"><span style="top:34px;color:var(--ink);font-weight:600">Kandidaten</span><span style="top:84px" data-t="nav2"></span><span style="top:134px">Stellen</span><span style="top:184px">Berichte</span></div>
+      <div class="crumb">Kandidaten / Mira Okafor</div>
+      <div class="who">Mira Okafor</div>
+      <div class="fld" style="top:210px"><b>Stelle</b><span>Senior Marketing Manager</span></div>
+      <div class="fld" style="top:295px"><b data-t="ctxK"></b><span data-t="ctxV"></span></div>
+      <div class="fld" style="top:380px"><b>Aufgaben-Sitzung</b><span>Vom Kandidaten geteilt</span></div>
+      <div class="fld" style="top:465px"><b>KI-Kompetenz für die Rolle</b><span class="new" id="fv">Erfüllt die Erwartungen</span></div>
+      <div class="fld" style="top:550px"><b>Nachweis</b><span>Aus der Prüfung ihrer Sitzung</span></div>
+    </div>
+    <div id="proof" class="L"><div class="wbar"><i style="left:18px;background:#ff5f57"></i><i style="left:40px;background:#febc2e"></i><i style="left:62px;background:#28c840"></i><b>Claude</b></div>
+      <div class="pcrumb">Geteilte Sitzungen › Mira Okafor</div>
+      <div class="pn">Mira Okafor</div>
+      <div class="pv"><span class="vd y">Erfüllt die Erwartungen an die Rolle</span><i>4 von 5 Praktiken befolgt</i></div>
+      <div class="psec" style="top:262px">Praktiken in ihrer Sitzung</div>
+    </div>
+  </div>
+
+  <div id="end" class="L"><h2 data-t="end"></h2><p>Practical AI Leadership</p></div>
+
+  <div id="ring" class="L"></div>
+  <svg id="cur" class="L" viewBox="0 0 34 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#0E1525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div></div></div>
+
+<button id="emb" type="button">Abspielen</button>
+<div id="ctl">
+  <button id="pp" type="button">Pause</button>
+  <input id="sc" type="range" min="0" max="60" step="0.01" value="0" aria-label="Zeit">
+  <span id="tm">0.0 s</span>
+  <button id="va" type="button" aria-pressed="true">Personalvermittlung</button>
+  <button id="vi" type="button" aria-pressed="false">Inhouse</button>
+</div>
+
+<script>
+{
+/* new film: beats are written in real seconds with the pauses built in, so HOLDS stays empty (build kit) */
+const OLD_D = 60;
+const HOLDS = [];
+const SLOW = 0.1;
+const D = OLD_D + HOLDS.reduce((a, h) => a + h[1] * (1 - SLOW), 0);
+function story(T) {
+  let to = 0, tn = 0;
+  for (const [h, d] of HOLDS) {
+    if (T < tn + (h - to)) return to + (T - tn);
+    tn += h - to; to = h;
+    if (T < tn + d) return to + (T - tn) * SLOW;
+    tn += d; to += d * SLOW;
+  }
+  return to + (T - tn);
+}
+function inv(o) {
+  let to = 0, tn = 0;
+  for (const [h, d] of HOLDS) {
+    if (o < h) return tn + (o - to);
+    tn += h - to; to = h;
+    if (o < h + d * SLOW) return tn + (o - to) / SLOW;
+    tn += d; to += d * SLOW;
+  }
+  return tn + (o - to);
+}
+const TXT = {
+  agency: {
+    h1: "KI-Kompetenz von Kandidaten belegen", h2: "Senior Marketing Manager · für einen Fintech-Kunden",
+    jd: "Kunde_Ausschreibung_Senior_Marketing_Manager.pdf",
+    m1: "Hier ist die Stellenbeschreibung des Fintechs. Welche KI-Kompetenz erwarten wir für diese Rolle?",
+    m2: "Passt. Erstelle eine Aufgabe aus dem echten Arbeitsalltag der Rolle.",
+    m4: "Gut. Setze Mira und Sara auf die Shortlist für den Kunden.",
+    crmName: "Ihr CRM", nav2: "Kunden",
+    ctxK: "Kunde", ctxV: "Ein Fintech",
+    end: "Präsentieren Sie Ihren Kunden Kandidaten mit belegter KI-Kompetenz"
+  },
+  inhouse: {
+    h1: "Welche Kandidaten KI gut nutzen", h2: "Senior Marketing Manager · für Ihr Marketingteam",
+    jd: "Ausschreibung_Senior_Marketing_Manager.pdf",
+    m1: "Hier ist die Stellenbeschreibung von unserem Head of Marketing. Welche KI-Kompetenz erwarten wir?",
+    m2: "Passt. Erstelle eine Aufgabe aus dem echten Arbeitsalltag des Teams.",
+    m4: "Gut. Setze Mira und Sara auf die Shortlist für den Hiring Manager.",
+    crmName: "Ihr ATS", nav2: "Bewerbungen",
+    ctxK: "Hiring Manager", ctxV: "Head of Marketing",
+    end: "Stellen Sie Kandidaten ein, die sicher mit KI arbeiten"
+  }
+};
+/* the days that passed show in the prompt, not in a menu clock */
+const M3 = "Seit Dienstag haben Mira, Sara, Jonas und Tobias ihre Sitzungen geteilt. Bitte prüfe sie.";
+/* the practices, from the page's own list */
+const PR = ["Gibt der KI Kontext vor der ersten Frage","Nennt Ziel und Grenzen","Verbindet die richtigen Werkzeuge für die Aufgabe","Hinterfragt die Antworten der KI","Speichert die Schritte für das nächste Mal"];
+const CHIPS = ["Gibt der KI Kontext","Nennt Ziel und Grenzen","Verbindet die richtigen Werkzeuge","Hinterfragt die Antworten der KI","Speichert die Schritte fürs nächste Mal"];
+const EXP = [["Erwartet",""],["Erwartet","Ausschreibung: festes Kampagnenbudget"],["Erwartet","Ausschreibung: wöchentliche Reports aus Web-Analytics"],["Erwartet",""],["Plus",""]];
+const SHOWS = ["Kontext","Ziel und Grenzen","Richtige Werkzeuge","KI hinterfragen","Gespeicherte Schritte"];
+const CAND = [["Mira Okafor","y","Erfüllt die Erwartungen"],["Sara Nyberg","y","Erfüllt die Erwartungen"],["Jonas Brandt","p","Teilweise erfüllt"],["Tobias Lenz","n","Unter den Erwartungen"]];
+const PROOF = [
+  ["Befolgt","Ihre erste Nachricht: Rolle, Ziel und Daten.","Ohne Kontext gibt die KI allgemeine Kampagnentipps."],
+  ["Befolgt","„Nur die angehängten Daten, gleiches Budget.“","Die Rolle plant innerhalb eines festen Kampagnenbudgets."],
+  ["Befolgt","Web-Analytics mit ihrem KI-Assistenten verbunden.","Die Rolle berichtet jede Woche aus Web-Analytics."],
+  ["Befolgt","Fand die fehlende Woche 33 und bat um eine erneute Prüfung.","Eine falsche Zahl führt zu einem falschen Plan."],
+  ["Nicht befolgt","Keine gespeicherten Schritte oder Anweisungen für den nächsten Report.","Der Report kommt jede Woche wieder."]
+];
+const SHORT = [["Mira Okafor","Erfüllt die Erwartungen · 4 von 5 Praktiken befolgt"],["Sara Nyberg","Erfüllt die Erwartungen · 5 von 5 Praktiken befolgt"]];
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const mk = (parent, cls, html, style) => { const d = document.createElement("div"); d.className = cls; if (html != null) d.innerHTML = html; if (style) d.setAttribute("style", style); parent.appendChild(d); return d; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let V = TXT.agency;
+
+/* build repeated parts */
+const chips = CHIPS.map(m => mk(stage, "chip L", esc(m)));
+stage.insertBefore($("title"), chips[0]);
+const c1 = $("c1");
+const rows1 = PR.map((m, i) => { const r = mk(c1, "row L", `<div class="lb">${esc(m)}</div>`, `top:${62 + i * 50}px`); const t = mk(r, EXP[i][0] === "Erwartet" ? "tag on" : "tag plus", EXP[i][0]); t.style.right = "24px"; if (EXP[i][1]) mk(r, "nt", esc(EXP[i][1])); return r; });
+const tags = SHOWS.map(s => mk($("tt"), "tag on L", esc(s)));
+const chk = $("chk");
+const crows = CAND.map((c, i) => mk(chk, "cr L", `<div class="nm">${esc(c[0])}</div><div class="vd w"><span class="spin"></span><span>Prüfe</span></div><div class="vd ${c[1]}">${esc(c[2])}</div>`, `top:${46 + i * 66}px;height:66px`));
+const proof = $("proof");
+const prow = PROOF.map((p, i) => mk(proof, `pr L${p[0] === "Nicht befolgt" ? " mx" : ""}`, `<div class="q"></div><div class="lb">${esc(PR[i])}${p[0] === "Nicht befolgt" ? " (ein Plus)" : ""}</div><div class="s">${p[0]}</div><div class="r" style="top:38px"><b>In ihrer Sitzung:</b> ${esc(p[1])}</div><div class="r" style="top:68px"><b>Warum das für die Rolle zählt:</b> ${esc(p[2])}</div>`, `top:${300 + i * 116}px`));
+$("m3t").textContent = M3;
+const rrows = SHORT.map((p, i) => mk($("sl"), "rr L", `<div class="nm">${esc(p[0])}</div><div class="sb2">${esc(p[1])}</div>`, `top:${186 + i * 100}px`));
+const sess = [...$("sw1").querySelectorAll(".sbody>*")], sess2 = [...$("sw2").querySelectorAll(".sbody>*")];
+const shd = [$("sw1").querySelector(".shd"), $("sw2").querySelector(".shd")];
+
+/* two lines from the task chip to the two session windows; one style, they start and end at the elements they join */
+const rib = $("rib");
+const RIB = [[930,154,510,250],[990,154,1410,250]];
+rib.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5BFF" stop-opacity=".85"/><stop offset="1" stop-color="#2F5BFF" stop-opacity=".35"/></linearGradient></defs>` +
+  RIB.map(r => `<path d="M${r[0]} ${r[1]} C ${r[0]} ${r[1] + 60}, ${r[2]} ${r[3] - 60}, ${r[2]} ${r[3]}" fill="none" stroke="url(#ga)" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`).join("");
+const paths = [...rib.querySelectorAll("path")];
+
+function applyVariant(k) {
+  V = TXT[k];
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = V[e.dataset.t]; });
+  $("tchip").style.left = (960 - $("tchip").offsetWidth / 2) + "px";
+}
+
+/* timing helpers */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - (1 - x) ** 3;
+const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const ex = x => x >= 1 ? 1 : 1 - 2 ** (-10 * x);
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function st(el, o) {
+  const x = o.x || 0, y = o.y || 0, s = o.s == null ? 1 : o.s, r = o.r || 0;
+  el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o.o == null ? 1 : o.o;
+  el.style.filter = o.b ? `blur(${o.b}px)` : "";
+}
+const typed = (s, t, a, cps) => s.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+const CHIPPOS = [[180,200,-3],[1180,190,3],[140,640,2],[1190,650,-3],[640,760,1]];
+const TYPE = [[6.9, 33], [17.3, 34], [35.5, 37], [51.85, 40]];
+const SENDS = [9.6, 19.3, 38.2, 53.8];
+const ROWCLICK = 43.95;
+/* cursor: arrival points in real seconds; it travels at one speed */
+const CUR = [[6.8,1255,720],[SENDS[0],1609,944],[12.4,1690,610],[SENDS[1],1609,944],[21.6,1075,716],[35.3,1230,700],[SENDS[2],1609,944],[ROWCLICK - 0.05,700,456],[51.9,1255,720],[SENDS[3],1609,944]];
+const CURR = CUR.map(c => [inv(c[0]), c[1], c[2]]);
+const CLICKS = [...SENDS, ROWCLICK].map(inv);
+const SENDC = SENDS.map(inv);
+function curAt(T) {
+  if (T <= CURR[0][0]) return [CURR[0][1], CURR[0][2]];
+  let i = 0; while (i < CURR.length - 1 && CURR[i + 1][0] <= T) i++;
+  if (i === CURR.length - 1) return [CURR[i][1], CURR[i][2]];
+  const a = CURR[i], b = CURR[i + 1], dist = Math.hypot(b[1] - a[1], b[2] - a[2]);
+  const dur = Math.min(Math.max(dist / 1300, 0.35), 0.8), k = eio(seg(T, b[0] - dur, b[0]));
+  return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+
+function render(t, T) {
+  const spin = el => { el.querySelector(".spin").style.transform = `rotate(${T * 400}deg)`; };
+  st($("g1"), {x: Math.sin(t / 5) * 60, y: Math.cos(t / 6) * 40});
+  st($("g2"), {x: Math.cos(t / 5) * 60, y: Math.sin(t / 7) * 40});
+
+  /* 0: kinetic open; the practices fold into the JD tile in the composer */
+  const tin = eo(seg(t, 0.1, 0.9)), tout = eio(seg(t, 5.1, 5.7));
+  st($("title"), {y: lerp(40, 0, tin) - tout * 120, o: tin * (1 - tout), b: (1 - tin) * 14 + tout * 10});
+  st($("h2"), {y: lerp(30, 0, eo(seg(t, 0.5, 1.2))), o: eo(seg(t, 0.5, 1.2))});
+  chips.forEach((c, i) => {
+    const a = 0.3 + i * 0.18, k = ex(seg(T, a, a + 0.6)), f = eio(seg(t, 5.2 + i * 0.05, 6.0 + i * 0.05));
+    const [px, py, pr] = CHIPPOS[i], side = px < 900 ? -1 : 1;
+    const hx = px + side * (1 - k) * 260 + Math.sin(t * 1.3 + i) * 8, hy = py + Math.cos(t * 1.1 + i) * 6;
+    st(c, {x: lerp(hx, 565, f), y: lerp(hy, 824, f), r: pr * (1 - f), s: lerp(1, 0.3, f), o: k * (1 - seg(t, 5.8 + i * 0.05, 6.0 + i * 0.05)), b: (1 - k) * 16});
+  });
+
+  /* desk: in after the open, out for the candidates' sessions, back two days later */
+  const dk = eo(seg(t, 5.65, 6.3)), dOut = eio(seg(t, 25.6, 26.4)), dBack = eo(seg(t, 34.8, 35.5)), dPush = eio(seg(t, 44.05, 44.85));
+  let dS, dY = 0, dO, dB;
+  const dRet = eo(seg(t, 51.4, 52.0));
+  if (t < 30) { dS = lerp(1.05, 1, dk) - dOut * 0.12; dY = -dOut * 40; dO = dk * (1 - dOut); dB = (1 - dk) * 8; }
+  else if (t < 51.2) { dS = lerp(1.05, 1, dBack) + dPush * 0.5; dO = dBack * (1 - eio(seg(t, 44.35, 44.85))); dB = (1 - dBack) * 8 + dPush * 6; }
+  else { dS = lerp(1.05, 1, dRet); dO = dRet; dB = (1 - dRet) * 8; }
+  $("desk").style.transformOrigin = "700px 456px";
+  st($("desk"), {s: dS, y: dY, o: dO, b: dB});
+
+  /* prompt */
+  let ptxt = "", typing = false;
+  const msgs = [V.m1, V.m2, M3, V.m4];
+  for (let k = 0; k < 4; k++) {
+    const [a, cps] = TYPE[k];
+    if (t >= a - 0.1 && t < SENDS[k]) { ptxt = typed(msgs[k], T, inv(a), cps); typing = true; }
+  }
+  $("pt").textContent = ptxt;
+  $("caret").style.opacity = typing && Math.floor(T * 2.4) % 2 === 0 ? 1 : (typing ? 0.15 : 0);
+  const pc = t >= 5.9 && t < SENDS[0] ? eo(seg(t, 5.9, 6.2)) : 0;
+  st($("pfile"), {s: 0.7 + 0.3 * pc, o: pc});
+  $("ptext").style.top = pc > 0.01 ? "76px" : "22px";
+  const click = SENDC.map(c => seg(T, c - 0.05, c + 0.25)).find(k => k > 0 && k < 1) || 0;
+  st($("send"), {s: 1 - Math.sin(click * Math.PI) * 0.15, o: (ptxt || click > 0) ? 1 : 0.4});
+
+  /* page 1: expectations */
+  const p1out = eio(seg(t, SENDS[1], SENDS[1] + 0.6));
+  st($("p1"), {y: -p1out * 700, o: 1 - p1out});
+  const m1 = eo(seg(t, SENDS[0], SENDS[0] + 0.45));
+  st($("m1"), {y: (1 - m1) * 60, o: m1});
+  const pl1 = eo(seg(t, 9.95, 10.25));
+  st($("pl1"), {o: pl1 * (1 - seg(t, 11.3, 11.6) * 0.4), x: (1 - pl1) * -20});
+  spin($("pl1")); $("pl1").classList.toggle("done", t > 11.3);
+  st($("i1"), {o: eo(seg(t, 11.3, 11.6)), y: (1 - eo(seg(t, 11.3, 11.6))) * 16});
+  const c1k = eo(seg(t, 11.5, 11.9));
+  st(c1, {o: c1k, y: (1 - c1k) * 30});
+  rows1.forEach((r, i) => {
+    const a = 11.7 + i * 0.18, k = eo(seg(T, inv(a), inv(a) + 0.4));
+    st(r, {x: (1 - k) * -30, o: k});
+    const nt = r.querySelector(".nt");
+    if (nt) { const n = eo(seg(t, 12.9 + i * 0.25, 13.3 + i * 0.25)); st(nt, {o: n, x: (1 - n) * 12}); r.style.background = `rgba(47,91,255,${0.07 * n})`; }
+  });
+
+  /* page 2: the task */
+  const p2out = eio(seg(t, 25.6, 26.2));
+  const m2 = eo(seg(t, SENDS[1] + 0.2, SENDS[1] + 0.65));
+  st($("p2"), {o: t < SENDS[1] ? 0 : (t < 30 ? 1 : 0)});
+  st($("m2"), {y: (1 - m2) * 60, o: m2});
+  const pl2 = eo(seg(t, 19.85, 20.15));
+  st($("pl2"), {o: pl2 * (1 - seg(t, 20.9, 21.2) * 0.4), x: (1 - pl2) * -20});
+  spin($("pl2")); $("pl2").classList.toggle("done", t > 20.9);
+  const tk = eo(seg(t, 21.0, 21.4));
+  st($("task"), {o: tk * (1 - p2out), y: (1 - tk) * 30 - p2out * 60, s: 1 - p2out * 0.3});
+  [["tq", 21.2], ["tf", 21.45], ["tw", 21.7]].forEach(([id, a]) => { const k = eo(seg(t, a, a + 0.35)); st($(id), {o: k, y: (1 - k) * 14}); });
+  tags.forEach((g, i) => { const a = 22.0 + i * 0.14, k = back(seg(T, inv(a), inv(a) + 0.35)); st(g, {o: cl(k), s: 0.85 + 0.15 * k}); });
+
+  /* the candidates' own AI assistants */
+  const fin = seg(t, 26.2, 26.3), fout = eio(seg(t, 34.5, 35.1));
+  st($("flow"), {o: fin * (1 - fout), s: 1 - fout * 0.06, b: fout * 8});
+  const tc = back(seg(t, 26.25, 26.8));
+  st($("tchip"), {o: cl(seg(t, 26.25, 26.5)), s: 0.6 + 0.4 * tc, y: (1 - cl(tc)) * 220});
+  paths.forEach(p => { const k = seg(T, inv(26.8), inv(26.8) + 0.9); p.setAttribute("stroke-dashoffset", 1 - k); });
+  [$("sw1"), $("sw2")].forEach((w, i) => { const a = 27.0 + i * 0.12, k = eo(seg(T, inv(a), inv(a) + 0.5)); st(w, {o: k, y: (1 - k) * 60, s: 0.96 + 0.04 * k}); });
+  const S1 = [27.7, 28.5, 29.2, 30.3, 31.2], S2 = [27.9, 29.0, 30.0];
+  sess.forEach((e, i) => { const k = eo(seg(T, inv(S1[i]), inv(S1[i]) + 0.4)); st(e, {o: k, y: (1 - k) * 24}); });
+  sess2.forEach((e, i) => { const k = eo(seg(T, inv(S2[i]), inv(S2[i]) + 0.4)); st(e, {o: k, y: (1 - k) * 24}); });
+  shd.forEach((e, i) => { const a = 32.0 + i * 0.25, k = back(seg(T, inv(a), inv(a) + 0.45)); st(e, {o: cl(k), s: 0.8 + 0.2 * k}); });
+
+  /* page 3: the check */
+  const p3out = eio(seg(t, SENDS[3], SENDS[3] + 0.6));
+  st($("p3"), {y: -p3out * 700, o: t < 30 ? 0 : 1 - p3out});
+  const m3 = eo(seg(t, SENDS[2], SENDS[2] + 0.45));
+  st($("m3"), {y: (1 - m3) * 60, o: m3});
+  const pl3 = eo(seg(t, 38.6, 38.9));
+  st($("pl3"), {o: pl3 * (1 - seg(t, 40.6, 40.9) * 0.4), x: (1 - pl3) * -20});
+  spin($("pl3")); $("pl3").classList.toggle("done", t > 40.6);
+  const ck = eo(seg(t, 38.9, 39.3));
+  st(chk, {o: ck, y: (1 - ck) * 30});
+  crows.forEach((r, i) => {
+    const a = 39.1 + i * 0.12, k = eo(seg(T, inv(a), inv(a) + 0.35));
+    st(r, {x: (1 - k) * -30, o: k});
+    const v = 39.7 + i * 0.3, vk = back(seg(T, inv(v), inv(v) + 0.35));
+    const [w, f] = r.querySelectorAll(".vd");
+    st(w, {o: k * (1 - cl(seg(T, inv(v), inv(v) + 0.15)))}); spin(w);
+    st(f, {o: cl(vk), s: 0.85 + 0.15 * vk});
+    r.style.background = i === 0 ? `rgba(47,91,255,${0.08 * eio(seg(t, 43.75, 44.05)) * (1 - seg(t, 51.0, 51.2))})` : "transparent";
+  });
+
+  /* Mira's proof in Claude, her CRM record beside it */
+  const pin = eo(seg(t, 44.5, 45.2)), pout = eio(seg(t, 51.2, 51.8));
+  $("pf").style.transformOrigin = "960px 540px";
+  st($("pf"), {s: lerp(0.94, 1, pin) - pout * 0.4, o: pin * (1 - pout), b: (1 - pin) * 10 + pout * 6});
+  const side = eio(seg(t, 45.0, 45.6));
+  st(proof, {x: (1 - side) * -420});
+  st($("crmw"), {x: (1 - side) * -600, o: side});
+  prow.forEach((r, i) => { const a = 45.3 + i * 0.15, k = eo(seg(T, inv(a), inv(a) + 0.35)); st(r, {x: (1 - k) * 30, o: k}); });
+  prow[4].classList.toggle("miss", t > 46.5);
+  st(prow[4].querySelector(".s"), {s: 1 + 0.25 * Math.sin(seg(t, 46.5, 46.9) * Math.PI)});
+  $("fv").style.background = `rgba(47,91,255,${0.1 * eo(seg(t, 46.0, 46.3))})`;
+
+  /* page 4: the shortlist, asked for in the chat */
+  st($("p4"), {o: t < SENDS[3] ? 0 : 1});
+  const m4 = eo(seg(t, SENDS[3] + 0.2, SENDS[3] + 0.65));
+  st($("m4"), {y: (1 - m4) * 60, o: m4});
+  const slk = eo(seg(t, 54.3, 54.7));
+  st($("sl"), {o: slk, y: (1 - slk) * 30});
+  rrows.forEach((r, i) => { const a = 54.6 + i * 0.15, k = eo(seg(T, inv(a), inv(a) + 0.4)); st(r, {o: k, y: (1 - k) * 20}); });
+
+  /* end card */
+  const ek = eio(seg(t, 57.2, 57.9));
+  st($("end"), {y: (1 - ek) * 1080, o: t < 57.2 ? 0 : 1});
+  st($("end").querySelector("h2"), {y: (1 - eo(seg(t, 57.6, 58.3))) * 40, o: eo(seg(t, 57.6, 58.3))});
+  st($("end").querySelector("p"), {o: eo(seg(t, 58.0, 58.6))});
+
+  /* cursor: hidden while the candidates work, since no recruiter hand acts there */
+  const [cx, cy] = curAt(T);
+  const cvis = (t > 6.3 && t < 25.6) || (t > 35.2 && t < 44.3) || (t > 51.9 && t < 55.0);
+  st($("cur"), {x: cx, y: cy, o: cvis ? 1 : 0});
+  const ckk = CLICKS.map(c => seg(T, c - 0.05, c + 0.4)).find(k => k > 0 && k < 1) || 0;
+  st($("ring"), {x: cx - 30, y: cy - 30, s: 0.4 + ckk, o: cvis && ckk > 0 ? (1 - ckk) : 0});
+}
+
+/* playback */
+const rec = /[?&]rec=1/.test(location.search);
+if (rec) document.body.classList.add("rec");
+/* ?embed=1: the page slot. No review bar; a pause button (WCAG 2.2.2); plays only while on screen;
+   with reduced motion it shows one still frame and plays only on a click. */
+const embed = !rec && /[?&]embed=1/.test(location.search);
+const still = embed && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (embed) document.body.classList.add("embed");
+applyVariant(/[?&]v=inhouse/.test(location.search) ? "inhouse" : "agency");
+function fit() {
+  const v = $("view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  $("holder").style.width = 1920 * s + "px"; $("holder").style.height = 1080 * s + "px";
+}
+const ro = new ResizeObserver(fit); ro.observe($("view"));
+let T = 0, playing = !rec && !embed, last = null;
+const sc = $("sc"), tm = $("tm"), pp = $("pp");
+sc.max = D.toFixed(2);
+function show(t) { T = cl(t, 0, D); render(story(T), T); sc.value = T; tm.textContent = T.toFixed(1).replace(".", ",") + " s"; }
+function loop(ts) {
+  if (playing) { if (last != null) show(T + (ts - last) / 1000); if (T >= D) { playing = false; pp.textContent = "Wiederholen"; } }
+  last = ts; requestAnimationFrame(loop);
+}
+pp.addEventListener("click", () => { if (T >= D) T = 0; playing = !playing; pp.textContent = playing ? "Pause" : "Abspielen"; last = null; });
+sc.addEventListener("input", () => { playing = false; pp.textContent = "Abspielen"; show(+sc.value); });
+const setV = k => { applyVariant(k); $("va").setAttribute("aria-pressed", k === "agency"); $("vi").setAttribute("aria-pressed", k === "inhouse"); show(T); };
+$("va").addEventListener("click", () => setV("agency"));
+$("vi").addEventListener("click", () => setV("inhouse"));
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); pp.click(); } });
+if (embed) {
+  const eb = $("emb"); let held = !still, onScreen = false;
+  const sync = () => { eb.textContent = pp.textContent; eb.setAttribute("aria-label", ({"Abspielen":"Demo abspielen","Pause":"Demo pausieren","Wiederholen":"Demo wiederholen"})[pp.textContent] || pp.textContent); };
+  new MutationObserver(sync).observe(pp, {childList: true});
+  const toggle = () => { held = false; pp.click(); };
+  eb.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+  $("view").addEventListener("click", toggle);
+  const auto = () => {
+    const want = onScreen && !document.hidden;
+    if (!want && playing) { held = true; pp.click(); }
+    else if (want && held && !playing) { held = false; pp.click(); }
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; auto(); }, {threshold: 0.5}).observe($("view"));
+  document.addEventListener("visibilitychange", auto);
+  pp.textContent = "Abspielen"; sync();
+}
+window.seek = t => { show(t); return true; };
+window.DURATION = D;
+document.fonts.ready.then(() => { applyVariant(V === TXT.inhouse ? "inhouse" : "agency"); window.READY = true; show(still ? D * 0.4 : 0); if (!rec) requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>

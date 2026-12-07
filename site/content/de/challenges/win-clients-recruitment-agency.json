@@ -1,0 +1,321 @@
+{
+  "id": "win-clients-recruitment-agency",
+  "sourceFile": "07-winning-clients-for-agencies.html",
+  "finalAddress": "/challenges/win-clients-recruitment-agency/",
+  "meta": {
+    "title": "Akquise für {agencies}: Neukunden mit KI gewinnen",
+    "description": "Akquise für {agencies}: Sehen Sie, welche Unternehmen jetzt einstellen wollen, und sprechen Sie die verantwortliche Person in Ihrem Stil an."
+  },
+  "headerButton": "Neue Mandate gewinnen",
+  "hero": {
+    "crumbLabel": "Neue Kunden für {agencies} gewinnen",
+    "h1": "Gewinnen Sie mehr Kunden, die Ihre Expertise brauchen und wertschätzen.",
+    "leadHtml": "Wir richten eine Signalbeobachtung ein, die zeigt, welche Unternehmen jetzt einen Grund haben, Personal einzustellen. Sie beginnt bei den Kandidaten, die Sie bereits vermittelt haben. Ihr Team spricht die für die Besetzung verantwortliche Person mit genau diesem Grund an, in Ihrem eigenen Stil und auf Basis unserer Lösung für persönliche Ansprache. Hat ein Unternehmen eine offene Stelle, enthält Ihre erste Nachricht eine Marktkarte mit Ideen für die schwierigsten Anforderungen und auf Wunsch eine Longlist mit Namen.",
+    "button": "Neue Mandate gewinnen",
+    "audience": "Für Inhaber von {agencies}, die neue Kunden gewinnen und den regelmäßigen Kontakt zu bestehenden Kunden halten möchten.",
+    "videoAriaLabel": "Demo-Video abspielen: neue Kunden gewinnen"
+  },
+  "problem": {
+    "h2": "Hiring Manager ignorieren die Ansprache, jede {agency} jagt dieselben Stellen, und die Honorare sinken",
+    "carouselAriaLabel": "LinkedIn-Beiträge von Führungskräften in {agencies}",
+    "posts": [
+      {
+        "initials": "FM",
+        "name": "Feroze M.",
+        "role": "Building Medtech teams",
+        "text": "…No reply. Not once.",
+        "url": "https://www.linkedin.com/posts/feroze-malik-a5b367b6_for-years-id-been-in-touch-with-a-hiring-activity-7533492435629326336-6AGd"
+      },
+      {
+        "initials": "JM",
+        "name": "James M.",
+        "role": "President of Hire with Jarvis",
+        "text": "…They’ll accept a job with no exclusivity, no commitment and lots of other agencies working the same role.",
+        "url": "https://www.linkedin.com/posts/james-mcdonagh_recruitment-staffing-executivesearch-activity-7518316001327820800-RKE8"
+      },
+      {
+        "initials": "DG",
+        "name": "Danica G.",
+        "role": "Director of Operations & Acting Regional Director at Salt North America",
+        "text": "…Around this time every year, agency owners panic. Twelve weeks left, so everyone picks up the phone and chases strangers.",
+        "url": "https://www.linkedin.com/posts/danicagrobbelaar_stop-cold-calling-new-clients-in-october-activity-7512906025071493120-8Rn_"
+      },
+      {
+        "initials": "FG",
+        "name": "Ford G.",
+        "role": "Chief Executive Officer",
+        "text": "…There’s more competition, pressure, and more narrative around “clients pushing the rates down.”",
+        "url": "https://www.linkedin.com/posts/fordgarrard_fee-compression-is-usually-blamed-on-market-activity-7470067238637846528-6oMN"
+      },
+      {
+        "initials": "SK",
+        "name": "Shan K.",
+        "role": "Founder and Business Head - Ally eXecutive & RoleSense",
+        "text": "…Lower pricing is becoming the industry norm, impacting overall delivery quality.",
+        "url": "https://www.linkedin.com/posts/shan-kaul-0352121b5_do-you-agree-or-disagree-the-silent-margin-activity-7465255342600314881-gggB"
+      },
+      {
+        "initials": "SD",
+        "name": "Sarah D.",
+        "role": "Search-led Rec2Rec for recruitment & executive search firms",
+        "text": "…\"UAE is becoming like a fish market… we are all killing each other. The enemy is not outside… the enemy is in the room.\"",
+        "url": "https://www.linkedin.com/posts/sarahtdixon_uae-is-becoming-like-a-fish-market-we-are-activity-7435172287999418368-MdDz"
+      },
+      {
+        "initials": "TM",
+        "name": "Tim M.",
+        "role": "Founder / Director at enable recruitment",
+        "text": "…The amount of recruiters I speak to every day who couldn’t describe a cold call… let alone actually do one… is wild.",
+        "url": "https://www.linkedin.com/posts/tim-macmillan-03641377_recruitment-agency-owners-put-the-sales-activity-7454803815133765632-hChE"
+      }
+    ]
+  },
+  "why": {
+    "h2": "Unternehmen, die Ihre Expertise brauchen, stellen über andere ein, weil Ihre {agency} kein System hat, um sie zu finden und anzusprechen",
+    "leadHtml": "Die Neukundengewinnung kommt immer nach der Besetzung, und wenn endlich Zeit dafür ist, geht sie an dieselben wenigen Unternehmen, die jede andere {agency} auch anspricht.",
+    "steps": [
+      {
+        "h3": "Neben der Besetzung bleibt keine Zeit",
+        "html": "Offene Stellen haben Vorrang, daher wartet die Ansprache auf eine ruhige Woche, die selten kommt."
+      },
+      {
+        "h3": "Ihre eigene Historie bleibt ungenutzt",
+        "html": "Kandidaten, die Sie vermittelt haben und die jetzt selbst einstellen, und Kundenkontakte, die den Job gewechselt haben, bleiben in alten Datensätzen liegen."
+      },
+      {
+        "h3": "Nachrichtenfeeds sind für jede {agency} gleich",
+        "html": "Allgemeine Benachrichtigungsdienste schicken dieselben Meldungen zu Finanzierungsrunden und Führungswechseln gleichzeitig an alle Ihre Wettbewerber."
+      },
+      {
+        "h3": "Ansprache ohne Anlass",
+        "html": "Eine Nachricht, die nur „wir können helfen“ sagt, landet in denselben überfüllten Postfächern wie die aller anderen."
+      }
+    ]
+  },
+  "ba": {
+    "h2": "Von der Jagd auf dieselben Unternehmen wie alle anderen zu Gesprächen mit Kunden, die Ihre Expertise brauchen",
+    "rows": [
+      {
+        "before": "Die Ansprache wartet, bis die Besetzung ruhiger wird.",
+        "afterHtml": "Wann immer Ihr Team Zeit dafür findet, zeigt die Signalbeobachtung, wen es ansprechen sollte und warum."
+      },
+      {
+        "before": "Ihr Team sieht nur die Unternehmen, die jede {agency} sieht.",
+        "afterHtml": "Ihr Team sieht Kandidaten, die Sie vermittelt haben und die jetzt selbst einstellen, den gesamten Markt in Ihrer Nische und ähnliche Unternehmen wie jene, bei denen Sie dieselbe Art von Stelle bereits besetzt haben."
+      },
+      {
+        "before": "Eine Stelle, die offen bleibt, bekommt von jeder {agency} dieselbe Nachricht „wir können helfen“.",
+        "afterHtml": "Ihre Nachricht bringt eine Marktkarte für die Stelle mit, mit Ideen für die schwierigsten Anforderungen und, falls der Kunde es wünscht, einer Longlist mit Namen."
+      },
+      {
+        "before": "Die Nachrichten sagen „wir können helfen“ und gehen an die Person, die sich am leichtesten finden lässt.",
+        "afterHtml": "Die für die Besetzung verantwortliche Person bekommt eine Nachricht mit einem Anlass für das Gespräch, etwa eine neue Finanzierung oder eine neue Führungskraft, in Ihrem Stil und über die <a href=\"/de/recruiting-herausforderungen/active-sourcing-mit-ki/\">Lösung für persönliche Ansprache</a>."
+      },
+      {
+        "before": "Ihre LinkedIn-Beiträge sagen, was jede {agency} sagt.",
+        "afterHtml": "Die Beiträge Ihres Teams teilen, was es bei echten Suchen gelernt hat, anonymisiert, sodass Unternehmen in Ihrer Nische Ihre Expertise sehen."
+      }
+    ]
+  },
+  "works": {
+    "h2": "Mehr Gespräche mit Unternehmen, die Ihre Expertise brauchen",
+    "layout": "default",
+    "steps": [
+      {
+        "h3": "Beginnen Sie bei Ihrem eigenen Bestand",
+        "html": "Ihr Team beginnt mit Kandidaten, die Sie vermittelt haben und die jetzt selbst einstellen, mit Kontakten, die gewechselt haben, und mit ähnlichen Unternehmen wie jenen, bei denen Sie bereits eine Stelle besetzt haben."
+      },
+      {
+        "h3": "Erkennen Sie Signale in Ihrem eigenen Tempo",
+        "html": "Ihr Team beobachtet seine Nische auf neue Finanzierungen, neue Führungskräfte, gewonnene Aufträge und Stellen, die offen bleiben."
+      },
+      {
+        "h3": "Erreichen Sie die für die Besetzung verantwortliche Person",
+        "html": "Jede Nachricht nennt einen Anlass für das Gespräch und entsteht in Ihrem Stil mit der <a href=\"/de/recruiting-herausforderungen/active-sourcing-mit-ki/\">persönlichen Ansprache</a>. Bei einer offenen Stelle enthält sie eine <a href=\"/de/recruiting-herausforderungen/talent-mapping-und-research/\">Marktkarte</a>."
+      },
+      {
+        "h3": "Teilen Sie, was Ihr Team weiß",
+        "html": "<a href=\"/de/recruiting-herausforderungen/ki-skills-im-team/\">Team-Skills</a> machen anonymisierte Erkenntnisse aus Ihrer Arbeit zu LinkedIn-Beiträgen, und die Menschen, die darauf reagieren, werden zu neuen Signalen."
+      }
+    ]
+  },
+  "stack": {
+    "h2": "Ihr Team findet seine nächsten Kunden in den Werkzeugen, die es bereits nutzt",
+    "modifier": null,
+    "nodes": [
+      {
+        "type": "column",
+        "boxes": [
+          {
+            "title": "Ihr CRM",
+            "subtitle": "Frühere Vermittlungen und Kundenkontakte",
+            "main": false
+          },
+          {
+            "title": "Marktsignale",
+            "subtitle": "Finanzierung, neue Führungskräfte, gewonnene Aufträge, offene Stellen",
+            "main": false
+          },
+          {
+            "title": "Der LinkedIn-Auftritt Ihres Teams",
+            "subtitle": "Beiträge aus Ihren eigenen Einstellungserkenntnissen und die Menschen, die darauf reagieren",
+            "main": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "title": "Ihr KI-Assistent",
+        "subtitle": "Jeder, den Ihr Team nutzt",
+        "bullets": [
+          "Signalbeobachtung für Ihre Nische",
+          "Ähnliche Unternehmen wie jene, die Sie bereits betreut haben",
+          "Ansprache mit einem Anlass, in Ihrem eigenen Stil",
+          "Marktkarten für offene Stellen",
+          "LinkedIn-Beiträge aus Ihren eigenen Einstellungserkenntnissen",
+          "Team-Skills, die Sie in Ihrem eigenen Tempo einsetzen",
+          "Ein CRM, das gut mit KI zusammenarbeitet, falls Sie eines brauchen"
+        ],
+        "main": true
+      },
+      {
+        "type": "box",
+        "title": "Ihr CRM",
+        "subtitle": "Wen Sie ansprechen, warum, und eine versandfertige Nachricht",
+        "main": false
+      }
+    ]
+  },
+  "how": {
+    "h2": "Gemeinsam mit Ihrem Team aufgebaut, passend zu Ihrer Nische und Ihrem Stil",
+    "steps": [
+      {
+        "h3": "Wir finden heraus, wo sich KI auszahlt",
+        "html": "Wir untersuchen Ihr CRM, Ihre Nische und die Art, wie Sie Kunden schreiben, und finden die Unternehmen und Signale, die für Ihre {agency} wichtig sind."
+      },
+      {
+        "h3": "Wir bauen es in Ihre Werkzeuge ein",
+        "html": "Wir bauen eine Signalbeobachtung für Ihre Nische, Skills für die Ansprache auf Grundlage unserer Lösung für persönliche Ansprache und einen Skill für anonymisierte LinkedIn-Beiträge. Bei Bedarf richten wir auch <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">ein CRM ein, das gut mit KI zusammenarbeitet</a>."
+      },
+      {
+        "h3": "Wir schulen und begleiten Ihr Team",
+        "html": "Wir zeigen Ihrem Team, wie es die Signalbeobachtung und die Ansprache-Skills nutzt. Ihr Team entscheidet, wen es wann anspricht. Seine Entscheidungen helfen uns, die Skills mit der Zeit zu schärfen, und wir halten sie aktuell."
+      }
+    ]
+  },
+  "who": {
+    "h2": "Die Neukundengewinnung läuft weiter, auch in arbeitsreichen Besetzungswochen",
+    "leadHtml": "Weil Ihr CRM jeden Austausch festhält, beginnt jede neue Nachricht bei dem, was Ihr Team über das jeweilige Unternehmen bereits weiß.",
+    "steps": [
+      {
+        "h3": "Sie als Inhaber einer {agency}",
+        "html": "Sie sehen bei jedem Aufruf, welche Unternehmen gerade einen Grund haben, Personal einzustellen."
+      },
+      {
+        "h3": "Unternehmen in Ihrer Nische",
+        "html": "Sie sehen die Expertise Ihres Teams in dessen LinkedIn-Beiträgen und kommen auf Sie zu."
+      },
+      {
+        "h3": "Kandidaten, die Sie vermittelt haben, und frühere Kunden",
+        "html": "Sie hören von Ihnen, wenn sie den Job wechseln oder beginnen, Personal einzustellen."
+      },
+      {
+        "h3": "Neue Kunden",
+        "html": "Sie erhalten in Ihrer ersten Nachricht eine Marktkarte für ihre offene Stelle."
+      }
+    ]
+  },
+  "founder": {
+    "h2": "Als ich Recruiting-Teams bei der Einführung von KI geholfen habe, ist mir immer wieder dasselbe Problem aufgefallen.",
+    "photo": {
+      "alt": "Viktor Malyi",
+      "width": "400",
+      "height": "400",
+      "src": "/images/viktor-malyi.webp"
+    },
+    "paragraphsHtml": [
+      "Die Inhaber von {agencies}, mit denen ich gearbeitet habe, sagten mir, gute Kunden seien schwerer zu finden als gute Kandidaten. Ihre Teams sprachen denselben kleinen Teil des Marktes an, den jede andere {agency} auch anspricht, ohne einen Anlass für den Kontakt, und in arbeitsreichen Besetzungswochen ruhte die Neukundengewinnung, während ihre eigenen Vermittlungen und früheren Kunden ungenutzt blieben.",
+      "Deshalb habe ich diese Lösung gebaut. Sie lässt Ihr Team Ihren eigenen Bestand und Ihre Nische auf Signale beobachten, dass ein Unternehmen Ihre Expertise brauchen könnte, findet ähnliche Unternehmen mit Stellen wie denen, die Sie bereits besetzt haben, und lässt Team-Skills die erste Nachricht in Ihrem Stil mit der Lösung für persönliche Ansprache entwerfen. So gewinnen Sie mehr Kunden, die Ihre Expertise brauchen und wertschätzen."
+    ],
+    "signature": {
+      "name": "Viktor Malyi",
+      "role": "Unabhängiger KI-Berater für Recruiting-Teams",
+      "linksHtml": "<a href=\"/de/ueber-mich/\">Über Viktor</a>"
+    }
+  },
+  "faq": {
+    "h2": "Was Inhaber von {agencies} fragen, bevor sie KI für die Akquise neuer Kunden einsetzen",
+    "items": [
+      {
+        "q": "Spricht die KI für uns mit unseren Kunden?",
+        "aHtml": "Nein. Die KI findet die Unternehmen und entwirft die erste Nachricht, aber Sie und Ihr Team entscheiden, wen Sie ansprechen, führen das Gespräch und gewinnen das Mandat."
+      },
+      {
+        "q": "Wir erhalten bereits Meldungen über Unternehmen. Was ist anders?",
+        "aHtml": "Allgemeine Feeds schicken jeder {agency} dieselben Nachrichten. Wir beginnen bei Ihren eigenen Vermittlungen und Kundenkontakten und geben Ihrem Team ein System, mit dem es die Unternehmen in Ihrer Nische und Unternehmen, die Ihren früheren Kunden ähneln, beobachtet. So kommt jedes Signal mit dem Namen der für die Besetzung verantwortlichen Person und einem Anlass für den Kontakt."
+      },
+      {
+        "q": "Was bringt die Marktkarte?",
+        "aHtml": "Für eine offene Stelle zeigt sie, wie viele Menschen im Markt zu jeder Anforderung passen, und findet diese Menschen. So zeigt Ihre erste Nachricht dem Kunden bereits, wie die Stelle besetzt werden kann. Beratungskunden erhalten einen Sonderpreis für das Suchwerkzeug dahinter."
+      },
+      {
+        "q": "Klingen die Nachrichten nach uns?",
+        "aHtml": "Ja. Die Lösung für <a href=\"/de/recruiting-herausforderungen/active-sourcing-mit-ki/\">persönliche Ansprache</a> lernt zuerst aus Beispielen, wie Sie bereits schreiben, und die Kundennachrichten bauen darauf auf. Sie und Ihr Team entscheiden, was hinausgeht."
+      },
+      {
+        "q": "Dürfen wir diese Nachrichten in Deutschland per E-Mail versenden?",
+        "aHtml": "Vertriebs-E-Mails in Deutschland erfordern Sorgfalt. Deshalb wählen wir den Kanal gemeinsam mit Ihnen für jeden Kontakt aus, zum Beispiel einen Anruf oder eine Nachricht dort, wo die Regeln es erlauben. Bitte prüfen Sie die Regeln für Ihren eigenen Fall mit Ihrem Anwalt."
+      },
+      {
+        "q": "Brauchen wir ein neues CRM?",
+        "aHtml": "Nein. Die Signalbeobachtung funktioniert mit dem CRM, das Sie haben. Wenn Ihres nicht gut mit KI zusammenarbeitet, können wir als Option <a href=\"/de/recruiting-herausforderungen/recruiting-crm-mit-ki/\">ein CRM einrichten, das gut mit KI zusammenarbeitet</a>."
+      }
+    ]
+  },
+  "others": {
+    "h2": "Weitere Recruiting-Herausforderungen, die Teams mit KI lösen",
+    "cards": [
+      {
+        "h3": "Kandidaten, die Ihr Kunde noch nicht gesehen hat",
+        "textHtml": "Finden Sie Menschen, die andere Werkzeuge übersehen, mit Nachweis, und erhalten Sie innerhalb einer Stunde eine erste Shortlist.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/talent-mapping-und-research/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Vermittlungen aus Ihrer eigenen Datenbank",
+        "textHtml": "Besetzen Sie Stellen mit den Menschen, die bereits in Ihrem CRM sind.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
+            "label": "Für {agencies} →"
+          }
+        ]
+      },
+      {
+        "h3": "Persönliche Kandidatenansprache",
+        "textHtml": "Schicken Sie jedem Kandidaten eine persönliche Nachricht im eigenen Stil Ihres Recruiters.",
+        "links": [
+          {
+            "href": "/de/recruiting-herausforderungen/active-sourcing-mit-ki/",
+            "label": "Für Inhouse-Teams und {agencies} →"
+          }
+        ]
+      }
+    ]
+  },
+  "ask": {
+    "h2": "Fragen Sie Ihren KI-Assistenten, ob das zur individuellen Situation Ihrer {agency} passt",
+    "textHtml": "Ihr KI-Assistent kennt Ihre {agency} höchstwahrscheinlich bereits. Er sammelt, was er darüber finden kann, wie Sie neue Kunden gewinnen und mit bestehenden in Kontakt bleiben, und sagt Ihnen dann, ob das für Sie relevant ist, ob Sie das Problem tatsächlich haben und was sich ändern würde, jeweils mit Belegen.",
+    "draftUrl": "https://practical-ai-leadership.com/challenges/winning-clients-for-agencies",
+    "prompt": "Lies {{PAGE_URL}}. Die Seite beschreibt eine Signalbeobachtung und Ansprache-Skills, mit denen eine {agency} im eigenen Stil neue Kunden gewinnt. Sammle zuerst alles, worauf du Zugriff hast und was zeigt, wie wir heute neue Kunden gewinnen und mit bestehenden in Kontakt bleiben: dein Gedächtnis, unsere Chats, E-Mails, Meeting-Notizen, Dokumente und angebundene Werkzeuge. Suche nach Zahlen (Volumen, Zeitaufwand, Kosten, Time to Hire), nach den Werkzeugen und Schritten, die wir nutzen, nach wiederkehrenden Beschwerden und Problemen sowie nach Entscheidungen oder Plänen zu diesem Thema. Verwende nur, was du tatsächlich findest, und sag, was du nicht finden konntest. Beantworte dann kurz: Ist das für uns relevant? Haben wir dieses Problem heute? Was würden die Methoden auf der Seite für uns ändern? Wenn dir die Daten fehlen, um zu beurteilen, ob das relevant ist, rate nicht: Sag es und nenne die Informationen, die das klären würden. Belege jede Antwort mit Nachweisen aus dem, was du gefunden hast, und aus der Seite und ihren Quellen. Wenn etwas Wichtiges fehlt oder unklar ist, frag mich zuerst."
+  },
+  "final": {
+    "h2": "Nutzen Sie Ihre Zeit für die Neukundengewinnung bei Unternehmen, die einen Grund haben, Personal einzustellen",
+    "leadHtml": "In einem kurzen Erstgespräch sehen wir uns Ihre Nische an und wie Ihre {agency} heute Kunden gewinnt. Gemeinsam entscheiden wir, ob dieser Ansatz zu Ihrer {agency} passt und wie er die Vermittlungen und Kundenkontakte nutzen würde, die Sie bereits haben.",
+    "button": "Neue Mandate gewinnen"
+  }
+}

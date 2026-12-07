@@ -1,9 +1,8 @@
-// One route for the 11 challenge pages: content/challenges/<slug>.json.
+// One route for the 11 English challenge pages: content/challenges/<slug>.json. German: app/de/recruiting-herausforderungen/[slug].
 import type { Metadata } from "next";
-import { ChallengePageView } from "../../../components/challenge-page";
-import { challengeSlugs, loadChallenge, shared } from "../../../lib/challenges";
+import { ChallengePageView } from "@/components/challenge-page";
+import { challengeSlugs, loadChallenge, shared } from "@/lib/challenges";
 import { pageMetadata } from "@/lib/seo";
-import { pageIdForAddress } from "@/lib/structured-data-site";
 
 export const dynamicParams = false;
 
@@ -17,8 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { page } = loadChallenge(slug);
-  return pageMetadata(pageIdForAddress(page.finalAddress));
+  return pageMetadata(loadChallenge(slug).pageId, "en");
 }
 
 export default async function Page({
@@ -27,9 +25,11 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { page, booking, video, pageUrl } = loadChallenge(slug);
+  const { page, booking, video, pageUrl, pageId } = loadChallenge(slug);
   return (
     <ChallengePageView
+      locale="en"
+      pageId={pageId}
       page={page}
       shared={shared}
       booking={booking}
