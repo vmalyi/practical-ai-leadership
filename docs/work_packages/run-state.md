@@ -165,3 +165,7 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   (6029043, 2f4e6cb): Search for Agents, Crawler Hints on; Markdown rewrite rule on Stage only; production host, search
   check and agent-readiness rescan wait for the German production release (session tab stays open). Browser collision
   at ~09:30Z with a LinkedIn tab: Sengi check found no stray action.
+- 2026-12-07 14:20Z: P1-WP-12 German pages LIVE 13:56Z (8bb8dc9, version 9cc4b751; Viktor "go to production"), IndexNow 32
+  pages, sitemap resubmitted; 16 indexing requests hit the daily quota -> Todoist task due 8 Dec 10:00. P1-WP-16 Cloudflare
+  AI agent access DONE: Markdown rule on production 14:12Z, /.well-known/search 200, agent-readiness level 3. Both tabs
+  closed. No PAL worker session open. Next: 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
