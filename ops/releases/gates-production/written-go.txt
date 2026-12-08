@@ -30,3 +30,10 @@ Given by: Viktor Malyi, 2026-12-07, typed in the "P1-WP-12 German pages" session
 "Sentence approved, go for production"
 Also given by: Viktor Malyi, 2026-12-07 about 13:45 UTC, typed in the "pal - session coordinator" tab after the round-3 Stage links and the new founder sentence; relayed by the PAL session coordinator.
 "go to production"
+
+---
+Gate: production written go for the analytics-on release of 2026-12-08 (new PostHog project "PAL website", token commit = final SHA)
+Given by: Viktor Malyi, 2026-12-08 about 09:35 UTC, in writing (AskUserQuestion answer in the "pal - session coordinator" tab); relayed by the PAL session coordinator.
+Question: production release tonight right after the second Stage test passes (new PostHog project "PAL website", token commit = final SHA).
+Answer: "Go when Stage passes"
+Scope: exactly one production deploy of the final SHA (the token commit) after its own Stage PASS. A further code change needs a new go.
