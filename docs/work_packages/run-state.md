@@ -183,3 +183,9 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
   6j7cmMqx5rhQV9CG -> cron 19:54 local; FS Partners demo 6j76vrXHvMWRffjp, AI-ready CRMs article 6j76vrf2v6C6mg8p,
   win-clients page gap list 6j7qgr9cFV9wWJJG -> asked Viktor (no session without his go); tax office 6hGq5WChv9r5H9wp and
   VAT 6hvPWxGrjpRvqXrG -> asked Viktor (his phone call and ELSTER).
+- 2026-12-08 11:50Z: Viktor's answers (AskUserQuestion, this tab). FS demo: "Do we have a to-do item? I believe yes. And it
+  is assigned for tomorrow, right? If it's true, let's wait until tomorrow."; article and Pierre page: "See my previous
+  comment."; tax: "Could you move both to tomorrow, please?". The three tasks were due today, not tomorrow; coordinator
+  reading: he wants them tomorrow. All 5 tasks moved to 2026-12-09 (FS demo, CRM article, Pierre page gaps, tax office,
+  VAT). Existing lead tabs (Sengi names): "sengi.ai - leads - Adelay Equabagergis FS Partners", "sengi.ai - leads -
+  Pierre Clemenceau". Sengi coordinator is now "sengi.ai - session orchestrator"; it took the FRED mail.
