@@ -248,3 +248,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 20:36Z Gmail sweep: inbox empty (both queries {}); no PAL mail. Sengi orchestrator rolled the claude-telemetry PostHog key; no PAL session involved.
 - 20:56Z Gmail sweep: inbox empty (both queries {}); no PAL mail.
 - 21:14Z check: no pal - tab (analytics tab closed on Viktor's word); keep-awake OK; Viktor: no PAL task tonight.
+- 21:16Z Gmail sweep: PostHog security notice (PostHog-wide reset of personal API keys after a 16 Nov memory-read incident, fixed 6 Dec) -> FYI to Sengi orchestrator; PAL website uses only the OAuth PostHog MCP, no action. No other mail.
+- 21:36Z Gmail sweep: inbox empty (both queries {}); no PAL mail.
+- 21:56Z Gmail sweep: 1 Sengi alert (sitting plan approval, Sengi's); no PAL mail.
+- 22:14Z check: no pal - tab; main clean; keep-awake OK.
