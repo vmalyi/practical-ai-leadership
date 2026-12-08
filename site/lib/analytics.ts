@@ -108,6 +108,27 @@ function safeElements(
   return undefined;
 }
 
+/**
+ * posthog-js 1.439 sends the clicked element path as the string $elements_chain ("button.cls:attr__x=\"y\"...;footer...")
+ * instead of the $elements array. This reads, element by element, only the tag name and the data-analytics-control
+ * value, so safeElements() gets the same two fields as from an $elements array. Nothing else of the chain is kept.
+ */
+export function elementsFromChain(
+  chain: unknown,
+): Array<Record<string, string>> | undefined {
+  if (typeof chain !== "string" || chain.length > 20_000) return undefined;
+  const elements: Array<Record<string, string>> = [];
+  for (const part of chain.split(";").slice(0, 64)) {
+    const tag = /^([a-z][a-z0-9-]*)/.exec(part)?.[1];
+    const control = /attr__data-analytics-control="([a-z0-9_]+)"/.exec(
+      part,
+    )?.[1];
+    if (tag && control)
+      elements.push({ tag_name: tag, "attr__data-analytics-control": control });
+  }
+  return elements;
+}
+
 function safeHeatmap(
   value: unknown,
   deployment: Deployment,
@@ -179,6 +200,18 @@ function safeSnapshot(value: unknown): unknown[] | undefined {
   } catch {
     return reject("normalization");
   }
+
+  // rrweb plugin events (type 6) are never sent: they are not needed to replay the page, and one of them in a batch
+  // made the whole batch fail the check below, so the first full snapshot of a page never reached PostHog.
+  normalized = normalized.filter(
+    (event) =>
+      !(
+        event &&
+        typeof event === "object" &&
+        (event as Record<string, unknown>).type === 6
+      ),
+  );
+  if (normalized.length === 0) return reject("plugin_events_only");
 
   const state = { nodes: 0, reason: "unknown" };
   const unsafe = (reason: string): false => {
@@ -406,7 +439,11 @@ export const sanitizePostHogEvent: BeforeSendFn = (event) => {
   ]) {
     const safe = safeProperty(
       name,
-      Object.hasOwn(input, name) ? input[name] : undefined,
+      name === "$elements" && !Array.isArray(input.$elements)
+        ? elementsFromChain(input.$elements_chain)
+        : Object.hasOwn(input, name)
+          ? input[name]
+          : undefined,
       config.deployment,
       key,
     );
@@ -643,6 +680,9 @@ export function stopAnalytics(): void {
   if (client) {
     client.stopSessionRecording();
     client.opt_out_capturing();
+    // Pins persistence off in the config. Without it, a later config change inside PostHog (for example the answer
+    // to its remote-config request, which can arrive after Reject) re-enables persistence and writes the cookie again.
+    client.set_config({ disable_persistence: true });
     client.reset(true);
     // reset(true) writes a fresh identifier; disabled persistence removes it and stores nothing more on this page.
     client.persistence?.set_disabled(true);

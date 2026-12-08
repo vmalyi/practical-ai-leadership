@@ -242,3 +242,115 @@ test("before person processing is on, every page view says so with false", () =>
     false,
   );
 });
+
+// posthog-js 1.439 sends $elements_chain (a string), not $elements. Seen in a real browser on 2026-12-08: every
+// $autocapture was dropped, so no autocapture event ever reached the Stage project.
+test("$autocapture with only $elements_chain keeps the allowed control and nothing else of the chain", () => {
+  const chain =
+    'button.analytics-settings-button:attr__class="analytics-settings-button"attr__data-analytics-control="analytics_settings"nth-child="2"nth-of-type="1"text="Analytics settings";footer.site-footer:attr__class="site-footer"nth-child="4"nth-of-type="1";body:nth-child="2"nth-of-type="1"';
+  const out = analytics.sanitizePostHogEvent({
+    event: "$autocapture",
+    properties: {
+      distinct_id: ANON,
+      $event_type: "click",
+      $elements_chain: chain,
+      $el_text: "Analytics settings",
+    },
+    timestamp: new Date(0),
+    uuid: "u",
+  });
+  assert.ok(out, "$autocapture is dropped");
+  assert.deepEqual(out.properties.$elements, [
+    {
+      tag_name: "button",
+      "attr__data-analytics-control": "analytics_settings",
+    },
+  ]);
+  assert.equal(Object.hasOwn(out.properties, "$elements_chain"), false);
+  assert.equal(Object.hasOwn(out.properties, "$el_text"), false);
+  assert.doesNotMatch(JSON.stringify(out), /site-footer|Analytics settings/);
+});
+
+test("$autocapture is dropped when the chain holds no allowed control", () => {
+  for (const chain of [
+    'button.x:attr__data-analytics-control="not_a_control"',
+    'div.card:attr__data-analytics-control="analytics_settings"',
+    'button.x:nth-child="1"',
+    "",
+  ])
+    assert.equal(
+      analytics.sanitizePostHogEvent({
+        event: "$autocapture",
+        properties: {
+          distinct_id: ANON,
+          $event_type: "click",
+          $elements_chain: chain,
+        },
+        timestamp: new Date(0),
+        uuid: "u",
+      }),
+      null,
+      chain,
+    );
+});
+
+// rrweb plugin events (type 6) made the whole first batch fail, so replays had no full snapshot (2026-12-08).
+test("$snapshot drops rrweb plugin events and keeps the rest of the batch", () => {
+  const out = analytics.sanitizePostHogEvent({
+    event: "$snapshot",
+    properties: {
+      distinct_id: ANON,
+      $session_id: "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c",
+      $window_id: "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d",
+      $snapshot_data: [
+        { type: 4, timestamp: 1, data: { href: "x", width: 1, height: 1 } },
+        {
+          type: 6,
+          timestamp: 2,
+          data: { plugin: "rrweb/console@1", payload: { level: "log" } },
+        },
+        { type: 2, timestamp: 3, data: { node: { id: 1 } } },
+      ],
+    },
+    timestamp: new Date(0),
+    uuid: "u",
+  });
+  assert.ok(out, "$snapshot is dropped");
+  assert.deepEqual(
+    out.properties.$snapshot_data.map((e) => e.type),
+    [4, 2],
+  );
+  assert.doesNotMatch(JSON.stringify(out), /rrweb\/console/);
+  assert.equal(
+    analytics.sanitizePostHogEvent({
+      event: "$snapshot",
+      properties: {
+        distinct_id: ANON,
+        $session_id: "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c",
+        $window_id: "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d",
+        $snapshot_data: [{ type: 6, timestamp: 2, data: { plugin: "p" } }],
+      },
+      timestamp: new Date(0),
+      uuid: "u",
+    }),
+    null,
+  );
+  // Unknown types other than plugin events still fail the whole batch.
+  assert.equal(
+    analytics.sanitizePostHogEvent({
+      event: "$snapshot",
+      properties: {
+        distinct_id: ANON,
+        $session_id: "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c",
+        $window_id: "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d",
+        $snapshot_data: [
+          { type: 7, timestamp: 2, data: {} },
+          { type: 2, timestamp: 3, data: { node: { id: 1 } } },
+        ],
+      },
+      timestamp: new Date(0),
+      uuid: "u",
+    }),
+    null,
+  );
+});

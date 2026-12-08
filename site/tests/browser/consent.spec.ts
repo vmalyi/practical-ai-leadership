@@ -32,6 +32,10 @@ const CONFIGURED_HOST = new URL(
   process.env.NEXT_PUBLIC_PAL_POSTHOG_HOST ?? "https://eu.i.posthog.com",
 ).hostname;
 const CHOICE_KEY = "pal-analytics-consent";
+const REMOTE_CONFIG = readFileSync(
+  new URL("../fixtures/posthog-remote-config-stage.json", import.meta.url),
+  "utf8",
+);
 
 // PostHog's own bot filter drops events from automated browsers (headless user agent, navigator.webdriver). The
 // filter is not switched off in the site; the test presents an ordinary browser instead.
@@ -45,9 +49,11 @@ function isPostHog(url: string): boolean {
   return host === CONFIGURED_HOST || host.endsWith(".posthog.com");
 }
 
-// WebKit (Playwright) lists a sendBeacon request but exposes no body for it (postDataBuffer() is null, also in a route
-// handler). The site sends the click events of links that leave the page by sendBeacon, so watch() also records the
-// beacon bodies inside the page. eventsOf() reads them next to the request bodies.
+// Playwright exposes no body for a sendBeacon request (postDataBuffer() is null; seen in WebKit locally and in Chrome
+// against Stage). The site sends the click events of links that leave the page by sendBeacon, so watch() also records
+// the beacon bodies inside the page. eventsOf() reads them next to the request bodies. The bytes travel as base64:
+// on Stage and production the body is gzip (compression is off only in the local build), and reading it as text would
+// destroy the gzip bytes.
 const beaconBodies = new WeakMap<Request[], string[]>();
 
 async function watch(page: Page): Promise<Request[]> {
@@ -61,26 +67,63 @@ async function watch(page: Page): Promise<Request[]> {
     Object.defineProperty(Object.getPrototypeOf(navigator), "webdriver", {
       get: () => false,
     });
+    // The bytes of each Blob are kept when the Blob is made, so a beacon sent while the page unloads (the page-leave
+    // event) is reported at once, without an asynchronous Blob read that the unload would cut off.
+    const blobBytes = new WeakMap<Blob, Uint8Array>();
+    const toBytes = (part: unknown): Uint8Array | null => {
+      if (typeof part === "string") return new TextEncoder().encode(part);
+      if (part instanceof ArrayBuffer) return new Uint8Array(part);
+      if (ArrayBuffer.isView(part))
+        return new Uint8Array(part.buffer, part.byteOffset, part.byteLength);
+      if (part instanceof Blob) return blobBytes.get(part) ?? null;
+      return null;
+    };
+    const NativeBlob = window.Blob;
+    window.Blob = class extends NativeBlob {
+      constructor(parts?: BlobPart[], options?: BlobPropertyBag) {
+        super(parts, options);
+        const chunks = (parts ?? []).map(toBytes);
+        if (chunks.every((chunk) => chunk !== null)) {
+          const all = new Uint8Array(
+            chunks.reduce(
+              (sum, chunk) => sum + (chunk as Uint8Array).length,
+              0,
+            ),
+          );
+          let offset = 0;
+          for (const chunk of chunks as Uint8Array[]) {
+            all.set(chunk, offset);
+            offset += chunk.length;
+          }
+          blobBytes.set(this, all);
+        }
+      }
+    };
     const send = navigator.sendBeacon.bind(navigator);
     navigator.sendBeacon = (url, data) => {
       const sent = send(url, data);
       const report = (window as unknown as Record<string, unknown>)
         .__palBeaconBody as ((text: string) => void) | undefined;
-      if (sent && report && data != null)
-        void (
-          data instanceof Blob ? data.text() : Promise.resolve(String(data))
-        ).then(report);
+      const bytes = data == null ? null : toBytes(data);
+      if (sent && report && bytes) {
+        let binary = "";
+        for (const byte of bytes) binary += String.fromCharCode(byte);
+        report(btoa(binary));
+      }
       return sent;
     };
   });
   if (!liveRemote)
     await page.route(
       (url) => isPostHog(url.href),
+      // Config requests get the real Stage answer (fixture): an empty answer switches autocapture and replay off.
       (route) =>
         route.fulfill({
           status: 200,
           contentType: "application/json",
-          body: "{}",
+          body: new URL(route.request().url()).pathname.endsWith("/config")
+            ? REMOTE_CONFIG
+            : "{}",
         }),
     );
   page.on("request", (request) => {
@@ -195,7 +238,9 @@ function eventsOf(requests: Request[]): CapturedEvent[] {
     ...requests
       .filter((request) => !new URL(request.url()).pathname.startsWith("/s/"))
       .map((request) => request.postDataBuffer()),
-    ...(beaconBodies.get(requests) ?? []).map((text) => Buffer.from(text)),
+    ...(beaconBodies.get(requests) ?? []).map((base64) =>
+      Buffer.from(base64, "base64"),
+    ),
   ];
   for (const buffer of buffers) {
     const body = decodeBody(buffer);
@@ -215,10 +260,11 @@ function eventsOf(requests: Request[]): CapturedEvent[] {
   return out;
 }
 
-async function acceptHome(page: Page) {
-  await page.goto("/");
-  const panel = await banner(page);
-  await panel.getByRole("button", { name: "Accept analytics" }).click();
+async function acceptHome(page: Page, path = "/") {
+  const copy = copyFor(path);
+  await page.goto(path);
+  const panel = await banner(page, copy);
+  await panel.getByRole("button", { name: copy.accept }).click();
   await expect(panel).toBeHidden();
 }
 
@@ -263,81 +309,132 @@ test("Accept persists across a reload: no banner, capture without a new click: /
   await context.close();
 });
 
-test("event bodies carry only the allowed properties: /", async ({
-  browser,
-}) => {
-  const context = await browser.newContext();
-  const page = await context.newPage();
-  const seen = await watch(page);
-  await acceptHome(page);
+for (const path of ["/", "/de/"]) {
+  test(`event bodies carry only the allowed properties: ${path}`, async ({
+    browser,
+  }) => {
+    const copy = copyFor(path);
+    test.setTimeout(90_000);
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const seen = await watch(page);
+    await acceptHome(page, path);
 
-  const pageview = await waitForEvent(seen, "$pageview");
-  expect(pageview.properties.route_key).toBe("home");
-  expect(pageview.properties.deployment).toBe(
-    live?.kind === "staging" || live?.kind === "production"
-      ? live.kind
-      : "local",
-  );
-
-  await page.evaluate(() =>
-    window.dispatchEvent(
-      new CustomEvent("pal:video-play", {
-        detail: { film: "home-film", page: "/" },
-      }),
-    ),
-  );
-  const video = await waitForEvent(seen, "demo_video_opened");
-  expect(video.properties.film).toBe("home-film");
-  expect(video.properties).not.toHaveProperty("page");
-
-  await page.evaluate(() => {
-    document.body.insertAdjacentHTML(
-      "beforeend",
-      '<a id="t-book" data-booking="test" data-placement="hero" href="#x">book</a>' +
-        '<a id="t-ask" data-ask-ai="claude" data-placement="faq" href="#y">ask</a>' +
-        '<a id="t-cta" data-cta="challenges" href="#z">cta</a>',
+    const pageview = await waitForEvent(seen, "$pageview");
+    expect(pageview.properties.route_key).toBe(
+      path === "/" ? "home" : "de_home",
     );
-    for (const id of ["t-book", "t-ask", "t-cta"])
-      document
-        .getElementById(id)
-        ?.addEventListener("click", (e) => e.preventDefault());
-  });
-  await page.locator("#t-book").click();
-  const booking = await waitForEvent(seen, "booking_link_opened");
-  expect(booking.properties.placement).toBe("hero");
-  expect(booking.properties).not.toHaveProperty("area");
+    expect(pageview.properties.deployment).toBe(
+      live?.kind === "staging" || live?.kind === "production"
+        ? live.kind
+        : "local",
+    );
 
-  await page.locator("#t-ask").click();
-  const ask = await waitForEvent(seen, "ask_ai_prompt_opened");
-  expect(ask.properties.assistant).toBe("claude");
-  expect(ask.properties.placement).toBe("faq");
+    await page.evaluate(() =>
+      window.dispatchEvent(
+        new CustomEvent("pal:video-play", {
+          detail: { film: "home-film", page: "/" },
+        }),
+      ),
+    );
+    const video = await waitForEvent(seen, "demo_video_opened");
+    expect(video.properties.film).toBe("home-film");
+    expect(video.properties).not.toHaveProperty("page");
 
-  await page.locator("#t-cta").click();
-  const cta = await waitForEvent(seen, "landing_cta_clicked");
-  expect(cta.properties.destination).toBe("challenges");
-  expect(cta.properties.placement).toBe("section");
-
-  const events = eventsOf(seen);
-  expect(events.length).toBeGreaterThanOrEqual(5);
-  for (const event of events) {
-    expect(event.properties, event.event).not.toHaveProperty("$ip");
-    // The sanitizer sends "" for $referrer (no registered referrer host), never a real URL.
-    expect(event.properties.$referrer ?? "", event.event).toBe("");
-    // Live runs are marked as internal test traffic, so a person profile and the one allowed $set are expected.
-    if (liveRemote) {
-      expect(event.properties.$set ?? {}, event.event).toEqual(
-        event.properties.$set === undefined
-          ? {}
-          : { $internal_or_test_user: true },
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<a id="t-book" data-booking="test" data-placement="hero" href="#x">book</a>' +
+          '<a id="t-ask" data-ask-ai="claude" data-placement="faq" href="#y">ask</a>' +
+          '<a id="t-cta" data-cta="challenges" href="#z">cta</a>',
       );
-      expect(event.properties.$process_person_profile, event.event).toBe(true);
-    } else {
-      expect(event.properties, event.event).not.toHaveProperty("$set");
-      expect(event.properties.$process_person_profile, event.event).toBe(false);
+      for (const id of ["t-book", "t-ask", "t-cta"])
+        document
+          .getElementById(id)
+          ?.addEventListener("click", (e) => e.preventDefault());
+    });
+    await page.locator("#t-book").click();
+    const booking = await waitForEvent(seen, "booking_link_opened");
+    expect(booking.properties.placement).toBe("hero");
+    expect(booking.properties).not.toHaveProperty("area");
+
+    await page.locator("#t-ask").click();
+    const ask = await waitForEvent(seen, "ask_ai_prompt_opened");
+    expect(ask.properties.assistant).toBe("claude");
+    expect(ask.properties.placement).toBe("faq");
+
+    await page.locator("#t-cta").click();
+    const cta = await waitForEvent(seen, "landing_cta_clicked");
+    expect(cta.properties.destination).toBe("challenges");
+    expect(cta.properties.placement).toBe("section");
+
+    // The footer settings button: the site's own event and PostHog's autocapture of the allowed control.
+    await page.getByRole("button", { name: copy.settings }).click();
+    await waitForEvent(seen, "analytics_settings_opened");
+    const autocapture = await waitForEvent(seen, "$autocapture");
+    expect(JSON.stringify(autocapture.properties)).toContain(
+      "analytics_settings",
+    );
+    const settingsPanel = page.getByRole("complementary", {
+      name: copy.region,
+    });
+    await expect(settingsPanel).toBeVisible();
+    // A click outside the panel closes it and keeps the choice.
+    await page
+      .locator(".analytics-consent-layer")
+      .click({ position: { x: 5, y: 5 } });
+    await expect(settingsPanel).toBeHidden();
+
+    // Session replay sends to /s/; heatmap data and the page-leave event go out when the page is left.
+    await expect
+      .poll(
+        () => seen.some((r) => new URL(r.url()).pathname.startsWith("/s/")),
+        {
+          message: "no session replay request",
+          timeout: 15000,
+        },
+      )
+      .toBe(true);
+    // A full page load started inside the page, as a visitor's address change: PostHog sends the page-leave event on
+    // "beforeunload", which Chrome skips for page.goto. The beacon goes out while the page unloads.
+    const next = path === "/" ? "/about/" : "/de/ueber-mich/";
+    await Promise.all([
+      page.waitForURL(new RegExp(`${next}$`)),
+      page.evaluate((url) => window.location.assign(url), next),
+    ]);
+    await waitForEvent(seen, "$$heatmap");
+    // Playwright's Chrome does not report a request sent while the page unloads (seen 2026-12-08, also for a
+    // navigation started inside the page). WebKit and iPhone show it here; for Chrome the release reads $pageleave
+    // back from the Stage PostHog project.
+    if (test.info().project.name !== "chrome")
+      await waitForEvent(seen, "$pageleave");
+
+    const events = eventsOf(seen);
+    expect(events.length).toBeGreaterThanOrEqual(5);
+    for (const event of events) {
+      expect(event.properties, event.event).not.toHaveProperty("$ip");
+      // The sanitizer sends "" for $referrer (no registered referrer host), never a real URL.
+      expect(event.properties.$referrer ?? "", event.event).toBe("");
+      // Live runs are marked as internal test traffic, so a person profile and the one allowed $set are expected.
+      if (liveRemote) {
+        expect(event.properties.$set ?? {}, event.event).toEqual(
+          event.properties.$set === undefined
+            ? {}
+            : { $internal_or_test_user: true },
+        );
+        expect(event.properties.$process_person_profile, event.event).toBe(
+          true,
+        );
+      } else {
+        expect(event.properties, event.event).not.toHaveProperty("$set");
+        expect(event.properties.$process_person_profile, event.event).toBe(
+          false,
+        );
+      }
     }
-  }
-  await context.close();
-});
+    await context.close();
+  });
+}
 
 test("internal traffic: the pageview carries the marker: /", async ({
   browser,
@@ -392,5 +489,95 @@ test("withdrawal from the footer settings stops all requests: /", async ({
     Object.keys(localStorage).filter((key) => key.startsWith("ph_")),
   );
   expect(phStorage).toEqual([]);
+  await context.close();
+});
+
+// The iPhone race of Stage round 1 (2026-12-06): PostHog's remote-config answer can arrive after Reject, and a config
+// change inside PostHog then turned persistence back on and wrote the cookie again. This test holds that answer until
+// after the withdrawal, then checks that no PostHog cookie or storage entry comes back.
+test("withdrawal before PostHog's config answer leaves no PostHog cookie: /about/", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const seen = await watch(page);
+  await acceptHome(page);
+  await waitForEvent(seen, "$pageview");
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let configHeld = false;
+  await page.route(
+    (url) => isPostHog(url.href) && /\/config(\.js)?$/.test(url.pathname),
+    async (route) => {
+      configHeld = true;
+      await held;
+      await route.fallback().catch(() => {});
+    },
+  );
+  await page.goto("/about/");
+  const settings = page.getByRole("button", { name: "Analytics settings" });
+  await settings.click();
+  const panel = page.getByRole("complementary", { name: CONSENT_COPY.region });
+  await panel.waitFor({ state: "visible", timeout: 15000 });
+  await panel.getByRole("button", { name: "Reject analytics" }).click();
+  await expect(panel).toBeHidden();
+  expect(configHeld).toBe(true);
+  release();
+  await page.waitForTimeout(3000);
+  const phCookies = (await context.cookies())
+    .map((c) => c.name)
+    .filter((name) => name.startsWith("ph_"));
+  expect(phCookies).toEqual([]);
+  const phStorage = await page.evaluate(() =>
+    Object.keys(localStorage).filter((key) => key.startsWith("ph_")),
+  );
+  expect(phStorage).toEqual([]);
+  await context.close();
+});
+
+// Withdrawal pins PostHog persistence off on that page. Accept again from the footer must capture again, and the next
+// page load must store PostHog's identifier again (persistence is not pinned off beyond the page of the withdrawal).
+test("Accept again after a withdrawal captures again and persists on the next page: /", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const seen = await watch(page);
+  await acceptHome(page);
+  await waitForEvent(seen, "$pageview");
+  const settings = page.getByRole("button", { name: "Analytics settings" });
+  const panel = page.getByRole("complementary", { name: CONSENT_COPY.region });
+  await settings.click();
+  await panel.waitFor({ state: "visible", timeout: 15000 });
+  await panel.getByRole("button", { name: "Reject analytics" }).click();
+  await expect(panel).toBeHidden();
+  await page.waitForTimeout(1500);
+  const afterReject = seen.length;
+  await settings.click();
+  await panel.waitFor({ state: "visible", timeout: 15000 });
+  const capture = page.waitForRequest(
+    (request) => isPostHog(request.url()) && request.method() === "POST",
+    { timeout: 15000 },
+  );
+  await panel.getByRole("button", { name: "Accept analytics" }).click();
+  await capture;
+  expect(seen.length).toBeGreaterThan(afterReject);
+  await page.goto("/about/");
+  await waitForEvent(
+    seen,
+    "$pageview",
+    (e) => e.properties.route_key !== "home",
+  );
+  await expect
+    .poll(
+      async () =>
+        (await context.cookies())
+          .map((c) => c.name)
+          .filter((name) => name.startsWith("ph_")).length,
+      { timeout: 10000 },
+    )
+    .toBeGreaterThan(0);
   await context.close();
 });
