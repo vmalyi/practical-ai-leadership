@@ -208,3 +208,9 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-08 ~14:35Z: AUTONOMOUS MODE. Viktor, this tab: "you enter autonomous execution mode." Crons re-armed with
   "founder away" (check hourly :17; 19:54 local spawn of "pal - website - analytics production"; Gmail chain). Questions
   are queued here, not asked. Production tonight only under the existing go "Go when Stage passes" (token commit).
+- 2026-12-08 ~14:40Z: Sengi orchestrator (autonomous too): Sengi release P1-WP-425 Stage+production ~17:30-19:00Z. PAL analytics session must tell "sengi.ai - session orchestrator" before its Stage and production deploys and any Cloudflare write; add this to the 19:54 spawn prompt.
+- 2026-12-08 ~14:42Z: correction from Sengi orchestrator: P1-WP-425 window is ~16:00-18:00Z (17:00-19:00 local); PAL work starts after 18:51Z, so no overlap expected.
+- 2026-12-08 14:52Z Gmail sweep: inbox empty (both queries {}); no PAL mail.
+- 2026-12-08 15:12Z Gmail sweep: 2 threads. Cloudflare R2 price notice to the PAL address: PAL site uses no R2 -> no action, deleted. Free longlist (recstrat.fi) = Sengi topic, left to Sengi coordinator.
+- 2026-12-08 15:21Z: Viktor asked to reopen the Sengi coordinator: tab "sengi.ai - session orchestrator" (d34216c0) had closed ~15:12Z (likely its own tab close of the search tab). Reopened via vscode URI in the singularity window, full history; told it to re-arm its crons and report Remote Control. Claude weekly limit at 94% (banner, resets Thu 10 Dec 05:00).
+- 2026-12-08 15:24Z check: keep-awake OK; no "pal - " tab; Sengi orchestrator back [a607b5], Remote Control off there (only Viktor can turn it on); no release; main: ahead 0 behind 0 files 0.
