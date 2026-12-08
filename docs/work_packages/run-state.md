@@ -169,3 +169,4 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   pages, sitemap resubmitted; 16 indexing requests hit the daily quota -> Todoist task due 8 Dec 10:00. P1-WP-16 Cloudflare
   AI agent access DONE: Markdown rule on production 14:12Z, /.well-known/search 200, agent-readiness level 3. Both tabs
   closed. No PAL worker session open. Next: 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
+- 2026-12-08 08:35Z: search engines checked (c590b3c, ops/releases/release-1/search-engine-check-2026-12-08.md): Google 25/32 indexed, 8 requests; Bing 2/32 indexed (old versions), 32 requests + sitemap resubmitted; Brave 32 submitted; Yahoo/DuckDuckGo follow Bing. New PAL VS Code window on projects/ai-consultancy for new PAL tabs. 07:25Z coordinator keystroke closed the automation Chrome window (no restart needed). Analytics round on Stage; PostHog project after 18:51Z.
