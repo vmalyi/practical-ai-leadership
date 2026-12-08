@@ -244,3 +244,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 19:50Z: analytics production DONE. Evidence 479f7b1 (sha256 cd96d8b8...), docs 71ca9f2, skills 19334da9; dashboard 1192512; Todoist 6j82v5QMrWgF2fRG + 6j7cmMqx5rhQV9CG closed with comments; release check cron deleted, hourly back. Follow-ups: TEMPORARY productionAnalyticsOff branch in check-posthog-settings.mjs (needs Stage + go), production week_start_day null, WP-07 4 open criteria. Worker closing its worktree.
 - 19:57Z Gmail sweep: same 2 Sengi invitation requests (Sengi orchestrator's); no PAL mail. Worker tab close skipped (front window was the singularity window); retry next hourly check.
 - 20:06Z: daily submodule bump: monorepo 6377decc1 (PAL -> e07e2fa) in the Sengi gap 20:00-20:30Z, from a detached monorepo worktree (the main-checkout commit hook refuses agent commits); Sengi orchestrator told to sync main.
+- 20:16Z Gmail sweep: PostHog mail 'Personal API key has been deactivated' (claude-telemetry daily copy, project 339070; possible exposure) -> Sengi orchestrator (owns Claude telemetry); Meta login code + 2 Sengi invitation requests are Sengi's; no PAL item.
+- 20:36Z Gmail sweep: inbox empty (both queries {}); no PAL mail. Sengi orchestrator rolled the claude-telemetry PostHog key; no PAL session involved.
+- 20:56Z Gmail sweep: inbox empty (both queries {}); no PAL mail.
+- 21:14Z check: no pal - tab (analytics tab closed on Viktor's word); keep-awake OK; Viktor: no PAL task tonight.
