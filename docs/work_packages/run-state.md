@@ -2,8 +2,9 @@
 
 Parent: [Phase 1 Overview](../project_phases/P1_phase_overview.md)
 
-Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-8537-41ece29874f0), sub-orchestrator below
-"sengi.ai - session coordinator". Method: skill `sengi-ai-session-orchestrator`, applied to PAL.
+Orchestrator (since 2026-12-08 11:34Z): tab "PAL - session orchestrator" (transcript 7c393a62-a4a3-4426-9371-a4041e3fb4fd,
+window projects/ai-consultancy), skill `consulting-session-orchestrator` in PAL mode. Peer: "sengi.ai - session
+orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06), closed.
 
 ## Authority (founder's words)
 
@@ -171,3 +172,14 @@ Orchestrator: tab "pal - session coordinator" (transcript cd259a06-71e8-4ff8-853
   closed. No PAL worker session open. Next: 8 Dec analytics-on round (Todoist 6j7cmMqx5rhQV9CG).
 - 2026-12-08 08:35Z: search engines checked (c590b3c, ops/releases/release-1/search-engine-check-2026-12-08.md): Google 25/32 indexed, 8 requests; Bing 2/32 indexed (old versions), 32 requests + sitemap resubmitted; Brave 32 submitted; Yahoo/DuckDuckGo follow Bing. New PAL VS Code window on projects/ai-consultancy for new PAL tabs. 07:25Z coordinator keystroke closed the automation Chrome window (no restart needed). Analytics round on Stage; PostHog project after 18:51Z.
 - 2026-12-08 10:26Z: analytics Stage round DONE (2f8f3dc Stage PASS, b08f731; autocapture + replay fixes 549fa4c, ported to Sengi). Viktor go "Go when Stage passes" recorded (2927b09). Search engines and analytics tabs closed. Evening: coordinator spawns "pal - website - analytics production" at 18:53Z (Todoist 6j82v5QMrWgF2fRG, PRODUCTION-STEP.md).
+- 2026-12-08 11:34Z: PAL coordinator restarted as "PAL - session orchestrator" (consulting-session-orchestrator, PAL mode).
+  Keep-awake: SleepDisabled 1, loop alive. No "pal - " tab open. main checkout had 3 root files deleted with no owner
+  (copy-recruiting-icp-v1.md, 2 wireframes): restored (on origin/main). Own worktree: stray 7 Dec Stage attempt folder
+  archived to ~/sengi-archive/2026-12-08_pal-repo-clean/ and removed. main: ahead 0 behind 0 files 0.
+  hygiene: 1 item (own worktree WT-DIRTY), cleaned. Crons: check hourly :17; Gmail one-shot chain 20 min; 19:54 local
+  one-shot spawns "pal - website - analytics production". Sengi orchestrator told.
+- 2026-12-08 11:40Z Gmail sweep: 1 inbox thread (Sengi topic, FRED data protection) -> Sengi coordinator; no PAL mail.
+- 2026-12-08 11:40Z Todoist sweep (ai-consultancy, 7 tasks due today or overdue): analytics production 6j82v5QMrWgF2fRG +
+  6j7cmMqx5rhQV9CG -> cron 19:54 local; FS Partners demo 6j76vrXHvMWRffjp, AI-ready CRMs article 6j76vrf2v6C6mg8p,
+  win-clients page gap list 6j7qgr9cFV9wWJJG -> asked Viktor (no session without his go); tax office 6hGq5WChv9r5H9wp and
+  VAT 6hvPWxGrjpRvqXrG -> asked Viktor (his phone call and ELSTER).
