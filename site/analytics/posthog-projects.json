@@ -11,10 +11,9 @@
     },
     {
       "deployment": "production",
-      "project_id": null,
+      "project_id": 389844,
       "name": "PAL website",
-      "token": null,
-      "analytics_off": "on purpose until the PostHog project 'PAL website' exists (2026-12-08); Viktor 2026-12-06: No analytics until 8 Dec"
+      "token": "phc_zzYoKjxaLEYGFp3oEQWPoc2rXHX5J4d9raC775QGhUgq"
     }
   ]
 }

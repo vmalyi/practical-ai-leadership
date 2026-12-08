@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "retrieved_at": "2026-12-08T08:58:00Z",
+  "retrieved_at": "2026-12-08T18:56:13Z",
   "source": "official PostHog MCP, project-get and project-settings-update read-back",
   "organization": "Practical AI Leadership",
   "api_host": "https://eu.i.posthog.com",
@@ -29,9 +29,23 @@
     },
     {
       "deployment": "production",
-      "project_id": null,
+      "project_id": 389844,
       "name": "PAL website",
-      "status": "not created: waiting for a free PostHog project slot (founder decision); created with the same settings as the Stage project"
+      "timezone": "Europe/Berlin",
+      "anonymize_ips": true,
+      "event_retention": "organization plan retention, 7 years",
+      "event_retention_years": 7,
+      "session_recording_opt_in": true,
+      "session_recording_sample_rate": "1.00",
+      "session_recording_retention_days": 30,
+      "capture_console_log_opt_in": false,
+      "capture_performance_opt_in": true,
+      "autocapture_web_vitals_opt_in": true,
+      "autocapture_exceptions_opt_in": true,
+      "heatmaps_opt_in": true,
+      "autocapture_opt_out": false,
+      "internal_test_cohort": "Internal / Test users (person property $internal_or_test_user = true)",
+      "test_account_filters_default_checked": true
     }
   ],
   "notes": [
