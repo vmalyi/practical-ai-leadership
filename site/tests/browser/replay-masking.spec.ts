@@ -2,6 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { type Page } from "@playwright/test";
 import { analyticsOff, expect, liveRemote, test } from "./live-target";
+import {
+  CONSENT_COPY,
+  CONSENT_COPY_DE,
+  type ConsentCopy,
+} from "../../components/analytics-consent-copy";
 
 // Session replay proof on the legal pages: after Accept, the replay stream that posthog-js sends must not contain the
 // three personal values of the imprint (street line, email address, W-IdNr). Replay requests (path /s/ on the PostHog
@@ -15,6 +20,17 @@ import { analyticsOff, expect, liveRemote, test } from "./live-target";
 const PAGES = [
   { path: "/imprint/", name: "imprint", control: "Content responsibility" },
   { path: "/privacy/", name: "privacy", control: "Website hosting" },
+  // German legal pages (P1-WP-12): the same imprint values, German consent labels.
+  {
+    path: "/de/impressum/",
+    name: "imprint-de",
+    control: "Verbraucherstreitbeilegung",
+  },
+  {
+    path: "/de/datenschutz/",
+    name: "privacy-de",
+    control: "Hosting der Website",
+  },
 ] as const;
 const CONFIGURED_HOST = new URL(
   process.env.NEXT_PUBLIC_PAL_POSTHOG_HOST ?? "https://eu.i.posthog.com",
@@ -143,13 +159,13 @@ test.beforeEach(() => {
   );
 });
 
-async function banner(page: Page) {
+async function banner(page: Page, copy: ConsentCopy) {
   test.skip(
     !liveRemote && !process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN,
     "analytics build required (NEXT_PUBLIC_PAL_* variables)",
   );
   const panel = page.getByRole("complementary", {
-    name: "Optional analytics settings",
+    name: copy.region,
   });
   await panel.waitFor({ state: "visible", timeout: 15000 });
   return panel;
@@ -208,8 +224,9 @@ for (const { path, name, control } of PAGES) {
     );
 
     await page.goto(path);
-    const panel = await banner(page);
-    await panel.getByRole("button", { name: "Accept analytics" }).click();
+    const copy = path.startsWith("/de/") ? CONSENT_COPY_DE : CONSENT_COPY;
+    const panel = await banner(page, copy);
+    await panel.getByRole("button", { name: copy.accept }).click();
     await expect(panel).toBeHidden();
 
     // Scroll to the bottom in steps so the recorder sees the whole page.

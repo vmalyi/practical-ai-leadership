@@ -385,12 +385,28 @@ for (const path of ["/", "/de/"]) {
       .click({ position: { x: 5, y: 5 } });
     await expect(settingsPanel).toBeHidden();
 
-    // Session replay sends to /s/; heatmap data and the page-leave event go out when the page is left.
+    // Session replay sends to /s/, and the stream must hold a full snapshot (rrweb type 2): without it a replay cannot
+    // play. Before 2026-12-08 an rrweb plugin event in the first batch made the sanitizer drop that whole batch. The
+    // local build sends the body uncompressed; on Stage and production it is gzip, which decodeBody() opens.
     await expect
       .poll(
-        () => seen.some((r) => new URL(r.url()).pathname.startsWith("/s/")),
+        () =>
+          seen
+            .filter((r) => new URL(r.url()).pathname.startsWith("/s/"))
+            .some((r) => {
+              const body = decodeBody(r.postDataBuffer());
+              const list = Array.isArray(body) ? body : body ? [body] : [];
+              return list.some((item) => {
+                const data = (item as Partial<CapturedEvent>).properties
+                  ?.$snapshot_data;
+                return (
+                  Array.isArray(data) &&
+                  data.some((e) => (e as { type?: unknown }).type === 2)
+                );
+              });
+            }),
         {
-          message: "no session replay request",
+          message: "no full replay snapshot (rrweb type 2) sent",
           timeout: 15000,
         },
       )
@@ -413,8 +429,16 @@ for (const path of ["/", "/de/"]) {
     expect(events.length).toBeGreaterThanOrEqual(5);
     for (const event of events) {
       expect(event.properties, event.event).not.toHaveProperty("$ip");
-      // The sanitizer sends "" for $referrer (no registered referrer host), never a real URL.
-      expect(event.properties.$referrer ?? "", event.event).toBe("");
+      // The sanitizer sends a registered host name for $referrer, never a URL. The first page has no referrer (""). The
+      // page after the full page load names the site's own host (a registered host), or "*" for the local server,
+      // which is not registered.
+      const firstPage =
+        event.properties.route_key === pageview.properties.route_key;
+      const ownHost = live ? new URL(live.origin).host : "*";
+      expect(
+        firstPage ? [""] : ["", ownHost],
+        `${event.event} $referrer`,
+      ).toContain(event.properties.$referrer ?? "");
       // Live runs are marked as internal test traffic, so a person profile and the one allowed $set are expected.
       if (liveRemote) {
         expect(event.properties.$set ?? {}, event.event).toEqual(

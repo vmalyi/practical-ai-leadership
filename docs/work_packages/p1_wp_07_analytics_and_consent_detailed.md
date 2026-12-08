@@ -187,3 +187,12 @@ Code and tests; Stage proof record.
 - For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI clicks, demo video openings, and session
   replay with masking.
 
+- 2026-12-08 (analytics-on round, tab "pal - website - analytics round"): four faults found and fixed before the
+  production project exists; details in `ops/releases/release-1/analytics-round/README.md`. Stage
+  `booking_link_opened` was a test fault (gzip beacon body); the cookie-after-Reject race was real in every browser
+  and is fixed (persistence pinned off on Reject); `$autocapture` never passed the sanitizer (`$elements_chain`) and
+  the first replay snapshot was dropped (rrweb plugin events): both fixed in the sanitizer, output fields unchanged.
+- Viktor, 2026-12-08 (AskUserQuestion): goals "Traffic sources", "Interest per challenge", "Path before a booking
+  click"; bookings "Clicks only (Recommended)"; replay "Keep replay on (Recommended)"; dashboard: "Yes, I need a
+  dashboard placing the corresponding Posthog project. Use Posthog MCP for all this stuff."
+
