@@ -214,3 +214,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-08 15:12Z Gmail sweep: 2 threads. Cloudflare R2 price notice to the PAL address: PAL site uses no R2 -> no action, deleted. Free longlist (recstrat.fi) = Sengi topic, left to Sengi coordinator.
 - 2026-12-08 15:21Z: Viktor asked to reopen the Sengi coordinator: tab "sengi.ai - session orchestrator" (d34216c0) had closed ~15:12Z (likely its own tab close of the search tab). Reopened via vscode URI in the singularity window, full history; told it to re-arm its crons and report Remote Control. Claude weekly limit at 94% (banner, resets Thu 10 Dec 05:00).
 - 2026-12-08 15:24Z check: keep-awake OK; no "pal - " tab; Sengi orchestrator back [a607b5], Remote Control off there (only Viktor can turn it on); no release; main: ahead 0 behind 0 files 0.
+- 2026-12-08 15:33Z Gmail sweep: inbox 1 thread (Joakim free longlist, Sengi lead session owns it); no PAL mail.
+- 2026-12-08 ~15:40Z: OpenRouter privacy policy and DPA update mail (to the PAL address, passed on by the Sengi orchestrator): PAL site and live work do not use OpenRouter (only research notes) -> no action, deleted.
+- 2026-12-08 15:53Z Gmail sweep: inbox 1 thread (Joakim longlist, Sengi); no PAL mail.
+- 2026-12-08 16:12Z Gmail sweep: 2 threads, both Sengi (Joakim longlist; "Cloudflare change approval required" from alerts@send.sengi.ai - no PAL session made a Cloudflare change, so not ours); no PAL mail.
+- 2026-12-08 16:24Z check: keep-awake OK; no "pal - " tab; no PAL release; main: ahead 0 behind 0 files 0.
