@@ -39,7 +39,7 @@ read every value back: the active project of the MCP can drift.
 
 ## 4. Stage rerun of the final SHA
 
-Declare the Cloudflare write to "sengi.ai - session coordinator" with a time window. Preflight, guarded Stage deploy,
+Declare the Cloudflare write to the Sengi session orchestrator tab with a time window. Preflight, guarded Stage deploy,
 post-deploy snapshot, identity record, `verify_environment.sh staging` (commands in `ops/STAGE-FIRST-DEPLOY.md`).
 Then the Playwright suite against Stage per project (`--workers=2`, one project at a time) and the Stage PASS manifest
 (`stage-pass-manifest.mjs create`), with its SHA-256.
