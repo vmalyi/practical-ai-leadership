@@ -232,3 +232,7 @@ Declared to the Sengi session coordinator for 21:15 UTC; run 2026-12-06 21:15:04
 - Open for the 8 December analytics-on round: the PostHog project for production, the analytics specs on production,
   the Stage `booking_link_opened` failure, the iPhone cookie fix, and the finalized evidence manifest
   (`release-evidence.mjs finalize`; its analytics checks cannot close while analytics are off).
+- Done in the 8 December analytics-on round (SHA 380e02e, version 91568ecf): production PostHog project 389844,
+  the analytics specs on production (chrome 244, webkit 180, iphone 159 passed), the Stage booking fix and the cookie
+  fix (both in 2f8f3dc), and the finalized evidence manifest (finalize and validate PASS). See
+  `analytics-round/README.md`.
