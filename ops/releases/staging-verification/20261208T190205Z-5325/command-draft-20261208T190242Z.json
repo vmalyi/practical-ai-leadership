@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "kind": "command_draft",
+  "environment": "staging",
+  "commit": "380e02e3d355517545091c64e3c4998399b5620e",
+  "attempt_id": "20261208T190205Z-5325",
+  "attempt_record": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/deployment-attempts/staging/20261208T190205Z-5325/release-attempt.json",
+    "sha256": "09cbeb59edb8bb7790b0c9705de44b8a951ba4e2e3c75d91e018be00c997e51e"
+  },
+  "stage_pass": null,
+  "base_url": "https://staging.practical-ai-leadership.com",
+  "generated_at": "2026-12-08T19:02:42.547Z",
+  "page_count": 32,
+  "checks": [
+    {
+      "id": "pages-200-html",
+      "status": "PASS",
+      "observations": [
+        "32 addresses answer 200 text/html",
+        "/: 200 text/html",
+        "/challenges/: 200 text/html",
+        "/about/: 200 text/html",
+        "/imprint/: 200 text/html",
+        "/privacy/: 200 text/html",
+        "/challenges/ai-application-screening/: 200 text/html",
+        "/challenges/candidate-ai-fluency-assessment/: 200 text/html",
+        "/challenges/proving-ai-fluency-to-clients/: 200 text/html",
+        "/challenges/ats-integration-with-ai/: 200 text/html",
+        "/challenges/recruitment-crm-and-ai/: 200 text/html",
+        "/challenges/candidate-outreach/: 200 text/html",
+        "/challenges/hard-to-fill-roles/: 200 text/html",
+        "/challenges/hard-to-fill-roles-for-agencies/: 200 text/html",
+        "/challenges/team-ai-workflows/: 200 text/html",
+        "/challenges/win-clients-recruitment-agency/: 200 text/html",
+        "/challenges/ai-training-for-recruiters/: 200 text/html",
+        "/de/: 200 text/html",
+        "/de/recruiting-herausforderungen/: 200 text/html",
+        "/de/ueber-mich/: 200 text/html",
+        "/de/impressum/: 200 text/html",
+        "/de/datenschutz/: 200 text/html",
+        "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ats-integration-mit-ki/: 200 text/html",
+        "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/: 200 text/html",
+        "/de/recruiting-herausforderungen/active-sourcing-mit-ki/: 200 text/html",
+        "/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/: 200 text/html",
+        "/de/recruiting-herausforderungen/talent-mapping-und-research/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-skills-im-team/: 200 text/html",
+        "/de/recruiting-herausforderungen/neukunden-gewinnen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/: 200 text/html"
+      ]
+    },
+    {
+      "id": "missing-path-404",
+      "status": "PASS",
+      "observations": [
+        "/no-such-page-mxf2gzhh/: 404"
+      ]
+    },
+    {
+      "id": "redirects-301",
+      "status": "PASS",
+      "observations": [
+        "/en/ -> 301 /",
+        "/en -> 301 /",
+        "/en/imprint/ -> 301 /imprint/",
+        "/en/imprint -> 301 /imprint/",
+        "/de/imprint/ -> 301 /de/impressum/",
+        "/de/imprint -> 301 /de/impressum/"
+      ]
+    },
+    {
+      "id": "home-200-new-h1",
+      "status": "PASS",
+      "observations": [
+        "/: 200 with h1 \"Better hires and less manual work, with AI that fits how your recruitment team works.\""
+      ]
+    },
+    {
+      "id": "no-hash-links",
+      "status": "PASS",
+      "observations": [
+        "no href=\"#\" on 32 pages"
+      ]
+    },
+    {
+      "id": "canonical-and-sitemap",
+      "status": "PASS",
+      "observations": [
+        "32 canonical URLs equal their production URL and sit in the sitemap"
+      ]
+    },
+    {
+      "id": "seo-files-200",
+      "status": "PASS",
+      "observations": [
+        "/robots.txt: 200",
+        "/sitemap.xml: 200",
+        "/llms.txt: 200",
+        "/e7979171cbd747e0ccc3f616f9c081a4.txt: 200"
+      ]
+    },
+    {
+      "id": "structured-data",
+      "status": "PASS",
+      "observations": [
+        "FAQPage on 24 pages (home and the challenge pages), BreadcrumbList on 30 pages, each equal to the visible text"
+      ]
+    },
+    {
+      "id": "indexing-header",
+      "status": "PASS",
+      "observations": [
+        "noindex on all 32 pages; robots.txt allows crawling and names the sitemap"
+      ]
+    },
+    {
+      "id": "cloudflare-headers",
+      "status": "PASS",
+      "observations": [
+        "/: server cloudflare, cf-ray a66e06a67b32716e-DUS"
+      ]
+    }
+  ],
+  "verdict": "AWAITING_MANUAL_EVIDENCE"
+}

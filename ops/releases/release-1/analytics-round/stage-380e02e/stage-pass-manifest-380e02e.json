@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "380e02e3d355517545091c64e3c4998399b5620e",
+  "created_at": "2026-12-08T19:29:42.232Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/deployment-attempts/staging/20261208T190205Z-5325/release-attempt.json",
+    "sha256": "09cbeb59edb8bb7790b0c9705de44b8a951ba4e2e3c75d91e018be00c997e51e"
+  },
+  "checks": [
+    {
+      "id": "stage-command-checks",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/staging-verification/20261208T190205Z-5325/command-draft-20261208T190242Z.json",
+        "sha256": "95b0a7d998e44b43691f7e937e2044cc51c3ce87a1f0ac99ff2454212f2e81e3"
+      }
+    },
+    {
+      "id": "stage-playwright-chrome-all",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/release-1/analytics-round/stage-380e02e/playwright-chrome.txt",
+        "sha256": "286d892013bd3754631f8df458397156a3e31f58ba4f8ef6218c1efe5fe96b0f"
+      }
+    },
+    {
+      "id": "stage-playwright-webkit-all",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/release-1/analytics-round/stage-380e02e/playwright-webkit.txt",
+        "sha256": "ea71d4746026a4fc8be6af906d42a29113ade9a2040cd68cff5192d0ed927496"
+      }
+    },
+    {
+      "id": "stage-playwright-iphone-all",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/release-1/analytics-round/stage-380e02e/playwright-iphone.txt",
+        "sha256": "754f2a8bf630c9176d202be45d0de1eed5f2d2166cf60a615f8015f449619b9e"
+      }
+    },
+    {
+      "id": "stage-posthog-readback-all-schema-events",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/release-1/analytics-round/stage-380e02e/posthog-readback.txt",
+        "sha256": "65d0eade4ea5bd7ba183135a7582a5dd743b8010a0b3879b387475b2b7a5c24e"
+      }
+    }
+  ]
+}

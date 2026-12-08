@@ -1,0 +1,19 @@
+PostHog read-back, Stage project 385883 "PAL website Stage", events 2026-12-08 19:14-19:31 UTC (the Stage Playwright run of
+SHA 380e02e, attempt 20261208T190205Z-5325). Read about 19:35Z with the PostHog MCP (execute-sql) by the PAL session
+coordinator (this tab had no PostHog connector after a restart), project confirmed by switch-project; UTC literals.
+Event names and counts only.
+
+event|n|internal_n|staging_n|pages
+$pageview|27|27|27|4
+$web_vitals|24|24|24|3
+$set|20|20|20|0
+analytics_settings_opened|13|13|13|0
+$pageleave|12|12|12|3
+$autocapture|8|8|8|2
+demo_video_opened|6|6|6|0
+landing_cta_clicked|6|6|6|0
+booking_link_opened|6|6|6|0
+ask_ai_prompt_opened|6|6|6|0
+
+Session recordings in the same window (raw_session_replay_events): 9.
+PASS: every schema event > 0; internal_n = staging_n = n on every row; recordings > 0.

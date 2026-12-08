@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "account_id": "abfdbd6b13e6169830b74261d0cdb6e9",
+  "zone_id": "f358ef7dde95dc19cc7017e0e19d30b2",
+  "records": [
+    {
+      "id": "49c4dc954951bfa607cdf3d69d87c6ab",
+      "type": "AAAA",
+      "name": "staging.practical-ai-leadership.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": 1
+    },
+    {
+      "id": "58a616fbdc39cff1d727a94467fe4126",
+      "type": "TXT",
+      "name": "google._domainkey.practical-ai-leadership.com",
+      "content": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwT+BjKpUt/xhCFETp2CjH84KmchqQ7O9V5vfkFwUiLNv/hN9UhExFh96AzXFeSxub7Li09jZ5ckivue9QyTXwH5NT1wLJeOYEDCJHlN9rex0p2KaXmx8De4idPw7388DleCAstvQNJtLVgvEPPMuvtUPnfcl0j/y09U35EUQqojz3so5+4WYiZGDjPy0ubymAbw2TOpHVNfpTGvJxr9ghape/QrQmP3X67U3OTffC6XkjdbufAHmeF+7HcONsP+7TrL5Q6GzHtRvy3uZ8MzuJH8cKyx+LEPzubrbfeRgsCeg06m9Hgznkyrc4JlI18lack4wAXV7UyZlHf4sGKn5BQIDAQAB",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "id": "5a31f7c73e39d2ac31cc4209a0df42d7",
+      "type": "TXT",
+      "name": "practical-ai-leadership.com",
+      "content": "google-site-verification=hNnKIkGe8rcaH097jCLxla29lozF_MhfYgKCPaSRLWA",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "id": "6027578bf1a161f6cf725cdc442c7e68",
+      "type": "CNAME",
+      "name": "www.practical-ai-leadership.com",
+      "content": "practical-ai-leadership.com",
+      "proxied": true,
+      "ttl": 1
+    },
+    {
+      "id": "718bbc57fe307aa8624751198eff63a1",
+      "type": "MX",
+      "name": "practical-ai-leadership.com",
+      "content": "smtp.google.com",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "id": "7567bd89b8274a100b0e3a7e68d0959b",
+      "type": "TXT",
+      "name": "_dmarc.practical-ai-leadership.com",
+      "content": "v=DMARC1; p=none;",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "id": "a705d587ada49bbe2d3be70825f62c3b",
+      "type": "AAAA",
+      "name": "practical-ai-leadership.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": 1
+    },
+    {
+      "id": "dc3d1bdbd092a6320f2ce266dd022127",
+      "type": "TXT",
+      "name": "practical-ai-leadership.com",
+      "content": "v=spf1 include:_spf.google.com ~all",
+      "proxied": false,
+      "ttl": 1
+    }
+  ]
+}
