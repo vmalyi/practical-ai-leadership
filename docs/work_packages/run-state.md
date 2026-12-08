@@ -189,3 +189,5 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
   reading: he wants them tomorrow. All 5 tasks moved to 2026-12-09 (FS demo, CRM article, Pierre page gaps, tax office,
   VAT). Existing lead tabs (Sengi names): "sengi.ai - leads - Adelay Equabagergis FS Partners", "sengi.ai - leads -
   Pierre Clemenceau". Sengi coordinator is now "sengi.ai - session orchestrator"; it took the FRED mail.
+- 2026-12-08 ~11:55Z: Viktor, this tab: "Delete them really because they don't make any sense, please." Root files
+  copy-recruiting-icp-v1.md, wireframe-de-v1.html, wireframe-en-v4.html deleted from main (history keeps them).
