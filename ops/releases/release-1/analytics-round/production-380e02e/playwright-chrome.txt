@@ -1,0 +1,4 @@
+Production analytics-on round, SHA 380e02e3d355517545091c64e3c4998399b5620e, attempt 20261208T193219Z-22303, PAL_SITE_URL=https://practical-ai-leadership.com, project chrome, --workers=2, run 2026-12-08 19:33-19:47Z
+  2 skipped
+  244 passed (6.1m)
+raw log sha256: 3976a848afb057197e6a8e0839d24505f1a5dedac7467d470a9532309a2702ab (kept outside the repo)

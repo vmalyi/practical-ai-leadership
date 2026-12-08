@@ -1,0 +1,4 @@
+Production analytics-on round, SHA 380e02e3d355517545091c64e3c4998399b5620e, attempt 20261208T193219Z-22303, PAL_SITE_URL=https://practical-ai-leadership.com, project iphone, --workers=2, run 2026-12-08 19:33-19:47Z
+  87 skipped
+  159 passed (4.0m)
+raw log sha256: 271c2211d160200adff51b155bc5d6e16366e0e4a9304825d933c7932e510427 (kept outside the repo)

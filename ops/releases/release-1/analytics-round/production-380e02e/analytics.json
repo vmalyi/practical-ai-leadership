@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "environment": "production",
+  "commit": "380e02e3d355517545091c64e3c4998399b5620e",
+  "analytics_checks": [
+    {
+      "id": "consent-before-choice",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-webkit.txt",
+      "evidence_sha256": "d5c6083f0027ef1f93ce7ba8ca5bd929df20de6cc3fa968717fda2b014522793"
+    },
+    {
+      "id": "consent-reject",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-webkit.txt",
+      "evidence_sha256": "d5c6083f0027ef1f93ce7ba8ca5bd929df20de6cc3fa968717fda2b014522793"
+    },
+    {
+      "id": "consent-accept-events",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-iphone.txt",
+      "evidence_sha256": "42646f36ee93ed7f1752b8ca5dc6f7dfbb3ffb530e4d2c1db2351e589b6e91ef"
+    },
+    {
+      "id": "consent-withdraw",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-iphone.txt",
+      "evidence_sha256": "42646f36ee93ed7f1752b8ca5dc6f7dfbb3ffb530e4d2c1db2351e589b6e91ef"
+    },
+    {
+      "id": "posthog-readback",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/posthog-readback.txt",
+      "evidence_sha256": "627a805dac58447728bf6ff5fe83295f20e4f1f4374e17be8478c2c2eb9b7b44"
+    },
+    {
+      "id": "search-console-sitemap",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/search-console-sitemap.md",
+      "evidence_sha256": "11f4b81e78006a80fe67ab889918d500e6d849eb296c49c0561adac1425e0d75"
+    },
+    {
+      "id": "indexnow-ping",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/indexnow.txt",
+      "evidence_sha256": "33f2ecf9785c2e53c87f945e2fb79612ac842f00e554f2c666b6250764181b28"
+    }
+  ]
+}

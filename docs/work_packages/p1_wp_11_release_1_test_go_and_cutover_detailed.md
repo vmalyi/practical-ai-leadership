@@ -52,7 +52,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       pages the video's `currentTime` advances after a click in a real browser.
 - [ ] Metric 2: the 4 old addresses answer 301 to their targets; `/` answers 200; no page links to `#`.
 - [ ] Metric 3: every booking button opens its Google Calendar page from the P1-WP-04 map.
-- [ ] Metric 4: the production PostHog project shows a page view and a booking click from a real browser, marked as
+- [x] (Met 2026-12-08, `ops/releases/release-1/analytics-round/production-380e02e/posthog-readback.txt`) Metric 4: the production PostHog project shows a page view and a booking click from a real browser, marked as
       internal test traffic, after Accept; no request before a choice.
 - [ ] Metric 5: the P1-WP-08 network-log test and the P1-WP-09 canonical, sitemap and structured-data tests pass on
       production.
@@ -70,7 +70,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 |---|-------------|-------------|--------|
 | 1 | Stage release | Stage PASS manifest for the release SHA | Done 2026-12-06: `stage-pass-manifest-b307f33.json`; one excluded test (Stage `booking_link_opened`), decision A |
 | 2 | Production cutover | Apex on Cloudflare, GitHub Pages off | Done 2026-12-06 21:51:44 UTC; www 301, Pages off 21:53:45 UTC |
-| 3 | Release record | `ops/releases/release-1/record.md` with all 7 metrics proven | In progress: production section written; analytics metrics wait for the 8 December analytics-on round |
+| 3 | Release record | `ops/releases/release-1/record.md` with all 7 metrics proven | In progress: production section written; analytics-on round done 2026-12-08 (production SHA 380e02e, Worker version 91568ecf), see the execution record |
 | 4 | Search Console | Property and sitemap | Handed to "pal - website - search and AI discovery" at go-live; IndexNow done |
 | 5 | Skill facts | `<release-dir>`, `<search-console>` filled | `<release-dir>` and evidence part done (deploy skill 1.1.3, then 1.1.8); `<search-console>` with the search session |
 
@@ -138,3 +138,20 @@ run output stays outside the repo and the record names its path and SHA-256.
 - Step 11.2: Low
 - Step 11.3: Medium (DNS cutover)
 - Step 11.4: Medium
+
+## Execution Record
+
+- 2026-12-08 (analytics-on round, SHA 380e02e). Production analytics are ON since 2026-12-08. Details are in
+  `ops/releases/release-1/analytics-round/README.md`.
+  - Stage PASS manifest: `ops/releases/release-1/analytics-round/stage-380e02e/stage-pass-manifest-380e02e.json`,
+    SHA-256 `ec623c65f7dadc1af17ebcf6812e1e0beeea6a7d70fa506d696626d794d417b6`. Stage attempt
+    `20261208T190205Z-5325` (Worker version 010e33d7): command checks 10/10; Playwright chrome 244, webkit 180, iphone
+    159 passed; Stage PostHog read-back PASS.
+  - Production go: Viktor, 2026-12-08 about 09:35 UTC, "Go when Stage passes" (`ops/releases/gates-production/written-go.txt`).
+  - Production attempt `20261208T193219Z-22303`: Worker `pal-site-production` version
+    `91568ecf-f178-4aa4-933e-6e6356351b2f`, uploaded about 19:32 UTC. Command checks 10/10.
+  - The first try refused before the upload. The guard Lighthouse performance median was 88, below 90, under machine
+    load. That try has no attempt record. The retry passed (median 90).
+  - Metric 4 met: `$pageview` and `booking_link_opened` in PostHog project 389844 with `deployment = production` and
+    `$internal_or_test_user = true`, 19:33:51 to 19:34:18 UTC (automation Chrome 9333).
+  - Production Playwright and evidence finalize results: see `ops/releases/release-1/analytics-round/production-380e02e/`.

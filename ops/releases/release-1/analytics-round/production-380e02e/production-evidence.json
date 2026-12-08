@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "kind": "release_evidence",
+  "environment": "production",
+  "commit": "380e02e3d355517545091c64e3c4998399b5620e",
+  "attempt_id": "20261208T193219Z-22303",
+  "verdict": "PASS",
+  "finalized_at": "2026-12-08T19:47:47.018Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/deployment-attempts/production/20261208T193219Z-22303/release-attempt.json",
+    "sha256": "06aefc90992d23745be712565d05c2eaf2f5d98b37a120bde1c31ec70c6ba019"
+  },
+  "draft": {
+    "path": "ops/releases/production-verification/20261208T193219Z-22303/command-draft-20261208T193253Z.json",
+    "sha256": "ac724098f3c35228bb0daa5ca010804ac154d7e718a06f7dbd25fefe1bd5e816"
+  },
+  "stage_pass": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/release-1/analytics-round/stage-380e02e/stage-pass-manifest-380e02e.json",
+    "sha256": "ec623c65f7dadc1af17ebcf6812e1e0beeea6a7d70fa506d696626d794d417b6"
+  },
+  "command_checks": [
+    {
+      "id": "pages-200-html",
+      "status": "PASS",
+      "observations": [
+        "32 addresses answer 200 text/html",
+        "/: 200 text/html",
+        "/challenges/: 200 text/html",
+        "/about/: 200 text/html",
+        "/imprint/: 200 text/html",
+        "/privacy/: 200 text/html",
+        "/challenges/ai-application-screening/: 200 text/html",
+        "/challenges/candidate-ai-fluency-assessment/: 200 text/html",
+        "/challenges/proving-ai-fluency-to-clients/: 200 text/html",
+        "/challenges/ats-integration-with-ai/: 200 text/html",
+        "/challenges/recruitment-crm-and-ai/: 200 text/html",
+        "/challenges/candidate-outreach/: 200 text/html",
+        "/challenges/hard-to-fill-roles/: 200 text/html",
+        "/challenges/hard-to-fill-roles-for-agencies/: 200 text/html",
+        "/challenges/team-ai-workflows/: 200 text/html",
+        "/challenges/win-clients-recruitment-agency/: 200 text/html",
+        "/challenges/ai-training-for-recruiters/: 200 text/html",
+        "/de/: 200 text/html",
+        "/de/recruiting-herausforderungen/: 200 text/html",
+        "/de/ueber-mich/: 200 text/html",
+        "/de/impressum/: 200 text/html",
+        "/de/datenschutz/: 200 text/html",
+        "/de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-kompetenz-nachweisen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ats-integration-mit-ki/: 200 text/html",
+        "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/: 200 text/html",
+        "/de/recruiting-herausforderungen/active-sourcing-mit-ki/: 200 text/html",
+        "/de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/: 200 text/html",
+        "/de/recruiting-herausforderungen/talent-mapping-und-research/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-skills-im-team/: 200 text/html",
+        "/de/recruiting-herausforderungen/neukunden-gewinnen/: 200 text/html",
+        "/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/: 200 text/html"
+      ]
+    },
+    {
+      "id": "missing-path-404",
+      "status": "PASS",
+      "observations": [
+        "/no-such-page-mxf3jt3u/: 404"
+      ]
+    },
+    {
+      "id": "redirects-301",
+      "status": "PASS",
+      "observations": [
+        "/en/ -> 301 /",
+        "/en -> 301 /",
+        "/en/imprint/ -> 301 /imprint/",
+        "/en/imprint -> 301 /imprint/",
+        "/de/imprint/ -> 301 /de/impressum/",
+        "/de/imprint -> 301 /de/impressum/"
+      ]
+    },
+    {
+      "id": "home-200-new-h1",
+      "status": "PASS",
+      "observations": [
+        "/: 200 with h1 \"Better hires and less manual work, with AI that fits how your recruitment team works.\""
+      ]
+    },
+    {
+      "id": "no-hash-links",
+      "status": "PASS",
+      "observations": [
+        "no href=\"#\" on 32 pages"
+      ]
+    },
+    {
+      "id": "canonical-and-sitemap",
+      "status": "PASS",
+      "observations": [
+        "32 canonical URLs equal their production URL and sit in the sitemap"
+      ]
+    },
+    {
+      "id": "seo-files-200",
+      "status": "PASS",
+      "observations": [
+        "/robots.txt: 200",
+        "/sitemap.xml: 200",
+        "/llms.txt: 200",
+        "/e7979171cbd747e0ccc3f616f9c081a4.txt: 200"
+      ]
+    },
+    {
+      "id": "structured-data",
+      "status": "PASS",
+      "observations": [
+        "FAQPage on 24 pages (home and the challenge pages), BreadcrumbList on 30 pages, each equal to the visible text"
+      ]
+    },
+    {
+      "id": "indexing-header",
+      "status": "PASS",
+      "observations": [
+        "no noindex on any of 32 pages; robots.txt allows crawling and names the sitemap"
+      ]
+    },
+    {
+      "id": "cloudflare-headers",
+      "status": "PASS",
+      "observations": [
+        "/: server cloudflare, cf-ray a66e32dc7f5dc81a-DUS"
+      ]
+    }
+  ],
+  "browser_checks": [
+    {
+      "id": "hero-video-play",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    },
+    {
+      "id": "booking-buttons",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/posthog-readback.txt",
+      "evidence_sha256": "627a805dac58447728bf6ff5fe83295f20e4f1f4374e17be8478c2c2eb9b7b44"
+    },
+    {
+      "id": "third-party-hosts",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    },
+    {
+      "id": "responsive-no-overflow",
+      "viewport": "320x568..1440x900",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    },
+    {
+      "id": "keyboard-and-structure",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    }
+  ],
+  "analytics_checks": [
+    {
+      "id": "consent-before-choice",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-webkit.txt",
+      "evidence_sha256": "d5c6083f0027ef1f93ce7ba8ca5bd929df20de6cc3fa968717fda2b014522793"
+    },
+    {
+      "id": "consent-reject",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-webkit.txt",
+      "evidence_sha256": "d5c6083f0027ef1f93ce7ba8ca5bd929df20de6cc3fa968717fda2b014522793"
+    },
+    {
+      "id": "consent-accept-events",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-iphone.txt",
+      "evidence_sha256": "42646f36ee93ed7f1752b8ca5dc6f7dfbb3ffb530e4d2c1db2351e589b6e91ef"
+    },
+    {
+      "id": "consent-withdraw",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-iphone.txt",
+      "evidence_sha256": "42646f36ee93ed7f1752b8ca5dc6f7dfbb3ffb530e4d2c1db2351e589b6e91ef"
+    },
+    {
+      "id": "posthog-readback",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/posthog-readback.txt",
+      "evidence_sha256": "627a805dac58447728bf6ff5fe83295f20e4f1f4374e17be8478c2c2eb9b7b44"
+    },
+    {
+      "id": "search-console-sitemap",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/search-console-sitemap.md",
+      "evidence_sha256": "11f4b81e78006a80fe67ab889918d500e6d849eb296c49c0561adac1425e0d75"
+    },
+    {
+      "id": "indexnow-ping",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/indexnow.txt",
+      "evidence_sha256": "33f2ecf9785c2e53c87f945e2fb79612ac842f00e554f2c666b6250764181b28"
+    }
+  ],
+  "gates": [
+    {
+      "id": "written-go",
+      "path": "ops/releases/gates-production/written-go.txt",
+      "sha256": "3e87b22361d831bfdf641e4d12125c02172782fe3b6381336aa227afe7073d7d"
+    }
+  ],
+  "cloudflare": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-production/ops/releases/evidence/production-post-deploy-20261208T194746Z.json",
+    "sha256": "dc91746855e79d8bcd5cca46e9bb2be82b53aa725c17540caa4edc58bba9a5de",
+    "observed_at": "2026-12-08T19:47:46.966Z",
+    "version_id": "91568ecf-f178-4aa4-933e-6e6356351b2f",
+    "deployment_id": "833b523e-3c5d-4a6a-ab6c-2fe593a67f43"
+  },
+  "ledger": {
+    "path": "ops/releases/production-deployment-attempts.jsonl",
+    "sha256": "3d1ef5ba5efe016179e40b3f9e4e6f4cb63ca89ae534a35980b27368fab915ef"
+  },
+  "first_errors": []
+}

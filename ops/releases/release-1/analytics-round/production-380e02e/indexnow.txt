@@ -1,0 +1,1 @@
+IndexNow after the production read-back, 2026-12-08 19:47Z: just indexnow -> IndexNow: HTTP 200 for 32 URL(s) (16 pages, English and German).

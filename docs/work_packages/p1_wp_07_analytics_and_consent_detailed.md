@@ -39,9 +39,10 @@ first-party cookie after Accept.
 - Production project: the PostHog organisation allows 6 projects; "PAL website Stage" took the last slot. Viktor
   chose "Delete 230460 (Recommended)" (old agent-experiment project, no website events); it was deleted in the PostHog
   UI on 2026-12-06 after a fresh check. PostHog keeps a deleted project until its scheduled deletion
-  (2026-12-08 18:51 UTC) and counts it against the limit until then. Viktor chose "Wait until 8 Dec evening
-  (Recommended)" over the paid Boost package (USD 250 per month) and over reusing the old project. Release 1 to
-  production waits for the production token, because the release build refuses production without it.
+  (2026-12-08 18:51 UTC) and counted it against the limit until then. Viktor chose "Wait until 8 Dec evening
+  (Recommended)" over the paid Boost package (USD 250 per month) and over reusing the old project. The release build
+  refuses production without the production token. Result: the production project was created on 2026-12-08 (project
+  389844) and production analytics are on since 2026-12-08.
 - Analytics host: `https://eu.i.posthog.com` for release 1 unless P1-WP-10 sets up a managed proxy on a PAL subdomain
   before the release; the host is a build variable, and the privacy page names the host really used.
 
@@ -68,7 +69,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
 
 ## Acceptance Criteria
 
-- [ ] (Stage done: project 385883 "PAL website Stage"; production waits for a free project slot) Two new PostHog projects exist in the EU cloud: "PAL website" (production) and "PAL website Stage", as on
+- [x] (Done 2026-12-08: Stage project 385883 "PAL website Stage"; production project 389844 "PAL website") Two new PostHog projects exist in the EU cloud: "PAL website" (production) and "PAL website Stage", as on
       sengi.ai, so Stage traffic never counts in production data (decided in P1-WP-01; the phase's "one new project" is
       the production project).
 - [x] (Stage; production copies it when created) Retention and replay settings match sengi.ai and are recorded in a release-settings file that the PAL deploy skill
@@ -82,7 +83,7 @@ Reuse source: [`2026-12-07_sengi-reuse-map.md`](../concept/2026-12-07_sengi-reus
       Reject, and shows the capture request after Accept, on all 16 pages.
 - [ ] A real-browser check on Stage (plain Chrome, not headless) shows a page view and a booking click in the Stage
       project, on a person in the internal/test cohort.
-- [ ] (Stage done) Both projects have the internal/test cohort and the test-account filter, so the production proof in P1-WP-11 can
+- [x] (Done 2026-12-08: Stage cohort 369397, production cohort 373889) Both projects have the internal/test cohort and the test-account filter, so the production proof in P1-WP-11 can
       mark its events as internal test traffic.
 - [x] Link tagging: the UTM tag rules for links to the PAL site in texts that leave PAL are written down, a helper
       script builds a tagged link, and a test checks that the site keeps only allowed tags (as sengi.ai `just link` and
@@ -181,8 +182,8 @@ Code and tests; Stage proof record.
   names and marker fields only): `$set`, `$pageview`, `$web_vitals` x2, `demo_video_opened` (film
   hard-to-fill-roles), `booking_link_opened` (placement section), `$pageleave`. Every event has
   `deployment = staging` and the person property `$internal_or_test_user = true`.
-- Open: production project "PAL website" on 2026-12-08 after 18:51 UTC, with the Stage settings, its token committed
-  before the release SHA is fixed. The footer withdrawal check runs on Stage after the next Stage upload (443b711 does
+- Was open on 2026-12-06 (done 2026-12-08, see the result entry below): production project "PAL website" after 18:51 UTC,
+  with the Stage settings, its token committed before the release SHA is fixed. The footer withdrawal check runs on Stage after the next Stage upload (443b711 does
   not yet contain the footer button, 682c48a); the local consent spec already covers withdrawal.
 - For P1-WP-08 (privacy page must mention): page views, button, booking, ask-your-AI clicks, demo video openings, and session
   replay with masking.
@@ -196,3 +197,21 @@ Code and tests; Stage proof record.
   click"; bookings "Clicks only (Recommended)"; replay "Keep replay on (Recommended)"; dashboard: "Yes, I need a
   dashboard placing the corresponding Posthog project. Use Posthog MCP for all this stuff."
 
+- 2026-12-08 result (analytics production round, tab "pal - website - analytics production"): production analytics are
+  ON since 2026-12-08. Details are in `ops/releases/release-1/analytics-round/README.md`.
+  - PostHog project "PAL website" (id 389844, EU cloud, organisation "Practical AI Leadership") was created at about
+    18:55 UTC. Settings are copied from Stage project 385883: Europe/Berlin, anonymize IPs, replay on 100 % and kept
+    30 days, console log off, performance, web vitals, exceptions and heatmaps on, autocapture on.
+  - Test-account filter: cohort 373889 "Internal / Test users" (made by PostHog with the new project). It has the same
+    filter as Stage cohort 369397: `$internal_or_test_user = true`, or email ends with
+    `@practical-ai-leadership.com`. It is on by default.
+  - Token in `site/analytics/posthog-projects.json` (commit 380e02e). Settings read back in
+    `site/analytics/posthog-release-settings.json`.
+  - Real-browser read-back (automation Chrome 9333), 19:33:51 to 19:34:18 UTC: `$pageview` (`de_home`,
+    `de_application_screening`) and `booking_link_opened` (placement `hero`) in project 389844 with
+    `deployment = production` and `$internal_or_test_user = true`. `booking_link_opened` has no `route_key`.
+    Evidence: `ops/releases/release-1/analytics-round/production-380e02e/posthog-readback.txt`.
+  - Dashboard "PAL website - production" (id 1192512, https://eu.posthog.com/project/389844/dashboard/1192512): 7
+    insights in 4 groups.
+  - Open follow-up: `ops/scripts/check-posthog-settings.mjs` keeps the TEMPORARY `productionAnalyticsOff` branch. It
+    no longer triggers. Removing it needs its own Stage round and a go.

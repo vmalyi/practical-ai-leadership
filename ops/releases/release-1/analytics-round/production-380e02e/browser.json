@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "environment": "production",
+  "commit": "380e02e3d355517545091c64e3c4998399b5620e",
+  "browser_checks": [
+    {
+      "id": "hero-video-play",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    },
+    {
+      "id": "booking-buttons",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/posthog-readback.txt",
+      "evidence_sha256": "627a805dac58447728bf6ff5fe83295f20e4f1f4374e17be8478c2c2eb9b7b44"
+    },
+    {
+      "id": "third-party-hosts",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    },
+    {
+      "id": "responsive-no-overflow",
+      "viewport": "320x568..1440x900",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    },
+    {
+      "id": "keyboard-and-structure",
+      "viewport": "1280x800",
+      "status": "PASS",
+      "checked_at": "2026-12-08T19:47:43.407Z",
+      "evidence": "ops/releases/release-1/analytics-round/production-380e02e/playwright-chrome.txt",
+      "evidence_sha256": "8cd8d40355378f13f817e654416ee0bf742d27f6d1b01e6d99bdcfc6652c490f"
+    }
+  ]
+}

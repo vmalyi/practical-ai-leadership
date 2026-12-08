@@ -1,0 +1,16 @@
+PostHog read-back, production project 389844 "PAL website", events from 2026-12-08 19:29 UTC (production attempt
+20261208T193219Z-22303, SHA 380e02e, Worker version 91568ecf). Read about 19:40Z with the PostHog MCP (execute-sql) by the
+PAL session coordinator (this tab had no PostHog connector), project confirmed by switch-project; UTC literals.
+Real browser: the automation Chrome (port 9333, not headless), own tab: localStorage pal-internal-traffic = 1, reload,
+Accept ("Analyse akzeptieren"; the browser language chose the German pages), one challenge page, its hero booking button
+(https://calendar.app.google/hyauhWrCPcW2UPGE7, page "Viktor Malyi - Discovery call - Application screening") opened,
+nothing booked. Event names and identifiers only.
+
+event|browser|device|deployment|internal|route_key|placement|first_ts (Berlin)|n
+$pageview|Chrome|Desktop|production|True|de_application_screening|(null)|2026-12-08T20:34:02.570+01:00|1
+$pageview|Chrome|Desktop|production|True|de_home|(null)|2026-12-08T20:33:51.432+01:00|1
+booking_link_opened|(null)|(null)|production|True|(null)|hero|2026-12-08T20:34:18.167+01:00|1
+
+PASS: $pageview and booking_link_opened with deployment = production and $internal_or_test_user = true from the real
+browser. booking_link_opened carries no route_key by schema (placement and $pathname only). The production Playwright
+run in the same window sent no events to PostHog (PostHog drops headless browsers), so these rows are the 9333 tab.
