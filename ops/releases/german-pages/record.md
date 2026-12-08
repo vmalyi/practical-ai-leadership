@@ -91,3 +91,13 @@
 - Indexing requests: `/de/` inspected ("URL is on Google", "Page is indexed": the old redirect), then "Quota exceeded"
   at 14:10Z; the day's quota was already used. The 16 German URLs, in order, are in the Todoist task "PAL website:
   request indexing in Search Console for the 16 German pages" (due 2026-12-08).
+
+## Search engines (2026-12-08)
+
+- Google URL Inspection: 13 of 16 German pages indexed, with crawls on 7 Dec after the release; `/de/` was indexed
+  from the old site (crawl 18 Nov). Indexing requested 08:12-08:15Z for `/de/`,
+  `/de/recruiting-herausforderungen/talent-mapping-und-research/`, `.../recruiting-crm-mit-ki/` and
+  `.../ki-schulung-fuer-recruiter/`: all "Indexing requested".
+- Bing: all 16 German URLs "Discovered but not crawled" (only `/de/` indexed, old version); Request indexing for all.
+- Brave: all 16 German URLs submitted, each "Thank you for your submission".
+- Record: [`../release-1/search-engine-check-2026-12-08.md`](../release-1/search-engine-check-2026-12-08.md).

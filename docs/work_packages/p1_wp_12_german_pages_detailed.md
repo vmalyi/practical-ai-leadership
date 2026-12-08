@@ -236,5 +236,7 @@ Evidence: `ops/releases/german-pages/` (Stage rounds 1 to 4, production checks, 
 film fit audit (`just films-fit`), the content and page parity tests. Open: Search Console requests for the 16 German
 pages.
 Complete 2026-12-07; the Google indexing requests run from the Todoist task after the quota resets.
+Indexing done 2026-12-08: 13 of 16 German pages were already indexed; Google requests for the other 3 and `/de/`, Bing
+and Brave for all 16 (`ops/releases/german-pages/record.md`, section "Search engines").
 
 Record completion with a commit `feat(P1-WP-12): ...` and the release evidence paths.

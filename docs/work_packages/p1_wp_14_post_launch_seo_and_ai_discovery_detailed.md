@@ -43,8 +43,8 @@ interview with Viktor), the blog (P1-WP-15), German pages (P1-WP-12).
 - [x] All 16 pages submitted to Brave.
 - [x] Rich Results Test on production for home and 2 challenge pages: valid, no errors.
 - [x] AI-answer baseline recorded (cce6cb5).
-- [ ] Remaining 5 indexing requests (Todoist, 2026-12-07); 14-day index check (2026-12-20); 30-day AI-answer check
-      (2027-01-06).
+- [x] Remaining indexing requests: done 2026-12-08 (8 Google requests, see the follow-up below).
+- [ ] 14-day index check (2026-12-20); 30-day AI-answer check (2027-01-06).
 
 ## Execution record (2026-12-06)
 
@@ -60,6 +60,21 @@ interview with Viktor), the blog (P1-WP-15), German pages (P1-WP-12).
   `search-console-sitemap.md`, `sitemap-live-check.txt`, `bing-webmaster.md`, `brave-submissions.md`,
   `production-search-checks.md`.
 - Spend: DataForSEO USD 0.47 (baseline 0.15, audit 0.32) of the USD 25 limit.
+
+## Follow-up (2026-12-08): every search engine checked
+
+Viktor asked to check registration on every search engine and the Google indexing results. Record:
+[`ops/releases/release-1/search-engine-check-2026-12-08.md`](../../ops/releases/release-1/search-engine-check-2026-12-08.md).
+
+- Google: 25 of 32 pages indexed before today. Indexing requested for the 7 others plus the old `/en/` (8 requests, no
+  quota stop). The Todoist tasks for the 5 English and 16 German pages are closed.
+- Bing: registered, but only 2 of 32 URLs indexed (old versions); 30 "Discovered but not crawled". Sitemap
+  resubmitted (it held 16 URLs from 6 Dec); Request indexing for all 32 URLs (Bing quota 100 a day).
+- Yahoo answers from Bing; DuckDuckGo mostly from Bing; Ecosia from Bing or Google by country. None has a console, so
+  Bing and Google cover them. Their public `site:` results still show the old site.
+- Brave: all 32 URLs submitted (German pages for the first time); its `site:` results still show old titles.
+- Yandex, Seznam, Naver: through IndexNow (32 URLs, 7 Dec).
+- Stage host: no hit on Google or Yahoo.
 
 ## Not done
 
