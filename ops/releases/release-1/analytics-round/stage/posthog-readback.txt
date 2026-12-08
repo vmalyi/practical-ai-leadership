@@ -1,0 +1,19 @@
+PostHog read-back, Stage project 385883 "PAL website Stage", events after 2026-12-08 09:05 UTC (the Stage run of SHA
+2f8f3dc), read 2026-12-08 ~09:25Z with the PostHog MCP (execute-sql; event names and counts only).
+
+event_name|n|internal_n|staging_n|pages (distinct route_key)
+$web_vitals|52|52|52|16
+$pageview|44|44|44|17
+$set|34|34|34|0
+$pageleave|29|29|29|15
+analytics_settings_opened|12|12|12|0
+$autocapture|10|10|10|2
+demo_video_opened|6|6|6|0
+landing_cta_clicked|6|6|6|0
+booking_link_opened|6|6|6|0
+ask_ai_prompt_opened|6|6|6|0
+
+Session recordings in the same window: 14 (raw_session_replay_events), 48 clicks.
+$autocapture before this deploy: 0 events in the 3 days before (read 2026-12-08 ~07:15Z).
+Every event carries deployment = staging and the person property $internal_or_test_user = true.
+$$heatmap data goes to PostHog's heatmap store, not to the events table; the browser test sees it leave the browser.

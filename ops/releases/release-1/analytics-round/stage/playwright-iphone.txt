@@ -1,0 +1,13 @@
+Stage analytics round, SHA 2f8f3dc0cbf7e50a1b94e54b132505ff0bbc85bc, attempt 20261208T090400Z-61776, PAL_SITE_URL=https://staging.practical-ai-leadership.com, project iphone, --workers=2, run 2026-12-08 ~09:06-09:23Z
+  1 failed
+  87 skipped
+  158 passed (4.2m)
+  1) [iphone] › tests/browser/languages.spec.ts:45:1 › an English browser stays on English pages and the DE switch leads to the paired German slug 
+raw log sha256: 9acdecbdf6cd10f2c83551448edf78f07db9d16232872c4196feadc519a93916 (kept outside the repo)
+Rerun 2026-12-08 ~09:25Z: tests/browser/languages.spec.ts on iphone, --repeat-each=3, --workers=2: 66 passed. The one iphone failure of the full run (mobile menu EN link, 30 s timeout under load) is timing, not analytics.
+
+Full iphone rerun, 2026-12-08 ~09:30Z, same SHA and settings:
+  87 skipped
+  159 passed (4.3m)
+  0 failed
+raw log sha256: d0fbd07e9ae9eaf6b841caf4acdfce1447a36c1f14667550cee6dac1a7abe00c (kept outside the repo)

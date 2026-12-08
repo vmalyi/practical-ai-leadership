@@ -1,0 +1,4 @@
+Stage analytics round, SHA 2f8f3dc0cbf7e50a1b94e54b132505ff0bbc85bc, attempt 20261208T090400Z-61776, PAL_SITE_URL=https://staging.practical-ai-leadership.com, project webkit, --workers=2, run 2026-12-08 ~09:06-09:23Z
+  66 skipped
+  180 passed (4.3m)
+raw log sha256: 19072ef0d64e6f1103870ffdaa18ed3bc126527f3bbc3d23afaef4d606d02a66 (kept outside the repo)

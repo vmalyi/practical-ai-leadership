@@ -1,0 +1,7 @@
+[
+  {"id": "stage-command-checks", "status": "PASS", "evidence": "ops/releases/staging-verification/20261208T090400Z-61776/command-draft-20261208T090445Z.json"},
+  {"id": "stage-playwright-chrome-all", "status": "PASS", "evidence": "ops/releases/release-1/analytics-round/stage/playwright-chrome.txt"},
+  {"id": "stage-playwright-webkit-all", "status": "PASS", "evidence": "ops/releases/release-1/analytics-round/stage/playwright-webkit.txt"},
+  {"id": "stage-playwright-iphone-all", "status": "PASS", "evidence": "ops/releases/release-1/analytics-round/stage/playwright-iphone.txt"},
+  {"id": "stage-posthog-readback-all-schema-events", "status": "PASS", "evidence": "ops/releases/release-1/analytics-round/stage/posthog-readback.txt"}
+]

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "attempt_id": "20261208T090400Z-61776",
+  "environment": "staging",
+  "commit": "2f8f3dc0cbf7e50a1b94e54b132505ff0bbc85bc",
+  "started_at": "2026-12-08T09:04:00.402Z",
+  "verification_complete": false,
+  "identity_status": "RECORDED_FROM_CLOUDFLARE_READ",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/staging/20261208T090400Z-61776/preflight.json",
+    "sha256": "247e98d82e037babd14b1591c9fd8c420e93c8a0dc4a95011e4e6448e9d4bef8"
+  },
+  "components": {
+    "site": {
+      "status": "identity_recorded",
+      "worker": "pal-site-staging",
+      "version_id": "019f7056-9d71-4c27-ac5c-d66d7a5a5ca2",
+      "deployment_id": "bf28c507-42cd-466e-99e4-d0cb3d7a4d71",
+      "log_path": "ops/releases/deployment-attempts/staging/20261208T090400Z-61776/site-deploy.log",
+      "log_sha256": "4cf01222a852ce9e9d05e94e8d24baa0f7b71371868934865363f78566b00edf",
+      "error": "none"
+    }
+  },
+  "cloudflare_snapshot": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/analytics-round/ops/releases/evidence/staging-post-deploy-20261208T090444Z.json",
+    "sha256": "f4815f883be57b47a84af105385a05e71a9aff59bc9fd3fccdf7e05a570360d4",
+    "observed_at": "2026-12-08T09:04:44.926Z"
+  },
+  "ledger": {
+    "path": "ops/releases/staging-cloudflare-identities.jsonl",
+    "sha256": "45e399c410ccfdd1653117f1b06396ee845e0ea372122917973ed01c928b2b15"
+  },
+  "dns_mail_transition": {
+    "path": "ops/releases/deployment-attempts/staging/20261208T090400Z-61776/dns-mail-transition.json",
+    "sha256": "2c8da0f3827eba67e5ebc3b1784a628022107e7ef9b72d43055c5f23234d2d73"
+  }
+}

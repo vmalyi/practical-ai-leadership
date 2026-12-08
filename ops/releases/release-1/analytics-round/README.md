@@ -43,8 +43,18 @@
 - Session replay: on.
 - A dashboard in the production project "PAL website", built with the PostHog MCP.
 
+## Stage round, 2026-12-08 (SHA 2f8f3dc)
+
+- Guarded Stage deploy: attempt `20261208T090400Z-61776`, identity recorded, command checks PASS.
+- Playwright against Stage, one project at a time, 2 workers: chrome 244 passed, webkit 180 passed, iphone 159 passed
+  (full rerun; the first run had one timing failure in the mobile language menu), 0 failed (`stage/`).
+- PostHog read-back in project 385883: every schema event arrived, `$autocapture` for the first time, 14 recordings
+  (`stage/posthog-readback.txt`).
+- Stage PASS manifest: `stage/stage-pass-manifest-2f8f3dc.json`, SHA-256
+  `97a5206928303df7900c55629c64b4720216c099fb962187fb413e49741688c0`. Production uses the final SHA after the token
+  commit, so it needs its own Stage rerun (`PRODUCTION-STEP.md`).
+
 ## Open
 
-- Stage deploy of the pushed SHA and Stage live verification.
-- After 18:51 UTC: production project "PAL website" with the Stage settings, its token, a final-SHA Stage rerun,
-  production deploy on Viktor's written go, read-back of a production page view and booking click, the dashboard.
+- After 18:51 UTC: `PRODUCTION-STEP.md` (project "PAL website", token commit, Stage rerun, production on Viktor's
+  written go, read-back, dashboard).
