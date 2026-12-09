@@ -325,3 +325,11 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-09 15:51 Gmail sweep (PAL): inbox empty. Next sweep 16:11.
 - 2026-12-09 16:11 Gmail sweep (PAL): inbox empty. Next sweep 16:31.
 - 2026-12-09 16:14 hourly check (PAL): no pal - tabs; main clean and synced; weekly_all 23%; caffeinate on; load 19.5 (falling), no idle capacity; Gmail chain armed (16:31).
+- 2026-12-09 16:31 Gmail sweep (PAL): inbox empty. Next sweep 16:51.
+- 2026-12-09 16:51 Gmail sweep (PAL): inbox empty. Next sweep 17:11.
+- 2026-12-09 17:11 Gmail sweep (PAL): inbox empty. Next sweep 17:31.
+- 2026-12-09 17:14 hourly check (PAL): new tab 'pal - positioning - city_resident instagram' [90e4dd] started 1 min ago (not by me), idle; main clean and synced; weekly_all 24%; caffeinate on; load 237, no idle capacity; Gmail chain armed (17:31).
+- 2026-12-09 17:31 Gmail sweep (PAL): inbox empty. Next sweep 17:51.
+- 2026-12-09 17:51 Gmail sweep (PAL): inbox empty. Next sweep 18:11.
+- 2026-12-09 18:11 Gmail sweep (PAL): inbox empty. Next sweep 18:31.
+- 2026-12-09 18:14 hourly check (PAL): no pal - tabs (the instagram positioning tab is gone); main clean and synced; weekly_all 25%; caffeinate on; load 65, no idle capacity; Gmail chain armed (18:31).
