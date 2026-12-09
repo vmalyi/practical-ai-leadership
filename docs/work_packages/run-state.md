@@ -339,3 +339,14 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-09 19:00 Gmail sweep (PAL): inbox 1 Sengi alert thread 'Deployment approval required' (Sengi topic). No PAL mail. Next sweep 19:19.
 - 2026-12-09 19:0x FS demo: search 2 link read without key touch (window was open); push go for 9ad005eb8 (notes only). Scope still open.
 - 2026-12-09 19:14 hourly check (PAL): 1 tab 'pal - demo - FS Partners call prep' idle, waits for Viktor's scope; main clean and synced; weekly_all 26%; caffeinate on; load 5.6, no approved PAL work to fill; Gmail chain armed (19:19).
+- 2026-12-09 19:19 Gmail sweep (PAL): inbox empty. Next sweep 19:39.
+- 2026-12-09 19:39 Gmail sweep (PAL): inbox empty. Next sweep 19:59.
+- 2026-12-09 19:59 Gmail sweep (PAL): inbox 2: PostHog ticket #199 for sengi-production (Sengi topic), LinkedIn weekly 'appeared in 1 searches' (no action, Sengi coordinator owns LinkedIn mails). No PAL mail. Next sweep 20:19.
+- 2026-12-09 20:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle, waits for Viktor's scope; main clean and synced; weekly_all 26%; caffeinate on; load 5.2, no approved PAL work to fill; Gmail chain armed (20:19).
+- 2026-12-09 20:19 Gmail sweep (PAL): inbox 3: new Vanessa Raath newsletter to viktor@sengi.ai (Sengi topic), PostHog ticket #199 (Sengi), LinkedIn weekly searches (no action). No PAL mail. Next sweep 20:39.
+- 2026-12-09 20:39 Gmail sweep (PAL): inbox empty. Next sweep 20:59.
+- 2026-12-09 20:4x FS demo: Viktor works with the demo tab directly; it rewrote the pain-point list (recruiting practice, 10 lines). Scope still from Viktor in that tab.
+- 2026-12-09 21:0x FS demo: Viktor set scope in the demo tab: run on their 2nd longlist like Michael/Laura; count of fits with personal-message footprint (treg/Exa, max USD 5) + 3 samples NL/EN; compare Lemlist, HeyReach, Waalaxy, Expandi. ETA 60-90 min.
+- 2026-12-09 20:59 Gmail sweep (PAL): inbox 1 Google Play privacy settings notice (general, no action). No PAL mail. Next sweep 21:19.
+- 2026-12-09 21:1x FS demo research done: 38/51 hooks Enough (22 own words), 13 Partial, USD 0.11; tools HeyReach > Expandi > Lemlist > Waalaxy. Push go 6555140be (notes, no names). Deck direction waits for Viktor in that tab.
+- 2026-12-09 21:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle, waits for Viktor's deck direction in its tab; main clean and synced; weekly_all 27%; caffeinate on; load 10; Gmail chain armed (21:19).
