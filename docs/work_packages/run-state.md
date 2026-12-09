@@ -311,3 +311,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 11:51Z Gmail sweep: inbox empty; no PAL mail.
 - 12:11Z Gmail sweep: inbox empty; no PAL mail.
 - 12:14Z check: no pal - tab; FS demo session waits for Viktor's start time.
+- 12:20Z Viktor: no more reminders about the FS demo; it leaves the status lines. No session unless he asks.
+- 12:33Z Gmail sweep: 1 Sengi invitation request -> Sengi orchestrator; no PAL mail.
+- 2026-12-09 13:53 Gmail sweep (PAL): inbox 1 thread, the Sengi invitation request (already routed to the Sengi orchestrator). No PAL mail. Next sweep 14:11.
+- 2026-12-09 14:11 Gmail sweep (PAL): inbox 1 thread, Sengi alert 'Sitting plan approval required' (Sengi topic, stays with the Sengi orchestrator). No PAL mail. Next sweep 14:32.
+- 2026-12-09 14:14 hourly check (PAL): no pal - tabs; main clean and synced; weekly_all 20%; caffeinate on; load 164, no idle capacity; Gmail chain armed (14:32).
