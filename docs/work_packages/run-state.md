@@ -290,3 +290,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 06:43Z Gmail sweep: inbox empty; no PAL mail.
 - 07:03Z Gmail sweep: inbox empty; no PAL mail.
 - 07:14Z check: no pal - tab; 5 PAL tasks wait on Viktor's go.
+- 07:32Z Todoist triage with Viktor: FS demo 6j76vrXHvMWRffjp stays today (session 'start later', no time given yet); CRM article -> Thu 10 Dec ('Article for tomorrow'); Pierre page -> Sat 12 Dec ('we are not doing this. Please assign to Saturday'); Finanzamt + VAT -> Thu 10 Dec.
+- 07:32Z Gmail sweep: PostHog ticket #195 (sengi-production) -> Sengi orchestrator (back, [aa4cbe]); no PAL mail.
+- 07:52Z Gmail sweep: only Sengi ticket #195 (routed); no PAL mail.
+- 08:12Z Gmail sweep: Sengi ticket #195 + Sengi 'Ops approval required' (Sengi's); no PAL mail.
+- 08:14Z check: no pal - tab; FS demo session waits for Viktor's start time.
