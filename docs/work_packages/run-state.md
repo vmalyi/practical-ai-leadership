@@ -303,3 +303,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 09:53Z Gmail sweep: inbox empty; no PAL mail.
 - 10:11Z Gmail sweep: PostHog ticket #197 (sengi-production) -> Sengi orchestrator; no PAL mail. Sengi push freeze on singularity main (4.218.0) active.
 - 10:14Z check: no pal - tab; FS demo session waits for Viktor's start time.
+- 10:31Z Gmail sweep: inbox empty; no PAL mail.
+- 10:51Z Gmail sweep: inbox empty; no PAL mail.
+- 11:11Z Gmail sweep: inbox empty; no PAL mail. (VS Code window restarted ~10:50Z; crons survived.)
+- 11:14Z check: no pal - tab; FS demo session waits for Viktor's start time.
