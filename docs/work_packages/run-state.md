@@ -412,3 +412,12 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-10 11:59 Gmail sweep (PAL): inbox empty. Next sweep 12:19.
 - 2026-12-10 12:0x Sengi orchestrator: hold over, singularity pushes allowed again.
 - 2026-12-10 12:14 hourly check (PAL): no pal - tabs; main clean and synced; weekly_all 39%; caffeinate on; load 83; Gmail chain armed (12:19).
+- 2026-12-10 12:19 Gmail sweep (PAL): inbox 1 reply on 'Your Sengi invitation request' to viktor@sengi.ai (Sengi topic). No PAL mail. Next sweep 12:39.
+- 2026-12-10 12:39 Gmail sweep (PAL): inbox 1 treg receipt 'USD 50 added to your treg balance' (no action). No PAL mail. Next sweep 12:59.
+- 2026-12-10 12:4x Declared by Sengi ops session: sengi.ai zone Free->Pro, Super Bot Fight Mode, WAF skip rule for mcp(.staging).sengi.ai; Sengi account only, no PAL change. Noted, no action.
+- 2026-12-10 12:59 Gmail sweep (PAL): inbox empty. Next sweep 13:19.
+- 2026-12-10 13:14 hourly check (PAL): no pal - tabs; main clean and synced; weekly_all 42%; caffeinate on; load 31; Gmail chain armed (13:19).
+- 2026-12-10 13:19 Gmail sweep (PAL): inbox 3 PostHog tickets #204-#206 for sengi-production (Sengi). No PAL mail. Next sweep 13:39.
+- 2026-12-10 13:39 Gmail sweep (PAL): inbox 2 Sengi (WorkOS sign-in mail to viktor@sengi.ai, PostHog ticket #212). No PAL mail. Next sweep 13:59.
+- 2026-12-10 13:59 Gmail sweep (PAL): inbox empty. Next sweep 14:19.
+- 2026-12-10 14:15 hourly check: no pal - tabs open; weekly_all 45%; load 125 (Sengi sessions); keep-awake on; Gmail chain armed (14:19).
