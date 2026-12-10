@@ -359,3 +359,15 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-09 22:39 Gmail sweep (PAL): inbox empty. Next sweep 22:59.
 - 2026-12-09 22:59 Gmail sweep (PAL): inbox empty. Next sweep 23:19.
 - 2026-12-09 23:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle (deck work with Viktor in its tab); main clean and synced; weekly_all 29%; caffeinate on; load 5.2; Gmail chain armed (23:19).
+- 2026-12-09 23:19 Gmail sweep (PAL): inbox empty. Next sweep 23:39.
+- 2026-12-09 23:39 Gmail sweep (PAL): inbox empty. Next sweep 23:59.
+- 2026-12-09 23:59 Gmail sweep (PAL): inbox empty. Next sweep 10 Dec 00:19.
+- 2026-12-10 00:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle; main clean and synced; weekly_all 29%; caffeinate on; load 3.9; Gmail chain armed (00:19). Todoist sweep after 06:00.
+- 2026-12-10 00:19 Gmail sweep (PAL): inbox empty. Next sweep 00:39.
+- 2026-12-10 00:39 Gmail sweep (PAL): inbox 1 Exa newsletter (no action). No PAL mail. Next sweep 00:59.
+- 2026-12-10 00:59 Gmail sweep (PAL): inbox empty. Next sweep 01:19.
+- 2026-12-10 01:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle; main clean and synced; weekly_all 29%; caffeinate on; load 3.4; Gmail chain armed (01:19).
+- 2026-12-10 01:19 Gmail sweep (PAL): inbox empty. Next sweep 01:39.
+- 2026-12-10 01:39 Gmail sweep (PAL): inbox 1 Sengi invitation request (maybellineys) -> routed to the Sengi orchestrator. No PAL mail. Next sweep 01:59.
+- 2026-12-10 01:59 Gmail sweep (PAL): inbox 1 Sengi invitation request (queued by the Sengi orchestrator). No PAL mail. Next sweep 02:19.
+- 2026-12-10 02:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle; main clean and synced; weekly_all 29%; caffeinate on; load 5.1; Gmail chain armed (02:19).
