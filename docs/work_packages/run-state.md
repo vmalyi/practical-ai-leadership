@@ -392,3 +392,13 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-10 08:0x 'pal - website - Search Console canonical check' DONE, worktree removed, Cmd+W did not close the tab (still listed); no keystroke retry; Viktor closes it by hand (DONE line is its last message).
 - 2026-12-10 07:56 Gmail sweep (PAL): inbox 1 = SC canonical notice (checked, no action). Next sweep 08:18.
 - 2026-12-10 08:14 hourly check (PAL): SC canonical tab is gone (closed); 'pal - demo - FS Partners call prep' busy before the 09:00 call; main clean and synced; weekly_all 31%; caffeinate on; load 13; Gmail chain armed (08:18).
+- 2026-12-10 08:18 Gmail sweep (PAL): no new mail (Vanessa Raath newsletter back in inbox - Sengi; SC notice checked). Next sweep 08:38.
+- 2026-12-10 08:38 Gmail sweep (PAL): FAILED - Gmail connector 'session expired' / 'connection closed' on 3 tries (read-only). Retry at 08:58.
+- 2026-12-10 08:58 Gmail sweep (PAL): FAILED again (connector session expired; ToolSearch reconnect did not help). Push to Viktor to reconnect; Sengi orchestrator told. Retry 09:19.
+- 2026-12-10 09:0x Sengi orchestrator: its Gmail sweeps also fail since 07:23Z; it asked Viktor too. No more relays.
+- 2026-12-10 09:14 hourly check (PAL): FS demo tab no longer listed (closed); untitled 'ai-consultancy-ac' idle 54 min (not mine, left alone); main clean and synced; weekly_all 3% (reset); caffeinate on; load 10; Gmail chain armed (09:19), connector still down.
+- 2026-12-10 09:19 Gmail sweep (PAL): FAILED (connector session expired; waits for Viktor's reconnect). Next 09:39.
+- 2026-12-10 09:39 Viktor restarted all windows. Crons survived (hourly eb66b35f; Gmail chain re-armed 09:59). Gmail connector works again: inbox 1 Vanessa Raath newsletter (Sengi). No PAL mail. This session is now [26f10b].
+- 2026-12-10 09:5x Sengi orchestrator asked about 2 untracked FS Partners files in singularity main (written 09:28-09:35 by a closed ai-consultancy session after the call). Committed them from own detached worktree as 911b2f012 (2 paths only, gitleaks clean), pushed, removed from main after byte compare, worktree removed.
+- 2026-12-10 09:59 Gmail sweep (PAL): inbox empty. Next sweep 10:19.
+- 2026-12-10 10:14 hourly check (PAL): no pal - tabs; main clean and synced; weekly_all 34% (the 3% read at 09:14 was wrong); caffeinate on; load 47; Gmail chain armed (10:19). Todoist + PostHog MCP need Viktor's sign-in.
