@@ -371,3 +371,11 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-10 01:39 Gmail sweep (PAL): inbox 1 Sengi invitation request (maybellineys) -> routed to the Sengi orchestrator. No PAL mail. Next sweep 01:59.
 - 2026-12-10 01:59 Gmail sweep (PAL): inbox 1 Sengi invitation request (queued by the Sengi orchestrator). No PAL mail. Next sweep 02:19.
 - 2026-12-10 02:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle; main clean and synced; weekly_all 29%; caffeinate on; load 5.1; Gmail chain armed (02:19).
+- 2026-12-10 02:19 Gmail sweep (PAL): inbox 1 Sengi invitation request (queued by Sengi). No PAL mail. Next sweep 02:39.
+- 2026-12-10 02:39 Gmail sweep (PAL): inbox 1 Sengi invitation request (queued by Sengi). No PAL mail. Next sweep 02:59.
+- 2026-12-10 02:59 Gmail sweep (PAL): Search Console notice for practical-ai-leadership.com: new non-index reason 'Alternative page with proper canonical tag' (normally intended: duplicates point to their canonical). Low stakes; no session at night; check which URLs in the next search-visibility session. Sengi invitation request still queued by Sengi. Next sweep 03:19.
+- 2026-12-10 03:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle; main clean and synced; weekly_all 29%; caffeinate on; load 3.6; Gmail chain armed (03:19).
+- 2026-12-10 03:19 Gmail sweep (PAL): new Sengi invitation request (lauanytibes107) - Sengi topic, the Sengi orchestrator sweeps it itself (said no relay needed). SC canonical notice logged at 02:59. No new PAL mail. Next sweep 03:39.
+- 2026-12-10 03:39 Gmail sweep (PAL): no new mail (2 Sengi invitation requests, SC canonical notice already logged). Next sweep 03:59.
+- 2026-12-10 03:59 Gmail sweep (PAL): no new mail. Next sweep 04:19.
+- 2026-12-10 04:14 hourly check (PAL): 'pal - demo - FS Partners call prep' idle; main clean and synced; weekly_all 29%; caffeinate on; load 3.3; Gmail chain armed (04:19).
