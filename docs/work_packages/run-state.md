@@ -433,3 +433,6 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-10 16:19 Gmail sweep (PAL): inbox empty. Next sweep 16:39.
 - 2026-12-10 16:39 Gmail sweep (PAL): inbox empty. Next sweep 16:59.
 - 2026-12-10 16:44 Sengi orchestrator sent "production done"; push hold ended. Pushed held run-state commits.
+- 2026-12-10 16:59 Gmail sweep (PAL): inbox 1 Sengi urgent alert 'Access rules were changed', routed to Sengi orchestrator. No PAL mail. Next sweep 17:19.
+- 2026-12-10 16:59 Sengi orchestrator: access alert 1a260ab56bfec9dd was expected (Cloudflare step 15:47Z); mail archived. No PAL action.
+- 2026-12-10 17:15 hourly check: no pal - tabs open; weekly_all 49%; load 9; keep-awake on; Gmail chain armed (17:19).
