@@ -480,3 +480,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-11 01:39 Gmail sweep (PAL): inbox 1 (Ann Wenzell LinkedIn mail, Sengi, unchanged). No PAL mail. Next sweep 01:59.
 - 2026-12-11 01:59 Gmail sweep (PAL): inbox 1 (Ann Wenzell LinkedIn mail, Sengi, unchanged). No PAL mail. Next sweep 02:19.
 - 2026-12-11 02:15 hourly check: no pal - tabs open; weekly_all 59%; load 8; keep-awake on; Gmail chain armed (02:19).
+- 2026-12-11 02:19 Gmail sweep (PAL): inbox 1 (Ann Wenzell LinkedIn mail, Sengi, unchanged). No PAL mail. Next sweep 02:39.
+- 2026-12-11 02:39 Gmail sweep (PAL): inbox 1 (Ann Wenzell LinkedIn mail, Sengi, unchanged). No PAL mail. Next sweep 02:59.
+- 2026-12-11 02:59 Gmail sweep (PAL): inbox 2 Sengi (OpenAI 'ChatGPT plugin submission approved' 1a262d05f57d8f05, routed to Sengi orchestrator; Ann Wenzell mail unchanged). No PAL mail. Next sweep 03:19.
+- 2026-12-11 02:59 Sengi orchestrator took the ChatGPT app approval mail: morning task 11 Dec 09:00 to decide publishing. No PAL action.
+- 2026-12-11 03:15 hourly check: no pal - tabs open; weekly_all 59%; load 8; keep-awake on; Gmail chain armed (03:19).
