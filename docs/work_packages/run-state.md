@@ -534,3 +534,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-11 16:59 Gmail sweep (PAL): new Sengi reply (kornferry@careercentrejobs.com, 'How did you discover Sengi?') and Ops approval alert, routed to Sengi orchestrator. No PAL mail. Next sweep 17:19.
 - 2026-12-11 16:59 Sengi orchestrator: replies in 'How did you discover Sengi?' threads and its own approval alerts are caught by its Gmail sweep; PAL stops forwarding those.
 - 2026-12-11 17:15 hourly check: no pal - tabs open; ~28 unnamed singularity-XX tabs started 42-46 min ago (not PAL), told Sengi orchestrator; weekly_all 77%; load 6; keep-awake on; Gmail chain armed (17:19).
+- 2026-12-11 17:14 Sengi orchestrator: the ~28 singularity-XX tabs are its AI-discovery outreach lead tabs (one per customer) plus one invitation lead tab, unnamed to avoid focus steal; mostly DONE, Viktor closes them. No PAL action.
+- 2026-12-11 17:19 Gmail sweep (PAL): inbox 4 Sengi (3 'How did you discover Sengi?' replies, 1 invitation request); Sengi sweep catches them, not forwarded. No PAL mail. Next sweep 17:39.
+- 2026-12-11 17:39 Gmail sweep (PAL): inbox 4 Sengi, unchanged. No PAL mail. Next sweep 17:59.
+- 2026-12-11 17:59 Gmail sweep (PAL): inbox 4 Sengi, unchanged. No PAL mail. Next sweep 18:19.
+- 2026-12-11 18:15 hourly check: no pal - tabs open; weekly_all 78%; load 8; keep-awake on; Gmail chain armed (18:19).
