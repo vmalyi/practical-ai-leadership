@@ -528,3 +528,9 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-11 15:39 Gmail sweep (PAL): inbox empty. Next sweep 15:59.
 - 2026-12-11 15:59 Gmail sweep (PAL): inbox 1 Sengi (Deployment approval required). No PAL mail. Next sweep 16:19.
 - 2026-12-11 16:15 hourly check: no pal - tabs open; weekly_all 75%; load 175 (Sengi); keep-awake on; Gmail chain armed (16:19).
+- 2026-12-11 16:19 Gmail sweep (PAL): Cloudflare new-login alert (14:59Z, iPhone Chrome, mobile IP near Essen) on the shared account; same minute as the Sengi 'Deployment approval required' mail, probably Viktor on his phone. Told Sengi orchestrator; no PAL Cloudflare use today. Next sweep 16:39.
+- 2026-12-11 16:23 Sengi orchestrator: Cloudflare login 14:59Z was Viktor's phone opening the deploy approval link (sent ~14:58Z, page behind Cloudflare sign-in). Closed, no action.
+- 2026-12-11 16:39 Gmail sweep (PAL): new Sengi customer reply (sunil@hyperblulabs.com, 'How did you discover Sengi?'), routed to Sengi orchestrator; Cloudflare alert closed (Viktor's phone); deploy approval mail Sengi. No PAL mail. Next sweep 16:59.
+- 2026-12-11 16:59 Gmail sweep (PAL): new Sengi reply (kornferry@careercentrejobs.com, 'How did you discover Sengi?') and Ops approval alert, routed to Sengi orchestrator. No PAL mail. Next sweep 17:19.
+- 2026-12-11 16:59 Sengi orchestrator: replies in 'How did you discover Sengi?' threads and its own approval alerts are caught by its Gmail sweep; PAL stops forwarding those.
+- 2026-12-11 17:15 hourly check: no pal - tabs open; ~28 unnamed singularity-XX tabs started 42-46 min ago (not PAL), told Sengi orchestrator; weekly_all 77%; load 6; keep-awake on; Gmail chain armed (17:19).
