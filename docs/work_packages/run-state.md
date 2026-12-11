@@ -501,3 +501,5 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-11 06:17 Gmail sweep (PAL, inline before a question): inbox 4, no new mail. 9333 Chrome up.
 - 2026-12-11 10:35 Viktor: go for the indexing re-check (answered about 10:30). Started tab 'pal - website - indexing re-check' (session fb4c5a26), brief in scratchpad pal-indexing-recheck-prompt.md, with Sengi's 9333 tab rules. Sengi asked about Cloudflare consent tabs in 9333: replied not PAL.
 - 2026-12-11 10:35 hourly check + Gmail sweep: tab 'pal - website - indexing re-check' busy (started 10:34); inbox empty; weekly_all 67%; load 19; keep-awake on; next Gmail sweep 10:55.
+- 2026-12-11 10:50 indexing re-check: Google 7/8 indexed (/en/ is a 301, correct), 0 requests; Bing 2/32 indexed (old versions), 32 new requests submitted. Record 3ef34aa; push ok given (no hold).
+- 2026-12-11 10:50 'pal - website - indexing re-check' DONE: record d76ffff on origin/main (checked), Todoist 6j833pMp2qrg5hGG closed (checked). Tab finished; Viktor closes it.
