@@ -485,3 +485,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-11 02:59 Gmail sweep (PAL): inbox 2 Sengi (OpenAI 'ChatGPT plugin submission approved' 1a262d05f57d8f05, routed to Sengi orchestrator; Ann Wenzell mail unchanged). No PAL mail. Next sweep 03:19.
 - 2026-12-11 02:59 Sengi orchestrator took the ChatGPT app approval mail: morning task 11 Dec 09:00 to decide publishing. No PAL action.
 - 2026-12-11 03:15 hourly check: no pal - tabs open; weekly_all 59%; load 8; keep-awake on; Gmail chain armed (03:19).
+- 2026-12-11 03:19 Gmail sweep (PAL): inbox 2 Sengi (OpenAI approval, Ann Wenzell; both routed, unchanged). No PAL mail. Next sweep 03:39.
+- 2026-12-11 03:39 Gmail sweep (PAL): inbox 3 Sengi (new 'Free longlist: Akshay Vibrant' form mail, routed to Sengi orchestrator; OpenAI approval and Ann Wenzell unchanged). No PAL mail. Next sweep 03:59.
+- 2026-12-11 03:39 Sengi orchestrator took the free longlist request (Akshay Vibrant): morning task 11 Dec 09:00. No PAL action.
+- 2026-12-11 03:59 Gmail sweep (PAL): PostHog weekly web digest (old project 104927 vmalyi.com & practical-ai-leadership.com): 32 visitors, 100% bounce, 0 s, 31 direct; looks like bot/monitor traffic. Digest skips the current 'PAL website' project (disabled in settings). Info only, no action. Sengi mails unchanged (OpenAI approval, Ann Wenzell, Akshay longlist). Next sweep 04:19.
+- 2026-12-11 04:15 hourly check: no pal - tabs open; weekly_all 59%; load 6; keep-awake on; Gmail chain armed (04:19).
