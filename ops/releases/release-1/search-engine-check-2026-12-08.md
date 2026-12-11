@@ -50,3 +50,47 @@ shows 4 Dec data (old site).
 
 The 14-day check (2026-12-20, P1-WP-14) re-runs: Google URL Inspection of the 8 requested URLs, Bing URL Inspection of
 all 32, Brave and Yahoo `site:` searches, and `site:` for the Stage host.
+
+## Re-check 2026-12-11
+
+Session "pal - website - indexing re-check" (Todoist 6j833pMp2qrg5hGG), for P1-WP-14. Own tab in the automation Chrome
+through `sengi-bg-tab`, URL checked before every step, tab closed at about 09:55Z. No password typed, no sign-in
+prompt. Search Console opens for this property only under `/u/1/` (the `/u/0/` account has no access). Crawl times are
+as the consoles show them.
+
+### Google (URL Inspection, about 09:20-09:35Z)
+
+```
+/challenges/team-ai-workflows/                                Indexed, last crawl 8 Dec 09:17   -> no request
+/de/recruiting-herausforderungen/talent-mapping-und-research/ Indexed, last crawl 10 Dec 06:50  -> no request
+/de/recruiting-herausforderungen/recruiting-crm-mit-ki/       Indexed, last crawl 9 Dec 02:59   -> no request
+/de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/  Indexed, last crawl 9 Dec 18:27   -> no request
+/de/                                                          Indexed, last crawl 10 Dec 15:21  -> no request
+/imprint/                                                     Indexed, last crawl 9 Dec 14:11   -> no request
+/privacy/                                                     Indexed, last crawl 8 Dec 21:45   -> no request
+/en/  (old URL, 301 to /)                                     Not indexed: "Page with redirect", last crawl 9 Dec 11:21 -> no request
+```
+
+All 7 live pages of the 8 Dec request list are indexed with a crawl after their request. `/en/` is correctly out of
+the index: Google follows the 301 to `/`, so a request has no effect. Google: 31 of 32 sitemap pages known indexed
+(the 24 from 8 Dec plus these 7); 0 requests today; 0 left. No "Quota exceeded".
+
+### Bing (URL Inspection, 09:44-09:49Z)
+
+Sitemap: read 8 Dec, status Success, 32 URLs discovered.
+
+```
+/                                                                    Indexed, last crawl 29 Nov (old version: no title, no H1)  -> requested
+/de/                                                                 Indexed, last crawl 8 Nov (old version)                    -> requested
+the other 30 sitemap URLs                                            Discovered but not crawled                                 -> requested
+```
+
+All 32 requests answered "Success : URL submitted successfully. We will review the URL for indexation." Quota 100
+before the first request, 68 after the last. No URL was "Indexed successfully" with a crawl after 8 Dec, so none was
+skipped. Bing: 2 of 32 indexed (both old versions), 32 requested, 0 left.
+
+### Next check
+
+Unchanged: the 14-day check on 2026-12-20 (Todoist 6j7fj978hF9w8Cfp). Bing has not crawled one page in 3 days after
+the 8 Dec requests; if Bing still shows "Discovered but not crawled" on 20 Dec, look for a crawl block in Bing's
+Site Scan or Crawl Control before more requests.
