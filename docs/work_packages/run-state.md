@@ -643,3 +643,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-12 22:53 Gmail sweep (PAL): 1 Sengi mail (deployment approval P4-WP-27, Sengi topic), left to the Sengi orchestrator; no PAL mail. Next sweep 23:13.
 - 2026-12-12 23:13 Gmail sweep (PAL): same 1 Sengi mail (deployment approval); nothing new; no PAL mail. Next sweep 23:33.
 - 2026-12-12 23:24 OVERNIGHT EXECUTION MODE (Viktor, this tab: "overnight execution mode"). Founder away: queue questions, never ask, no pushes. His answers (AskUserQuestion): job-board decision task 6j8XPccRFX8RPmWp -> "don't start"; PAL lead or booking mail overnight -> "do nothing this night" (log only). No pal - sessions open, none to brief. Crons re-armed with founder-away prompts.
+- 2026-12-12 23:33 Gmail sweep (PAL, founder away): inbox empty. Next sweep 23:53.
+- 2026-12-12 23:53 Gmail sweep (PAL, founder away): inbox empty. Next sweep 00:13.
+- 2026-12-13 00:13 Gmail sweep (PAL, founder away): inbox empty. Next sweep 00:33.
+- 2026-12-13 00:33 Gmail sweep (PAL, founder away): inbox empty. Next sweep 00:53.
+- 2026-12-13 00:40 Hourly check (PAL, founder away): no pal - tabs open; main clean; screen_guard ok (unlocked again); weekly limit 40%; load 8; Gmail chain armed (00:53). No queued questions.
