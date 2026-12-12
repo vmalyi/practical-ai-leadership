@@ -608,3 +608,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-12 13:43 Gmail sweep (PAL): 2 new Sengi mails (sitting plan approval P1-WP-464, BoostMister cold mail to viktor@sengi.ai) + same 5 Sengi mails, all left to the Sengi orchestrator; no PAL mail. Next sweep 14:03.
 - 2026-12-12 14:03 Gmail sweep (PAL): same 5 Sengi mails (the 2 from 13:43 are gone); nothing new; no PAL mail. Next sweep 14:23.
 - 2026-12-12 14:14 Hourly check (PAL): no pal - tabs open; main clean; keep-awake on; weekly limit 98% (near the cap: no PAL starts); load 6; Gmail chain armed (14:23).
+- 2026-12-12 14:23 Gmail sweep (PAL): same 5 Sengi mails; nothing new; no PAL mail. Next sweep 14:43.
+- 2026-12-12 14:43 Gmail sweep (PAL): same 5 Sengi mails; nothing new; no PAL mail. Next sweep 15:03.
+- 2026-12-12 15:03 Gmail sweep (PAL): 1 new mail, Cloudflare budget alert (metered spend USD 103.81, shared account, Sengi usage), left to the Sengi orchestrator; same 5 Sengi mails; no PAL mail. Next sweep 15:23.
+- 2026-12-12 15:10 HOLD for Mac restart (Viktor via Sengi coordinator). No pal - tabs, no PAL background processes, nothing in flight. Resume notes: after restart re-arm hourly check (~:15) and the Gmail one-shot chain (18-22 min, off :00/:30); 13 Dec: job-board decision task 6j8XPccRFX8RPmWp due (ask Viktor before any start); 14-day index check 6j7fj978hF9w8Cfp due 20 Dec; weekly limit was 98% at 14:14.
