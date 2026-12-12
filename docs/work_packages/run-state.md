@@ -567,3 +567,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-12 00:39 Gmail sweep (PAL): inbox empty. Next sweep 00:58.
 - 2026-12-12 00:58 Gmail sweep (PAL): inbox empty. Next sweep 01:19.
 - 2026-12-12 01:14 Hourly check (PAL): no pal - tabs open; main clean (ahead 0 behind 0 files 0); keep-awake on; weekly limit 85%; load 130 (no idle capacity, no new work); Gmail chain armed (01:19).
+- 2026-12-12 01:19 Gmail sweep (PAL): inbox empty. Next sweep 01:39.
+- 2026-12-12 01:39 Gmail sweep (PAL): inbox empty. Next sweep 01:58.
+- 2026-12-12 01:58 Gmail sweep (PAL): 2 Sengi invitation-request mails (Sengi topic, left to the Sengi orchestrator); no PAL mail. Next sweep 02:19.
+- 2026-12-12 02:14 Hourly check (PAL): no pal - tabs open; main clean (ahead 0 behind 0 files 0); keep-awake on; weekly limit 86%; load 222 (no idle capacity, no new work); Gmail chain armed (02:19).
