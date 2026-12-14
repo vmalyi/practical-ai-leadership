@@ -8,6 +8,7 @@
 - Change: 9aea55e adds `site/app/styles/fonts.css`, a size-matched fallback face "Archivo Fallback" (Arial with
   `size-adjust` and Archivo's ascent and descent, the next/font method), and preloads the Archivo 800 and 400 files in
   `site/app/layout.tsx`. With Archivo loaded, the fallback face is not used: the final look does not change.
+  Limit: the fallback face uses `local("Arial")`. Devices without Arial (most Android phones) get only the preload.
 - Go: Viktor, 2026-12-14, in the PAL coordinator tab, "Fix it now (Recommended)". The PAL coordinator accepted the
   font-fallback method on 2026-12-14. Production needs a new go from Viktor.
 - Class: website-integrated (shared layout). Local `just check` and `just browser-check` green before the push.
@@ -26,4 +27,9 @@
   (`stage/playwright-webkit-summary.txt`); iphone 159 passed, 0 failed, 87 skipped.
 - Stage PASS manifest: `stage-pass-manifest-9aea55e.json`, SHA-256
   `416d200afda5f9d577b937b6a8896db25ecbb6bea60aec1640bc6ea2def2b7af`.
-- Production: not started. Waits for Viktor's go through the PAL coordinator.
+- Two EN phone runs on the Stage host scored perf 88 (cause not proven). The guard's local runs scored 93 to 95.
+- Production: not started. Waits for Viktor's go through the PAL coordinator. This record was pushed after Stage
+  (0443fd6), so `origin/main` is no longer the Stage SHA and the release guard (`check-release-cleanliness.mjs`, HEAD
+  and `origin/main` must equal the build commit) refuses 9aea55e. Production needs a new Stage round on the
+  `origin/main` tip after the go, no push to main between that Stage round and production, and its evidence committed
+  only after production.
