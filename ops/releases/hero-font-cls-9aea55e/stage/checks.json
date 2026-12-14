@@ -1,0 +1,37 @@
+[
+  {
+    "id": "stage-command-checks-10-of-10",
+    "status": "PASS",
+    "evidence": "ops/releases/staging-verification/20261214T092420Z-27313/command-draft-20261214T092455Z.json"
+  },
+  {
+    "id": "stage-playwright-chrome",
+    "status": "PASS",
+    "evidence": "ops/releases/hero-font-cls-9aea55e/stage/playwright-chrome.txt"
+  },
+  {
+    "id": "stage-playwright-webkit",
+    "status": "PASS",
+    "evidence": "ops/releases/hero-font-cls-9aea55e/stage/playwright-webkit-summary.txt"
+  },
+  {
+    "id": "stage-playwright-iphone",
+    "status": "PASS",
+    "evidence": "ops/releases/hero-font-cls-9aea55e/stage/playwright-iphone.txt"
+  },
+  {
+    "id": "stage-home-cls-below-0.1-5-of-5-en-de-phone-desktop",
+    "status": "PASS",
+    "evidence": "ops/releases/hero-font-cls-9aea55e/stage/lighthouse-cls.txt"
+  },
+  {
+    "id": "stage-hero-rects-equal-with-fallback-font",
+    "status": "PASS",
+    "evidence": "ops/releases/hero-font-cls-9aea55e/stage/fallback-font-rects.txt"
+  },
+  {
+    "id": "stage-home-film-plays-and-fonts-preloaded",
+    "status": "PASS",
+    "evidence": "ops/releases/hero-font-cls-9aea55e/stage/film-play-and-preload-check.txt"
+  }
+]

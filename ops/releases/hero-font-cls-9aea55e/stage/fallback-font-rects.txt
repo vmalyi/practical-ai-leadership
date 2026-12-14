@@ -1,0 +1,17 @@
+/?lang=en 412 SAME 
+  fonts : / en h1:103/128 .hero .lead-group:616/225 .hero .button:482/52 .hero .audience:550/46 .hero-demo:251/209 
+/?lang=en 1350 SAME 
+  fonts : / en h1:125/237 .hero .lead-group:382/180 .hero .button:590/52 .hero .audience:658/46 .hero-demo:190/450 
+/?lang=en 1024 SAME 
+  fonts : / en h1:125/284 .hero .lead-group:429/208 .hero .button:665/52 .hero .audience:733/46 .hero-demo:297/311 
+/?lang=en 375 SAME 
+  fonts : / en h1:103/160 .hero .lead-group:627/255 .hero .button:493/52 .hero .audience:561/46 .hero-demo:283/188 
+/de/ 412 SAME 
+  fonts : /de/ de h1:103/192 .hero .lead-group:680/286 .hero .button:546/52 .hero .audience:614/46 .hero-demo:315/209 
+/de/ 1350 SAME 
+  fonts : /de/ de h1:125/157 .hero .lead-group:298/180 .hero .button:506/52 .hero .audience:574/23 .hero-demo:178/365 
+/de/ 1024 SAME 
+  fonts : /de/ de h1:125/235 .hero .lead-group:376/180 .hero .button:584/52 .hero .audience:652/46 .hero-demo:276/271 
+/de/ 375 SAME 
+  fonts : /de/ de h1:103/223 .hero .lead-group:691/316 .hero .button:557/52 .hero .audience:625/46 .hero-demo:346/188 
+diffs 0

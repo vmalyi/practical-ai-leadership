@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "9aea55ee8a3c5241ef37380bde385f6897e41b6b",
+  "created_at": "2026-12-14T09:40:19.315Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/deployment-attempts/staging/20261214T092420Z-27313/release-attempt.json",
+    "sha256": "2b445eb973e26fd5d673722e087ff92b8bf318bc497982f190c572cc7e8f52a1"
+  },
+  "checks": [
+    {
+      "id": "stage-command-checks-10-of-10",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/staging-verification/20261214T092420Z-27313/command-draft-20261214T092455Z.json",
+        "sha256": "09c46df862f2b5e3a9ccfb684a7b09e783533911f37ff38df877fef7cd7c5f7c"
+      }
+    },
+    {
+      "id": "stage-playwright-chrome",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-9aea55e/stage/playwright-chrome.txt",
+        "sha256": "128440193a841aae49d4d0d73559fc77e7298c909fb10127aec1edf56a1c8d70"
+      }
+    },
+    {
+      "id": "stage-playwright-webkit",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-9aea55e/stage/playwright-webkit-summary.txt",
+        "sha256": "29c8f19508a973d642125d4fa669e55163c58714d8dbd4cf65a5047fa012d7d4"
+      }
+    },
+    {
+      "id": "stage-playwright-iphone",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-9aea55e/stage/playwright-iphone.txt",
+        "sha256": "fee227d7a8326133b9c952985210aaa11135b3a189f6a5fac68061f139062379"
+      }
+    },
+    {
+      "id": "stage-home-cls-below-0.1-5-of-5-en-de-phone-desktop",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-9aea55e/stage/lighthouse-cls.txt",
+        "sha256": "96742c7b10e9b2f42326668fad40c204692f8225199a89326cccde2e44629452"
+      }
+    },
+    {
+      "id": "stage-hero-rects-equal-with-fallback-font",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-9aea55e/stage/fallback-font-rects.txt",
+        "sha256": "0cab5a5b78d1b34a6b08796418147614900b4663d9bca5acab974c6c16c9b1ae"
+      }
+    },
+    {
+      "id": "stage-home-film-plays-and-fonts-preloaded",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-9aea55e/stage/film-play-and-preload-check.txt",
+        "sha256": "a6ac63b771c8a9837f2d35c1dcfbd3d78205186b2cc7006ec02cdbf20c6b0c56"
+      }
+    }
+  ]
+}

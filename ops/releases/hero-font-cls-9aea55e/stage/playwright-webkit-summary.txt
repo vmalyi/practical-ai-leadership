@@ -1,0 +1,5 @@
+webkit, Stage, SHA 9aea55ee8a3c5241ef37380bde385f6897e41b6b, --workers=2
+Full run (playwright-webkit.txt): 179 passed, 1 failed, 66 skipped.
+The failure: consent.spec.ts:313 "event bodies carry only the allowed properties: /", "no $$heatmap event captured"
+(15 s timeout on the PostHog heatmap flush). Not related to the font change.
+Rerun of that test, --repeat-each=2 (playwright-webkit-rerun-event-bodies.txt): 4 passed, 0 failed.
