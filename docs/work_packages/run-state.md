@@ -755,3 +755,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-14 17:13 Gmail sweep (PAL, day): Sengi Cloudflare token alert (16:07 UTC; told the Sengi orchestrator it is not PAL), PostHog sengi ticket #238, Sengi feedback receipt, P1-WP-471 approval, Shauna LinkedIn mail; all Sengi topics. No PAL mail. Next sweep 17:33.
 - 2026-12-14 17:33 Gmail sweep (PAL, day): same 5 Sengi threads as 17:13, nothing new. No PAL mail. Next sweep 17:53.
 - 2026-12-14 17:38 Hourly check (PAL, day): no PAL tabs open. No PAL work running, Stage lane free. Load 147 (Sengi work, no PAL load). Weekly limit 34%. Mac awake. Gmail chain armed (17:53).
+- 2026-12-14 17:53 Gmail sweep (PAL, day): new Vendelux subprocessor-list notice (vendor info, no action); 5 Sengi threads as before. No PAL mail. Next sweep 18:13.
+- 2026-12-14 18:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Sengi asked about the PAL submodule pointer in the outer repo (130cccb vs e07e2fa): answered do not reset, commit a pointer bump. Next sweep 18:33.
+- 2026-12-14 18:33 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 18:53.
+- 2026-12-14 18:38 Hourly check (PAL, day): no PAL tabs open. No PAL work running, Stage lane free. Screen locked (keep-awake alive, no sleep). Outer-repo PAL pointer bump still open; no Sengi answer yet. Load 9. Weekly limit 35%. Gmail chain armed (18:53).
