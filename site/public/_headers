@@ -9,3 +9,9 @@
 
 /*.md
   Content-Type: text/markdown; charset=utf-8
+
+/videos/*
+  X-Robots-Tag: noindex, indexifembedded
+
+/videos-de/*
+  X-Robots-Tag: noindex, indexifembedded

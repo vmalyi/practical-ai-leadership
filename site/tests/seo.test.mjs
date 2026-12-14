@@ -93,6 +93,9 @@ test("built llms.txt lists all 16 page URLs and is served as text", () => {
       "/llms.txt\n  Content-Type: text/plain; charset=utf-8",
       "/llms-full.txt\n  Content-Type: text/plain; charset=utf-8",
       "/*.md\n  Content-Type: text/markdown; charset=utf-8",
+      // Hero films are iframe content, not pages: Google indexes them only inside the page that embeds them.
+      "/videos/*\n  X-Robots-Tag: noindex, indexifembedded",
+      "/videos-de/*\n  X-Robots-Tag: noindex, indexifembedded",
     ].join("\n\n"),
   );
 });
@@ -186,7 +189,9 @@ test("prepare_environment_headers: staging adds noindex once, production removes
     join(root, "scripts", "prepare_environment_headers.mjs"),
   );
   const headersFile = join(root, "out", "_headers");
-  const base = "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n";
+  // The film rule must survive both environments: only the site-wide Stage rule is added and removed.
+  const base =
+    "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n\n/videos/*\n  X-Robots-Tag: noindex, indexifembedded\n";
   writeFileSync(headersFile, base);
   const robotsFile = join(root, "out", "robots.txt");
   const builtRobots =
