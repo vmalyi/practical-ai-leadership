@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "attempt_id": "20261214T103109Z-20929",
+  "environment": "production",
+  "commit": "7a783ed20ea1f36f1a819814979b260de8dcfc7d",
+  "started_at": "2026-12-14T10:31:09.732Z",
+  "verification_complete": false,
+  "identity_status": "RECORDED_FROM_CLOUDFLARE_READ",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/production/20261214T103109Z-20929/preflight.json",
+    "sha256": "10cd7944c4eb59709a321c46a96e563e91594280d9acb9a214c4eef0fdf65d72"
+  },
+  "components": {
+    "site": {
+      "status": "identity_recorded",
+      "worker": "pal-site-production",
+      "version_id": "73e40548-98c7-4e1e-82f8-4361f1574e63",
+      "deployment_id": "206ade50-74ee-4f27-ba6d-4ecca74fa689",
+      "log_path": "ops/releases/deployment-attempts/production/20261214T103109Z-20929/site-deploy.log",
+      "log_sha256": "b0049e50adfbb46ef14d2b8954da51b03d306fa4b1ccfb922af7a048a42434b7",
+      "error": "none"
+    }
+  },
+  "cloudflare_snapshot": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-7a783ed/production/production-post-deploy-20261214T103145Z.json",
+    "sha256": "d34b175201efffcc64ac58f549b866dc54e50ebe33accecbfc1e0c7b54bfea28",
+    "observed_at": "2026-12-14T10:31:46.541Z"
+  },
+  "ledger": {
+    "path": "ops/releases/production-cloudflare-identities.jsonl",
+    "sha256": "9447bebcdf6af5c72d9b189fb583c2b407a88aea0ab9fa09500503a42d504296"
+  },
+  "dns_mail_transition": {
+    "path": "ops/releases/deployment-attempts/production/20261214T103109Z-20929/dns-mail-transition.json",
+    "sha256": "eb9c3d12df02e82735287692892f3701e0fe7a16413839c786feb76e791ff4a0"
+  }
+}

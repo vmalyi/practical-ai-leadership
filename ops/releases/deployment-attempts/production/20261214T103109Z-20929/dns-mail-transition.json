@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment": "production",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/production/20261214T103109Z-20929/preflight.json",
+    "sha256": "10cd7944c4eb59709a321c46a96e563e91594280d9acb9a214c4eef0fdf65d72"
+  },
+  "post_deploy": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/ops/releases/hero-font-cls-7a783ed/production/production-post-deploy-20261214T103145Z.json",
+    "sha256": "d34b175201efffcc64ac58f549b866dc54e50ebe33accecbfc1e0c7b54bfea28",
+    "observed_at": "2026-12-14T10:31:46.541Z"
+  },
+  "expected_hosts": [],
+  "added_record_ids": [],
+  "approved_removed_record_ids": [],
+  "dns_preserved": true,
+  "protected_mail_preserved": true
+}

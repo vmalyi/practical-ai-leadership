@@ -1,0 +1,21 @@
+s2-en-phone-1 https://staging.practical-ai-leadership.com/?lang=en perf 97 CLS 0.023 hero-shifts 0
+s2-en-phone-2 https://staging.practical-ai-leadership.com/?lang=en perf 97 CLS 0.023 hero-shifts 0
+s2-en-phone-3 https://staging.practical-ai-leadership.com/?lang=en perf 97 CLS 0.023 hero-shifts 0
+s2-en-phone-4 https://staging.practical-ai-leadership.com/?lang=en perf 97 CLS 0.023 hero-shifts 0
+s2-en-phone-5 https://staging.practical-ai-leadership.com/?lang=en perf 97 CLS 0.023 hero-shifts 0
+s2-de-phone-1 https://staging.practical-ai-leadership.com/de/ perf 97 CLS 0.023 hero-shifts 0
+s2-de-phone-2 https://staging.practical-ai-leadership.com/de/ perf 97 CLS 0.023 hero-shifts 0
+s2-de-phone-3 https://staging.practical-ai-leadership.com/de/ perf 97 CLS 0.023 hero-shifts 0
+s2-de-phone-4 https://staging.practical-ai-leadership.com/de/ perf 97 CLS 0.023 hero-shifts 0
+s2-de-phone-5 https://staging.practical-ai-leadership.com/de/ perf 97 CLS 0.023 hero-shifts 0
+s2-en-desktop-1 https://staging.practical-ai-leadership.com/?lang=en perf 100 CLS 0.059 hero-shifts 0
+s2-en-desktop-2 https://staging.practical-ai-leadership.com/?lang=en perf 99 CLS 0.059 hero-shifts 0
+s2-en-desktop-3 https://staging.practical-ai-leadership.com/?lang=en perf 100 CLS 0.059 hero-shifts 0
+s2-en-desktop-4 https://staging.practical-ai-leadership.com/?lang=en perf 100 CLS 0.059 hero-shifts 0
+s2-en-desktop-5 https://staging.practical-ai-leadership.com/?lang=en perf 100 CLS 0.059 hero-shifts 0
+s2-de-desktop-1 https://staging.practical-ai-leadership.com/de/ perf 100 CLS 0.032 hero-shifts 0
+s2-de-desktop-3 https://staging.practical-ai-leadership.com/de/ perf 100 CLS 0.032 hero-shifts 0
+s2-de-desktop-4 https://staging.practical-ai-leadership.com/de/ perf 100 CLS 0.032 hero-shifts 0
+s2-de-desktop-5 https://staging.practical-ai-leadership.com/de/ perf 100 CLS 0.032 hero-shifts 0
+s2-de-desktop-6-1 https://staging.practical-ai-leadership.com/de/ perf 100 CLS 0.032 hero-shifts 0
+note: s2-de-desktop-2 gave no CLS value (Lighthouse run error); s2-de-desktop-6 replaces it

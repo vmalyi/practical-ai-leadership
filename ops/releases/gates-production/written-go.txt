@@ -44,3 +44,10 @@ Given by: Viktor Malyi, 2026-12-14, in writing (AskUserQuestion answer in the "P
 Question: "Do you want this fix?" (option: add a noindex header for /videos/ and /videos-de/, release the site, start "Validate fix").
 Chosen answer: "Make the fix (Recommended)"
 Scope: exactly one production deploy of 14497fa after its own Stage PASS (manifest stage-pass-manifest-14497fa.json). "Validate fix" not started: coordinator decision of 2026-12-14.
+
+---
+Gate: production written go for 7a783ed20ea1f36f1a819814979b260de8dcfc7d (hero font CLS fix 9aea55e: size-matched Archivo fallback font and hero font preload; later commits add only release evidence and run-state docs)
+Given by: Viktor Malyi, 2026-12-14, in writing (AskUserQuestion answer in the "PAL - session orchestrator" tab); relayed by the PAL session coordinator.
+Question: "Do you give the go to release it to production?" (option: one more short Stage round on the newest commit, then production and proof).
+Chosen answer: "Go to production (Recommended)"
+Scope: exactly one production release of the origin/main tip after its own Stage PASS, at most 3 guarded tries.

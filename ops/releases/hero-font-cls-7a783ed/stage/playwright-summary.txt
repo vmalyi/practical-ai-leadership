@@ -1,0 +1,4 @@
+Stage, SHA 7a783ed20ea1f36f1a819814979b260de8dcfc7d, --workers=2.
+Try 1: chrome 198 passed, 46 failed; webkit 179 passed, 1 failed; iphone 159 passed. Every failure was net::ERR_CONNECTION_REFUSED
+or ECONNREFUSED to the Cloudflare edge from this Mac (playwright-*-try1-connection-refused.txt). Three curl reads right after: 200.
+Try 2 (chrome, webkit): chrome 244 passed, 0 failed, 2 skipped; webkit 180 passed, 0 failed, 66 skipped. iphone from try 1: 159 passed, 0 failed, 87 skipped.

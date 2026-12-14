@@ -1,0 +1,8 @@
+
+Running 4 tests using 2 workers
+
+[1/4] [webkit] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: /
+[2/4] [webkit] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: /
+[3/4] [webkit] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: /de/
+[4/4] [webkit] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: /de/
+  4 passed (10.6s)

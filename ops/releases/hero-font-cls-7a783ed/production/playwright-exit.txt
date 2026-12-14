@@ -1,0 +1,3 @@
+chrome exit 0
+webkit exit 1
+iphone exit 0

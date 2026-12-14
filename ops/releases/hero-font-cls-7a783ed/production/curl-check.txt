@@ -1,0 +1,12 @@
+2026-12-14T10:32:00Z
+== https://practical-ai-leadership.com/?lang=en
+status 200
+<link rel="preload" href="/fonts/archivo-latin-800-normal.3eeuy_h3stxve.woff2" as="font" crossorigin="" type="font/woff2"/>
+<link rel="preload" href="/fonts/archivo-latin-400-normal.3ulrwo0hu78l8.woff2" as="font" crossorigin="" type="font/woff2"/>
+== https://practical-ai-leadership.com/de/
+status 200
+<link rel="preload" href="/fonts/archivo-latin-800-normal.3eeuy_h3stxve.woff2" as="font" crossorigin="" type="font/woff2"/>
+<link rel="preload" href="/fonts/archivo-latin-400-normal.3ulrwo0hu78l8.woff2" as="font" crossorigin="" type="font/woff2"/>
+css /_next/static/chunks/03kau6j0phdze.css
+@font-face{font-family:Archivo Fallback;font-style:normal;font-weight:800;src:local(Arial Bold),local(Arial-BoldMT);size-adjust:103.99%;ascent-override:84.43%;descent-override:20.19%;line-gap-override:0%}
+no x-robots-tag on /

@@ -1,0 +1,1174 @@
+
+Running 246 tests using 2 workers
+
+[1/246] [chrome] › tests/browser/analytics-off.spec.ts:12:3 › analytics are off: /
+[2/246] [chrome] › tests/browser/consent-banner.spec.ts:24:1 › the footer Analytics settings control is a button
+[3/246] [chrome] › tests/browser/analytics-off.spec.ts:12:3 › analytics are off: /imprint/
+[4/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /
+[5/246] [chrome] › tests/browser/consent-banner.spec.ts:36:1 › the banner has Accept and Reject buttons
+[6/246] [chrome] › tests/browser/consent-banner.spec.ts:46:1 › the banner does not overflow at 320 px
+[7/246] [chrome] › tests/browser/consent-banner.spec.ts:64:1 › the banner buttons are reachable by keyboard
+[8/246] [chrome] › tests/browser/hero-fold.spec.ts:19:3 › hero headline, video and button in the first screen at 1280x800
+[9/246] [chrome] › tests/browser/hero-fold.spec.ts:19:3 › hero headline, video and button in the first screen at 1440x900
+[10/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/
+[11/246] [chrome] › tests/browser/languages.spec.ts:15:1 › the content file pairs 16 English and German addresses
+[12/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/ answers 200 in German with one h1
+[13/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ answers 200 in German with one h1
+  1) [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ answers 200 in German with one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/", waiting until "load"
+
+
+      22 |     page,
+      23 |   }) => {
+    > 24 |     const response = await page.goto(item.addressDe);
+         |                                 ^
+      25 |     expect(response?.status()).toBe(200);
+      26 |     await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      27 |     await expect(page.locator("h1")).toHaveCount(1);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/languages.spec.ts:24:33
+
+    Error Context: test-results/languages--de-recruiting-h-1c5b0-s-200-in-German-with-one-h1-chrome/error-context.md
+
+
+[14/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/ueber-mich/ answers 200 in German with one h1
+[15/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/impressum/ answers 200 in German with one h1
+[16/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/datenschutz/ answers 200 in German with one h1
+[17/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/ answers 200 in German with one h1
+[18/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /about/
+[19/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/ answers 200 in German with one h1
+  2) [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/ answers 200 in German with one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/", waiting until "load"
+
+
+      22 |     page,
+      23 |   }) => {
+    > 24 |     const response = await page.goto(item.addressDe);
+         |                                 ^
+      25 |     expect(response?.status()).toBe(200);
+      26 |     await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      27 |     await expect(page.locator("h1")).toHaveCount(1);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/languages.spec.ts:24:33
+
+    Error Context: test-results/languages--de-recruiting-h-c9477-s-200-in-German-with-one-h1-chrome/error-context.md
+
+
+[20/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-kompetenz-nachweisen/ answers 200 in German with one h1
+[21/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ats-integration-mit-ki/ answers 200 in German with one h1
+[22/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/recruiting-crm-mit-ki/ answers 200 in German with one h1
+  3) [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/recruiting-crm-mit-ki/ answers 200 in German with one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/recruiting-crm-mit-ki/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/recruiting-crm-mit-ki/", waiting until "load"
+
+
+      22 |     page,
+      23 |   }) => {
+    > 24 |     const response = await page.goto(item.addressDe);
+         |                                 ^
+      25 |     expect(response?.status()).toBe(200);
+      26 |     await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      27 |     await expect(page.locator("h1")).toHaveCount(1);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/languages.spec.ts:24:33
+
+    Error Context: test-results/languages--de-recruiting-h-131e5-s-200-in-German-with-one-h1-chrome/error-context.md
+
+
+[23/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/active-sourcing-mit-ki/ answers 200 in German with one h1
+[24/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/ answers 200 in German with one h1
+[25/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /imprint/
+[26/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/talent-mapping-und-research/ answers 200 in German with one h1
+  4) [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/talent-mapping-und-research/ answers 200 in German with one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/talent-mapping-und-research/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/talent-mapping-und-research/", waiting until "load"
+
+
+      22 |     page,
+      23 |   }) => {
+    > 24 |     const response = await page.goto(item.addressDe);
+         |                                 ^
+      25 |     expect(response?.status()).toBe(200);
+      26 |     await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      27 |     await expect(page.locator("h1")).toHaveCount(1);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/languages.spec.ts:24:33
+
+    Error Context: test-results/languages--de-recruiting-h-9ee35-s-200-in-German-with-one-h1-chrome/error-context.md
+
+
+[27/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-skills-im-team/ answers 200 in German with one h1
+[28/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/neukunden-gewinnen/ answers 200 in German with one h1
+[29/246] [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/ answers 200 in German with one h1
+[30/246] [chrome] › tests/browser/languages.spec.ts:45:1 › an English browser stays on English pages and the DE switch leads to the paired German slug
+[31/246] [chrome] › tests/browser/languages.spec.ts:70:3 › a German browser › goes from an English page to its German page, keeping link tags and the hash
+[32/246] [chrome] › tests/browser/languages.spec.ts:80:3 › a German browser › keeps the referring site as ?from= and the page removes it from the address
+[33/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /privacy/
+  5) [chrome] › tests/browser/languages.spec.ts:80:3 › a German browser › keeps the referring site as ?from= and the page removes it from the address 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/about/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/about/", waiting until "load"
+
+
+      81 |     page,
+      82 |   }) => {
+    > 83 |     await page.goto(byId("about").address, {
+         |                ^
+      84 |       referer: "https://www.linkedin.com/feed/",
+      85 |     });
+      86 |     await expect(page).toHaveURL(new RegExp(`${byId("about").addressDe}$`));
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/languages.spec.ts:83:16
+
+    Error Context: test-results/languages-a-German-browser-e6381-removes-it-from-the-address-chrome/error-context.md
+
+
+[34/246] [chrome] › tests/browser/languages.spec.ts:89:3 › a German browser › stays on English pages for the visit after choosing EN, until a German page opens
+[35/246] [chrome] › tests/browser/languages.spec.ts:106:1 › the old /de/imprint/ address leads to the German imprint
+[36/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › / (none) contacts and stores only what the privacy page names
+[37/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › / (reject) contacts and stores only what the privacy page names
+[38/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-application-screening/
+  6) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-application-screening/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ai-application-screening/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ai-application-screening/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-adc0b-s-ai-application-screening--chrome/error-context.md
+
+
+[39/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-ai-fluency-assessment/
+[40/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › / (accept) contacts and stores only what the privacy page names
+  7) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-ai-fluency-assessment/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/", waiting until "load"
+
+
+      184 |     const acceptPage = await accepting.newPage();
+      185 |     const acceptSeen = await watch(acceptPage);
+    > 186 |     await acceptPage.goto(path);
+          |                      ^
+      187 |     const acceptPanel = await banner(acceptPage, copy);
+      188 |     await expect(acceptPanel).toBeVisible();
+      189 |     expect(acceptSeen.map((r) => r.url())).toEqual([]);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:186:22
+
+    Error Context: test-results/consent-no-PostHog-request-efb1c-date-ai-fluency-assessment--chrome/error-context.md
+
+
+[41/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/proving-ai-fluency-to-clients/
+  8) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/proving-ai-fluency-to-clients/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/proving-ai-fluency-to-clients/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/proving-ai-fluency-to-clients/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-5a22c-ving-ai-fluency-to-clients--chrome/error-context.md
+
+
+[42/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ats-integration-with-ai/
+[43/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › / (withdraw) contacts and stores only what the privacy page names
+[44/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (none) contacts and stores only what the privacy page names
+[45/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (reject) contacts and stores only what the privacy page names
+[46/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/recruitment-crm-and-ai/
+[47/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (accept) contacts and stores only what the privacy page names
+[48/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-outreach/
+  9) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-outreach/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/candidate-outreach/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/candidate-outreach/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-7a753-llenges-candidate-outreach--chrome/error-context.md
+
+
+[49/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/hard-to-fill-roles/
+[50/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (withdraw) contacts and stores only what the privacy page names
+  10) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (withdraw) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--1af7b-what-the-privacy-page-names-chrome/error-context.md
+
+
+[51/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (none) contacts and stores only what the privacy page names
+[52/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (reject) contacts and stores only what the privacy page names
+[53/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/hard-to-fill-roles-for-agencies/
+[54/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (accept) contacts and stores only what the privacy page names
+[55/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/team-ai-workflows/
+[56/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /about/ (withdraw) contacts and stores only what the privacy page names
+[57/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (none) contacts and stores only what the privacy page names
+[58/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/win-clients-recruitment-agency/
+[59/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (reject) contacts and stores only what the privacy page names
+[60/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (accept) contacts and stores only what the privacy page names
+  11) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/win-clients-recruitment-agency/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/win-clients-recruitment-agency/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/win-clients-recruitment-agency/", waiting until "load"
+
+
+      184 |     const acceptPage = await accepting.newPage();
+      185 |     const acceptSeen = await watch(acceptPage);
+    > 186 |     await acceptPage.goto(path);
+          |                      ^
+      187 |     const acceptPanel = await banner(acceptPage, copy);
+      188 |     await expect(acceptPanel).toBeVisible();
+      189 |     expect(acceptSeen.map((r) => r.url())).toEqual([]);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:186:22
+
+    Error Context: test-results/consent-no-PostHog-request-65bc4-clients-recruitment-agency--chrome/error-context.md
+
+
+[61/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-training-for-recruiters/
+[62/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /imprint/ (withdraw) contacts and stores only what the privacy page names
+[63/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/
+[64/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (none) contacts and stores only what the privacy page names
+[65/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (reject) contacts and stores only what the privacy page names
+[66/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/
+[67/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (accept) contacts and stores only what the privacy page names
+[68/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /privacy/ (withdraw) contacts and stores only what the privacy page names
+[69/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/ueber-mich/
+[70/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (none) contacts and stores only what the privacy page names
+[71/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (reject) contacts and stores only what the privacy page names
+[72/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/impressum/
+  12) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/impressum/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/impressum/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/impressum/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-928fe--after-Accept-de-impressum--chrome/error-context.md
+
+
+[73/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/datenschutz/
+[74/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (accept) contacts and stores only what the privacy page names
+[75/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/bewerbungsbetrug-erkennen/
+[76/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-application-screening/ (withdraw) contacts and stores only what the privacy page names
+[77/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/
+[78/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (none) contacts and stores only what the privacy page names
+[79/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (reject) contacts and stores only what the privacy page names
+[80/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-kompetenz-nachweisen/
+[81/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (accept) contacts and stores only what the privacy page names
+  13) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (accept) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--4c111-what-the-privacy-page-names-chrome/error-context.md
+
+
+[82/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (withdraw) contacts and stores only what the privacy page names
+[83/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ats-integration-mit-ki/
+[84/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (none) contacts and stores only what the privacy page names
+[85/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (reject) contacts and stores only what the privacy page names
+[86/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/recruiting-crm-mit-ki/
+[87/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (accept) contacts and stores only what the privacy page names
+[88/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/active-sourcing-mit-ki/
+[89/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/proving-ai-fluency-to-clients/ (withdraw) contacts and stores only what the privacy page names
+[90/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/schwer-zu-besetzende-stellen/
+[91/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (none) contacts and stores only what the privacy page names
+  14) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (none) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ats-integration-with-ai/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ats-integration-with-ai/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--ca6a7-what-the-privacy-page-names-chrome/error-context.md
+
+
+[92/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (reject) contacts and stores only what the privacy page names
+[93/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/talent-mapping-und-research/
+  15) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/talent-mapping-und-research/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/talent-mapping-und-research/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/talent-mapping-und-research/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-1135a-alent-mapping-und-research--chrome/error-context.md
+
+
+[94/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (accept) contacts and stores only what the privacy page names
+[95/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-skills-im-team/
+  16) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-skills-im-team/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/ki-skills-im-team/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/ki-skills-im-team/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-f79e2-derungen-ki-skills-im-team--chrome/error-context.md
+
+
+[96/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/neukunden-gewinnen/
+  17) [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/neukunden-gewinnen/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/neukunden-gewinnen/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/de/recruiting-herausforderungen/neukunden-gewinnen/", waiting until "load"
+
+
+      161 |     const rejectPage = await rejecting.newPage();
+      162 |     const rejectSeen = await watch(rejectPage);
+    > 163 |     await rejectPage.goto(path);
+          |                      ^
+      164 |     const panel = await banner(rejectPage, copy);
+      165 |     await expect(panel).toBeVisible();
+      166 |     await rejectPage.waitForTimeout(1500);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:163:22
+
+    Error Context: test-results/consent-no-PostHog-request-f6b25-erungen-neukunden-gewinnen--chrome/error-context.md
+
+
+[97/246] [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-schulung-fuer-recruiter/
+[98/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (withdraw) contacts and stores only what the privacy page names
+[99/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (none) contacts and stores only what the privacy page names
+  18) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (none) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--5e425-what-the-privacy-page-names-chrome/error-context.md
+
+
+[100/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (reject) contacts and stores only what the privacy page names
+[101/246] [chrome] › tests/browser/consent.spec.ts:289:1 › Accept persists across a reload: no banner, capture without a new click: /
+  19) [chrome] › tests/browser/consent.spec.ts:289:1 › Accept persists across a reload: no banner, capture without a new click: / 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/", waiting until "load"
+
+
+      263 | async function acceptHome(page: Page, path = "/") {
+      264 |   const copy = copyFor(path);
+    > 265 |   await page.goto(path);
+          |              ^
+      266 |   const panel = await banner(page, copy);
+      267 |   await panel.getByRole("button", { name: copy.accept }).click();
+      268 |   await expect(panel).toBeHidden();
+        at acceptHome (/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:265:14)
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:295:9
+
+    Error Context: test-results/consent-Accept-persists-ac-d20d7-apture-without-a-new-click--chrome/error-context.md
+
+
+[102/246] [chrome] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: /
+  20) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (reject) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--6f4a2-what-the-privacy-page-names-chrome/error-context.md
+
+
+[103/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (accept) contacts and stores only what the privacy page names
+  21) [chrome] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: / 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/", waiting until "load"
+
+
+      263 | async function acceptHome(page: Page, path = "/") {
+      264 |   const copy = copyFor(path);
+    > 265 |   await page.goto(path);
+          |              ^
+      266 |   const panel = await banner(page, copy);
+      267 |   await panel.getByRole("button", { name: copy.accept }).click();
+      268 |   await expect(panel).toBeHidden();
+        at acceptHome (/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:265:14)
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/consent.spec.ts:321:11
+
+    Error Context: test-results/consent-event-bodies-carry-only-the-allowed-properties--chrome/error-context.md
+
+
+[104/246] [chrome] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: /de/
+[105/246] [chrome] › tests/browser/consent.spec.ts:463:1 › internal traffic: the pageview carries the marker: /
+[106/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (withdraw) contacts and stores only what the privacy page names
+[107/246] [chrome] › tests/browser/consent.spec.ts:479:1 › withdrawal from the footer settings stops all requests: /
+[108/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (none) contacts and stores only what the privacy page names
+[109/246] [chrome] › tests/browser/consent.spec.ts:522:1 › withdrawal before PostHog's config answer leaves no PostHog cookie: /about/
+[110/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (reject) contacts and stores only what the privacy page names
+[111/246] [chrome] › tests/browser/consent.spec.ts:566:1 › Accept again after a withdrawal captures again and persists on the next page: /
+[112/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (accept) contacts and stores only what the privacy page names
+[113/246] [chrome] › tests/browser/redirects.spec.ts:13:1 › the content file lists the 3 old addresses
+[114/246] [chrome] › tests/browser/redirects.spec.ts:22:1 › 6 redirect forms are checked
+[115/246] [chrome] › tests/browser/redirects.spec.ts:28:3 › /en/ answers 301 to /
+[116/246] [chrome] › tests/browser/redirects.spec.ts:28:3 › /en answers 301 to /
+[117/246] [chrome] › tests/browser/redirects.spec.ts:28:3 › /en/imprint/ answers 301 to /imprint/
+[118/246] [chrome] › tests/browser/redirects.spec.ts:28:3 › /en/imprint answers 301 to /imprint/
+[119/246] [chrome] › tests/browser/redirects.spec.ts:28:3 › /de/imprint/ answers 301 to /de/impressum/
+[120/246] [chrome] › tests/browser/redirects.spec.ts:28:3 › /de/imprint answers 301 to /de/impressum/
+[121/246] [chrome] › tests/browser/redirects.spec.ts:43:3 › / answers 200 with a home page
+[122/246] [chrome] › tests/browser/redirects.spec.ts:43:3 › /de/ answers 200 with a home page
+[123/246] [chrome] › tests/browser/replay-masking.spec.ts:175:3 › session replay carries no personal value from the imprint: /imprint/
+[124/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-outreach/ (withdraw) contacts and stores only what the privacy page names
+[125/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (none) contacts and stores only what the privacy page names
+[126/246] [chrome] › tests/browser/replay-masking.spec.ts:175:3 › session replay carries no personal value from the imprint: /privacy/
+[127/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (reject) contacts and stores only what the privacy page names
+[128/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (accept) contacts and stores only what the privacy page names
+[129/246] [chrome] › tests/browser/replay-masking.spec.ts:175:3 › session replay carries no personal value from the imprint: /de/impressum/
+[130/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles/ (withdraw) contacts and stores only what the privacy page names
+[131/246] [chrome] › tests/browser/replay-masking.spec.ts:175:3 › session replay carries no personal value from the imprint: /de/datenschutz/
+[132/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (none) contacts and stores only what the privacy page names
+[133/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (reject) contacts and stores only what the privacy page names
+  22) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (reject) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--e691e-what-the-privacy-page-names-chrome/error-context.md
+
+
+[134/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (accept) contacts and stores only what the privacy page names
+[135/246] [chrome] › tests/browser/site.spec.ts:17:1 › the content file lists 16 pages
+[136/246] [chrome] › tests/browser/site.spec.ts:22:3 › / answers 200 and has one h1
+[137/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/ answers 200 and has one h1
+[138/246] [chrome] › tests/browser/site.spec.ts:22:3 › /about/ answers 200 and has one h1
+  23) [chrome] › tests/browser/site.spec.ts:22:3 › /about/ answers 200 and has one h1 ──────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/about/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/about/", waiting until "load"
+
+
+      21 | for (const item of pages) {
+      22 |   test(`${item.address} answers 200 and has one h1`, async ({ page }) => {
+    > 23 |     const response = await page.goto(item.address);
+         |                                 ^
+      24 |     expect(response?.status()).toBe(200);
+      25 |     await expect(page.locator("h1")).toHaveCount(1);
+      26 |     // Titles come from the page content (P1-WP-09 sets the final titles); here only a non-empty title.
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:23:33
+
+    Error Context: test-results/site--about-answers-200-and-has-one-h1-chrome/error-context.md
+
+
+[139/246] [chrome] › tests/browser/site.spec.ts:22:3 › /imprint/ answers 200 and has one h1
+  24) [chrome] › tests/browser/site.spec.ts:22:3 › /imprint/ answers 200 and has one h1 ────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/imprint/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/imprint/", waiting until "load"
+
+
+      21 | for (const item of pages) {
+      22 |   test(`${item.address} answers 200 and has one h1`, async ({ page }) => {
+    > 23 |     const response = await page.goto(item.address);
+         |                                 ^
+      24 |     expect(response?.status()).toBe(200);
+      25 |     await expect(page.locator("h1")).toHaveCount(1);
+      26 |     // Titles come from the page content (P1-WP-09 sets the final titles); here only a non-empty title.
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:23:33
+
+    Error Context: test-results/site--imprint-answers-200-and-has-one-h1-chrome/error-context.md
+
+
+[140/246] [chrome] › tests/browser/site.spec.ts:22:3 › /privacy/ answers 200 and has one h1
+[141/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (withdraw) contacts and stores only what the privacy page names
+[142/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/ai-application-screening/ answers 200 and has one h1
+  25) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (withdraw) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--fbef6-what-the-privacy-page-names-chrome/error-context.md
+
+
+  26) [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/ai-application-screening/ answers 200 and has one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ai-application-screening/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ai-application-screening/", waiting until "load"
+
+
+      21 | for (const item of pages) {
+      22 |   test(`${item.address} answers 200 and has one h1`, async ({ page }) => {
+    > 23 |     const response = await page.goto(item.address);
+         |                                 ^
+      24 |     expect(response?.status()).toBe(200);
+      25 |     await expect(page.locator("h1")).toHaveCount(1);
+      26 |     // Titles come from the page content (P1-WP-09 sets the final titles); here only a non-empty title.
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:23:33
+
+    Error Context: test-results/site--challenges-ai-applic-f18c1--answers-200-and-has-one-h1-chrome/error-context.md
+
+
+[143/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (none) contacts and stores only what the privacy page names
+[144/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/candidate-ai-fluency-assessment/ answers 200 and has one h1
+[145/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/proving-ai-fluency-to-clients/ answers 200 and has one h1
+[146/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (reject) contacts and stores only what the privacy page names
+[147/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/ats-integration-with-ai/ answers 200 and has one h1
+[148/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/recruitment-crm-and-ai/ answers 200 and has one h1
+  27) [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/recruitment-crm-and-ai/ answers 200 and has one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/", waiting until "load"
+
+
+      21 | for (const item of pages) {
+      22 |   test(`${item.address} answers 200 and has one h1`, async ({ page }) => {
+    > 23 |     const response = await page.goto(item.address);
+         |                                 ^
+      24 |     expect(response?.status()).toBe(200);
+      25 |     await expect(page.locator("h1")).toHaveCount(1);
+      26 |     // Titles come from the page content (P1-WP-09 sets the final titles); here only a non-empty title.
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:23:33
+
+    Error Context: test-results/site--challenges-recruitme-9270b--answers-200-and-has-one-h1-chrome/error-context.md
+
+
+[149/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/candidate-outreach/ answers 200 and has one h1
+  28) [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/candidate-outreach/ answers 200 and has one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/candidate-outreach/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/candidate-outreach/", waiting until "load"
+
+
+      21 | for (const item of pages) {
+      22 |   test(`${item.address} answers 200 and has one h1`, async ({ page }) => {
+    > 23 |     const response = await page.goto(item.address);
+         |                                 ^
+      24 |     expect(response?.status()).toBe(200);
+      25 |     await expect(page.locator("h1")).toHaveCount(1);
+      26 |     // Titles come from the page content (P1-WP-09 sets the final titles); here only a non-empty title.
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:23:33
+
+    Error Context: test-results/site--challenges-candidate-91b47--answers-200-and-has-one-h1-chrome/error-context.md
+
+
+[150/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/hard-to-fill-roles/ answers 200 and has one h1
+[151/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/hard-to-fill-roles-for-agencies/ answers 200 and has one h1
+  29) [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/hard-to-fill-roles-for-agencies/ answers 200 and has one h1 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles-for-agencies/", waiting until "load"
+
+
+      21 | for (const item of pages) {
+      22 |   test(`${item.address} answers 200 and has one h1`, async ({ page }) => {
+    > 23 |     const response = await page.goto(item.address);
+         |                                 ^
+      24 |     expect(response?.status()).toBe(200);
+      25 |     await expect(page.locator("h1")).toHaveCount(1);
+      26 |     // Titles come from the page content (P1-WP-09 sets the final titles); here only a non-empty title.
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:23:33
+
+    Error Context: test-results/site--challenges-hard-to-f-af066--answers-200-and-has-one-h1-chrome/error-context.md
+
+
+[152/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/team-ai-workflows/ answers 200 and has one h1
+[153/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (accept) contacts and stores only what the privacy page names
+[154/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/win-clients-recruitment-agency/ answers 200 and has one h1
+[155/246] [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/ai-training-for-recruiters/ answers 200 and has one h1
+[156/246] [chrome] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 320px on all 16 pages
+[157/246] [chrome] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 390px on all 16 pages
+[158/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/team-ai-workflows/ (withdraw) contacts and stores only what the privacy page names
+[159/246] [chrome] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 768px on all 16 pages
+[160/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (none) contacts and stores only what the privacy page names
+[161/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (reject) contacts and stores only what the privacy page names
+[162/246] [chrome] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 1280px on all 16 pages
+[163/246] [chrome] › tests/browser/site.spec.ts:32:3 › no horizontal overflow at 1440px on all 16 pages
+[164/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (accept) contacts and stores only what the privacy page names
+[165/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /
+  30) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on / 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Tab-focuses-the-skip-link-on--chrome/error-context.md
+
+
+[166/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/
+[167/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /about/
+  31) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /about/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/about/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/about/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Tab-focuses-the-skip-link-on-about--chrome/error-context.md
+
+
+[168/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /imprint/
+[169/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (withdraw) contacts and stores only what the privacy page names
+  32) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (withdraw) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/win-clients-recruitment-agency/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/win-clients-recruitment-agency/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--5cdb5-what-the-privacy-page-names-chrome/error-context.md
+
+
+  33) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /imprint/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/imprint/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/imprint/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Ta-d3d8e-s-the-skip-link-on-imprint--chrome/error-context.md
+
+
+[170/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (none) contacts and stores only what the privacy page names
+[171/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /privacy/
+[172/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (reject) contacts and stores only what the privacy page names
+  34) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /privacy/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/privacy/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/privacy/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Ta-b45bc-s-the-skip-link-on-privacy--chrome/error-context.md
+
+
+[173/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ai-application-screening/
+  35) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ai-application-screening/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ai-application-screening/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ai-application-screening/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Ta-e6951-s-ai-application-screening--chrome/error-context.md
+
+
+[174/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/candidate-ai-fluency-assessment/
+  36) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/candidate-ai-fluency-assessment/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/candidate-ai-fluency-assessment/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Ta-bfb27-date-ai-fluency-assessment--chrome/error-context.md
+
+
+[175/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/proving-ai-fluency-to-clients/
+[176/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (accept) contacts and stores only what the privacy page names
+[177/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ats-integration-with-ai/
+  37) [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (accept) contacts and stores only what the privacy page names 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ai-training-for-recruiters/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ai-training-for-recruiters/", waiting until "load"
+
+
+      109 |       });
+      110 |
+    > 111 |       await page.goto(item.address);
+          |                  ^
+      112 |       await page.waitForLoadState("networkidle");
+      113 |
+      114 |       let eventRequestSeen = false;
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/network-hosts.spec.ts:111:18
+
+    Error Context: test-results/network-hosts--challenges--98f0f-what-the-privacy-page-names-chrome/error-context.md
+
+
+[178/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/recruitment-crm-and-ai/
+[179/246] [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (withdraw) contacts and stores only what the privacy page names
+[180/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/candidate-outreach/
+[181/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/hard-to-fill-roles/
+  38) [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/hard-to-fill-roles/ 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles/", waiting until "load"
+
+
+      82 |     }) => {
+      83 |       test.skip(isMobile, "no keyboard on the phone profile");
+    > 84 |       await page.goto(item.address);
+         |                  ^
+      85 |       // WebKit (Safari default) moves focus to links only with Option+Tab.
+      86 |       await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+      87 |       const skip = page.locator("a.skip-link");
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:84:18
+
+    Error Context: test-results/site-keyboard-use-first-Ta-d48ce-llenges-hard-to-fill-roles--chrome/error-context.md
+
+
+[182/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/hard-to-fill-roles-for-agencies/
+[183/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/team-ai-workflows/
+[184/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/win-clients-recruitment-agency/
+[185/246] [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ai-training-for-recruiters/
+[186/246] [chrome] › tests/browser/site.spec.ts:95:5 › keyboard use › mobile menu opens with Enter, shows links, Escape closes and returns focus
+[187/246] [chrome] › tests/browser/site.spec.ts:95:5 › keyboard use › mobile menu opens with Space, shows links, Escape closes and returns focus
+[188/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on / point to calendar.app.google
+[189/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ point to calendar.app.google
+[190/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /about/ point to calendar.app.google
+[191/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /imprint/ point to calendar.app.google
+[192/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /privacy/ point to calendar.app.google
+[193/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ai-application-screening/ point to calendar.app.google
+[194/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/candidate-ai-fluency-assessment/ point to calendar.app.google
+[195/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/proving-ai-fluency-to-clients/ point to calendar.app.google
+[196/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ats-integration-with-ai/ point to calendar.app.google
+[197/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/recruitment-crm-and-ai/ point to calendar.app.google
+[198/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/candidate-outreach/ point to calendar.app.google
+[199/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/hard-to-fill-roles/ point to calendar.app.google
+[200/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/hard-to-fill-roles-for-agencies/ point to calendar.app.google
+[201/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/team-ai-workflows/ point to calendar.app.google
+[202/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/win-clients-recruitment-agency/ point to calendar.app.google
+[203/246] [chrome] › tests/browser/site.spec.ts:131:5 › booking links › booking links on /challenges/ai-training-for-recruiters/ point to calendar.app.google
+[204/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › / shows its text and real links
+  39) [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › / shows its text and real links 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/", waiting until "load"
+
+
+      151 |   for (const item of pages) {
+      152 |     test(`${item.address} shows its text and real links`, async ({ page }) => {
+    > 153 |       await page.goto(item.address);
+          |                  ^
+      154 |       await expect(page.locator("h1")).toHaveCount(1);
+      155 |       expect(norm(await page.locator("h1").innerText())).not.toBe("");
+      156 |       const built = (await page.locator("h2").allTextContents()).map(norm);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:153:18
+
+    Error Context: test-results/site-content-without-JavaS-84e35-ows-its-text-and-real-links-chrome/error-context.md
+
+
+[205/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ shows its text and real links
+[206/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /about/ shows its text and real links
+[207/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /imprint/ shows its text and real links
+[208/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /privacy/ shows its text and real links
+  40) [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /privacy/ shows its text and real links 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/privacy/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/privacy/", waiting until "load"
+
+
+      151 |   for (const item of pages) {
+      152 |     test(`${item.address} shows its text and real links`, async ({ page }) => {
+    > 153 |       await page.goto(item.address);
+          |                  ^
+      154 |       await expect(page.locator("h1")).toHaveCount(1);
+      155 |       expect(norm(await page.locator("h1").innerText())).not.toBe("");
+      156 |       const built = (await page.locator("h2").allTextContents()).map(norm);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:153:18
+
+    Error Context: test-results/site-content-without-JavaS-dc01c-ows-its-text-and-real-links-chrome/error-context.md
+
+
+[209/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ai-application-screening/ shows its text and real links
+  41) [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ai-application-screening/ shows its text and real links 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ai-application-screening/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ai-application-screening/", waiting until "load"
+
+
+      151 |   for (const item of pages) {
+      152 |     test(`${item.address} shows its text and real links`, async ({ page }) => {
+    > 153 |       await page.goto(item.address);
+          |                  ^
+      154 |       await expect(page.locator("h1")).toHaveCount(1);
+      155 |       expect(norm(await page.locator("h1").innerText())).not.toBe("");
+      156 |       const built = (await page.locator("h2").allTextContents()).map(norm);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:153:18
+
+    Error Context: test-results/site-content-without-JavaS-dd2c4-ows-its-text-and-real-links-chrome/error-context.md
+
+
+[210/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/candidate-ai-fluency-assessment/ shows its text and real links
+[211/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/proving-ai-fluency-to-clients/ shows its text and real links
+[212/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ats-integration-with-ai/ shows its text and real links
+[213/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/recruitment-crm-and-ai/ shows its text and real links
+  42) [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/recruitment-crm-and-ai/ shows its text and real links 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/recruitment-crm-and-ai/", waiting until "load"
+
+
+      151 |   for (const item of pages) {
+      152 |     test(`${item.address} shows its text and real links`, async ({ page }) => {
+    > 153 |       await page.goto(item.address);
+          |                  ^
+      154 |       await expect(page.locator("h1")).toHaveCount(1);
+      155 |       expect(norm(await page.locator("h1").innerText())).not.toBe("");
+      156 |       const built = (await page.locator("h2").allTextContents()).map(norm);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:153:18
+
+    Error Context: test-results/site-content-without-JavaS-d1699-ows-its-text-and-real-links-chrome/error-context.md
+
+
+[214/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/candidate-outreach/ shows its text and real links
+[215/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/hard-to-fill-roles/ shows its text and real links
+[216/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/hard-to-fill-roles-for-agencies/ shows its text and real links
+[217/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/team-ai-workflows/ shows its text and real links
+[218/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/win-clients-recruitment-agency/ shows its text and real links
+[219/246] [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ai-training-for-recruiters/ shows its text and real links
+[220/246] [chrome] › tests/browser/site.spec.ts:186:1 › the video test covers home and 11 challenge pages
+[221/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on / plays on screen
+[222/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ai-application-screening/ plays on screen
+  43) [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ai-application-screening/ plays on screen 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/ai-application-screening/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/ai-application-screening/", waiting until "load"
+
+
+      264 |       const entry = videoMap[key] as { film: string; src: string };
+      265 |       await collectPlays(page);
+    > 266 |       await page.goto(item.address);
+          |                  ^
+      267 |       const slot = page.locator(".hero-demo.pal-video");
+      268 |       await expect(slot).toHaveCount(1);
+      269 |       await expect(slot).toHaveAttribute("data-video", entry.film);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:266:18
+
+    Error Context: test-results/site-hero-film-plays-the-h-e84f3-n-screening-plays-on-screen-chrome/error-context.md
+
+
+[223/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/candidate-ai-fluency-assessment/ plays on screen
+[224/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/proving-ai-fluency-to-clients/ plays on screen
+[225/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ats-integration-with-ai/ plays on screen
+[226/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/recruitment-crm-and-ai/ plays on screen
+[227/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/candidate-outreach/ plays on screen
+[228/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/hard-to-fill-roles/ plays on screen
+  44) [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/hard-to-fill-roles/ plays on screen 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/challenges/hard-to-fill-roles/", waiting until "load"
+
+
+      264 |       const entry = videoMap[key] as { film: string; src: string };
+      265 |       await collectPlays(page);
+    > 266 |       await page.goto(item.address);
+          |                  ^
+      267 |       const slot = page.locator(".hero-demo.pal-video");
+      268 |       await expect(slot).toHaveCount(1);
+      269 |       await expect(slot).toHaveAttribute("data-video", entry.film);
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:266:18
+
+    Error Context: test-results/site-hero-film-plays-the-h-2df6d--fill-roles-plays-on-screen-chrome/error-context.md
+
+
+[229/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/hard-to-fill-roles-for-agencies/ plays on screen
+[230/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/team-ai-workflows/ plays on screen
+[231/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/win-clients-recruitment-agency/ plays on screen
+[232/246] [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ai-training-for-recruiters/ plays on screen
+[233/246] [chrome] › tests/browser/site.spec.ts:280:3 › home demo tiles › the home page has 8 demo tiles
+[234/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 1 (hard-to-fill-roles) opens on a click and plays
+[235/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 2 (candidate-outreach) starts when its item opens and plays
+[236/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 3 (application-screening) starts when its item opens and plays
+  45) [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 3 (application-screening) starts when its item opens and plays 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/", waiting until "load"
+
+
+      288 |       test.setTimeout(120_000);
+      289 |       await collectPlays(page);
+    > 290 |       await page.goto("/");
+          |                  ^
+      291 |       await expect(page.locator("a.ch-demo")).toHaveCount(8);
+      292 |       // An analytics build shows the consent banner over the page bottom; rejecting it keeps the tile click clear.
+      293 |       if (process.env.NEXT_PUBLIC_PAL_POSTHOG_TOKEN)
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:290:18
+
+    Error Context: test-results/site-home-demo-tiles-demo--f39af-en-its-item-opens-and-plays-chrome/error-context.md
+
+
+[237/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 4 (ai-fluency-assessment) starts when its item opens and plays
+[238/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 5 (ats-and-ai) starts when its item opens and plays
+[239/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 6 (team-ai-workflows) starts when its item opens and plays
+[240/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 7 (ai-upskilling) starts when its item opens and plays
+[241/246] [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 8 (winning-clients) starts when its item opens and plays
+[242/246] [chrome] › tests/browser/site.spec.ts:318:3 › home demo tiles › after the first switch every item starts its film at once, also the first item again
+[243/246] [chrome] › tests/browser/site.spec.ts:351:3 › navigation and hero feedback › a footer link opens the next page at its top, without a scroll animation
+[244/246] [chrome] › tests/browser/site.spec.ts:374:3 › navigation and hero feedback › the hero film is at least 20 percent wider than before (642 px) at 1280 and 1440
+[245/246] [chrome] › tests/browser/site.spec.ts:394:3 › navigation and hero feedback › the hero subheader is one paragraph per sentence on home and the 11 challenge pages
+[246/246] [chrome] › tests/browser/site.spec.ts:409:3 › navigation and hero feedback › the film is not selectable and shows a plain cursor
+  46) [chrome] › tests/browser/site.spec.ts:409:3 › navigation and hero feedback › the film is not selectable and shows a plain cursor 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.practical-ai-leadership.com/
+    Call log:
+      - navigating to "https://staging.practical-ai-leadership.com/", waiting until "load"
+
+
+      410 |     page,
+      411 |   }) => {
+    > 412 |     await page.goto("/");
+          |                ^
+      413 |     const frame = await (await page
+      414 |       .locator(".hero-demo iframe")
+      415 |       .elementHandle())!.contentFrame();
+        at /Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-hero-cls/site/tests/browser/site.spec.ts:412:16
+
+    Error Context: test-results/site-navigation-and-hero-f-b5b42-le-and-shows-a-plain-cursor-chrome/error-context.md
+
+
+  46 failed
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/ai-application-screening/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-ai-fluency-assessment/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/proving-ai-fluency-to-clients/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/candidate-outreach/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /challenges/win-clients-recruitment-agency/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/impressum/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/talent-mapping-und-research/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/ki-skills-im-team/ 
+    [chrome] › tests/browser/consent.spec.ts:155:3 › no PostHog request before a choice or after Reject, and a capture after Accept: /de/recruiting-herausforderungen/neukunden-gewinnen/ 
+    [chrome] › tests/browser/consent.spec.ts:289:1 › Accept persists across a reload: no banner, capture without a new click: / 
+    [chrome] › tests/browser/consent.spec.ts:313:3 › event bodies carry only the allowed properties: / 
+    [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ answers 200 in German with one h1 
+    [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/ki-kompetenz-von-bewerbern-pruefen/ answers 200 in German with one h1 
+    [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/recruiting-crm-mit-ki/ answers 200 in German with one h1 
+    [chrome] › tests/browser/languages.spec.ts:21:3 › /de/recruiting-herausforderungen/talent-mapping-und-research/ answers 200 in German with one h1 
+    [chrome] › tests/browser/languages.spec.ts:80:3 › a German browser › keeps the referring site as ?from= and the page removes it from the address 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ (withdraw) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/candidate-ai-fluency-assessment/ (accept) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ats-integration-with-ai/ (none) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (none) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/recruitment-crm-and-ai/ (reject) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (reject) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/hard-to-fill-roles-for-agencies/ (withdraw) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/win-clients-recruitment-agency/ (withdraw) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/network-hosts.spec.ts:80:5 › /challenges/ai-training-for-recruiters/ (accept) contacts and stores only what the privacy page names 
+    [chrome] › tests/browser/site.spec.ts:22:3 › /about/ answers 200 and has one h1 ────────────────
+    [chrome] › tests/browser/site.spec.ts:22:3 › /imprint/ answers 200 and has one h1 ──────────────
+    [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/ai-application-screening/ answers 200 and has one h1 
+    [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/recruitment-crm-and-ai/ answers 200 and has one h1 
+    [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/candidate-outreach/ answers 200 and has one h1 
+    [chrome] › tests/browser/site.spec.ts:22:3 › /challenges/hard-to-fill-roles-for-agencies/ answers 200 and has one h1 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on / 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /about/ 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /imprint/ 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /privacy/ 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/ai-application-screening/ 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/candidate-ai-fluency-assessment/ 
+    [chrome] › tests/browser/site.spec.ts:78:5 › keyboard use › first Tab focuses the skip link on /challenges/hard-to-fill-roles/ 
+    [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › / shows its text and real links 
+    [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /privacy/ shows its text and real links 
+    [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/ai-application-screening/ shows its text and real links 
+    [chrome] › tests/browser/site.spec.ts:152:5 › content without JavaScript › /challenges/recruitment-crm-and-ai/ shows its text and real links 
+    [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/ai-application-screening/ plays on screen 
+    [chrome] › tests/browser/site.spec.ts:256:5 › hero film plays › the hero film on /challenges/hard-to-fill-roles/ plays on screen 
+    [chrome] › tests/browser/site.spec.ts:285:5 › home demo tiles › demo tile 3 (application-screening) starts when its item opens and plays 
+    [chrome] › tests/browser/site.spec.ts:409:3 › navigation and hero feedback › the film is not selectable and shows a plain cursor 
+  2 skipped
+  198 passed (6.3m)
