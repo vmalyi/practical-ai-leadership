@@ -1,0 +1,16 @@
+2026-12-14T08:10:25Z
+== /videos/application-screening/
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+x-robots-tag: noindex, indexifembedded
+== /videos-de/hard-to-fill-roles/
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+x-robots-tag: noindex, indexifembedded
+== /challenges/
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+== /videos/home-film/?embed=1
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+x-robots-tag: noindex, indexifembedded

@@ -1,0 +1,27 @@
+First read at 08:17:13Z (about 35 s after the upload) answered without the header on 2 of 3 film pages: old edge copies. Second read:
+2026-12-14T08:17:29Z
+== /videos/application-screening/
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /videos/hard-to-fill-roles/
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /videos/ai-fluency-assessment/
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /videos-de/application-screening/
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /videos-de/hard-to-fill-roles/
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /videos-de/ai-fluency-assessment/
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /videos/home-film/?embed=1
+HTTP/2 200 
+x-robots-tag: noindex, indexifembedded
+== /challenges/ai-application-screening/
+HTTP/2 200 
+== /
+HTTP/2 200 

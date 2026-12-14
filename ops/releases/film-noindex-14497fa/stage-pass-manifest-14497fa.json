@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "14497fab60049a3e496c57043aa0b0733b84ff5f",
+  "created_at": "2026-12-14T08:10:46.910Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/deployment-attempts/staging/20261214T075600Z-83583/release-attempt.json",
+    "sha256": "345ffa1289e0f56ac763cb9603e00ffd2250b91b4c49ff63df826fe9395924ed"
+  },
+  "checks": [
+    {
+      "id": "stage-command-checks-10-of-10",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/staging-verification/20261214T075600Z-83583/command-draft-20261214T075631Z.json",
+        "sha256": "50a781c6b8bb32a42bd3d34730e000f56ca3e963d255105b2e7d855eee5c5202"
+      }
+    },
+    {
+      "id": "stage-playwright-chrome",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/film-noindex-14497fa/stage/playwright-chrome.txt",
+        "sha256": "5c1bdc19ae61c14e67772f2029104325c16e425ada96e22aa5c5c2223641710d"
+      }
+    },
+    {
+      "id": "stage-playwright-webkit",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/film-noindex-14497fa/stage/playwright-webkit.txt",
+        "sha256": "cabb3c15c41095fbb14b0b58ec400a7c695e2bba8830fe930704318104799856"
+      }
+    },
+    {
+      "id": "stage-playwright-iphone",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/film-noindex-14497fa/stage/playwright-iphone.txt",
+        "sha256": "18bbb2916db755490ef8c8de956d40078a28a02b24f84dbe678062159a87b237"
+      }
+    },
+    {
+      "id": "stage-film-pages-noindex-indexifembedded",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/film-noindex-14497fa/stage/header-check.txt",
+        "sha256": "d74a5c7afab3a858974d54df0e874f4c1fcb8db0a3d02dbc2ec441f850d94152"
+      }
+    },
+    {
+      "id": "stage-challenge-film-plays",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/film-noindex-14497fa/stage/film-play-check.txt",
+        "sha256": "d30cedceb95ff9001904f4ad1c5fc2a0df7e0154f245fefaaab9b08900cd4372"
+      }
+    }
+  ]
+}

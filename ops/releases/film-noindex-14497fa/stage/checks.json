@@ -1,0 +1,8 @@
+[
+  {"id": "stage-command-checks-10-of-10", "status": "PASS", "evidence": "ops/releases/staging-verification/20261214T075600Z-83583/command-draft-20261214T075631Z.json"},
+  {"id": "stage-playwright-chrome", "status": "PASS", "evidence": "ops/releases/film-noindex-14497fa/stage/playwright-chrome.txt"},
+  {"id": "stage-playwright-webkit", "status": "PASS", "evidence": "ops/releases/film-noindex-14497fa/stage/playwright-webkit.txt"},
+  {"id": "stage-playwright-iphone", "status": "PASS", "evidence": "ops/releases/film-noindex-14497fa/stage/playwright-iphone.txt"},
+  {"id": "stage-film-pages-noindex-indexifembedded", "status": "PASS", "evidence": "ops/releases/film-noindex-14497fa/stage/header-check.txt"},
+  {"id": "stage-challenge-film-plays", "status": "PASS", "evidence": "ops/releases/film-noindex-14497fa/stage/film-play-check.txt"}
+]

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment": "production",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/production/20261214T081638Z-91796/preflight.json",
+    "sha256": "cc40b8a67455e747eec8c4eee940cd8cd18e86c6e7d7cc3d5524bb5c6643d16d"
+  },
+  "post_deploy": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/pal-film-noindex/ops/releases/film-noindex-14497fa/production/production-post-deploy-20261214T081706Z.json",
+    "sha256": "497dfab1a88e2704fe5c16a4deb46166717920923e7e360306b3716f736a1449",
+    "observed_at": "2026-12-14T08:17:06.545Z"
+  },
+  "expected_hosts": [],
+  "added_record_ids": [],
+  "approved_removed_record_ids": [],
+  "dns_preserved": true,
+  "protected_mail_preserved": true
+}

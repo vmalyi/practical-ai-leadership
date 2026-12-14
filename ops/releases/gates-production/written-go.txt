@@ -37,3 +37,10 @@ Given by: Viktor Malyi, 2026-12-08 about 09:35 UTC, in writing (AskUserQuestion 
 Question: production release tonight right after the second Stage test passes (new PostHog project "PAL website", token commit = final SHA).
 Answer: "Go when Stage passes"
 Scope: exactly one production deploy of the final SHA (the token commit) after its own Stage PASS. A further code change needs a new go.
+
+---
+Gate: production written go for 14497fab60049a3e496c57043aa0b0733b84ff5f (X-Robots-Tag "noindex, indexifembedded" on /videos/* and /videos-de/*; fresh PostHog settings read)
+Given by: Viktor Malyi, 2026-12-14, in writing (AskUserQuestion answer in the "PAL - session orchestrator" tab); relayed by the PAL session coordinator.
+Question: "Do you want this fix?" (option: add a noindex header for /videos/ and /videos-de/, release the site, start "Validate fix").
+Chosen answer: "Make the fix (Recommended)"
+Scope: exactly one production deploy of 14497fa after its own Stage PASS (manifest stage-pass-manifest-14497fa.json). "Validate fix" not started: coordinator decision of 2026-12-14.
