@@ -739,3 +739,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-14 13:13 Gmail sweep (PAL, day): only PostHog sengi ticket #237 (Sengi topic, left to the Sengi orchestrator). No PAL mail. Next sweep 13:33.
 - 2026-12-14 13:33 Gmail sweep (PAL, day): only PostHog sengi ticket #237 (Sengi topic, left to the Sengi orchestrator). No PAL mail. Next sweep 13:53.
 - 2026-12-14 13:38 Hourly check (PAL, day): no PAL tabs open (Viktor closed the DONE tabs). No PAL work running, Stage lane free. Load 25 (falling from 218). Weekly limit 24%. Mac awake. Gmail chain armed (13:53).
+- 2026-12-14 13:53 Gmail sweep (PAL, day): new Sengi website form test mail (release check 2d9603818) and PostHog sengi ticket #237; Sengi topics, left to the Sengi orchestrator. No PAL mail. Next sweep 14:13.
+- 2026-12-14 14:13 Gmail sweep (PAL, day): Shauna Soboh LinkedIn message mail + her free longlist form (Sengi lead), Sengi deploy approval P1-WP-471, PostHog sengi ticket #237; all Sengi topics, left to the Sengi orchestrator. No PAL mail. Next sweep 14:33.
+- 2026-12-14 14:33 Gmail sweep (PAL, day): new Sengi customer mail (PERSOL Taiwan, unexplained search and credit charge, thread 1a274afb71a9c163) and Shauna free longlist form; Sengi topics, FYI sent to the Sengi orchestrator. No PAL mail. Next sweep 14:53.
+- 2026-12-14 14:38 Hourly check (PAL, day): no PAL tabs open. No PAL work running, Stage lane free. Sengi already triages the PERSOL mail (own tab). Load 15. Weekly limit 25%. Mac awake. Gmail chain armed (14:53).
