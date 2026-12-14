@@ -1,0 +1,54 @@
+/* Size-matched fallback for Archivo (14 Dec, layout shift of the home hero film).
+   Archivo loads with font-display:swap. Until it arrives, the page shows Arial. Archivo 800 is about 4 percent
+   wider than Arial Bold, so on a phone the hero headline had one more line after the swap and pushed the film box
+   32 px down (CLS 0.126). "Archivo Fallback" is Arial scaled to Archivo's average glyph width and given Archivo's
+   vertical metrics, so the text wraps the same before and after the swap. When Archivo is loaded, this face is not
+   used, so the final look does not change. This is the method of next/font (adjustFontFallback).
+   size-adjust = Archivo / Arial advance width over the site copy (all JSON files in content/; 800 over the home headlines);
+   400 is 99.4 percent, not the measured 98.71: the German home lead at 412 px wrapped one line shorter at 98.71;
+   99.2 to 99.6 keep every hero line equal on EN and DE at 375, 412, 1024 and 1350 px.
+   ascent/descent-override = Archivo hhea ascent 0.878 and descent 0.210, divided by size-adjust.
+   The hero font files are preloaded in app/layout.tsx. */
+@font-face {
+  font-family: "Archivo Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 99.4%;
+  ascent-override: 88.33%;
+  descent-override: 21.13%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  font-style: normal;
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 95.39%;
+  ascent-override: 92.04%;
+  descent-override: 22.01%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 98.7%;
+  ascent-override: 88.96%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  font-style: normal;
+  font-weight: 800;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 103.99%;
+  ascent-override: 84.43%;
+  descent-override: 20.19%;
+  line-gap-override: 0%;
+}
+body {
+  font-family: Archivo, "Archivo Fallback", Arial, sans-serif;
+}
