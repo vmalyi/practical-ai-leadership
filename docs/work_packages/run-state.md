@@ -842,3 +842,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-15 14:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 14:33.
 - 2026-12-15 14:33 Gmail sweep (PAL, day): Sengi alert 'Alert reading failed' (PostHog read, 13:14 UTC); Sengi topic, left to the Sengi orchestrator. No PAL mail. Next sweep 14:53.
 - 2026-12-15 14:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 86. Weekly limit: reading empty this check. Mac awake. Gmail chain armed (14:53).
+- 2026-12-15 14:53 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 15:13.
+- 2026-12-15 15:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 15:33.
+- 2026-12-15 15:33 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 15:53.
+- 2026-12-15 15:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 14. Weekly limit: usage endpoint answers rate_limit_error (2nd check in a row; last reading 54% at 13:38). Mac awake. Gmail chain armed (15:53).
