@@ -863,3 +863,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-15 19:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 19:33.
 - 2026-12-15 19:33 Gmail sweep (PAL, day): 2 sign-in notices 19:21 (Google account + Luma, iPhone Safari, Essen); not an agent action, shown to Viktor, no action. No PAL mail. Next sweep 19:53.
 - 2026-12-15 19:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 187 (Sengi work). Weekly limit 60%. Mac awake. Gmail chain armed (19:53).
+- 2026-12-15 19:53 Gmail sweep (PAL, day): 3 inbox threads; new 1a27b00c6a257ab7 = Sengi staging release-check form mail (Sengi topic, test, no action); Luma + Google sign-in notices known. No PAL item. Next sweep 20:13.
+- 2026-12-15 20:13 Gmail sweep (PAL, day): 2 inbox threads, both known (Luma + Google sign-in notices); Sengi staging form mail left the inbox. No PAL item. Next sweep 20:33.
+- 2026-12-15 20:33 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 20:53.
+- 2026-12-15 20:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 11.0; weekly_all 60%; Gmail chain armed (20:53).
