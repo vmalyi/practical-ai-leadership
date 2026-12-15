@@ -784,3 +784,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-15 00:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 00:33.
 - 2026-12-15 00:33 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 00:53.
 - 2026-12-15 00:38 Hourly check (PAL, first of day): no PAL tabs open, Stage lane free. Todoist sweep ai-consultancy: due today 6j7qgr9cFV9wWJJG (PAL win-clients page gap check for Pierre Clemenceau, p2) and 6j7qh7MVFpGQ29wp (Pierre client-winning setup + offer for 18 Dec call); job-board 6j8XPccRFX8RPmWp stays unstarted. No worker sessions overnight: ask Viktor for the go on both Pierre tasks at the first morning check. worktree_hygiene: only pal-coordinator dirty (run-state lines, expected). Outer-repo PAL pointer bump still open. Load 174. Weekly limit 42%. Mac awake. Gmail chain armed (00:53).
+- 2026-12-15 00:53 Gmail sweep (PAL, day): 2 Sengi sign-up alerts (held trial + resolved, 23:35 UTC); Sengi topic, left to the Sengi orchestrator. No PAL mail. Next sweep 01:13.
+- 2026-12-15 01:13 Gmail sweep (PAL, day): same 2 Sengi sign-up alerts, nothing new. No PAL mail. Next sweep 01:33.
+- 2026-12-15 01:33 Gmail sweep (PAL, day): Sengi website release-check form test (084a99c12) + 2 sign-up alerts; Sengi topics. No PAL mail. Next sweep 01:53.
+- 2026-12-15 01:38 Hourly check (PAL, night hours): no PAL tabs open, Stage lane free. Pierre tasks wait for the morning go question. Load 5. Weekly limit 42%. Mac awake. Gmail chain armed (01:53).
