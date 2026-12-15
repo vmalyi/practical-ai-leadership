@@ -826,3 +826,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-15 10:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 10:33.
 - 2026-12-15 10:33 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 10:53.
 - 2026-12-15 10:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 162 (Sengi work). Weekly limit 48%. Mac awake. Gmail chain armed (10:53).
+- 2026-12-15 10:53 Gmail sweep (PAL, day): vendor marketing mail (viktor.com scheduling assistant), no action. No PAL mail. Next sweep 11:13.
+- 2026-12-15 11:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 11:33.
+- 2026-12-15 11:33 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 11:53.
+- 2026-12-15 11:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 145 (Sengi work). Weekly limit 51%. Mac awake. Gmail chain armed (11:53).
