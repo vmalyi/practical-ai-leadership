@@ -822,3 +822,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-15 09:33 Gmail sweep (PAL, day): PostHog new-device login notice (08:23 UTC); not PAL, FYI sent to the Sengi orchestrator. One in:inbox call failed (ECONNREFUSED), retry worked. No PAL mail. Next sweep 09:53.
 - 2026-12-15 09:3x Sengi orchestrator: the PostHog new-device login was its robots.txt tab reading settings via the PostHog MCP connector (read-only). Mail trashed on its word.
 - 2026-12-15 09:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 65. Weekly limit 46%. Mac awake. Gmail chain armed (09:53).
+- 2026-12-15 09:53 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 10:13.
+- 2026-12-15 10:13 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 10:33.
+- 2026-12-15 10:33 Gmail sweep (PAL, day): inbox empty. No PAL mail. Next sweep 10:53.
+- 2026-12-15 10:38 Hourly check (PAL, day): no PAL tabs open, Stage lane free. Load 162 (Sengi work). Weekly limit 48%. Mac awake. Gmail chain armed (10:53).
