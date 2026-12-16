@@ -926,3 +926,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-16 10:13 Gmail sweep (PAL, day): 1 inbox thread, known (Nick Yockney Sengi reply). No PAL item. Next sweep 10:33.
 - 2026-12-16 10:33 Gmail sweep (PAL, day): 1 inbox thread, known (Nick Yockney Sengi reply). No PAL item. Next sweep 10:53.
 - 2026-12-16 10:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 4.4; weekly_all read = rate_limit_error (last 66%); Gmail chain armed (10:53).
+- 2026-12-16 10:53 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 11:13.
+- 2026-12-16 11:13 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 11:33.
+- 2026-12-16 11:33 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 11:53.
+- 2026-12-16 11:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 14.5; weekly_all 74% (up from 66%; PAL runs no work); Gmail chain armed (11:53).
