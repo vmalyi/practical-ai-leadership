@@ -905,3 +905,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-16 05:13 Gmail sweep (PAL, day): 3 inbox threads, all known (paid study invite, Danielle Fenton booking, Orthogonal promo). No PAL item. Next sweep 05:33.
 - 2026-12-16 05:33 Gmail sweep (PAL, day): 3 inbox threads, all known (paid study invite, Danielle Fenton booking, Orthogonal promo). No PAL item. Next sweep 05:53.
 - 2026-12-16 05:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 1.8; weekly_all 65%; Gmail chain armed (05:53).
+- 2026-12-16 05:53 Gmail sweep (PAL, day): 4 inbox threads; new 1a27d2d786fd29bb = PostHog billing 80% of Self-driving inbox limit ('No action needed'; Sengi topic, FYI sent to Sengi orchestrator); 3 known. No PAL item. Next sweep 06:13.
+- 2026-12-16 06:13 Gmail sweep (PAL, day): 4 inbox threads, all known (PostHog 80% billing + paid study invite, both queued by Sengi orchestrator; Danielle Fenton booking; Orthogonal promo). No PAL item. Next sweep 06:33.
+- 2026-12-16 06:33 Gmail sweep (PAL, day): 4 inbox threads, all known (PostHog 80% billing, paid study invite, Danielle Fenton booking, Orthogonal promo). No PAL item. Next sweep 06:53.
+- 2026-12-16 06:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 2.6; weekly_all 65%; Gmail chain armed (06:53).
