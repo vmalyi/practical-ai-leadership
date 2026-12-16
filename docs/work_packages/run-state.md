@@ -918,3 +918,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-16 08:1x Sengi coordinator relayed new founder rule (16 Dec, fast-sweeps.md 'Call bookings'): every booking mail opens one lead tab at once, no founder go (PAL: 'pal - leads - <Name> call prep', express /consulting-lead-intelligence); at night on the first morning check. Sengi bookings keep going to the Sengi coordinator.
 - 2026-12-16 08:33 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 08:53.
 - 2026-12-16 08:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 7.7; weekly_all read = rate_limit_error (last 66%); Gmail chain armed (08:53). Sengi orchestrator tab restarted (new ref 5c8e31).
+- 2026-12-16 08:53 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 09:13.
+- 2026-12-16 09:13 Gmail sweep (PAL, day): 1 inbox thread; new reply in 1a1bf859283cd7eb = Nick Yockney Sengi search feedback (Sengi lead, FYI sent to Sengi orchestrator). No PAL item. Next sweep 09:33.
+- 2026-12-16 09:33 Gmail sweep (PAL, day): 1 inbox thread, known (Nick Yockney Sengi reply, routed). No PAL item. Next sweep 09:53.
+- 2026-12-16 09:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 21.6; weekly_all read = rate_limit_error (last 66%); Gmail chain armed (09:53).
