@@ -938,3 +938,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-16 13:13 Gmail sweep (PAL, day): 2 inbox threads, both known (Sengi approval thread, Free longlist form mail). No PAL item. Next sweep 13:33.
 - 2026-12-16 13:33 Gmail sweep (PAL, day): 2 inbox threads, both known (Sengi approval thread, Free longlist form mail). No PAL item. Next sweep 13:53.
 - 2026-12-16 13:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 56; weekly_all 78% (PAL runs no work); Gmail chain armed (13:53).
+- 2026-12-16 13:53 Gmail sweep (PAL, day): 1 inbox thread 1a27dcd387a7772d = 2 new Sengi Cloudflare token-changed alerts 12:42 UTC; not PAL (no PAL Cloudflare change); FYI sent to Sengi orchestrator (likely the member-invite token renewal tab). No PAL item. Next sweep 14:13.
+- 2026-12-16 13:5x Sengi orchestrator confirmed the 12:42 UTC Cloudflare token alerts are Sengi's (token-refresh sitting 2e909682 + P1-WP-516 deploy token mint). No PAL action.
+- 2026-12-16 14:13 Gmail sweep (PAL, day): 1 inbox thread 1a27ef8de76e9486 = bounce of Sengi 'ready to start' mail to test address sengi.p500.* (Sengi topic, FYI sent to Sengi orchestrator). No PAL item. Next sweep 14:33.
+- 2026-12-16 14:33 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 14:53.
+- 2026-12-16 14:38 Hourly check (PAL, day): no pal - tabs; Stage lane free; no 9333 asks; screen unlocked, keep-awake alive; load 4.0; weekly_all 78%; Gmail chain armed (14:53).
