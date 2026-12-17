@@ -1060,3 +1060,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-17 17:54 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 18:14.
 - 2026-12-17 18:14 Gmail sweep (PAL, day): 2 Sengi threads (PostHog ticket #239 for sengi-production, Sengi feedback receipt, 17:11 UTC); FYI to the Sengi coordinator. No PAL item. Next sweep 18:36 (hourly ~18:31).
 - 2026-12-17 18:31 hourly check (PAL, day): Pierre offer [e8f7b9] idle (status ask sent); Stage lane free; keep-awake alive, screen unlocked; load 3.8; weekly_all 16.2%. Gmail chain armed (18:36).
+- 2026-12-17 23:32 hourly check: Pierre tab [e8f7b9] idle, waits on Viktor (no relay of a build go); Gmail chain was missing after the interrupted sweep, swept now (inbox empty) and re-armed; main clean; Mac awake, load 3.4; weekly limit 20%.
