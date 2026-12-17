@@ -987,3 +987,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-17 01:13 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 01:33.
 - 2026-12-17 01:33 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 01:53.
 - 2026-12-17 01:38 hourly check (PAL, day): no pal - tabs; Stage lane free; keep-awake alive, screen unlocked; load 3.9; weekly_all 86%. Gmail chain armed (01:53).
+- 2026-12-17 01:53 Gmail sweep (PAL, day): 1 thread, a vendor promotion to the sengi.ai address (not PAL, no action). No PAL item. Next sweep 02:13.
+- 2026-12-17 02:13 Gmail sweep (PAL, day): inbox empty (both queries {}; the 01:53 promotion is gone). No PAL item. Next sweep 02:33.
+- 2026-12-17 02:33 Gmail sweep (PAL, day): inbox empty (both queries {}). No PAL item. Next sweep 02:53.
+- 2026-12-17 02:38 hourly check (PAL, day): no pal - tabs; Stage lane free; keep-awake alive, screen unlocked; load 3.6; weekly_all 86%. Gmail chain armed (02:53).
