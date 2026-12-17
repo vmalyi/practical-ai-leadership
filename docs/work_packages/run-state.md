@@ -1061,3 +1061,6 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-17 18:14 Gmail sweep (PAL, day): 2 Sengi threads (PostHog ticket #239 for sengi-production, Sengi feedback receipt, 17:11 UTC); FYI to the Sengi coordinator. No PAL item. Next sweep 18:36 (hourly ~18:31).
 - 2026-12-17 18:31 hourly check (PAL, day): Pierre offer [e8f7b9] idle (status ask sent); Stage lane free; keep-awake alive, screen unlocked; load 3.8; weekly_all 16.2%. Gmail chain armed (18:36).
 - 2026-12-17 23:32 hourly check: Pierre tab [e8f7b9] idle, waits on Viktor (no relay of a build go); Gmail chain was missing after the interrupted sweep, swept now (inbox empty) and re-armed; main clean; Mac awake, load 3.4; weekly limit 20%.
+- 2026-12-17 23:53 Gmail sweep: 1 inbox mail (treg product newsletter), no PAL topic, no action.
+- 2026-12-18 00:11 Gmail sweep: inbox empty, no action.
+- 2026-12-18 00:31 hourly check (first of day): Todoist sweep: 2 PAL tasks open (6j7qgr9cFV9wWJJG win-clients page check, overdue since 16 Dec; 6j7qh7MVFpGQ29wp Pierre build, overdue since 17 Dec), both tied to the Pierre call today 16:00 and waiting on Viktor, no action; worktree hygiene: only own uncommitted run-state lines (committed now); Pierre tab [e8f7b9] idle; main clean; Mac awake, load 2.0; weekly limit 20.6%.
