@@ -1076,3 +1076,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-18 02:53 Gmail sweep: no new mail (same 2 promos), no action.
 - 2026-12-18 03:12 Gmail sweep: no new mail (same 2 promos), no action.
 - 2026-12-18 03:31 hourly check: Pierre tab [e8f7b9] idle, waits on Viktor; Gmail chain armed (03:34); Mac awake, load 2.5; weekly limit 21.8%.
+- 2026-12-18 03:34 Gmail sweep: PostHog weekly digest shows 0 visitors for the old project 104927 (vmalyi.com & practical-ai-leadership.com); the live project "PAL website" is not in this digest, so this is expected and not an outage; no action.
+- 2026-12-18 03:53 Gmail sweep: no new mail, no action.
+- 2026-12-18 04:12 Gmail sweep: 1 new mail (Slack admin update), no PAL topic, no action.
+- 2026-12-18 04:31 hourly check: Pierre tab [e8f7b9] idle, waits on Viktor; Gmail chain armed (04:34); Mac awake, load 2.3; weekly limit 22.0%.
