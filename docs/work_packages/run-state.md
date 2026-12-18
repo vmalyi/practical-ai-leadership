@@ -1124,3 +1124,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-18 15:53 Gmail sweep: inbox empty, no action.
 - 2026-12-18 16:12 Gmail sweep: 1 mail (graphed.com product promo), no PAL topic, no action.
 - 2026-12-18 16:31 hourly check: Pierre tab [e8f7b9] idle (call with Pierre running since 16:00); Gmail chain armed (16:34); Mac awake, load 6.8; weekly limit 47.0%.
+- 2026-12-18 16:34 Gmail sweep: no new mail, no action. Correction to the 16:31 line: the Pierre call status is not checked.
+- 2026-12-18 16:53 Gmail sweep: Pierre Clemenceau sent a Teams invite "Viktor / Pierre - Follow Up" (16:40, thread 1a289d034c5ec9be); FYI to the Pierre tab; not accepted, no other action.
+- 2026-12-18 ~17:00 Pierre tab: offer call done and recorded; live demo agreed for Fri 8 Jan 2027 17:00 Berlin (the Teams invite is most likely this call; Viktor accepts it himself); Viktor sent the follow-up mail; Attio updated (tasks 22 Dec inputs check, 8 Jan demo); deck committed locally in worktree pierre-bd-offer, not pushed. Todoist 6j7qh7MVFpGQ29wp commented and completed.
+- 2026-12-18 17:12 Gmail sweep: no new mail (Pierre invite still in inbox, Viktor accepts it himself), no action.
+- 2026-12-18 18:31 hourly check + Gmail sweep (17:31 check and 17:34 sweep were queued, not run on time; Gmail chain was missing, re-armed): 1 new mail (VibeRank directory promo to viktor@sengi.ai, Sengi topic, no action); Pierre tab [e8f7b9] idle, work done (deck committed locally, not pushed); Mac awake, load 2.3; weekly limit 47.4%.
