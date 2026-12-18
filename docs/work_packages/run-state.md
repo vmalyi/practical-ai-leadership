@@ -1144,3 +1144,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-18 21:53 Gmail sweep: inbox empty, no action.
 - 2026-12-18 22:12 Gmail sweep: inbox empty, no action.
 - 2026-12-18 22:31 hourly check: Pierre tab [e8f7b9] idle, work done (commits in worktree pierre-bd-offer not pushed); Gmail chain armed (22:34); Mac awake, load 1.6; weekly limit 48.4%.
+- 2026-12-18 22:34 Gmail sweep: TypeSafe AI terms and processing-regions change to viktor@sengi.ai (thread 1a28b115d15fca35), FYI to the Sengi coordinator; no PAL action.
+- 2026-12-18 22:53 Gmail sweep: inbox empty, no action.
+- 2026-12-18 23:12 Gmail sweep: inbox empty, no action.
+- 2026-12-18 23:31 hourly check: Pierre tab [e8f7b9] idle, work done (worktree pierre-bd-offer commits not pushed); Gmail chain armed (23:34); Mac awake, load 3.8; weekly limit 48.7%.
