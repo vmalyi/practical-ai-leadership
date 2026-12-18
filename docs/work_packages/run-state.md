@@ -1100,3 +1100,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-18 08:53 Gmail sweep: inbox empty, no action.
 - 2026-12-18 09:12 Gmail sweep: inbox empty, no action.
 - 2026-12-18 09:31 hourly check: Pierre tab [e8f7b9] idle, status asked (no build go relayed); Gmail chain armed (09:34); Mac awake, load 8.6 (new Sengi builds and Desktop demo sessions); weekly limit 24.8%.
+- 2026-12-18 09:34 Gmail sweep: inbox empty, no action. Pierre tab status: Viktor has not answered the 4 decisions; server, demo run, price plan and deck still open for 16:00.
+- 2026-12-18 09:53 Gmail sweep: inbox empty, no action.
+- 2026-12-18 10:12 Gmail sweep: inbox empty, no action.
+- 2026-12-18 ~10:15 Pierre tab [e8f7b9]: Viktor gave direction in its tab (~09:45): deck and offer first for 16:00, after a short test of deeper signals; 2 test agents run within USD 25; deck and price plan built in parallel; local server dropped for today.
+- 2026-12-18 10:31 hourly check: Pierre tab [e8f7b9] waiting (Viktor talks to it in its tab); Mac load 89 (FYI to the Sengi coordinator, asked for fewer workers until ~15:30); Gmail chain armed (10:34); weekly limit 31.3%.
