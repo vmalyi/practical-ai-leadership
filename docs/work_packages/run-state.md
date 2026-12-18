@@ -1109,3 +1109,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-18 10:53 Gmail sweep: inbox empty, no action.
 - 2026-12-18 11:12 Gmail sweep: inbox empty, no action.
 - 2026-12-18 11:31 hourly check: Pierre tab [e8f7b9] busy on deck and offer for 16:00; Mac load down to 12.8 (1-min); Gmail chain armed (11:34); weekly limit 37.7% (+6.4 points in 1 hour).
+- 2026-12-18 11:34 Gmail sweep: inbox empty, no action.
+- 2026-12-18 11:53 Gmail sweep: Sengi lead reply (Jan Hawliczek, thread 1a2755af9cd6f38f) = Sengi topic, FYI sent to the Sengi coordinator; no PAL action.
+- 2026-12-18 12:12 Gmail sweep: inbox empty, no action (Sengi side owns the Jan Hawliczek reply).
+- 2026-12-18 13:30 hourly check + Gmail sweep (the 12:31 check and 12:34 sweep did not run, the session was stopped; Gmail chain was missing, re-armed): inbox empty; Pierre tab [e8f7b9] idle, status asked; Mac awake, load 9.1; weekly limit 39.9%.
