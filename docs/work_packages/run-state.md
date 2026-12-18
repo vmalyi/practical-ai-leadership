@@ -1116,3 +1116,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-18 13:51 Gmail sweep: LinkedIn message mail (Tom Pugh-Jones, thread 1a289311e1f5972d) = Sengi topic, FYI sent to the Sengi coordinator; no PAL action.
 - 2026-12-18 14:11 Gmail sweep: inbox empty, no action.
 - 2026-12-18 14:31 hourly check: Pierre tab [e8f7b9] idle, status asked (call 16:00); Gmail chain armed (14:34); Mac awake, load 5.4; weekly limit 44.1%.
+- 2026-12-18 14:34 Gmail sweep: inbox empty, no action. Pierre tab: Viktor set the price (USD 2,500 once for setup + months 1-8, then USD 390/month); deck 11 main slides + backup ready, checks done, committed locally (not pushed).
+- 2026-12-18 14:53 Gmail sweep: inbox empty, no action.
+- 2026-12-18 15:12 Gmail sweep: inbox empty, no action.
+- 2026-12-18 15:31 hourly check: Pierre tab [e8f7b9] idle, deck ready for 16:00 call; Gmail chain armed (15:34); Mac awake, load 3.7; weekly limit 46.3%.
