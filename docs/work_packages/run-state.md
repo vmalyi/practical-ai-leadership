@@ -1198,3 +1198,9 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-19 10:52 Gmail sweep (away): inbox empty, no PAL mail; next sweep 11:12.
 - 2026-12-19 11:12 Gmail sweep (away): inbox empty, no PAL mail; next sweep 11:32.
 - 2026-12-19 11:25 hourly check (away): job-board tab [c4f0ac] closed (not in ListAgents; commit 89c357b8e safe in worktree job-board-signal, not pushed; 5 questions stay queued); no PAL tabs open; Gmail chain armed (11:32); Mac awake, load 6.8 now (15-min avg 105 from Sengi work); weekly limit 58.4%.
+- 2026-12-19 11:32 Gmail sweep (away): 1 mail, Sengi urgent alert 'Cloudflare token was changed' (11:28, thread 1a28dd83e4206b2f, Sengi topic; FYI sent to Sengi coordinator with: no PAL session touched Cloudflare); no PAL mail; next sweep 11:52.
+- 2026-12-19 11:34 Sengi coordinator: Cloudflare token alert = its own deploy token for the P1-WP-526 production deploy (token 10:22Z, Worker 100% 10:23Z); no incident; mail archived by Sengi.
+- 2026-12-19 11:52 Gmail sweep (away): inbox empty, no PAL mail; next sweep 12:12.
+- 2026-12-19 12:12 Gmail sweep (away): 1 mail, final delivery failure to valentinabrysina (inbox full, thread 1a27d9285d967cf3, Sengi topic; FYI sent to Sengi coordinator); no PAL mail; next sweep 12:32.
+- 2026-12-19 12:14 Sengi coordinator: valentinabrysina bounce sent to the Valentina lead tab, which owns it; the lead already gave a new address. Closed for PAL.
+- 2026-12-19 12:25 hourly check (away): no PAL tabs open; job-board questions stay queued (commit 89c357b8e safe, not pushed); Gmail chain armed (12:32); Mac awake, load 4.9; weekly limit 61.0%.
