@@ -1258,3 +1258,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-19 21:10 copyright tab [5befed] DONE: P1-WP-17 live (8ea939e), evidence db36b97 on origin/main (verified). Push hold lifted; 10-minute release check deleted. Tab is done; Viktor closes it.
 - 2026-12-19 21:12 Gmail sweep: inbox empty, no PAL mail; next sweep 21:32.
 - 2026-12-19 21:25 hourly check: copyright tab [5befed] idle and DONE (Viktor closes it); PAL Stage lane free; job-board questions stay queued; Gmail chain armed (21:32); Mac awake, load 2.8; weekly limit 80.5% (warning).
+- 2026-12-19 21:32 Gmail sweep: inbox empty (first newer_than:2h call ECONNREFUSED, retry OK), no PAL mail; next sweep 21:52.
+- 2026-12-19 21:52 Gmail sweep: inbox empty, no PAL mail; next sweep 22:12.
+- 2026-12-19 22:12 Gmail sweep: inbox empty, no PAL mail; next sweep 22:32.
+- 2026-12-19 22:25 hourly check: copyright tab [5befed] idle and DONE (Viktor closes it); PAL Stage lane free; job-board questions stay queued; Gmail chain armed (22:32); Mac awake, load 3.2; weekly limit 80.8% (warning).
