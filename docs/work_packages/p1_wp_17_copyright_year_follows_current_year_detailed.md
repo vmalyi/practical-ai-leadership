@@ -59,8 +59,8 @@ the next release. This is correct copyright text and changes with every release.
 - [x] The golden master passes on the real build and on a copy of the build with the year changed to 2027; the old
       golden master fails on that copy (17 failures), so the change removes a 2027 release blocker.
 - [x] `just check` passes in `site/` (2026-12-19; Lighthouse median 94/100/100/100).
-- [ ] Stage: the browser spec passes against https://staging.practical-ai-leadership.com.
-- [ ] Production: the browser spec passes against https://practical-ai-leadership.com.
+- [x] Stage: the browser spec passes against https://staging.practical-ai-leadership.com (2026-12-19, rounds on 7b27901 and 8ea939e).
+- [x] Production: the browser spec passes against https://practical-ai-leadership.com (2026-12-19, 8ea939e, Worker version `af7e0607`).
 
 ---
 
@@ -70,7 +70,7 @@ the next release. This is correct copyright text and changes with every release.
 |---|-------------|-------------|--------|
 | 1 | Year code | `site/lib/copyright-year.ts`, `site/components/copyright-year.tsx`; used by `site-footer.tsx` and `static-pages/legal-page.tsx` | Done |
 | 2 | Checks | `site/tests/copyright-year.test.mjs`, `site/tests/browser/copyright-year.spec.ts`; year normalisation in `site/scripts/golden_master.py` | Done |
-| 3 | Release | Stage and production through `consulting-pal-website-deploy`, live check through `consulting-pal-website-live-verification` | Pending |
+| 3 | Release | Stage and production through `consulting-pal-website-deploy`, live check through `consulting-pal-website-live-verification` | Done: [release record](../../ops/releases/copyright-year-7b27901/record.md) |
 
 ---
 
@@ -90,15 +90,24 @@ with `PAL_SITE_URL` set to Stage and to production.
 **Commit:** one commit in a detached worktree; push after the PAL session coordinator's go.
 
 **Completion gate:**
-- [ ] Every acceptance criterion above is checked
-- [ ] Production live check PASS recorded below
-- [ ] Phase overview row set to Complete
+- [x] Every acceptance criterion above is checked
+- [x] Production live check PASS recorded below
+- [x] Phase overview row set to Complete
 
 ---
 
 ## Execution record
 
 - 2026-12-19: code and checks done; local browser spec 18 of 18 passed (chrome, webkit, iphone).
+- 2026-12-19: production try 1 of 7b27901 was refused by the release guard before any upload (PostHog settings read
+  older than 24 hours). 8ea939e adds a fresh read (no setting changed); new Stage round, then production.
+- 2026-12-19 19:53 UTC: production live from 8ea939e (Worker `pal-site-production` version `af7e0607`). Command checks
+  10 of 10 PASS; Playwright chrome 250, webkit 186, iphone 165 passed, 0 failed; mail records unchanged. Live check
+  PASS. Record: [`ops/releases/copyright-year-7b27901/record.md`](../../ops/releases/copyright-year-7b27901/record.md).
+- Not changed (out of scope): `footerHtml` and `footerCopyright` in `site/content/shared.json` and
+  `site/content/de/shared.json` still say 2026; only `site/content/types.ts` names them and no page renders them.
+
+**Status:** Complete (2026-12-19)
 
 ## Estimated Complexity
 - Low: two small components, one test change, no copy change.

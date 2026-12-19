@@ -95,8 +95,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
         2026-12-07: 16 German pages live on production (8bb8dc9); Google indexing requests follow in a Todoist task (quota).
   +-- [P1-WP-16: Cloudflare AI agent access - Complete]
         2026-12-07: free Cloudflare AI settings on; Markdown by Accept header; agent-readiness level 3.
-  +-- [P1-WP-17: Copyright year follows the current year - In Progress]
-        2026-12-19: build year in the HTML, current year set in the browser; Stage and production release open.
+  +-- [P1-WP-17: Copyright year follows the current year - Complete]
+        2026-12-19: build year in the HTML, current year set in the browser; production live from 8ea939e, live check PASS.
 
 [DEFERRED]
   +-- [P1-WP-13: Resources section - Deferred]
@@ -129,7 +129,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | [P1-WP-14](../work_packages/p1_wp_14_post_launch_seo_and_ai_discovery_detailed.md) | Post-launch SEO and AI discovery: llms-full.txt, metadata audit, Search Console, Bing, Brave, AI-answer baseline (no directories, Viktor 2026-12-06) | In Progress: done 2026-12-06; every engine checked and indexing requests done 2026-12-08; 14- and 30-day checks open |
 | P1-WP-15 | Blog, following the sengi.ai blog | Deferred |
 | [P1-WP-16](../work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md) | Cloudflare AI agent access: every free Cloudflare feature that helps AI agents read the site is on (Search for Agents, Crawler Hints, Markdown versions through a free Transform Rule), and the content rebuilds on every release. Pro features skipped (Viktor, 2026-12-07) | Done 2026-12-07: all free settings on; Markdown by Accept header on Stage and production; site search answers; agent-readiness level 3 (from 2) |
-| [P1-WP-17](../work_packages/p1_wp_17_copyright_year_follows_current_year_detailed.md) | Copyright year follows the current year: the footer and imprint show the build year in the HTML, and the browser sets the current year, so 1 January needs no deploy (Viktor, 2026-12-19) | In Progress |
+| [P1-WP-17](../work_packages/p1_wp_17_copyright_year_follows_current_year_detailed.md) | Copyright year follows the current year: the footer and imprint show the build year in the HTML, and the browser sets the current year, so 1 January needs no deploy (Viktor, 2026-12-19) | Complete 2026-12-19: production live from 8ea939e, live check PASS |
 
 ---
 

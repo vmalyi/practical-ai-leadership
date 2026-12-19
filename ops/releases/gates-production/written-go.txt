@@ -51,3 +51,10 @@ Given by: Viktor Malyi, 2026-12-14, in writing (AskUserQuestion answer in the "P
 Question: "Do you give the go to release it to production?" (option: one more short Stage round on the newest commit, then production and proof).
 Chosen answer: "Go to production (Recommended)"
 Scope: exactly one production release of the origin/main tip after its own Stage PASS, at most 3 guarded tries.
+
+---
+Gate: production written go for the copyright-year release, 7b27901ab157467ab95a9b5238af461014779459 released as 8ea939e (P1-WP-17: copyright year follows the current year; footer and imprint carry the build year, the browser sets the current year)
+Given by: Viktor Malyi, 2026-12-19 about 19:10 UTC, in writing (AskUserQuestion answer in the "pal - website - copyright year updates itself" tab).
+Question: "...The production release needs your written go. May this change go to production when the Stage checks pass?"
+Chosen answer: "Go when Stage passes (Recommended)"
+Scope: exactly one production release of this change after its own Stage PASS. The first production try of 7b27901 was refused by the guard before any upload (PostHog settings read older than 24 hours). The release SHA is 8ea939e: the same site code as 7b27901 plus a fresh PostHog settings read with no change, with its own Stage PASS (manifest ops/releases/copyright-year-7b27901/stage-pass-manifest-8ea939e.json).

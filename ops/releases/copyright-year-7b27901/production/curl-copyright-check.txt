@@ -1,0 +1,19 @@
+Production copyright year check, 2026-12-19T19:54:20Z
+== / 200
+© <span data-copyright-year="">2026</span> Viktor Malyi. 
+== /imprint/ 200
+© <span data-copyright-year="">2026</span> Viktor Malyi. All rights reserved.
+© <span data-copyright-year="">2026</span> Viktor Malyi. 
+== /de/ 200
+© <span data-copyright-year="">2026</span> Viktor Malyi. 
+== /de/impressum/ 200
+© <span data-copyright-year="">2026</span> Viktor Malyi. Alle Rechte vorbehalten.
+© <span data-copyright-year="">2026</span> Viktor Malyi. 
+== /about/ 200
+© <span data-copyright-year="">2026</span> Viktor Malyi. 
+== /de/datenschutz/ 200
+© <span data-copyright-year="">2026</span> Viktor Malyi. 
+== x-robots-tag on / (expect none):
+none
+== Accept text/markdown on /:
+text/markdown; charset=utf-8

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "release_manifest",
+  "environment": "staging",
+  "verdict": "PASS",
+  "build_commit": "7b27901ab157467ab95a9b5238af461014779459",
+  "created_at": "2026-12-19T19:32:49.675Z",
+  "attempt": {
+    "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/copyright-year/ops/releases/deployment-attempts/staging/20261219T191746Z-88818/release-attempt.json",
+    "sha256": "0b5efe4f332267b5bd5301665606833967560d91af9f3574af8ca4dfb4024fe5"
+  },
+  "checks": [
+    {
+      "id": "stage-command-checks-10-of-10",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/copyright-year/ops/releases/staging-verification/20261219T191746Z-88818/command-draft-20261219T191819Z.json",
+        "sha256": "17bd0301a8b723646950007fac52dcc1698d60bbecfa47ea508c963018f341c4"
+      }
+    },
+    {
+      "id": "stage-playwright-chrome",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/copyright-year/ops/releases/copyright-year-7b27901/stage/playwright-chrome.txt",
+        "sha256": "f7a6c7097a957d4589032c2c8bd6239906e99090cf36067190530507df96bf3c"
+      }
+    },
+    {
+      "id": "stage-playwright-webkit",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/copyright-year/ops/releases/copyright-year-7b27901/stage/playwright-webkit.txt",
+        "sha256": "89777ff5dff1b508d4fb54f838a112682f945af348574d8c79ed47df1c249f78"
+      }
+    },
+    {
+      "id": "stage-playwright-iphone",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/copyright-year/ops/releases/copyright-year-7b27901/stage/playwright-iphone.txt",
+        "sha256": "32096bfd8be39d9b496ab0f461e6b3c6f994e21eb97d6e83941e4d088d490ca1"
+      }
+    },
+    {
+      "id": "stage-copyright-year-spans-and-noindex",
+      "status": "PASS",
+      "evidence": {
+        "path": "/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/copyright-year/ops/releases/copyright-year-7b27901/stage/curl-copyright-check.txt",
+        "sha256": "27273f3533958db54083012d76dab6d45b42d88ef0967e9948cf8b3c2cfde74b"
+      }
+    }
+  ]
+}
