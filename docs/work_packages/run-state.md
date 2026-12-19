@@ -1229,3 +1229,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-19 17:00 Pierre research push verified: ad50a7528 on origin/main (c0757ed15..ad50a7528, rebased 8bb44d775, 130 files, no force, hooks on); pierre-push2 removed. Viktor's words (relayed verbatim by tab bf6607): chat 'commit and push the remaining research files too'; then AskUserQuestion naming the raw people data (380 people, ~6,500 posts), options 'Push without raw people data' (recommended) / 'Push everything'; his answer: 'Push everything'.
 - 2026-12-19 17:12 Gmail sweep (away): inbox empty, no PAL mail; next sweep 17:32.
 - 2026-12-19 17:25 hourly check (away): Pierre fork tab [bf6607] closed; no 'pal - ' tabs open (tab 'recruitment bizdev - plan ...' [42e3a3] has no pal prefix, Viktor drives it, not routed here); job-board questions stay queued; Gmail chain armed (17:32); Mac awake, load 7.2; weekly limit 70.2%.
+- 2026-12-19 17:32 Gmail sweep (away): inbox empty, no PAL mail; next sweep 17:52.
+- 2026-12-19 17:52 Gmail sweep (away): inbox empty, no PAL mail; next sweep 18:12.
+- 2026-12-19 18:12 Gmail sweep (away): inbox empty, no PAL mail; next sweep 18:32.
+- 2026-12-19 18:25 hourly check (away): no 'pal - ' tabs open; job-board questions stay queued; Gmail chain armed (18:32); Mac awake, load 5.8; weekly limit 71.3%.
