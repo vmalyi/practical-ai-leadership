@@ -1209,3 +1209,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-19 13:12 Gmail sweep (away): 1 mail, Cloudflare alert metered usage USD 152.49 (passed USD 150; thread 1a28e3665d7c0011; most likely Sengi spend; FYI sent to Sengi coordinator); no PAL mail; next sweep 13:32.
 - 2026-12-19 13:15 Sengi coordinator: Cloudflare spend is Sengi (about 50% above earlier periods of about USD 104; no outage); queued for Viktor by Sengi with an offer of a read-only cost breakdown. Closed for PAL.
 - 2026-12-19 13:25 hourly check (away): no PAL tabs open; job-board questions stay queued; Gmail chain armed (13:32); Mac awake, load 3.2; weekly limit 62.1%.
+- 2026-12-19 13:32 Gmail sweep (away): inbox empty, no PAL mail; next sweep 13:52.
+- 2026-12-19 13:52 Gmail sweep (away): inbox empty, no PAL mail; next sweep 14:12.
+- 2026-12-19 14:12 Gmail sweep (away): 1 mail, betabloom pitch to viktor@sengi.ai (thread 1a28e68f677d24b5, Sengi topic; FYI sent to Sengi coordinator); no PAL mail; next sweep 14:32.
+- 2026-12-19 14:25 hourly check (away): no PAL tabs open; job-board questions stay queued; Gmail chain armed (14:32); Mac awake, load 30 (Sengi work); weekly limit 64.1%.
