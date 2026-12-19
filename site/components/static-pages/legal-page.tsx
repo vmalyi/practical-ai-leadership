@@ -1,12 +1,15 @@
 // LegalPage: imprint and privacy. The inner HTML of `section.legal-sec > .container` comes
-// verbatim from content/<name>.html (read at build time). The footer sits after the legal
+// verbatim from content/<name>.html (read at build time); only the year after "©" becomes the year span of
+// lib/copyright-year.ts (P1-WP-17). The footer sits after the legal
 // section, directly inside <main>, as in the design.
 import type { ReactNode } from "react";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
 import { PageHero } from "./page-hero";
 import { HeroScroll } from "./hero-scroll";
+import { CopyrightYearSync } from "../copyright-year";
 import { readContentText } from "@/lib/content";
+import { buildYear, markCopyrightYear } from "@/lib/copyright-year";
 import type { Locale } from "@/lib/locales";
 import { uiStrings } from "@/lib/ui-strings";
 
@@ -25,7 +28,12 @@ export function LegalPage({
   booking: { area: string; url: string };
   children?: ReactNode;
 }) {
-  const body = readContentText(locale, `${name}.html`);
+  // The imprint's "© <year>" gets the build year in a year span; CopyrightYearSync sets the current year (P1-WP-17).
+  const body = markCopyrightYear(
+    readContentText(locale, `${name}.html`),
+    buildYear(),
+    name === "imprint",
+  );
   return (
     <>
       <SiteHeader
@@ -47,6 +55,7 @@ export function LegalPage({
         {children}
       </main>
       <HeroScroll />
+      <CopyrightYearSync />
     </>
   );
 }

@@ -13,6 +13,8 @@ Body text rules (textContent of <body>):
 - Entities are decoded. Text of inline formatting elements (span, b, small, ...) joins without a
   space. Every other element boundary, links included, and <br> count as a space, so pretty-printing white space in the designed files cannot
   hide or invent a difference. Words are separated by white space.
+- The 4-digit year right after a "©" word becomes "<year>" on both sides (P1-WP-17: the copyright year follows the
+  current year).
 """
 import difflib
 import json
@@ -105,7 +107,17 @@ def words_of(path):
     parser = BodyText()
     parser.feed(path.read_text(encoding="utf-8"))
     parser.close()
-    return "".join(parser.parts).split()
+    return normalise_copyright_year("".join(parser.parts).split())
+
+
+def normalise_copyright_year(words):
+    """The year after "©" is a value, not copy: the design says the year it was made, the build says the build year
+    and the browser the current year (P1-WP-17). Both sides get the same placeholder, so no year is pinned here."""
+    out = list(words)
+    for index in range(1, len(out)):
+        if out[index - 1] == "©" and len(out[index]) == 4 and out[index].isdigit():
+            out[index] = "<year>"
+    return out
 
 
 def short(text, limit=300):

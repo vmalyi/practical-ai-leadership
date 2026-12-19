@@ -3,6 +3,8 @@
 // It must be rendered INSIDE `section.final`, after `div.final-inner` (the CSS depends on it).
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/analytics-settings-button";
+import { CopyrightYear } from "@/components/copyright-year";
+import { buildYear } from "@/lib/copyright-year";
 import { addressOf, type Locale } from "@/lib/locales";
 import { uiStrings } from "@/lib/ui-strings";
 
@@ -41,7 +43,9 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Viktor Malyi. {ui.rights}</span>
+          <span>
+            © <CopyrightYear built={buildYear()} /> Viktor Malyi. {ui.rights}
+          </span>
         </div>
       </div>
     </footer>
