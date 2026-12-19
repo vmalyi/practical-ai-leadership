@@ -1186,3 +1186,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-19 07:52 Gmail sweep (night): inbox empty, no PAL mail; next sweep 08:12.
 - 2026-12-19 08:12 Gmail sweep (night): inbox empty, no PAL mail; next sweep 08:32.
 - 2026-12-19 08:25 hourly check (night): job-board tab [c4f0ac] idle, waits on queued questions; no other PAL tabs; Gmail chain armed (08:32); Mac awake, load 1.3; weekly limit 53.6%.
+- 2026-12-19 08:32 Gmail sweep (night): inbox empty, no PAL mail; next sweep 08:52.
+- 2026-12-19 08:52 Gmail sweep (night): inbox empty, no PAL mail; next sweep 09:12.
+- 2026-12-19 09:12 Gmail sweep (night): inbox empty, no PAL mail; next sweep 09:32.
+- 2026-12-19 09:25 hourly check (away): job-board tab [c4f0ac] idle, waits on queued questions; no other PAL tabs; Gmail chain armed (09:32); Mac awake, load 2.6; weekly limit 53.8%.
