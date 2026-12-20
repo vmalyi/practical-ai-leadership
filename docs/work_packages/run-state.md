@@ -1289,3 +1289,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 02:52 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 03:12.
 - 2026-12-20 03:12 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 03:32.
 - 2026-12-20 03:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (03:32); Mac awake, load 70.8 (falling); weekly limit 89.8% (critical).
+- 2026-12-20 03:32 Gmail sweep: 1 new mail, Ellis Crosby (springprompt) to viktor@sengi.ai about scoring Sengi's fit calls (thread 1a291471d87a9769, Sengi topic; FYI sent); What's New Today offer stays (Sengi); no PAL mail; next sweep 03:52.
+- 2026-12-20 03:32 Sengi coordinator: Spring Prompt mail = vendor pitch (promotional email for a prompt evaluation tool); stays in inbox, no action, no lead tab. Closed for PAL.
+- 2026-12-20 03:52 Gmail sweep: no new mail; Spring Prompt pitch and What's New Today offer stay (Sengi, handled); no PAL mail; next sweep 04:12.
+- 2026-12-20 04:12 Gmail sweep: no new mail; 2 handled Sengi pitches stay; no PAL mail; next sweep 04:32.
+- 2026-12-20 04:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (04:32); Mac awake, load 89.5 (Sengi night runs); weekly limit 90.8% (critical).
