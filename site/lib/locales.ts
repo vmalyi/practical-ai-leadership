@@ -39,6 +39,10 @@ export interface SitePage {
   addressDe: string;
   breadcrumb: string[];
   breadcrumbDe: string[];
+  // The day this page's copy last changed on production (YYYY-MM-DD), English and German. Layout and footer changes
+  // do not count. Set it to the release day when the page copy changes (P1-WP-18).
+  lastModified: string;
+  lastModifiedDe: string;
 }
 
 export const PAGES: readonly SitePage[] = pagesData.pages;

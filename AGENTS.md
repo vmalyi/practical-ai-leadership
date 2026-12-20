@@ -84,6 +84,7 @@ The release tooling in `ops/` has its own checks: run `just check` in `ops/` (sh
 - Titles and descriptions: `site/content/seo.json` only; pages call `pageMetadata("<pages.json id>")` from `site/lib/seo.ts` (canonical, Open Graph, X card, `/og/<id>.png`). `just seo-copy` checks them against `docs/concept/2026-12-06_seo-pass.md`; change both together.
 - Structured data: `<PageJsonLd id/>` (`site/components/page-json-ld.tsx`) at the end of `<main>`, built from the same FAQ data and pages.json breadcrumb that render the page; `npm test` compares markup and visible text on the built pages. No VideoObject while films are HTML animations.
 - Sitemap and robots: `site/app/sitemap.ts` (from pages.json), `site/app/robots.ts`; `site/public/llms.txt` lists every page — update it when a page is added.
+- Sitemap dates: `lastModified` / `lastModifiedDe` in `site/content/pages.json` are the day the page's copy last changed on production. Set the date to the release day when you change that page's copy; layout, footer and film changes do not move it. `site/app/sitemap.ts` writes them as `<lastmod>`; a test checks them (P1-WP-18).
 - Social cards and icons: `node scripts/render-og-image.mjs` in `site/` after a page headline changes.
 - Stage noindex: `node scripts/prepare_environment_headers.mjs staging|production` after `next build` (deploy build step). IndexNow after a production release: `just indexnow`.
 

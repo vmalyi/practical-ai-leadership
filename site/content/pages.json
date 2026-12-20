@@ -7,7 +7,9 @@
       "address": "/",
       "addressDe": "/de/",
       "breadcrumb": [],
-      "breadcrumbDe": []
+      "breadcrumbDe": [],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "challenges",
@@ -16,7 +18,9 @@
       "address": "/challenges/",
       "addressDe": "/de/recruiting-herausforderungen/",
       "breadcrumb": ["Recruitment challenges"],
-      "breadcrumbDe": ["Recruiting-Herausforderungen"]
+      "breadcrumbDe": ["Recruiting-Herausforderungen"],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "about",
@@ -25,7 +29,9 @@
       "address": "/about/",
       "addressDe": "/de/ueber-mich/",
       "breadcrumb": ["About"],
-      "breadcrumbDe": ["Über mich"]
+      "breadcrumbDe": ["Über mich"],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "imprint",
@@ -34,7 +40,9 @@
       "address": "/imprint/",
       "addressDe": "/de/impressum/",
       "breadcrumb": ["Imprint"],
-      "breadcrumbDe": ["Impressum"]
+      "breadcrumbDe": ["Impressum"],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "privacy",
@@ -43,7 +51,9 @@
       "address": "/privacy/",
       "addressDe": "/de/datenschutz/",
       "breadcrumb": ["Privacy"],
-      "breadcrumbDe": ["Datenschutz"]
+      "breadcrumbDe": ["Datenschutz"],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "application-screening",
@@ -55,7 +65,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "Screening eingehender Bewerbungen"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "candidate-ai-fluency-in-house",
@@ -70,7 +82,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "KI-Kompetenz von Kandidaten einschätzen"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "proving-ai-fluency-agencies",
@@ -82,7 +96,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "KI-Kompetenz gegenüber Kunden nachweisen"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "ats-integration-in-house",
@@ -91,7 +107,12 @@
       "address": "/challenges/ats-integration-with-ai/",
       "addressDe": "/de/recruiting-herausforderungen/ats-integration-mit-ki/",
       "breadcrumb": ["Recruitment challenges", "ATS integration with AI"],
-      "breadcrumbDe": ["Recruiting-Herausforderungen", "ATS-Integration mit KI"]
+      "breadcrumbDe": [
+        "Recruiting-Herausforderungen",
+        "ATS-Integration mit KI"
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "recruitment-crm-agencies",
@@ -100,7 +121,9 @@
       "address": "/challenges/recruitment-crm-and-ai/",
       "addressDe": "/de/recruiting-herausforderungen/recruiting-crm-mit-ki/",
       "breadcrumb": ["Recruitment challenges", "Recruitment CRM and AI"],
-      "breadcrumbDe": ["Recruiting-Herausforderungen", "Recruiting-CRM und KI"]
+      "breadcrumbDe": ["Recruiting-Herausforderungen", "Recruiting-CRM und KI"],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "candidate-outreach",
@@ -109,7 +132,9 @@
       "address": "/challenges/candidate-outreach/",
       "addressDe": "/de/recruiting-herausforderungen/active-sourcing-mit-ki/",
       "breadcrumb": ["Recruitment challenges", "Candidate outreach"],
-      "breadcrumbDe": ["Recruiting-Herausforderungen", "Kandidatenansprache"]
+      "breadcrumbDe": ["Recruiting-Herausforderungen", "Kandidatenansprache"],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "hard-to-fill-roles-in-house",
@@ -121,7 +146,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "Schwer zu besetzende Stellen"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "hard-to-fill-roles-agencies",
@@ -133,7 +160,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "Schwer zu besetzende Stellen"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "team-ai-workflows",
@@ -145,7 +174,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "Wie Ihr Team mit KI arbeitet"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "win-clients-agencies",
@@ -160,7 +191,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "Neue Kunden für {agencies} gewinnen"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     },
     {
       "id": "ai-upskilling-recruiters",
@@ -175,7 +208,9 @@
       "breadcrumbDe": [
         "Recruiting-Herausforderungen",
         "KI-Weiterbildung für Ihre Recruiter"
-      ]
+      ],
+      "lastModified": "2026-12-07",
+      "lastModifiedDe": "2026-12-07"
     }
   ],
   "redirects": [
