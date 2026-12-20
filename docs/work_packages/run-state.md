@@ -1347,3 +1347,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 ~17:10 P1-WP-18 pushed: 92a7aae on origin/main (verified, 536b905..92a7aae). Stage deploy of 92a7aae started.
 - 2026-12-20 17:04 release check: index-check tab idle (Stage deploy of 92a7aae started ~17:02, likely in background; no nudge yet); origin/main 92a7aae; Mac awake, screen unlocked.
 - 2026-12-20 ~17:06 Sengi coordinator declared: zone sengi.ai OWASP Core Ruleset Log to Block (Viktor chose Block; P11-WP-14 key touch). No PAL impact; acked; told it the PAL always_use_https switch comes at the P1-WP-18 production step.
+- 2026-12-20 17:14 release check: Stage deploy of 92a7aae PASS (Worker version 050a3201, command checks 10/10, sitemap 32 dates on Stage); Playwright on Stage running (chrome, webkit done, iphone running, background); no nudge. Mac awake.
