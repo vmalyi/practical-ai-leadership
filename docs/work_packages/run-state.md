@@ -1285,3 +1285,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 01:52 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 02:12.
 - 2026-12-20 02:12 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 02:32.
 - 2026-12-20 02:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (02:32); Mac awake, load 99.6 (Sengi night runs); weekly limit 89.4% (severity critical; resets 24 Dec 05:00 Berlin).
+- 2026-12-20 02:32 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 02:52.
+- 2026-12-20 02:52 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 03:12.
+- 2026-12-20 03:12 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 03:32.
+- 2026-12-20 03:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (03:32); Mac awake, load 70.8 (falling); weekly limit 89.8% (critical).
