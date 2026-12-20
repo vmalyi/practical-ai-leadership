@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "retrieved_at": "2026-12-19T19:33:30Z",
+  "retrieved_at": "2026-12-20T16:00:39Z",
   "source": "official PostHog MCP, project-get read-back of both projects (no change)",
   "organization": "Practical AI Leadership",
   "api_host": "https://eu.i.posthog.com",
