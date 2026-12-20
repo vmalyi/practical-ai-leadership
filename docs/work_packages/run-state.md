@@ -1310,3 +1310,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 07:52 Gmail sweep: inbox 4 threads (unchanged, all known Sengi), last 2h 2 (known); no PAL mail.
 - 2026-12-20 08:12 Gmail sweep: inbox 4 threads (unchanged, all known Sengi), last 2h 2 (known); no PAL mail.
 - 2026-12-20 08:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (08:32); Mac awake, load 3.8; weekly limit 92.2% (critical).
+- 2026-12-20 08:32 Gmail sweep: inbox 4 threads (unchanged, all known Sengi), last 2h 2 (known); no PAL mail.
+- 2026-12-20 08:52 Gmail sweep: inbox 0 threads (the 4 known Sengi threads left the inbox), last 2h 0; no PAL mail.
+- 2026-12-20 09:12 Gmail sweep: inbox 0 threads, last 2h 0; no PAL mail.
+- 2026-12-20 09:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (09:32); Mac awake, load 6.2; weekly limit 92.6% (critical).
