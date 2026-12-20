@@ -1373,3 +1373,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 20:39 Gmail sweep: inbox 1 thread, Sengi approval mail P1-WP-532 link 3 (19:30Z) -> FYI to the Sengi coordinator, untouched; no PAL mail; next sweep 20:59.
 - 2026-12-20 20:59 Gmail sweep: inbox 0 (Sengi approval mails left the inbox), no new mail since 20:39; no PAL mail; next sweep 21:19.
 - 2026-12-20 21:19 Gmail sweep: inbox 0, no new mail since 20:59; no PAL mail; next sweep 21:39.
+- 2026-12-20 21:35 hourly check (founder away): index-check tab closed (not in ListAgents); no PAL tabs open; Stage lane free; no pending founder questions; main: ahead 0 behind 0 files 0; Mac awake, screen unlocked, load 14.8 (falling).
