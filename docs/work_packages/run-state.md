@@ -1280,3 +1280,8 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 00:52 Gmail sweep: only the What's New Today offer (Sengi, FYI already sent); no PAL mail; next sweep 01:12.
 - 2026-12-20 01:12 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi, FYI already sent); no PAL mail; next sweep 01:32.
 - 2026-12-20 01:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (01:32); Mac awake, load 303/296/272 (Sengi brief-check tests; FYI sent to Sengi coordinator); weekly limit 88.5% (warning).
+- 2026-12-20 01:26 Sengi coordinator: load ~300 on 8 cores is planned (P1-WP-528 eval run + P1-WP-529 final checks); it asked the 528 tab to stop stale duplicates and start no new heavy runs; it keeps watching. Closed for PAL.
+- 2026-12-20 01:32 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 01:52.
+- 2026-12-20 01:52 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 02:12.
+- 2026-12-20 02:12 Gmail sweep: no new mail; only the What's New Today offer stays (Sengi); no PAL mail; next sweep 02:32.
+- 2026-12-20 02:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (02:32); Mac awake, load 99.6 (Sengi night runs); weekly limit 89.4% (severity critical; resets 24 Dec 05:00 Berlin).
