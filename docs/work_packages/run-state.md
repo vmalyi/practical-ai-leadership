@@ -1322,3 +1322,10 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 10:52 Gmail sweep: inbox 1 thread (Sengi 'Deployment approval required', P1-WP-528 link 2; Sengi, FYI sent); no PAL mail.
 - 2026-12-20 11:12 Gmail sweep: inbox 0 threads (Sengi approval mail left the inbox), last 2h 0; no PAL mail.
 - 2026-12-20 11:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (11:32); Mac awake, load 154 (no PAL work runs; Sengi side); weekly limit 94.7% (critical).
+- 2026-12-20 11:32 Gmail sweep: inbox 0 threads, last 2h 0; no PAL mail.
+- 2026-12-20 11:52 Gmail sweep: inbox 0 threads, last 2h 0; no PAL mail.
+- 2026-12-20 12:12 Gmail sweep: inbox 3 threads, all Sengi (urgent sign-up release alert + its Resolved mail; final bounce, inbox full, of the 17 Dec Sengi survey mail to a Muse sign-up); FYI sent to the Sengi coordinator; no PAL mail.
+- 2026-12-20 16:31 coordinator restarted: new tab "pal - session orchestrator" [70c261] (transcript b828b1b8), PAL mode. Gap 11:25-16:31 (old coordinator tab gone; no checks ran). Mac awake (screen_guard OK). PAL main: ahead 0 behind 0 files 0. Crons re-armed: hourly check :27, Gmail chain from 16:53. Founder present (last typed 16:32).
+- 2026-12-20 16:32 Viktor, this tab: "new session for https://app.todoist.com/app/task/pal-website-14-day-index-check-google-bing-brave-stage-never-indexed-6j7fj978hF9w8Cfp" = answer to queued question (6). Opened tab "pal - search - 14-day index check of the website" [e9ac7b] (transcript 48a0ac03; renamed, customTitle checked); worktree .claude-worktrees/search-index-check at 3409935. 9333 Chrome: shared use granted (not LinkedIn work, no slot needed).
+- 2026-12-20 16:36 Gmail sweep: inbox 0 threads; no PAL mail.
+- NOTE: job-board commit 89c357b8e (question 5) has no worktree and no branch now (worktree job-board-signal removed); the object still exists in the git store, unreachable.
