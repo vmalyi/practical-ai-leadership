@@ -1345,3 +1345,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 16:58 Gmail sweep: inbox 0 threads; last day 7 threads, all Sengi (invitation requests and replies, alerts, bounces; handled on the Sengi side, out of the inbox); no PAL mail; next sweep 17:18.
 - 2026-12-20 ~17:05 P1-WP-18: push GO for 92a7aae (43cc319 WP doc, 7501c16 sitemap lastmod + test + AGENTS.md, 92a7aae PostHog settings read); checks just check full PASS (176/176, Lighthouse 95/100/100/100). Stage lane GRANTED to the index-check tab. PUSH HOLD on (coordinator run-state stays local until the production record).
 - 2026-12-20 ~17:10 P1-WP-18 pushed: 92a7aae on origin/main (verified, 536b905..92a7aae). Stage deploy of 92a7aae started.
+- 2026-12-20 17:04 release check: index-check tab idle (Stage deploy of 92a7aae started ~17:02, likely in background; no nudge yet); origin/main 92a7aae; Mac awake, screen unlocked.
