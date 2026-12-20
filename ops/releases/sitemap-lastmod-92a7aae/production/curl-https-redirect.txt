@@ -1,0 +1,25 @@
+Sun Dec 20 16:25:34 UTC 2026
+== http://practical-ai-leadership.com/challenges/candidate-outreach/?x=1
+HTTP/1.1 301 Moved Permanently
+Location: https://practical-ai-leadership.com/challenges/candidate-outreach/?x=1
+HTTP/2 200 
+== http://practical-ai-leadership.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://practical-ai-leadership.com/
+HTTP/2 200 
+== http://www.practical-ai-leadership.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://practical-ai-leadership.com/
+HTTP/2 200 
+== http://staging.practical-ai-leadership.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://staging.practical-ai-leadership.com/
+HTTP/2 200 
+== http://practical-ai-leadership.com/en/
+HTTP/1.1 301 Moved Permanently
+Location: https://practical-ai-leadership.com/en/
+HTTP/2 301 
+location: /
+HTTP/2 200 
+== https apex
+HTTP/2 200 

@@ -1,0 +1,8 @@
+Sun Dec 20 16:19:19 UTC 2026
+urls 32 lastmod 32 values ['2026-12-07']
+HTTP/2 200 
+content-type: application/xml
+root x-robots-tag lines:
+0
+http before switch:
+HTTP/1.1 200 OK

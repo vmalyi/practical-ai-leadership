@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "attempt_id": "20261220T160218Z-54156",
+  "environment": "staging",
+  "commit": "92a7aaec57ae927f06086987a10bbd53aa4077ef",
+  "started_at": "2026-12-20T16:02:18.638Z",
+  "verification_complete": false,
+  "identity_status": "PENDING_CLOUDFLARE_READ",
+  "preflight": {
+    "path": "ops/releases/deployment-attempts/staging/20261220T160218Z-54156/preflight.json",
+    "sha256": "92cf226d18c6c16895be2fb866c72f557a7d3692009c99c13a6fc1ce33f212f9"
+  },
+  "components": {
+    "site": {
+      "status": "uploaded_pending_identity",
+      "worker": "pal-site-staging",
+      "version_id": "050a3201-d2e7-42fb-b830-cc4f12542fe7",
+      "deployment_id": "pending",
+      "log_path": "ops/releases/deployment-attempts/staging/20261220T160218Z-54156/site-deploy.log",
+      "log_sha256": "bf08952c5daf2f87cbdc11f18701f737930e6975dd2e85bdfa001a1299287e29",
+      "error": "none"
+    }
+  }
+}

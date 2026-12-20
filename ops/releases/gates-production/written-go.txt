@@ -58,3 +58,10 @@ Given by: Viktor Malyi, 2026-12-19 about 19:10 UTC, in writing (AskUserQuestion 
 Question: "...The production release needs your written go. May this change go to production when the Stage checks pass?"
 Chosen answer: "Go when Stage passes (Recommended)"
 Scope: exactly one production release of this change after its own Stage PASS. The first production try of 7b27901 was refused by the guard before any upload (PostHog settings read older than 24 hours). The release SHA is 8ea939e: the same site code as 7b27901 plus a fresh PostHog settings read with no change, with its own Stage PASS (manifest ops/releases/copyright-year-7b27901/stage-pass-manifest-8ea939e.json).
+
+---
+Gate: production written go for 92a7aaec57ae927f06086987a10bbd53aa4077ef (P1-WP-18: sitemap <lastmod> per page and language from pages.json dates; the zone setting Always Use HTTPS; afterwards the Bing sitemap resubmit and IndexNow)
+Given by: Viktor Malyi, 2026-12-20 about 17:00 CET (16:00 UTC), in writing (typed in the "pal - session orchestrator" tab); relayed word for word by the PAL session coordinator.
+Question: "May they go to production when Stage passes?"
+Chosen answer: "Yes, after Stage passes (Recommended)"
+Scope: exactly one production release of 92a7aae after its own Stage PASS (manifest ops/releases/sitemap-lastmod-92a7aae/stage-pass-manifest-92a7aae.json), the switch of always_use_https to on after the Stage PASS, and the Bing sitemap resubmit plus IndexNow afterwards.

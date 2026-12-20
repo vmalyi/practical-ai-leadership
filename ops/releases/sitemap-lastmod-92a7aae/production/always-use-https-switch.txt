@@ -1,0 +1,14 @@
+write 2026-12-20T16:25:04Z
+{
+  "id": "always_use_https",
+  "value": "on",
+  "modified_on": "2026-12-20T16:25:07.854661Z",
+  "editable": true
+}
+read-back 2026-12-20T16:25:08Z
+{
+  "id": "always_use_https",
+  "value": "on",
+  "modified_on": "2026-12-20T16:25:07.854661Z",
+  "editable": true
+}

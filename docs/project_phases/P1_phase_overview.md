@@ -97,8 +97,8 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
         2026-12-07: free Cloudflare AI settings on; Markdown by Accept header; agent-readiness level 3.
   +-- [P1-WP-17: Copyright year follows the current year - Complete]
         2026-12-19: build year in the HTML, current year set in the browser; production live from 8ea939e, live check PASS.
-  +-- [P1-WP-18: HTTPS redirect and sitemap lastmod - In Progress]
-        2026-12-20: from the 14-day index check; Always Use HTTPS (zone-wide, production step) and per-page lastmod.
+  +-- [P1-WP-18: HTTPS redirect and sitemap lastmod - Complete]
+        2026-12-20: production live from 92a7aae; Always Use HTTPS on; IndexNow 200; Bing sitemap resubmitted.
 
 [DEFERRED]
   +-- [P1-WP-13: Resources section - Deferred]
@@ -132,7 +132,7 @@ Inputs: approved pages [`docs/concept/design/`](../concept/design/), page rules
 | P1-WP-15 | Blog, following the sengi.ai blog | Deferred |
 | [P1-WP-16](../work_packages/p1_wp_16_cloudflare_ai_agent_access_detailed.md) | Cloudflare AI agent access: every free Cloudflare feature that helps AI agents read the site is on (Search for Agents, Crawler Hints, Markdown versions through a free Transform Rule), and the content rebuilds on every release. Pro features skipped (Viktor, 2026-12-07) | Done 2026-12-07: all free settings on; Markdown by Accept header on Stage and production; site search answers; agent-readiness level 3 (from 2) |
 | [P1-WP-17](../work_packages/p1_wp_17_copyright_year_follows_current_year_detailed.md) | Copyright year follows the current year: the footer and imprint show the build year in the HTML, and the browser sets the current year, so 1 January needs no deploy (Viktor, 2026-12-19) | Complete 2026-12-19: production live from 8ea939e, live check PASS |
-| [P1-WP-18](../work_packages/p1_wp_18_https_redirect_and_sitemap_lastmod_detailed.md) | HTTPS redirect and sitemap lastmod: Cloudflare Always Use HTTPS (301 from every plain-HTTP URL) and a `<lastmod>` per sitemap entry from explicit dates in `pages.json`; then Bing sitemap resubmit and IndexNow (coordinator, 2026-12-20) | In Progress |
+| [P1-WP-18](../work_packages/p1_wp_18_https_redirect_and_sitemap_lastmod_detailed.md) | HTTPS redirect and sitemap lastmod: Cloudflare Always Use HTTPS (301 from every plain-HTTP URL) and a `<lastmod>` per sitemap entry from explicit dates in `pages.json`; then Bing sitemap resubmit and IndexNow (coordinator, 2026-12-20) | Complete 2026-12-20: production live from 92a7aae, Always Use HTTPS on, IndexNow 200, Bing sitemap resubmitted |
 
 ---
 

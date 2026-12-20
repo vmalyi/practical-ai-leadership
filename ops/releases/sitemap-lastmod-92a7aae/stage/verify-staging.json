@@ -1,0 +1,11 @@
+PASS    pages-200-html
+PASS    missing-path-404
+PASS    redirects-301
+PASS    home-200-new-h1
+PASS    no-hash-links
+PASS    canonical-and-sitemap
+PASS    seo-files-200
+PASS    structured-data
+PASS    indexing-header
+PASS    cloudflare-headers
+{"status":"AWAITING_MANUAL_EVIDENCE","draft":"/Users/viktormalyi/projects/singularity/projects/ai-consultancy/websites/practical-ai-leadership/.claude-worktrees/search-index-check/ops/releases/staging-verification/20261220T160218Z-54156/command-draft-20261220T160256Z.json"}
