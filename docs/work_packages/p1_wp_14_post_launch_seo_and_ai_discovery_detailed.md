@@ -44,7 +44,8 @@ interview with Viktor), the blog (P1-WP-15), German pages (P1-WP-12).
 - [x] Rich Results Test on production for home and 2 challenge pages: valid, no errors.
 - [x] AI-answer baseline recorded (cce6cb5).
 - [x] Remaining indexing requests: done 2026-12-08 (8 Google requests, see the follow-up below).
-- [ ] 14-day index check (2026-12-20); 30-day AI-answer check (2027-01-06).
+- [x] 14-day index check (2026-12-20): Google 32 of 32, Bing 7 of 32, Brave 4 results, Stage 0 on all three.
+- [ ] 30-day AI-answer check (2027-01-06); Bing re-check (2027-01-03).
 
 ## Execution record (2026-12-06)
 
@@ -88,3 +89,13 @@ Viktor asked to check registration on every search engine and the Google indexin
   `https://vmalyi.com/about/` as links on About, then add them as `sameAs` in the structured data. AI answers know him
   through these profiles as the sengi.ai founder and read "Practical AI Leadership" as a general phrase; the links tie
   the site to him.
+
+## Follow-up (2026-12-20): 14-day index check
+
+Record: [`index-check-2026-12-20.md`](../search-visibility/index-check-2026-12-20.md).
+
+- Google: 32 of 32 sitemap pages indexed (URL Inspection of all 32), 0 requests.
+- Bing: 7 of 32 indexed (5 new pages, 2 old-site copies), 25 "Discovered but not crawled". No crawl block found.
+  27 URLs requested. Proposed site changes (to the coordinator): HTTP to HTTPS redirect, `<lastmod>` in the sitemap.
+- Brave: 4 results (2 new pages, 2 old titles). Stage host: 0 results on Google, Bing and Brave.
+- Spend: DataForSEO USD 0.08.
