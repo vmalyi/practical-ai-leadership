@@ -1294,3 +1294,7 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-20 03:52 Gmail sweep: no new mail; Spring Prompt pitch and What's New Today offer stay (Sengi, handled); no PAL mail; next sweep 04:12.
 - 2026-12-20 04:12 Gmail sweep: no new mail; 2 handled Sengi pitches stay; no PAL mail; next sweep 04:32.
 - 2026-12-20 04:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (04:32); Mac awake, load 89.5 (Sengi night runs); weekly limit 90.8% (critical).
+- 2026-12-20 04:32 Gmail sweep: inbox 2 threads, last 2h 1 (Spring Prompt pitch, Sengi, FYI already sent); no PAL mail.
+- 2026-12-20 04:52 Gmail sweep: inbox 2 threads (unchanged), last 2h 1 (Spring Prompt pitch, Sengi, known); no PAL mail.
+- 2026-12-20 05:12 Gmail sweep: inbox 2 threads (unchanged), last 2h 1 (Spring Prompt pitch, Sengi, known); no PAL mail.
+- 2026-12-20 05:25 hourly check: no 'pal - ' tabs; PAL Stage lane free; 7 questions stay queued; Gmail chain armed (05:32); Mac awake, load 2.1; weekly limit 91.6% (critical).
