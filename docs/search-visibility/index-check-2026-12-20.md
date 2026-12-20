@@ -6,7 +6,7 @@ German). Earlier records: [`search-engine-check-2026-12-08.md`](../../ops/releas
 (8 Dec baseline and the 11 Dec re-check).
 
 Own tabs in the automation Chrome through `sengi-bg-tab`, URL checked before every step, all own tabs closed by
-15:51Z (checked in the relay's tab list). No password typed, no sign-in prompt. Times are UTC unless marked. Raw evidence (API answers, page text,
+15:51Z, and again after the Brave step at 15:54Z (checked in the relay's tab list). No password typed, no sign-in prompt. Times are UTC unless marked. Raw evidence (API answers, page text,
 screenshots): `~/.config/pal-website/search-visibility/index-check-2026-12-20/`. DataForSEO spend: USD 0.08.
 
 ## Result
@@ -15,7 +15,7 @@ screenshots): `~/.config/pal-website/search-visibility/index-check-2026-12-20/`.
 |---|---|---|---|---|
 | Google (URL Inspection) | 25 of 32 | 31 of 32 known | **32 of 32 indexed** | None needed |
 | Bing (URL Inspection) | 2 of 32 | 2 of 32 | **7 of 32 indexed** (2 old-site copies, 5 new) | 27 URLs requested |
-| Brave (public `site:`) | 2 results, old titles | not checked | **4 results**: 2 new pages, 2 old titles | None (see next steps) |
+| Brave (public `site:`) | 2 results, old titles | not checked | **4 results**: 2 new pages, 2 old titles | `/` and `/imprint/` resubmitted (15:53Z) |
 | Stage host, all three engines | Google 0, Yahoo 0, Bing not checkable | not checked | **0 on Google, Bing and Brave** | None |
 
 No Stage hit, so nothing went to Viktor at once.
@@ -133,13 +133,13 @@ evidence, so bing.com was checked directly instead. Stage still answers `X-Robot
 
 ## Next steps
 
-Each of these changes the site or a Cloudflare setting, so each goes to the coordinator first. None is done here.
+Coordinator decision (2026-12-20): steps 1 to 3 are one new package, [P1-WP-18](../work_packages/p1_wp_18_https_redirect_and_sitemap_lastmod_detailed.md). Step 4 is done.
 
 1. Redirect plain HTTP to HTTPS (Cloudflare "Always Use HTTPS" on the zone, or a redirect rule). This is a
    Cloudflare write, so declare it to the Sengi coordinator first.
 2. Add `<lastmod>` to the sitemap (`site/app/sitemap.ts`, the release date of each page). It ships through Stage
    and production.
 3. After 1 and 2 are live, resubmit the sitemap in Bing and run `just indexnow` for all URLs.
-4. Brave: submit `/` and `/imprint/` again through the form (old titles).
+4. Brave: done at 15:53Z. `/` and `/imprint/` were submitted again, and each answered "Thank you for your submission".
 5. Bing re-check on 2027-01-03 (Todoist): URL Inspection of the 25 URLs. If the German pages are still not crawled,
    start a Bing Site Scan.
