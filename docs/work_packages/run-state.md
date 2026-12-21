@@ -1498,3 +1498,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 23:55 hourly check (founder away): no pal - tabs open (3 Sengi tabs, not ours); no PAL work; Stage lane free; Todoist sweep for 21 Dec done; pending founder questions: none; main: ahead 0 behind 0 files 0; Mac awake, screen unlocked, load 2; crons ok (Gmail 00:04, memory sort 07:07); next check 00:55 (22 Dec Todoist sweep and hygiene).
 - 2026-12-22 00:04 Gmail sweep: no new mail since 23:44; inbox empty; no PAL mail; next sweep 00:24.
 - 2026-12-22 00:24 Gmail sweep: no new mail since 00:04; inbox empty; no PAL mail; next sweep 00:44.
+- 2026-12-22 00:44 Gmail sweep: 1 new since 00:24: treg product newsletter (1a29aefbf4b863aa, "Treg Smart Router", already out of the inbox) -> marketing, no action; inbox empty; no PAL mail; next sweep 01:04.
