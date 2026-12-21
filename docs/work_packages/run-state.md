@@ -1424,3 +1424,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 07:39 Gmail sweep: 1 new since 07:17, Sengi invitation request (thread 1a29751602cd62b9) -> FYI to Sengi coordinator [4d1e56], not touched; inbox holds 3 Sengi mails (already sent as FYI); no PAL mail; next sweep 07:58.
 - 2026-12-21 07:58 Gmail sweep: no new mail since 07:39; inbox 2 Sengi mails already sent as FYI (invitation request now read, alert summary archived: Sengi side acts); no PAL mail; next sweep 08:17.
 - 2026-12-21 08:17 Gmail sweep: no new mail since 07:58; inbox 2 Sengi mails already sent as FYI; no PAL mail; next sweep 08:39.
+- 2026-12-21 08:35 hourly check (founder away): only PAL tab homepage [0de840] DONE and idle (Viktor closes it); no PAL work; Stage lane free; Todoist sweep and night pass done today; 2 founder questions queued; main: ahead 0 behind 0 files 0; Mac awake, screen unlocked, load 1.6.
