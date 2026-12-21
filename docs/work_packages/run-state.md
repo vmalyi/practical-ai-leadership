@@ -1396,3 +1396,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 ~01:25 homepage tab [0de840] DONE: both worktrees removed (checked), Todoist comment 6jCx9FpJmrvrV96p on 6j9F57xCQWC6Qh6G, evidence ~/.local/share/pal-evidence/2026-12-21_homepage-tests-about/. Waits for Viktor (2 queued questions + corrections above); his answer starts a new build session (PAL release via PAL lane; Sengi changes via the Sengi coordinator). No PAL tabs at work.
 - 2026-12-21 00:59 Gmail sweep: inbox 0, no new mail since 00:39; no PAL mail; next sweep 01:19.
 - 2026-12-21 01:19 Gmail sweep: inbox 0, no new mail since 00:59; no PAL mail; next sweep 01:39.
+- 2026-12-21 01:35 hourly check (founder away): only PAL tab homepage [0de840] DONE and idle (Viktor closes it); no PAL work; Stage lane free; 2 founder questions queued for the morning; main: ahead 0 behind 0 files 0; Mac awake, screen unlocked, load 201 (Sengi builds).
