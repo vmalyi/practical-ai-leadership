@@ -1468,3 +1468,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 17:51 Gmail sweep: inbox 0; 2 Sengi mails since 17:31 (an invitation request, already declined and archived on the Sengi side) -> no FYI needed; no PAL mail; next sweep 18:11.
 - 2026-12-21 18:11 Gmail sweep: 1 new thread since 17:51, a sengi.ai sign-in code mail (18:00, Sengi-owned, from a Sengi sign-in; no FYI); inbox empty; no PAL mail; next sweep 18:31.
 - 2026-12-21 18:31 Gmail sweep: 3 new Sengi threads: LinkedIn "Message accepted by Melissa Smith" (FYI sent to the Sengi coordinator); Stage free-longlist form mail 24ff2ef04 and welcome mail to a new user (both sent by Sengi sessions, no FYI); no PAL mail; next sweep 18:51.
+- 2026-12-21 18:35 hourly check: screen guard ok; no pal - tabs open (4 Sengi tabs, not ours); Stage lane free; Todoist sweep for 21 Dec done at 00:35; origin/main 93e4cc1 before push; load 2.94; next check about 19:36.
