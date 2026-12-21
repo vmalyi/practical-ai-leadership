@@ -1471,3 +1471,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 18:35 hourly check: screen guard ok; no pal - tabs open (4 Sengi tabs, not ours); Stage lane free; Todoist sweep for 21 Dec done at 00:35; origin/main 93e4cc1 before push; load 2.94; next check about 19:36.
 - 2026-12-21 18:51 Gmail sweep: 1 new thread, the Sengi production release-check form mail 24ff2ef04 (sent by a Sengi session, no FYI); no PAL mail; next sweep 19:11.
 - 2026-12-21 19:11 Gmail sweep: no new mail since 18:51; inbox empty; next sweep 19:31.
+- 2026-12-21 19:31 Gmail sweep: 2 new Sengi mails: a customer reply to the value-check survey and an invitation request (FYI sent to the Sengi coordinator); no PAL mail; next sweep 19:52.
