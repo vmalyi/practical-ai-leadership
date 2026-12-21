@@ -1480,3 +1480,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 20:32 Gmail sweep: 5 new threads, all sent by Sengi sessions (4 survey mails, 1 invitation decline); no FYI; inbox empty; no PAL mail; next sweep 20:52.
 - 2026-12-21 20:35 hourly check: screen guard ok; no pal - tabs open (4 Sengi tabs, not ours); Stage lane free; Todoist sweep for 21 Dec done at 00:35; load 1.92; next check about 21:36.
 - 2026-12-21 20:52 Gmail sweep: 1 new thread, LinkedIn digest "Ann just messaged you" (Ann Wenzell, no text; FYI sent to the Sengi coordinator, asked to route back if PAL); no PAL mail; next sweep 21:12.
+- 2026-12-21 20:54 Sengi coordinator: Ann Wenzell is a Sengi lead; her lead tab reopened, it reads the thread and archives the mail. Nothing for PAL.
