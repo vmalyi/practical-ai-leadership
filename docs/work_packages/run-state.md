@@ -1472,3 +1472,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-21 18:51 Gmail sweep: 1 new thread, the Sengi production release-check form mail 24ff2ef04 (sent by a Sengi session, no FYI); no PAL mail; next sweep 19:11.
 - 2026-12-21 19:11 Gmail sweep: no new mail since 18:51; inbox empty; next sweep 19:31.
 - 2026-12-21 19:31 Gmail sweep: 2 new Sengi mails: a customer reply to the value-check survey and an invitation request (FYI sent to the Sengi coordinator); no PAL mail; next sweep 19:52.
+- 2026-12-21 19:33 Sengi coordinator: both 19:31 mails taken (Raj Vemuri has his own Sengi tab; invitation request with a Sengi tab, mail archived). Raj's thread 1a297ae1165773d3 stays in the inbox until his tab replies: no new FYI for it.
