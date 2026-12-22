@@ -13,3 +13,7 @@ Parent: [README.md](../README.md)
 Evidence in this folder: pal-run1.json (raw answers), pal-crawl.json, pal-crawl.txt, rows-pal.txt, gen-pal.txt.
 
 Evidence folder (local, not in this repo): `~/.config/sengi/search-visibility/weekly/2026-12-22/`. Baselines: [AI answers, 6 December](ai-answer-check-2026-12-06-baseline.md), [index check, 20 December](index-check-2026-12-20.md).
+
+## Decision on the proposal (Viktor, 22 December 2026)
+
+Viktor saw the proposed search term and the new text for `/de/recruiting-herausforderungen/neukunden-gewinnen/`. His answer to both: "skip any cnange". The page stays as it is. Do not propose the same change again.
