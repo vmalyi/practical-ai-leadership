@@ -1899,3 +1899,5 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-24 16:02 Gmail sweep: no new mail since 15:42; inbox empty. treg balance USD 29.34. Next sweep 16:22.
 - 2026-12-24 16:22 Gmail sweep: no PAL mail since 16:02; one Sengi approval mail, already archived; inbox empty. treg balance USD 28.81. Next sweep 16:42.
 - 2026-12-24 16:22 Product 2: two blind reviews of the v3 lists run; model stop goes to USD 12.00 (Sengi coordinator's decision); wording of "strong" (new wording in 43561b35a3) is decided after the reviews, then freeze, then the 5 separate cases once.
+- 2026-12-24 16:42 Gmail sweep: no PAL mail since 16:22; one LinkedIn message mail from a recruitment contact (thread 1a2a8b7521b4688c), passed to the Sengi coordinator, not touched. treg balance USD 28.68. Next sweep 17:02.
+- 2026-12-24 16:42 Product 2: both blind reviews done (sales 2 of 7 yes, candidate 3 of 10 yes; reason and person right 1 and 1; no serious false reason found). New wording of "strong" kept, plus a confirmed person. Corrections run; freeze about 17:15, 5 cases scored about 17:45 (estimates).
