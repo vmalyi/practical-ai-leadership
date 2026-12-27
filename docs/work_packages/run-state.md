@@ -2190,3 +2190,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-27 17:04 Gmail sweep (epoch 1798387444): no new mail, inbox empty. treg balance USD 14.63. NO PUSH NOTIFICATIONS. Product 2 core: deploy of d62da496b6 to the test server since 17:00, live about 17:50; Product 2 rules third pass on main (standing rules, no dates).
 - 2026-12-27 17:10 PAL check: Mac awake, servers see log; deploy of d62da496b6 to the test server runs (live about 17:50).
 - 2026-12-27 17:24 Gmail sweep (epoch 1798388644): no new mail, inbox empty. treg balance USD 14.63. NO PUSH NOTIFICATIONS. Product 2 core: deploy to the test server runs, live about 17:50.
+- 2026-12-27 17:44 Gmail sweep (epoch 1798389845): no new inbox mail; 1 sent Sengi onboarding mail (Sengi's own). treg balance USD 14.25. NO PUSH NOTIFICATIONS. Test server still a05e98cda9; deploy of d62da496b6 expected about 17:50.
