@@ -2222,3 +2222,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-28 00:44 Gmail sweep (epoch 1798415044): no new mail. treg balance USD 54.14. NO PUSH NOTIFICATIONS.
 - 2026-12-28 01:04 Gmail sweep (epoch 1798416247): no new mail. treg balance USD 54.14. NO PUSH NOTIFICATIONS.
 - 2026-12-28 01:10 PAL check: test server d2025212d7 (fast-9 d05413e737 deploying), production 7859e946dc unchanged; model_test 402; data ledger 71.31/100. Load 7, swap 4.6/5.1 GB used but memory 66% free, 0 old browser helpers; disk 19 GB. Tools + small-model busy (past-client similar-name repair, LEVEL repair); groups, judge, release waiting.
+- 2026-12-28 01:24 Gmail sweep (epoch 1798417443): no new mail. treg balance USD 54.14. NO PUSH NOTIFICATIONS. Test server d05413e737 (fast-9) live 01:14. Morning: judge needs Viktor's permission in its tab for the export_run.py repair (title_ads).
