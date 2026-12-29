@@ -2415,3 +2415,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-29 19:26 Check: both servers bcc99c9628, healthy. Data stop 170 (Stage 106.89, production 16.76). Mac awake and quiet, load 3.1, memory free 69%, swap free 0.52 GB, disk 37 GB, Claude week 59%. Waiting for word to push release candidate ae87fdb3d4 (suite since 19:01).
 - 2026-12-29 19:33 Gmail sweep (epoch 1798569183): 3 Sengi threads (2 sent at-capacity mails, 1 Sengi approval request), all Sengi-handled, not touched. treg USD 52.95.
 - 2026-12-29 19:53 Gmail sweep (epoch 1798570385): nothing new since 19:33. treg USD 52.95. Push held: deletion test timing fix in review (server correct).
+- 2026-12-29 20:13 Gmail sweep (epoch 1798571583): nothing new since 19:53. treg USD 52.95. Push of 65724f0bdb waits for 57087 YES.
