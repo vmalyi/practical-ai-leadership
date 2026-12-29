@@ -2412,3 +2412,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-29 18:33 Gmail sweep (epoch 1798565583): 1 HARO digest (Sengi owns, skipped). treg USD 52.96.
 - 2026-12-29 18:53 Gmail sweep (epoch 1798566783): nothing new since 18:33. treg USD 52.96.
 - 2026-12-29 19:13 Gmail sweep (epoch 1798567983): nothing new since 18:53. treg USD 52.96. Release candidate ae87fdb3d4 suite runs, word to push about 19:27; quiet Mac from 19:15.
+- 2026-12-29 19:26 Check: both servers bcc99c9628, healthy. Data stop 170 (Stage 106.89, production 16.76). Mac awake and quiet, load 3.1, memory free 69%, swap free 0.52 GB, disk 37 GB, Claude week 59%. Waiting for word to push release candidate ae87fdb3d4 (suite since 19:01).
