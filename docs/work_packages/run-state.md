@@ -2396,3 +2396,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-29 14:33 Gmail sweep (epoch 1798551183): nothing new since 14:13. treg USD 54.95.
 - 2026-12-29 14:53 Gmail sweep (epoch 1798552383): nothing new since 14:33. treg USD 53.53.
 - 2026-12-29 15:13 Gmail sweep (epoch 1798553583): nothing new since 14:53. treg USD 53.53.
+- 2026-12-29 15:26 Check: both servers 955b4bbd20, healthy. Data stop 170 on both (Stage 106.49 used), models 70.64 of 110, 0 refusals, 0 stops. Mac awake, load 5.2, swap free 0.40 GB (9 old browser helpers stopped), disk 42 GB, Claude week 56%. Release 1 final candidate bcc99c9628: last local run at 598 companies running. Switch release draft ready (deletions by 84627 pending). Three tabs wait for Viktor (51545 memory compare, 14956 chats, 56834 p2-push cleanup). 32982: review, rebase, prepare group tests.
