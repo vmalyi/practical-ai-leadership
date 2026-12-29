@@ -2410,3 +2410,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-29 18:13 Gmail sweep (epoch 1798564383): 1 vendor notice (data vendor privacy policy update, already out of inbox), no action. treg USD 53.36. Eval tool total raised to USD 160 by my decision (Viktor 26 and 27 Dec money words).
 - 2026-12-29 18:26 Check: both servers bcc99c9628, healthy. Data stop 170 (Stage 106.89, production 16.76). Mac awake, load 3.6, memory free 63%, swap free 0.51 GB, disk 38 GB, Claude week 58%. Switch release e3b1e42df2: 57087 YES; waits for career-page repair (about 19:10) + YES, release-1 compare run, second suite; push about 20:00. Norway word-list run 1 (32982) runs.
 - 2026-12-29 18:33 Gmail sweep (epoch 1798565583): 1 HARO digest (Sengi owns, skipped). treg USD 52.96.
+- 2026-12-29 18:53 Gmail sweep (epoch 1798566783): nothing new since 18:33. treg USD 52.96.
