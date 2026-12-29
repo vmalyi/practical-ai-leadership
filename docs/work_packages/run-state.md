@@ -2406,3 +2406,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-29 17:13 Gmail sweep (epoch 1798560783): nothing new since 16:53. treg USD 53.53.
 - 2026-12-29 17:26 Check: both servers bcc99c9628, healthy. Data stop 170 (Stage 106.49, production 16.76). Mac awake, load 2.8, memory free 69%, swap free 0.49 GB, disk 39 GB, Claude week 58%. Switch release 23c72b3399 ON HOLD: 1,371-ad run out of memory at 80 MB in late steps; 57005 runs A (no kept requests) and B (release-1 switch values) in parallel. Baseline waits.
 - 2026-12-29 17:33 Gmail sweep (epoch 1798561983): nothing new since 17:13. treg USD 53.53.
+- 2026-12-29 17:53 Gmail sweep (epoch 1798563183): nothing new since 17:33. treg USD 53.38 (was 53.53). Switch release draft e3b1e42df2 suite PASS (2,994, 0 failed); waits for career-page repairs (memory + slow link loop).
