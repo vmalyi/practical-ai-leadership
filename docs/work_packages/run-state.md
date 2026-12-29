@@ -2416,3 +2416,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-29 19:33 Gmail sweep (epoch 1798569183): 3 Sengi threads (2 sent at-capacity mails, 1 Sengi approval request), all Sengi-handled, not touched. treg USD 52.95.
 - 2026-12-29 19:53 Gmail sweep (epoch 1798570385): nothing new since 19:33. treg USD 52.95. Push held: deletion test timing fix in review (server correct).
 - 2026-12-29 20:13 Gmail sweep (epoch 1798571583): nothing new since 19:53. treg USD 52.95. Push of 65724f0bdb waits for 57087 YES.
+- 2026-12-29 20:26 Check: pushed 65724f0bdb (switch release, all features on) to singularity main 20:20; deploy to Stage runs since about 20:21. Both servers still bcc99c9628. Mac awake and quiet, load 2.5, memory free 69%, disk 37 GB, Claude week 59%. Ledger not read during the deploy.
