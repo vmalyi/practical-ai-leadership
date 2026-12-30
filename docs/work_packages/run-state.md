@@ -2487,3 +2487,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 13:21 Gmail sweep (epoch 1798633263): no PAL mail; only the Sengi approval thread (new link 13:14), kept open by the Sengi coordinator on purpose. treg USD 29.35.
 
 - 2026-12-30 13:26 Check (PAL mode): release 10 9e64e359e4 on Stage with CONTAINER on (cca5070534), production release 9 (4c58a83628), both healthy; Stage data 127.74 of 240, production 16.76 of 170; 0 http_402 rows; load 2.8, swap 0.76 GB, disk 28 GB, Claude week 77%; heavy queue works (2 places held by live suites, one stale pid file is cleared by the script); four reviews assigned as P2-WP-67..86; P2-WP-88 (56834) slow sites hold a turn, release 11 high priority; rules commits b80f94f5b8 + 91b3ba334d held until release 10 production.
+- 2026-12-30 13:41 Gmail sweep (epoch 1798634464): nothing new since 13:21; inbox holds only the two Cloudflare mails of 05:47 (PAL invoice, seen earlier). treg USD 28.79.
