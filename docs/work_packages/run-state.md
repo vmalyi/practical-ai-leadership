@@ -2511,3 +2511,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 17:52 Gmail sweep (epoch 1798649522): nothing new. treg USD 25.94.
 - 2026-12-30 18:12 Gmail sweep (epoch 1798650723): nothing new. treg USD 23.19.
 - 2026-12-30 18:46 Gmail sweep (epoch 1798652764): nothing new. treg USD 11.62 (judge searches buy data through treg; top-up near 10).
+- 2026-12-30 19:06 Gmail sweep (epoch 1798653962): only the treg top-up mail (USD 50 + 2.50 bonus at 18:52; Sengi coordinator handled it). treg USD 58.10.
