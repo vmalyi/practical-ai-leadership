@@ -2510,3 +2510,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 17:3x Release 12 LIVE on both: Stage 17:26:44, production 17:32:32 (100% traffic from 17:33:52), sha 680d204c18 read back, 75 settings each, 2 differ as they must, KIND_FIELD + HOME_IN_FIT on both. Judge W10-13 alone since 17:29:55 (r_mzjHq-WMPMZl, earlier 10.6 min). Heavy-job pause ended; Stage = judge lane until nine END lines. Docs adcc7e6c1c pushed (57005 package texts).
 - 2026-12-30 17:52 Gmail sweep (epoch 1798649522): nothing new. treg USD 25.94.
 - 2026-12-30 18:12 Gmail sweep (epoch 1798650723): nothing new. treg USD 23.19.
+- 2026-12-30 18:46 Gmail sweep (epoch 1798652764): nothing new. treg USD 11.62 (judge searches buy data through treg; top-up near 10).
