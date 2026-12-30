@@ -2529,3 +2529,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 22:4x VIKTOR (verbatim): "Don't send me push notification until tomorrow morning, please." -> no push tonight; the judge result goes into the morning report.
 - 2026-12-30 22:52 Gmail sweep (epoch 1798667522): Sengi mail only (approvals, at-capacity replies, one delay notice, one auto-reply); told the Sengi coordinator, not touched. No PAL topic. treg USD 49.22.
 - 2026-12-30 23:13 Gmail sweep (epoch 1798668783): no PAL mail; one new Sengi inbox item (Sengi sweeps it itself). treg USD 49.22.
+- 2026-12-30 23:26 Check: both servers 680d204c18, faults []. Disk 29.6 GiB, swap 0.96 GB free, load 5, Claude week 89%. Only 57005 busy (P2-WP-102, last part of release 13); all others idle and waiting. No push tonight.
