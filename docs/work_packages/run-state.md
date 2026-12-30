@@ -2458,3 +2458,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 06:14 Gmail sweep (epoch 1798607643): nothing new since 05:54, inbox empty. treg USD 42.43.
 - 2026-12-30 06:26 Check: Stage and production 90dec32e5a (release 6) healthy; release 7 f9142c7454 pushed, deploy after the cost UK Stage run; Stage data 117.65 of 170 (cost UK pair), production 16.76 of 170, no stops. Mac awake, load 1.6, memory free 62%, swap free 0.64 GB, disk 28 GB, Claude week 67%. Night state backed up.
 - 2026-12-30 06:43 Gmail sweep (epoch 1798609401): nothing new since 06:14, inbox empty. treg USD 42.16.
+- 2026-12-30 06:53 Founder decision: Cloudflare AI Gateway credit filled with USD 50 (+ USD 2.50 fee) on his yes; auto top-up USD 20 at USD 10. The three PAL keys got the Containers right (Edit for staging/production, Read for read), each proven with 200.
