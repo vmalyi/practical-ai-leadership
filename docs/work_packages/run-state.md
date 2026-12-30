@@ -2517,3 +2517,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 19:42 Gmail sweep (epoch 1798656123): nothing new. treg USD 53.68.
 - 2026-12-30 20:03 Gmail sweep (epoch 1798657383): nothing new. treg USD 53.33.
 - 2026-12-30 20:22 Gmail sweep (epoch 1798658523): one Sengi invitation request mail (20:12), told the Sengi coordinator, not touched. treg USD 53.32.
+- 2026-12-30 20:5x Check: both servers 680d204c18, faults []. Disk 13.3 GiB at 20:26 -> Viktor approved deleting the 3 local TM snapshots -> 31 GiB free (docker image prune freed 0). Release 12 findings report + 9 customer stories sent to Viktor (push). Viktor choices: release 12 not final; release 14 repairs P2-WP-103..108, 65, 98 part 2 assigned. Release 13 parts: titles cac8e7cf4e YES, 522 mark in, 101.1 + circuit breaker in review, P2-WP-102 building; production only after the K2 comparison is read.
