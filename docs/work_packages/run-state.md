@@ -2457,3 +2457,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 05:54 Gmail sweep (epoch 1798606442): one PostHog billing notice "monthly billing limit has reset" (04:47, not in inbox, information only, no action); inbox empty. treg USD 42.43. Release 7 (contract version) suite repair; fair share repair in local proof.
 - 2026-12-30 06:14 Gmail sweep (epoch 1798607643): nothing new since 05:54, inbox empty. treg USD 42.43.
 - 2026-12-30 06:26 Check: Stage and production 90dec32e5a (release 6) healthy; release 7 f9142c7454 pushed, deploy after the cost UK Stage run; Stage data 117.65 of 170 (cost UK pair), production 16.76 of 170, no stops. Mac awake, load 1.6, memory free 62%, swap free 0.64 GB, disk 28 GB, Claude week 67%. Night state backed up.
+- 2026-12-30 06:43 Gmail sweep (epoch 1798609401): nothing new since 06:14, inbox empty. treg USD 42.16.
