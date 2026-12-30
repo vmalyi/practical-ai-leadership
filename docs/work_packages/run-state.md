@@ -2514,3 +2514,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 19:06 Gmail sweep (epoch 1798653962): only the treg top-up mail (USD 50 + 2.50 bonus at 18:52; Sengi coordinator handled it). treg USD 58.10.
 - 2026-12-30 19:22 Gmail sweep (epoch 1798654922): nothing new (inbox holds only the two Cloudflare mails of 05:47, seen before). treg USD 54.92.
 - 2026-12-30 19:26 Check: both servers 680d204c18, faults [] (Stage USD 152.63/240, production 16.76/170). Disk 15.3 GiB (below 16 floor, above 14 stop), swap 0.99 GB free, load 6.8, Claude week 85%. Signal test (43319) busy; 4 judge readers busy; 51545 building the source circuit breaker (60 s per step); 43319 docs ae39d94628 on main.
+- 2026-12-30 19:42 Gmail sweep (epoch 1798656123): nothing new. treg USD 53.68.
