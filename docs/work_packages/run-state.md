@@ -2523,3 +2523,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 21:29 Gmail sweep (epoch 1798662556): nothing new (inbox empty). treg USD 50.52.
 - 2026-12-30 21:49 Gmail sweep (epoch 1798663746): nothing new. treg USD 49.29.
 - 2026-12-30 22:09 Gmail sweep (epoch 1798664943): nothing new. treg USD 49.22.
+- 2026-12-30 22:26 Check: both servers 680d204c18, faults []. Disk 30.0 GiB, swap 0.9 GB free, LOAD 141 (Sengi in-chat-offers: 8 python test workers; told the Sengi coordinator), Claude week 89%. Release 13 waits only on P2-WP-102 (57005). Funding choice: yes, points and a reason (P2-WP-109 after the limit).
