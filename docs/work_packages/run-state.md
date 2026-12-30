@@ -2504,3 +2504,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 16:33 Gmail sweep (epoch 1798644795): nothing new. treg USD 27.10.
 - 2026-12-30 16:53 Gmail sweep (epoch 1798645983): nothing new. treg USD 27.10.
 - 2026-12-30 17:1x Release 12 (release candidate) pushed to main by the coordinator: 680d204c18 (fast-forward on 2b6aa54607, only recruitment-bizdev paths). Whole suite 3,687 tests: 3,680 pass, 0 fail, 7 skipped; run-apart 23/23, past clients 10/10; YES 57087 without condition. Holds P2-WP-91 (staff read-ahead), one-minute source wait + place re-look 60 s, all-employer search repair 1d9abd2cf5, test repairs. New switches KIND_FIELD, HOME_IN_FIT on. Deploy by 56745; then nine judge searches + readers (all findings critical/non-critical for Viktor) + customer stories.
+- 2026-12-30 17:12 Gmail sweep (epoch 1798647122): nothing new. treg USD 27.10.
