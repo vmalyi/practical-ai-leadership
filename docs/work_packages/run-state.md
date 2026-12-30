@@ -2495,3 +2495,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 14:53 Gmail sweep (epoch 1798638783): no PAL mail; one Cloudflare budget alert (USD 50.41) for account 199625854889…, not the PAL account, told to the Sengi coordinator, not touched. treg USD 28.29.
 - 2026-12-30 15:13 Gmail sweep (epoch 1798639983): nothing new. treg USD 28.29.
 - 2026-12-30 15:26 Check (PAL mode): release 10 live on both servers, health ok; Stage data 128.73 of 240, production 16.76 of 170, faults [] on both, 0 http_402; load 38 (three sessions ran tests or a Python job outside the heavy queue; told to stop), swap 0.67 GB free, memory free 54%, disk 21 GB, Claude week 80%. Release 11 = 3d88abf34d (cap removal in, title switches on with proof aa1bb7ebfa), suite running since 15:14; push word expected about 15:50. New: P2-WP-90 (51545), P2-WP-91/92 (56834), release 12.
+- 2026-12-30 15:33 Gmail sweep (epoch 1798641183): nothing new. treg USD 28.29.
