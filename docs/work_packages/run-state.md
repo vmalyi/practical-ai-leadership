@@ -2516,3 +2516,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-30 19:26 Check: both servers 680d204c18, faults [] (Stage USD 152.63/240, production 16.76/170). Disk 15.3 GiB (below 16 floor, above 14 stop), swap 0.99 GB free, load 6.8, Claude week 85%. Signal test (43319) busy; 4 judge readers busy; 51545 building the source circuit breaker (60 s per step); 43319 docs ae39d94628 on main.
 - 2026-12-30 19:42 Gmail sweep (epoch 1798656123): nothing new. treg USD 53.68.
 - 2026-12-30 20:03 Gmail sweep (epoch 1798657383): nothing new. treg USD 53.33.
+- 2026-12-30 20:22 Gmail sweep (epoch 1798658523): one Sengi invitation request mail (20:12), told the Sengi coordinator, not touched. treg USD 53.32.
