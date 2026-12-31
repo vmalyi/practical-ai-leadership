@@ -2580,3 +2580,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-31 06:34 Gmail sweep (epoch 1798695245): nothing new for PAL. treg USD 35.20 (three Stage searches together).
 - 2026-12-31 06:4x Viktor back ("OK, im here"). Morning report given. AskUserQuestion answers (verbatim): order repair "On, for all lists (Recommended)"; title learning "On (Recommended)"; release 13 to production "Now". Production go sent to 56745: push the release head (with 1c046591b5) to main first, then production with the Stage switches and limits.
 - 2026-12-31 06:56 Gmail sweep (epoch 1798696579): nothing new for PAL. treg USD 32.55. Viktor present; sweeps switch to the day prompt.
+- 2026-12-31 07:0x Pushed release 13 to singularity main: 1c046591b5 (guarded FF from a0b5f88162, recruitment-bizdev paths only, closed-search grep clean). Production upload by 56745 follows.
