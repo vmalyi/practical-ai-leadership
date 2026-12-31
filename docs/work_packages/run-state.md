@@ -2584,3 +2584,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-31 07:00 PRODUCTION LIVE: release 13 1c046591b5 (56745). Data USD 300 / models USD 200 set; ledger no faults; 78 settings equal to Stage (except name, search machine, hash). Stage round: C1 done 06:42 USD 3.69; P and R2 running; W10 after.
 - 2026-12-31 07:16 Gmail sweep (epoch 1798697767): nothing new for PAL. treg USD 30.30.
 - 2026-12-31 07:26 Check: Stage 046f8ad7a1, production 1c046591b5 (release 13), faults []. Stage USD 172.15, production USD 16.76. Disk 26 GiB, swap 1.1 GB free, load 8 (5/15-min 61/66 before: Sengi in-chat-offers python tests; told the Sengi coordinator). Claude week 91%.
+- 2026-12-31 07:36 Gmail sweep (epoch 1798698962): nothing new for PAL. treg USD 29.76.
