@@ -2540,3 +2540,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-31 00:54 Gmail sweep (epoch 1798674842): nothing new for PAL. treg USD 49.14.
 - 2026-12-31 01:14 Gmail sweep (epoch 1798676043): nothing new for PAL. treg USD 49.14.
 - 2026-12-31 01:2x Suite on b7dca404af: 3,790 tests, 3,782 pass, 1 fail (order test under heavy load; also fails on live release 12: 9/200 vs 7/200; 60/60 under normal load), 7 skipped. Coordinator YES (own): Stage upload now (off e3e6de1253, then on 50e819b05b, on = release 13). LONG_TURN memory tests before production. Registered P2-WP-110 (order under load, pending). K2 comparison by sets of right companies in the first ten.
+- 2026-12-31 01:26 Check: both servers still 680d204c18 (Stage upload of e3e6de1253 "off" running since about 01:2x), faults []. Stage USD 152.85, production USD 16.76. Disk 29 GiB, swap 1.0 GB free, load 3, Claude week 90%. LONG_TURN memory tests pass. No push tonight.
