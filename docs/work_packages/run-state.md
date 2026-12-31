@@ -2548,3 +2548,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2026-12-31 02:26 Check: Stage e3e6de1253 (title learning off), production 680d204c18, faults []. Stage USD 154.99 (+2.13 since 01:26, K2 off run), production USD 16.76. Disk 29 GiB, swap 1.0 GB free, load 3, Claude week 90%. No push tonight.
 - 2026-12-31 02:34 Gmail sweep (epoch 1798680842): nothing new for PAL. treg USD 46.94.
 - 2026-12-31 02:54 Gmail sweep (epoch 1798682042): nothing new for PAL. treg USD 45.81.
+- 2026-12-31 03:0x K2 off (r_J2NdJz5DhQbH) ended clean: 80.5 min alone (r12 72.8 beside others), USD 4.58, 383 companies, ads opened 1,130/1,161 (r12 351/359), no money limit, no step restart, no missing comparison answer. Slow parts: company finding 39 min, post reading 34 min. Go to 56745: upload on 50e819b05b, K2 alone in a new workspace. treg drop tonight = this Stage round (told the Sengi coordinator).
