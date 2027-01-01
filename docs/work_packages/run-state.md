@@ -2755,3 +2755,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 15:35 Coordinator check: both envs 657ebfa1f6, health ok, nothing runs on Stage. Busy: review tab (P2-WP-141/142), speed tab (TIME-R18), group-row tab (P2-WP-143/144). Idle by decision (no TS work until the rewrite is approved): release tab, judge, lost-time tab. Disk 32 GiB, swap 15.1 of 16.4 GB.
 - 2027-01-01 15:41 Gmail sweep (epoch 1798814463): no PAL mail (1 Sengi onboarding mail sent by Sengi). treg USD 16.94.
 - 2027-01-01 16:01 Gmail sweep (epoch 1798815664): no new mail. treg USD 16.94.
+- 2027-01-01 16:12 Decision (coordinator): export bought answers (Stage + production, op.mjs answers) now and weekly until the rewrite data move (next: Fri 8 Jan 2027), into ~/.config/new-product-setup/p2-answer-exports/ (0600); release tab runs it; R-10 adds the final export incl. company store facts. Todoist connector needs sign-in again (reminder not set there).
