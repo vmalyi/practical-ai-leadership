@@ -2707,3 +2707,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 05:37 Gmail sweep (epoch 1798778222): 1 new, Hetzner billing note (costs under EUR 10, no invoice this month; info only, no action). treg USD 47.38. Disk 18 GiB. K2-21 still running.
 - 2027-01-01 05:57 Gmail sweep (epoch 1798779423): no new mail. treg USD 47.38 (steady: K2-21 seems ended; judge folders K2-21.after exist, report pending). Disk 18 GiB.
 - 2027-01-01 06:01 Product 2 night gate FAIL on Stage 9bf2a797a3 (K2-20 right 43 < 47; K2-21 wrong 52 > 49, 1 stopped discover step). Release 17 production on hold; production stays release 16. Test spend USD 8.19 of 9.00. Next: release 18 (d9a60f5de0) waits for Viktor's go in the morning.
+- 2027-01-01 06:17 Gmail sweep (epoch 1798780623): no PAL mail. New: one Sengi deploy-approval mail 05:10 (Sengi's own request, left to Sengi). treg USD 47.02 (fill of 39 likely running).
