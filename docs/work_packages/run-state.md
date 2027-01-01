@@ -2712,3 +2712,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 06:38 Gmail sweep (epoch 1798781882): no new mail; inbox same 6 threads. treg USD 46.95.
 - 2027-01-01 06:58 Gmail sweep (epoch 1798783082): no PAL mail. 1 new Sengi item (final bounce of a 29 Dec invitation-decline mail), Sengi coordinator told. treg USD 46.87.
 - 2027-01-01 07:18 Gmail sweep (epoch 1798784282): no PAL mail. 1 Sengi daily alert summary, already out of the inbox (Sengi handles it). treg USD 46.87.
+- 2027-01-01 07:32 Coordinator check: OVERNIGHT. Stage 9bf2a797a3, production d96b9ee675 (release 16), health ok, ledgers 0 faults (Stage USD 194.21, production 16.76). Disk 14 GiB (TM snapshots hold removed worktrees; morning proposal). Release 18 candidate 579e1d759616234cfd1d9ab03f982ba12475d33d, whole suite running in the background; ranking memo in work. Other PAL tabs stand by.
