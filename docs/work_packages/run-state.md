@@ -2756,3 +2756,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 15:41 Gmail sweep (epoch 1798814463): no PAL mail (1 Sengi onboarding mail sent by Sengi). treg USD 16.94.
 - 2027-01-01 16:01 Gmail sweep (epoch 1798815664): no new mail. treg USD 16.94.
 - 2027-01-01 16:12 Decision (coordinator): export bought answers (Stage + production, op.mjs answers) now and weekly until the rewrite data move (next: Fri 8 Jan 2027), into ~/.config/new-product-setup/p2-answer-exports/ (0600); release tab runs it; R-10 adds the final export incl. company store facts. Todoist connector needs sign-in again (reminder not set there).
+- 2027-01-01 16:20 Answer export done: staging 60,897 rows (25 Dec - 1 Jan, 660 MB; 58 rows lost to the 7-day cleanup during the read), production 228 rows (28 Dec); private files in ~/.config/new-product-setup/p2-answer-exports/. Architecture doc pushed b60ddeb564. Viktor: pushes only with an AskUserQuestion.
