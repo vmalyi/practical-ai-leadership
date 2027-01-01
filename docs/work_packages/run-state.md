@@ -2731,3 +2731,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 10:35 Viktor (typed in the PAL coordinator tab): "I don't believe it should take like 5 hours to get the results. You can launch them in parallel after you see the first search works correctly. Just go ahead and launch everything in parallel. I don't see any issues there. We need to get to the understanding if the last release is good as quickly as possible to define the next steps." Plan: K2-22 alone on Stage, then the other 9 test searches at once; total cap USD 50.
 - 2027-01-01 10:38 Gmail sweep (epoch 1798796282): no new mail; inbox empty. treg USD 45.21.
 - 2027-01-01 10:58 Gmail sweep (epoch 1798797485): no PAL mail. 1 Sengi item (Slack sengi.ai renewal receipt), Sengi coordinator told. treg USD 45.21.
+- 2027-01-01 11:18 Gmail sweep (epoch 1798798683): no PAL mail. 1 Sengi invitation request, already out of the inbox (Sengi handles it). treg USD 45.21.
