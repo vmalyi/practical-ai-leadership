@@ -2748,3 +2748,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 14:01 Gmail sweep (epoch 1798808462): no new mail. treg USD 31.51 (round data spend; forecast low about 17-18).
 - 2027-01-01 14:21 Gmail sweep (epoch 1798809663): no new mail. treg USD 24.94 (round data spend, as forecast).
 - 2027-01-01 14:32 Coordinator check: both envs 657ebfa1f6, health ok. Round: 6 of 10 ended clean (K2-22 fails rule b on wrong 64 > 49; F1, F2, W10, R1, C1 pass); K2-23, C2, R2, P run. Stage ledger today 9,507 calls, 0 stopped, 4 refused, USD 21.92 data; Stage data total USD 216 of 300. Swap 13.6 of 14.3 GB, disk 41 GiB.
+- 2027-01-01 14:41 Gmail sweep (epoch 1798810862): no new mail. treg USD 22.77.
