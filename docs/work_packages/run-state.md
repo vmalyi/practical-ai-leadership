@@ -2746,3 +2746,4 @@ orchestrator" (Sengi mode). Earlier: tab "pal - session coordinator" (cd259a06),
 - 2027-01-01 13:38 Coordinator check: Stage and production both 657ebfa1f6 (release 18), health ok. Round: 9 runs on Stage since 12:50, ledger rows of the round 0 stopped, 0 refused. Load 31.8 (round + sessions), swap 13.8 of 15.4 GB, disk 40 GiB. All PAL tabs idle except the running round; no TS work by Viktor's rewrite decision.
 - 2027-01-01 13:41 Gmail sweep (epoch 1798807262): no new mail. treg USD 41.22.
 - 2027-01-01 14:01 Gmail sweep (epoch 1798808462): no new mail. treg USD 31.51 (round data spend; forecast low about 17-18).
+- 2027-01-01 14:21 Gmail sweep (epoch 1798809663): no new mail. treg USD 24.94 (round data spend, as forecast).
